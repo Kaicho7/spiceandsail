@@ -514,7 +514,8 @@ module.exports = function(eleventyConfig) {
     "zanzibar-marine-fees-explained": "underwater-fish-coral-reef-zanzibar.jpg",
     "zanzibar-marine-park-fees-2025": "underwater-fish-coral-reef-zanzibar.jpg",
     "zanzibar-packing-list-2025": "zanzibar-beach-palm-trees-thatched-huts.jpg",
-    "zanzibar-visa-guide-2025": "zanzibar-airport-transfer-private-minivan-taxi.jpg"
+    "zanzibar-visa-guide-2025": "zanzibar-airport-transfer-private-minivan-taxi.jpg",
+    "dar-es-salaam-to-zanzibar-ferry-guide": "dhow-sail-ship-sea-zanzibar.jpg"
   };
 
   // Map area zone name → existing image filename (for /areas/ cards and zone pages)

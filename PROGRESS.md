@@ -503,3 +503,38 @@ Processed three Google Photos shared albums supplied by the owner (`lepa own cam
 - Homepage fallback JPEG weight (P2-2): `src` still full JPEG; `srcset` WebP serves modern browsers — documented as mitigated.
 - Lighthouse/CWV unavailable (npm registry `ERR_SOCKET_TIMEOUT`).
 
+
+## 2026-11-28 — Resumed from antigravity/agy session (SEO + conversion work)
+
+### Context
+Antigravity session `ed6bae7f` was working on "do everything you have recommended now"
+from the 2026-11-27 branding/authority report. It had made uncommitted edits but
+crashed at ~14:33 before build/test/commit. This session finished and shipped that
+work plus the next planned item (ferry guide from historical keyword research).
+
+### Changes completed
+- Attraction detail template + 50 generated attraction pages: added conversion card
+  (transfers, tours, partner stays, concierge button).
+- `/about/`: expanded CTA with transfer calculator, tours, hotels, concierge.
+- EN/DE/IT/FR health-safety pages: added reciprocal hreflang alternates; new
+  `/it/salute-sicurezza/` and `/fr/sante-securite/` pages (ZIC insurance, malaria,
+  vaccines).
+- `/blog/zanzibar-marine-fees-2025/`: added direct-booking buttons with live
+  catalogue prices (`catPrice`).
+- NEW `/blog/dar-es-salaam-to-zanzibar-ferry-guide/`: ferry schedule/fares/terminal
+  guide from 2019–2021 SERP research (high-intent Dar→Zanzibar route queries), with
+  FAQ, BlogPosting schema, internal links and transfer CTAs. Added to `blogSlugMap`
+  for hero image; linked from `/transfers/ferry-to-hotel/`.
+
+### Verification (exact commands and outputs)
+- `npm run build` → exit 0; logs: `img-dimensions: 712 <img> tags patched across 388
+  HTML files (284 already sized, 0 without resolvable intrinsic size)`, `✓ all image
+  refs in dist/ resolve`, `✅ Sitemap OK — 189 URLs, every one maps to a real,
+  self-canonical page.`
+- `npm test` → exit 0; `ℹ tests 157 / ℹ pass 157 / ℹ fail 0`.
+- Rendered-HTML checks (Python assertions against `dist/`): 19/19 PASS — new blog
+  page, title, BlogPosting schema, hero image, rendered prices, IT/FR health pages,
+  4-way hreflang on each, and all 3 new URLs present in sitemap.
+- `git diff --check` → exit 0.
+
+### Committed/pushed
