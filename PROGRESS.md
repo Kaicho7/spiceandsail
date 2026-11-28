@@ -538,3 +538,19 @@ work plus the next planned item (ferry guide from historical keyword research).
 - `git diff --check` → exit 0.
 
 ### Committed/pushed
+- `fd8cfea` — ferry guide, localized health pages, conversion CTAs (pushed 2026-11-28).
+
+## 2026-11-28 (Step 1) — Footer legal entity line
+
+### Changes
+- `src/data/site.json`: added `legal.copyright` = `© 2026 Spice & Sail Zanzibar — Operated by
+  Phima East Africa Limited (Reg. No. Z0000093570)` plus `legal.company` / `legal.registration`.
+- `src/_includes/footer.njk`: renders `site.legal.copyright` as a new `footer-copyright` line
+  in `.footer-bottom`; existing localized "All rights reserved." line and Mbuzini address untouched.
+
+### Verification (exact commands and outputs)
+- `npm run build` → exit 0 (`✓ img-dimensions: 712 … 0 without resolvable intrinsic size`,
+  `✓ all image refs in dist/ resolve`, `✅ Sitemap OK — 189 URLs`).
+- `npm test` → exit 0; `ℹ tests 157 / ℹ pass 157 / ℹ fail 0`.
+- Rendered HTML check: 11/11 PASS — exact escaped copyright line present in EN/IT/DE/FR/PL/AR/RU
+  homepages, /about/, new IT/FR health pages; Mbuzini address unchanged on homepage.

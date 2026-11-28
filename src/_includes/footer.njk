@@ -42,6 +42,7 @@
     </div>
   </div>
   <div class="footer-bottom">
+    {% if site.legal and site.legal.copyright %}<p class="footer-copyright">{{ site.legal.copyright }}</p>{% endif %}
     <p>{{ "footer_all_rights_reserved" | t(lang) }}</p>
     <nav aria-label="Legal">
       <a href="{{ 'privacy' | navUrl(lang) }}">{{ "footer_privacy" | t(lang) }}</a>
