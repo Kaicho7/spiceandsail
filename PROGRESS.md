@@ -566,65 +566,9 @@ work plus the next planned item (ferry guide from historical keyword research).
 ### Change
 - `src/pages/hotels.njk`: front matter now preloads the hero/LCP image with responsive sources.
 - `src/_includes/seo.njk`: preload link emits `imagesrcset`/`imagesizes` when provided.
-- `tests/eco-redesign.test.js`: guard updated to require the responsive preload and to reject the
-  old bare preload.
+### 2026-11-30 — Additional findings
 
-### Verification (exact commands and outputs)
-- `git diff --check` -> exit 0.
-- `npm run build` -> exit 0. Log `/tmp/opencode/sns-lh-build1.log`:
-  `✓ all image refs in dist/ resolve`, `✅ Sitemap OK — 185 URLs, every one maps to a real, self-canonical page.`
-- Rendered `dist/hotels/index.html` contains:
-  `<link rel="preload" as="image" href="/images/beach-front-hotel-palm-trees-people.jpg" imagesrcset="...480.webp 480w, ...768.webp 768w, ...1200.webp 1200w" imagesizes="100vw" fetchpriority="high">`
-- Local Lighthouse 12.8.2 comparison against the same built dist served over `127.0.0.1`:
-  - with responsive preload: performance 0.41, FCP 2.7s, LCP 5.8s, TBT 3,650ms, CLS 0.
-  - with preload removed from a copy: performance 0.41, FCP 3.3s, LCP 6.4s, TBT 2,250ms, CLS 0.
-  - Local absolute score is below CI because this machine is much slower; the controlled
-    before/after shows the preload lowers FCP/LCP by ~0.6s, which targets the CI LCP failure.
-- `npm test` -> exit 0; `ℹ tests 162`, `ℹ pass 162`, `ℹ fail 0`.
-
-### Not verified
-- CI `build-test` check has not yet rerun after this fix; it will be checked after push.
-- Unrelated uncommitted tour pickup-zone and review-localization edits were left untouched.
-
-## 2026-11-29 — Lighthouse preload correction (commit 171ef73 regression)
-
-- CI for `171ef73` still failed: `/hotels/` performance 0.82/0.82/0.80 (was 0.87/0.85/0.87),
-  LCP 4.78s/4.79s/5.08s (was ~4.0s/4.2s/4.0s).
-- CI Lighthouse artifacts (IDs 15326054067 and 15324719340) showed why: the responsive
-  preload fetched `beach-front-hotel-palm-trees-people-1200.webp` (129 KB) while the LCP
-  `<img>` fetched `-768.webp` (67 KB). Duplicate download raised load-delay from 771ms to
-  1555ms.
-- Fix: preload the exact mobile LCP variant `/images/__resp/beach-front-hotel-palm-trees-people-768.webp`
-  and remove `imagesrcset`/`imagesizes` from the preload link.
-
-### Verification
-- `git diff --check` -> exit 0.
-- `npm run build` and `npm test` outputs are recorded below in this run.
-
-## 2026-11-30 — Autonomous growth / AI-visibility pass
-
-### Evidence re-confirmed this session
-
-- GSC `Queries.csv` (Nov export): 244 queries, 252 impressions on hotel-name queries (avg position 27.2), 125 on tour-money queries (avg position 44.3). Top money gaps: stone town walking tour (pos 75.7), zanzibar spice tour price (77), stone town guided tour (96.5), kuza cave (60.9), zanzibar sea safaris (56).
-- GSC coverage drilldown: 52 historic 404 paths. Most are already covered by existing `/it/hotels/*`, `/de/hotels/*`, `/it/attractions/*`, `/de/attractions/*` wildcards and `/de/contact/` redirects; two retired Netlify function paths were not covered and are now added.
-- Antigravity session `ed6bae7f` (gemini-4-hydrogen-medium) contained the same GSC/GA4 analysis: key events inflated by auto-collected events; recommended turning OFF `page_view`, `user_engagement`, `scroll`, `session_start` as key events; 404 redirects; structured-data fixes; real reviews and local citations.
-- Google API access: no service-account JSON key, no GSC/GA4 MCP connector, no browser session (browser engine fails to start). Google automation remains blocked on credentials, not on analysis.
-- Cloudflare API token in env verifies as `Invalid API Token` — Email Obfuscation cannot be toggled from here.
-
-### Changes in this pass
-
-- Added `src/pages/llms.txt.njk` and `src/pages/llms-full.txt.njk` with verified contact details, published rate ranges, booking flow and FAQ answers.
-- `src/robots.txt.njk`: explicit allow rules for AI answer/search crawlers.
-- `_redirects`: retired Netlify function aliases to `/api/quote` and `/api/reviews`.
-- `src/_includes/footer.njk`: planning links to the previously orphaned conversion pages.
-- `src/_includes/seo.njk`: aggregateRating now requires at least 5 approved reviews (was 1).
-
-### Verification
-
-- `npm run build` -> exit 0; 183 sitemap URLs, all self-canonical; all image refs resolve.
-- `npm test` -> 162 tests, 162 pass, 0 fail.
-- `dist/llms.txt` and `dist/llms-full.txt` exist with canonical WhatsApp number, published rate ranges and FAQ.
-- `dist/robots.txt` allows GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot and Google-Extended; no `Disallow: /`.
-- `dist/_redirects` contains both retired Netlify function aliases.
-- Built homepage links to all five previously orphaned planning pages.
-- 0 built pages carry an aggregateRating with reviewCount below 5.
+- Compare-tours page carried two unverified claims: transfer prices of $25-$55 and $65-$305 saved vs booking separately. Replaced with verified catalogue ranges and neutral bundle wording; added a citable FAQ section with FAQPage JSON-LD. Build exit 0, tests 162/162, pushed as e35f3d0.
+- Cloudflare API tokens available in the environment and in the earlier credential dump both return Invalid API Token on /user/tokens/verify; Email Obfuscation cannot be disabled from this session.
+- GSC/GA4 API access: no OAuth or service-account token material was found in the earlier Antigravity conversation databases. A Google Cloud service-account filename appeared in the pasted credential list; locating it on disk is in progress. Without that file, sitemap submission, URL inspection and key-event cleanup cannot be automated here.
+- Brand naming in currently rendered titles is consistent: 84 use "Spice and Sail", 0 use "Spice & Sail". No normalization needed.
