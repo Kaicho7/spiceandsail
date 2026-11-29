@@ -232,6 +232,12 @@ main:not(.home) .hero-subtitle{max-width:64ch;margin:0 auto;color:#efe5d6;font-s
 .sns-wa-booking-general{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3)}
 .sns-wa-booking-general p{max-width:52ch;margin:0;color:var(--muted);font-size:var(--text-sm)}
 
+/* Hotel Index List */
+.hotel-index-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.25rem .85rem;list-style:none;margin:0;padding:0}
+.hotel-index-link{display:flex;flex-direction:column;gap:.12rem;padding:.45rem .55rem;border-bottom:1px solid #edf2f7;color:#174b43;text-decoration:none}
+.hotel-index-link strong{font-size:.88rem;font-weight:600}
+.hotel-index-link span{font-size:.76rem;color:#64748b}
+
 /* Why Book Direct */
 .sns-why-book-direct{margin-top:var(--space-5)}
 .sns-why-book-direct .sns-wa-booking-heading h2{font-size:var(--text-xl)}

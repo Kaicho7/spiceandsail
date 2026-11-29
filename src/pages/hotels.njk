@@ -153,17 +153,17 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
     <div class="container" style="max-width: 1240px; margin: 0 auto;">
       <h2 id="all-properties-heading" style="margin: 0 0 .4rem; color: #003853; font-size: 1.35rem;">{{ 'hotels_browse_all' | t }} {{ hotels.hotels | length }} {{ 'hotels_listed_for_discovery' | t }}</h2>
       <p style="margin: 0 0 1rem; color: #64748b; font-size: .9rem;">{{ 'hotels_every_property_listed' | t }}</p>
-      <ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .25rem .85rem; list-style: none; margin: 0; padding: 0;">
+      <ul class="hotel-index-list">
         {% for hotel in hotels.hotels %}
         <li>
           {% set detailSlug = hotelsToBuild | findBySlug(hotel.slug) %}
           {% if detailSlug %}
-            <a href="/hotels/{{ hotel.slug }}/" data-hotel-index-link="{{ hotel.slug }}" style="display: flex; flex-direction: column; gap: .12rem; padding: .45rem .55rem; border-bottom: 1px solid #edf2f7; color: #174b43; text-decoration: none;">
+            <a href="/hotels/{{ hotel.slug }}/" data-hotel-index-link="{{ hotel.slug }}" class="hotel-index-link">
           {% else %}
-            <a href="#hotel-{{ hotel.slug }}" data-hotel-index-link="{{ hotel.slug }}" style="display: flex; flex-direction: column; gap: .12rem; padding: .45rem .55rem; border-bottom: 1px solid #edf2f7; color: #174b43; text-decoration: none;">
+            <a href="#hotel-{{ hotel.slug }}" data-hotel-index-link="{{ hotel.slug }}" class="hotel-index-link">
           {% endif %}
-            <strong style="font-size: .88rem;">{{ hotel.name }}</strong>
-            <span style="font-size: .76rem; color: #64748b;">{{ hotel.zone }}{% if hotel.category %} · {{ hotel.category }}{% endif %}{% if hotel.star_rating %} · {{ hotel.star_rating }}{% endif %}</span>
+            <strong>{{ hotel.name }}</strong>
+            <span>{{ hotel.zone }}{% if hotel.category %} · {{ hotel.category }}{% endif %}{% if hotel.star_rating %} · {{ hotel.star_rating }}{% endif %}</span>
           </a>
         </li>
         {% endfor %}
