@@ -204,14 +204,15 @@ test('redesign: first tour card and directory hero images are eagerly loaded', (
   const transfers = read('src/pages/transfers.njk');
   assert.ok(tours.includes('loading="{% if loop.index <= 2 %}eager{% else %}lazy{% endif %}"'));
   assert.ok(tours.includes('fetchpriority="high"'));
-  assert.ok(seo.includes('<link rel="preload" as="image" href="{{ preload_image | cdnFile }}"') && seo.includes('fetchpriority="high">'), 'SEO preload must use the canonical image with high fetchpriority');
+  assert.ok(seo.includes('<link rel="preload" as="image" href="{{ preload_image | cdnFile }}" fetchpriority="high">'), 'SEO preload must use a single high-priority image URL');
   for (const page of [hotels, transfers]) {
     assert.ok(page.includes('class="page-header-bg-image"'));
     assert.ok(page.includes('sizes="100vw"'));
     assert.ok(page.includes('loading="eager"'));
     assert.ok(page.includes('fetchpriority="high"'));
   }
-  assert.ok(hotels.includes('preload_image:') && hotels.includes('preload_srcset:'), 'hotels hero must preload the LCP image with responsive sources');
+  assert.ok(hotels.includes('preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"'), 'hotels hero must preload the exact mobile LCP variant');
+  assert.ok(!hotels.includes('preload_srcset:'), 'preload must not fetch a larger variant than the LCP image');
   assert.ok(!transfers.includes('preload_image:'));
 });
 

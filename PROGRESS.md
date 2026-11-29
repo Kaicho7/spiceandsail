@@ -585,3 +585,18 @@ work plus the next planned item (ferry guide from historical keyword research).
 ### Not verified
 - CI `build-test` check has not yet rerun after this fix; it will be checked after push.
 - Unrelated uncommitted tour pickup-zone and review-localization edits were left untouched.
+
+## 2026-11-29 — Lighthouse preload correction (commit 171ef73 regression)
+
+- CI for `171ef73` still failed: `/hotels/` performance 0.82/0.82/0.80 (was 0.87/0.85/0.87),
+  LCP 4.78s/4.79s/5.08s (was ~4.0s/4.2s/4.0s).
+- CI Lighthouse artifacts (IDs 15326054067 and 15324719340) showed why: the responsive
+  preload fetched `beach-front-hotel-palm-trees-people-1200.webp` (129 KB) while the LCP
+  `<img>` fetched `-768.webp` (67 KB). Duplicate download raised load-delay from 771ms to
+  1555ms.
+- Fix: preload the exact mobile LCP variant `/images/__resp/beach-front-hotel-palm-trees-people-768.webp`
+  and remove `imagesrcset`/`imagesizes` from the preload link.
+
+### Verification
+- `git diff --check` -> exit 0.
+- `npm run build` and `npm test` outputs are recorded below in this run.
