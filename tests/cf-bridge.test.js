@@ -82,7 +82,7 @@ test('reviews: moderate requires STAFF_PASSCODE (503/401/200) and GET aggregates
     const subRes = await call('reviews', 'POST', {
       action: 'submit',
       bookingRef: 'SP-2026-000123',
-      phone: '+255672450934',
+      phone: '+255707939265',
       serviceSlug: 'safari-blue',
       rating: 5,
       text: 'Wonderful day on the sandbank',
