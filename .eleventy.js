@@ -447,6 +447,14 @@ module.exports = function(eleventyConfig) {
   });
 
   eleventyConfig.addGlobalData("conciergeCat", () => conciergeCatalogue);
+  // Cache-busting version for static assets (CSS etc.). Uses the CF Pages commit SHA when building on Cloudflare, else the local git short hash.
+  let assetVersion = "";
+  try {
+    assetVersion = (process.env.CF_PAGES_COMMIT_SHA || "").slice(0, 7) || require("child_process").execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+  } catch (e) {
+    assetVersion = String(Date.now());
+  }
+  eleventyConfig.addGlobalData("assetVersion", () => assetVersion);
   eleventyConfig.addGlobalData("hotelPublicRates", () => hotelPublicRates);
   eleventyConfig.addGlobalData("cataloguePackages", () => (conciergeCatalogue.services || [])
     .filter(s => s.type === "package" && s.hotelSlug)
