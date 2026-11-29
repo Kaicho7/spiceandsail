@@ -157,3 +157,36 @@ test('funnel: area pages keep hotel links on-site, packages hub exposes all 4 bo
   assert.ok(redirects.includes('/it/attractions/* /attractions/:splat 301'), '_redirects must redirect retired /it/attractions/* to /attractions/:splat');
   assert.ok(redirects.includes('/de/attractions/* /attractions/:splat 301'), '_redirects must redirect retired /de/attractions/* to /attractions/:splat');
 });
+
+test('funnel: attraction template, about page, health-safety 4-lang hreflang, and blog booking CTAs work end-to-end', () => {
+  const attrTpl = read('scripts/templates/attraction-detail.html');
+  assert.ok(attrTpl.includes('/transfers/#transfer-calculator'), 'attraction template must link to transfer calculator');
+  assert.ok(attrTpl.includes('/hotels/the-one-resort-zanzibar/'), 'attraction template must link contracted hotels');
+  assert.ok(attrTpl.includes('data-sns-open'), 'attraction template must expose Island Concierge trigger');
+
+  const aboutHtml = fs.readFileSync(path.join(DIST, 'about', 'index.html'), 'utf8');
+  assert.ok(aboutHtml.includes('/transfers/#transfer-calculator'), 'built /about/ must include transfer calculator CTA');
+  assert.ok(aboutHtml.includes('data-sns-open'), 'built /about/ must include concierge trigger');
+
+  for (const relDist of [
+    'health-safety/index.html',
+    'de/gesundheit-sicherheit/index.html',
+    'it/salute-sicurezza/index.html',
+    'fr/sante-securite/index.html'
+  ]) {
+    const fp = path.join(DIST, relDist);
+    assert.ok(fs.existsSync(fp), `missing built health-safety page: ${relDist}`);
+    const html = fs.readFileSync(fp, 'utf8');
+    assert.ok(html.includes('/it/salute-sicurezza/'), `${relDist} must emit IT hreflang`);
+    assert.ok(html.includes('/fr/sante-securite/'), `${relDist} must emit FR hreflang`);
+    assert.ok(html.includes('/de/gesundheit-sicherheit/'), `${relDist} must emit DE hreflang`);
+  }
+
+  const marineBlog = fs.readFileSync(path.join(DIST, 'blog', 'zanzibar-marine-park-fees-2025', 'index.html'), 'utf8');
+  assert.ok(marineBlog.includes('data-sns-booking-open'), 'marine fees guide must expose direct tour booking triggers');
+
+  const ferryBlog = fs.readFileSync(path.join(DIST, 'blog', 'dar-es-salaam-to-zanzibar-ferry-guide', 'index.html'), 'utf8');
+  assert.ok(ferryBlog.includes('/transfers/ferry-to-hotel/'), 'ferry guide must link to /transfers/ferry-to-hotel/');
+  assert.ok(ferryBlog.includes('/hotels/stone-town-view-hotel/'), 'ferry guide must cross-link Stone Town partner hotels');
+  assert.ok(ferryBlog.includes('data-sns-booking-open'), 'ferry guide must expose direct ferry pickup booking trigger');
+});

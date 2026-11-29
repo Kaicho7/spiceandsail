@@ -996,6 +996,8 @@ module.exports = function(eleventyConfig) {
       "pages/cancellation.njk": "dhow-boat-turquoise-water-zanzibar.jpg",
       "pages/health-safety.njk": "beach-walk-person-colorful-dress.jpg",
       "pages/de/gesundheit-sicherheit/index.njk": "beach-walk-person-colorful-dress.jpg",
+      "pages/it/salute-sicurezza/index.njk": "beach-walk-person-colorful-dress.jpg",
+      "pages/fr/sante-securite/index.njk": "beach-walk-person-colorful-dress.jpg",
       "pages/migration-calendar.njk": "sea-turtles-swimming-zanzibar-water.jpg",
       "pages/packing-guide.njk": "beach-walk-person-colorful-dress.jpg",
       "pages/self-drive.njk": "suzuki-grand-vitara-4x4-rental-zanzibar.jpg",

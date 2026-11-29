@@ -151,12 +151,19 @@ exports.handler = async function (event) {
         reviews = (stored && stored.reviews) || [];
       } else {
         const keys = await store.list('reviews:');
+        const seenIds = new Set();
         for (const item of keys || []) {
           const k = typeof item === 'string' ? item : item && (item.key || item.name);
           if (!k) continue;
           const stored = await store.getJSON(k);
           if (stored && Array.isArray(stored.reviews)) {
-            reviews = reviews.concat(stored.reviews);
+            for (const r of stored.reviews) {
+              if (r && r.id) {
+                if (seenIds.has(r.id)) continue;
+                seenIds.add(r.id);
+              }
+              reviews.push(r);
+            }
           }
         }
       }
