@@ -619,7 +619,7 @@ for h in hotels_build:
         "lang: en\n"
         f'metaRobots: "{robots}"\n'
         f'og_image: "{photo}"\n'
-        f'preload_image: "{photo.replace('/images/', '', 1)}"\n'
+        f'preload_image: "{photo.replace("/images/", "", 1)}"\n'
         "---\n"
     )
     (PAGES_HOTELS / f"{slug}.njk").write_text(front + content)
@@ -655,7 +655,7 @@ for a in attractions_build:
         f"description: {yaml_str(truncate(desc))}\n"
         "lang: en\n"
         f'og_image: "{photo}"\n'
-        f'preload_image: "{photo.replace('/images/', '', 1)}"\n'
+        f'preload_image: "{photo.replace("/images/", "", 1)}"\n'
         "---\n"
     )
     (PAGES_ATTR / f"{slug}.njk").write_text(front + content)

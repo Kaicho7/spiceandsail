@@ -17,8 +17,8 @@ CI runs build/tests on push. Cloudflare Pages automatically deploys from the
 GitHub repository on each push to master. Production updates are deployed via
 Cloudflare Pages — no manual Netlify dispatch required.
 
-Node 22 is pinned in `.nvmrc` and `netlify.toml`. Environment variables are
-documented in `.env.example`.
+Node 22 is pinned in `.nvmrc`. Environment variables are documented in
+`.env.example`.
 
 ## Structure
 
@@ -26,9 +26,9 @@ documented in `.env.example`.
 - `src/_includes/` — layout, SEO/JSON-LD, header, footer, tour FAQ
 - `src/data/` — site facts, catalogue, hotels, tours, packages, translations
 - `src/lib/concierge/` — deterministic replies, pricing, validation, security
-- `netlify/functions/` — chat, lead capture, review capture, admin
+- `functions/api/` — Cloudflare Pages Functions (chat, lead capture, review capture, admin)
 - `public/images/` — source images served from `/images/`
-- `_headers` / `netlify.toml` — security headers, redirects, caching
+- `_headers` / `_redirects` — security headers, redirects, caching (Cloudflare Pages)
 - `scripts/optimize-images.py` — resize/recompress oversized source images
 
 ## Booking and payments
