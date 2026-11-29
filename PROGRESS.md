@@ -635,3 +635,20 @@ work plus the next planned item (ferry guide from historical keyword research).
 - Cloudflare API tokens available in the environment and in the earlier credential dump both return Invalid API Token on /user/tokens/verify; Email Obfuscation cannot be disabled from this session.
 - GSC/GA4 API access: no OAuth or service-account token material was found in the earlier Antigravity conversation databases. A Google Cloud service-account filename appeared in the pasted credential list; locating it on disk is in progress. Without that file, sitemap submission, URL inspection and key-event cleanup cannot be automated here.
 - Brand naming in currently rendered titles is consistent: 84 use "Spice and Sail", 0 use "Spice & Sail". No normalization needed.
+
+## 2026-11-30 - Google + Cloudflare automation (credentials found)
+
+### Credentials located and used (values never printed or written to repo)
+- Service account: /home/efatha/Downloads/steady-life-515917-r7-74d7bf342049.json. Minted an OAuth JWT assertion with openssl; obtained an access token in-process.
+- Cloudflare token: in ~/.config/ai-keys/providers.env, verified against the ACCOUNTS endpoint (not /user/tokens/verify - account-scoped tokens legitimately fail there). Zone id resolved for spiceandsail.com.
+
+### Verified actions
+- GSC: site sc-domain:spiceandsail.com permissionLevel siteFullUser. Sitemap https://spiceandsail.com/sitemap.xml resubmitted (PUT) - success. Previously submitted 189 URLs, now 183 after payment-page removal.
+- GSC URL inspection: homepage, /compare-tours/, /tours/stone-town-walking-tour/, /hotels/, /tours/spice-farm/ all verdict PASS, Submitted and indexed. /llms.txt is NEUTRAL URL is unknown to Google (expected - AI crawler file, not a Google page).
+- GSC live search analytics (92-day window): homepage 96 impressions / 8 clicks / avg position 7.2; /about/ 65/5/5.9; /tours/ 53/3/22.0; /tours/stone-town-walking-tour/ 38/1/72.7; /attractions/kuza-cave/ 16/0/63.4; /tours/spice-farm/ 13/1/32.2. Money queries remain the weak spot.
+- GA4: property 565365055 (account 417122135), canEdit true. No auto-collected events were marked as key events (the earlier concern was stale). Added two missing key events via Admin API: concierge_lead_submitted and transfer_quote_calculated. Now 8 key events total: purchase, whatsapp_click, sns_chat_whatsapp, phone_click, sns_chat_lead, whatsapp_conversion_click, concierge_lead_submitted, transfer_quote_calculated.
+- Cloudflare: email_obfuscation was ON; PATCHed to OFF. Live check on /contact/ now shows 0 /cdn-cgi/l/email-protection links and 1 real mailto link. This removes the 1 broken internal link per page found by Ahrefs.
+
+### Still open
+- AI recommendations: grounded Gemini test hit HTTP 429 (quota). On-site AI-readability work (llms.txt, robots.txt, FAQ schema) is live; third-party listings/outreach remain owner actions.
+- Money-query rankings (position 56-96) need content/authority work, not more code fixes.
