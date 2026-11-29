@@ -1,7 +1,7 @@
 # Spice & Sail Zanzibar
 
 Static marketing site and WhatsApp-first concierge for Spice & Sail Zanzibar.
-Built with Eleventy 2, deployed on Netlify.
+Built with Eleventy 2, deployed on Cloudflare Pages.
 
 ## Commands
 

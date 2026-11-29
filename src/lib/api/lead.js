@@ -55,6 +55,28 @@ function normalizeLeadBody(raw) {
     out.consent_marketing = raw.consentMarketing;
   }
 
+  // Map native HTML form fields (no-JS submissions) onto the allowlisted schema
+  if (out.whatsapp === undefined && typeof raw.phone === 'string' && raw.phone.trim()) {
+    out.whatsapp = raw.phone.trim();
+  }
+  if (out.date === undefined && typeof raw.travel_dates === 'string' && raw.travel_dates.trim()) {
+    out.date = raw.travel_dates.trim().slice(0, 100);
+  }
+  if (out.travellers === undefined && raw.group_size !== undefined) {
+    const parsed = parseInt(String(raw.group_size), 10);
+    if (Number.isFinite(parsed) && parsed > 0) out.travellers = parsed;
+  }
+  if (out.services === undefined && typeof raw.interests === 'string' && raw.interests.trim()) {
+    out.services = raw.interests.trim().slice(0, 500);
+  }
+  if (out.notes === undefined && typeof raw.message === 'string' && raw.message.trim()) {
+    out.notes = raw.message.trim().slice(0, 2000);
+  }
+  if (out.consent_contact === undefined && raw.consent_contact !== undefined) {
+    const v = raw.consent_contact;
+    out.consent_contact = (v === true || v === 'true' || v === 'on' || v === '1');
+  }
+
   if (out.travellers === undefined && (raw.adults !== undefined || raw.children !== undefined)) {
     const total = (toInt(raw.adults) || 0) + (toInt(raw.children) || 0);
     if (total > 0) out.travellers = total;
@@ -88,7 +110,7 @@ function normalizeLeadBody(raw) {
 
 /** Build reply link server-side: always targets Spice & Sail business channels */
 function buildReplyLink(ref, whatsapp, email) {
-  const businessNumber = (CONFIG && CONFIG.whatsappNumber) ? CONFIG.whatsappNumber : '255707939265';
+  const businessNumber = (CONFIG && CONFIG.whatsappNumber) ? CONFIG.whatsappNumber : '255672450934';
   const businessEmail = (CONFIG && CONFIG.businessEmail) ? CONFIG.businessEmail : 'philip.jumbe@spiceandsail.com';
   if (whatsapp) {
     const msg = encodeURIComponent('Hi Spice & Sail! My reference is ' + ref + '. I would like to follow up on my enquiry.');
@@ -209,7 +231,16 @@ exports.handler = async function (event) {
   try {
     body = JSON.parse(event.body);
   } catch (e) {
-    return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Invalid JSON' }) };
+    // Accept native HTML form submissions (application/x-www-form-urlencoded)
+    try {
+      const params = new URLSearchParams(event.body || '');
+      const obj = {};
+      for (const [k, v] of params.entries()) obj[k] = v;
+      if (Object.keys(obj).length === 0) throw new Error('empty');
+      body = obj;
+    } catch (e2) {
+      return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Invalid request body' }) };
+    }
   }
 
   if (!body || typeof body !== 'object' || Array.isArray(body)) {

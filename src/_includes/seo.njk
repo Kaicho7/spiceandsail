@@ -173,7 +173,7 @@
         "highPrice": {{ tour_max }},
         "url": "{{ SITE_URL | safe }}{{ page.url }}"
       }{% endif %}
-    }{% endif %}{% if page.url != '/' and not tour_slug %},
+    }{% endif %}{% if page.url != '/' and not tour_slug and not hasBreadcrumbNav %},
     {
       "@type": "BreadcrumbList",
       "@id": "{{ SITE_URL | safe }}{{ page.url }}#breadcrumbs",

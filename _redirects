@@ -61,6 +61,9 @@
 /pages/pricing-plans/* /packages/ 301
 /packages/zanzibar-essentials-3-day/* /packages/zanzibar-essentials-3day/ 301
 
+# Retired marketplace (force redirect over any static asset)
+/marketplace/* /experiences/ 301!
+
 # Legacy .html URLs
 /about.html /about/ 301
 

@@ -7,34 +7,34 @@
   {% if page.data.seo_slug %}
     {% set breadcrumbs = breadcrumbs.concat([{ "name": page.data.seo_slug | slugToTitle, "url": site.url + pageUrl }]) %}
   {% else %}
-    {% set breadcrumbs = breadcrumbs.concat([{ "name": page.title, "url": site.url + pageUrl }]) %}
+    {% set breadcrumbs = breadcrumbs.concat([{ "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}
   {% endif %}
 {% elif pageUrl | startsWith("/tours/") %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": "Tours", "url": site.url + "/tours/" }]) %}
-  {% set breadcrumbs = breadcrumbs.concat([{ "name": page.title, "url": site.url + pageUrl }]) %}
+  {% set breadcrumbs = breadcrumbs.concat([{ "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}
 {% elif pageUrl | startsWith("/attractions/") %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": "Attractions", "url": site.url + "/attractions/" }]) %}
-  {% set breadcrumbs = breadcrumbs.concat([{ "name": page.title, "url": site.url + pageUrl }]) %}
+  {% set breadcrumbs = breadcrumbs.concat([{ "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}
 {% elif pageUrl | startsWith("/hotels/") %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": "Hotels", "url": site.url + "/hotels/" }]) %}
-  {% set breadcrumbs = breadcrumbs.concat([{ "name": page.title, "url": site.url + pageUrl }]) %}
+  {% set breadcrumbs = breadcrumbs.concat([{ "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}
 {% elif pageUrl | startsWith("/areas/") %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": "Areas", "url": site.url + "/areas/" }]) %}
-  {% set breadcrumbs = breadcrumbs.concat([{ "name": page.title, "url": site.url + pageUrl }]) %}
+  {% set breadcrumbs = breadcrumbs.concat([{ "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}
 {% elif pageUrl | startsWith("/transfers/") %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": "Transfers", "url": site.url + "/transfers/" }]) %}
-  {% set breadcrumbs = breadcrumbs.concat([{ "name": page.title, "url": site.url + pageUrl }]) %}
+  {% set breadcrumbs = breadcrumbs.concat([{ "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}
 {% elif pageUrl | startsWith("/packages/") %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": "Packages", "url": site.url + "/packages/" }]) %}
-  {% set breadcrumbs = breadcrumbs.concat([{ "name": page.title, "url": site.url + pageUrl }]) %}
+  {% set breadcrumbs = breadcrumbs.concat([{ "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}
 {% elif pageUrl | startsWith("/safaris/") %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": "Safaris", "url": site.url + "/safaris/" }]) %}
-  {% set breadcrumbs = breadcrumbs.concat([{ "name": page.title, "url": site.url + pageUrl }]) %}
+  {% set breadcrumbs = breadcrumbs.concat([{ "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}
 {% elif pageUrl | startsWith("/blog/") %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": "Blog", "url": site.url + "/blog/" }]) %}
-  {% set breadcrumbs = breadcrumbs.concat([{ "name": page.title, "url": site.url + pageUrl }]) %}
+  {% set breadcrumbs = breadcrumbs.concat([{ "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}
 {% else %}
-  {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": page.title, "url": site.url + pageUrl }]) %}
+  {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}
 {% endif %}
 
 <script type="application/ld+json">
