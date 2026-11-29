@@ -5,7 +5,7 @@
 /blog/best-time-to-visit-zanzibar.html /blog/best-time-to-visit-zanzibar/ 301
 /blog/safari-from-zanzibar-guide.html /blog/safari-from-zanzibar-guide/ 301
 /blog/stone-town-walking-tour-guide.html /blog/stone-town-walking-tour-guide/ 301
-/blog/zanzibar-airport-transfer-guide.html /blog/zanzibar-airport-transfer-guide/ 301
+/blog/zanzibar-airport-transfer-guide.html /blog/zanzibar-airport-transfer-cost-2026/ 301
 
 # Essentials consolidation: move /tours/ and /pages/ variants to /packages/
 /tours/zanzibar-essentials-3day/        /packages/zanzibar-essentials-3day/  301
@@ -95,3 +95,11 @@
 
 # Mikumi tour slug redirect with trailing slash
 /tours/mikumi-nyerere-day-safari/  /safaris/mikumi-day-trip/  301
+
+# Blog consolidation (2026-11-29): retire duplicate/stale 2025 slugs
+/blog/best-time-to-visit-zanzibar-2025/  /blog/best-time-to-visit-zanzibar/  301
+/blog/zanzibar-airport-transfer-guide/   /blog/zanzibar-airport-transfer-cost-2026/  301
+/blog/zanzibar-malaria-health-guide-2025/  /blog/zanzibar-malaria-health-guide-2026/  301
+/blog/zanzibar-marine-park-fees-2025/   /blog/zanzibar-marine-fees-explained/  301
+/blog/zanzibar-packing-list-2025/   /blog/zanzibar-packing-guide/  301
+/blog/zanzibar-visa-guide-2025/   /blog/zanzibar-visa-guide-2026/  301

@@ -6,12 +6,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execSync } = require('node:child_process');
 
-test.before(async () => {
-  const distPath = path.join(__dirname, '..', 'dist');
-  if (!fs.existsSync(distPath)) {
-    execSync('npm run build', { stdio: 'pipe', timeout: 300000, cwd: path.join(__dirname, '..') });
-  }
-});
+// NOTE: dist/ must be pre-built (npm run build) before running tests.
+// Tests no longer trigger a build themselves to avoid parallel-build races
+// when node --test runs files concurrently.
 
 test('privacy: privacy.njk page exists in src/pages/', () => {
   const pages = fs.readdirSync(path.join(__dirname, '..', 'src', 'pages'));

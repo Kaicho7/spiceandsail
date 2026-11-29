@@ -182,7 +182,7 @@ test('funnel: attraction template, about page, health-safety 4-lang hreflang, an
     assert.ok(html.includes('/de/gesundheit-sicherheit/'), `${relDist} must emit DE hreflang`);
   }
 
-  const marineBlog = fs.readFileSync(path.join(DIST, 'blog', 'zanzibar-marine-park-fees-2025', 'index.html'), 'utf8');
+  const marineBlog = fs.readFileSync(path.join(DIST, 'blog', 'zanzibar-marine-fees-explained', 'index.html'), 'utf8');
   assert.ok(marineBlog.includes('data-sns-booking-open'), 'marine fees guide must expose direct tour booking triggers');
 
   const ferryBlog = fs.readFileSync(path.join(DIST, 'blog', 'dar-es-salaam-to-zanzibar-ferry-guide', 'index.html'), 'utf8');

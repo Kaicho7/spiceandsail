@@ -2,19 +2,14 @@
  * Review Capture System - platform-neutral handler
  * Builds a post-service WhatsApp review request with configured GBP/TripAdvisor links.
  */
+const { isAllowedOrigin, checkRateLimit, getClientIP } = require('../concierge/security');
+const { getGlobalStore, createStore, setGlobalStore } = require('../concierge/store');
+
 const HEADERS = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 
-function allowedOrigin(value) {
-  if (!value) return false;
-  try {
-    const host = new URL(value).hostname;
-    return host === 'spiceandsail.com'
-      || host === 'www.spiceandsail.com'
-      || host.endsWith('.pages.dev')
-      || host === 'localhost'
-      || host === '127.0.0.1';
-  } catch (e) {
-    return false;
+function ensureStore() {
+  try { getGlobalStore(); } catch (e) {
+    setGlobalStore(createStore('memory'));
   }
 }
 
@@ -24,8 +19,16 @@ exports.handler = async (event) => {
   }
 
   const origin = event.headers.origin || event.headers.Origin || event.headers.referer || event.headers.Referer;
-  if (!allowedOrigin(origin)) {
+  if (origin && !isAllowedOrigin(origin)) {
     return { statusCode: 403, headers: HEADERS, body: JSON.stringify({ error: 'Origin not allowed' }) };
+  }
+
+  ensureStore();
+  const store = getGlobalStore();
+  const ip = getClientIP(event);
+  const rl = await checkRateLimit(ip, 'review-capture', 10, 3600000, store);
+  if (!rl.allowed) {
+    return { statusCode: 429, headers: HEADERS, body: JSON.stringify({ error: 'Too many requests. Please try again later.' }) };
   }
 
   try {
@@ -39,14 +42,6 @@ exports.handler = async (event) => {
     const gbpLink = (process.env.GBP_REVIEW_LINK || '').trim();
     const tripadvisorLink = (process.env.TRIPADVISOR_REVIEW_LINK || '').trim();
     const whatsappNumber = '255707939265'; // Spice & Sail Business WhatsApp
-
-    if (!gbpLink && !tripadvisorLink) {
-      return {
-        statusCode: 503,
-        headers: HEADERS,
-        body: JSON.stringify({ error: 'Review links are not configured' })
-      };
-    }
 
     // Multilingual templates
     const templates = {
@@ -121,7 +116,7 @@ exports.handler = async (event) => {
         whatsappMessage: message,
         gbpLink,
         tripadvisorLink,
-        whatsappDirectLink: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Review for ${serviceName} (Ref: ${bookingRef}): `)}`
+        whatsappDirectLink: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
       })
     };
 

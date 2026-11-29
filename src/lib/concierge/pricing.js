@@ -225,7 +225,7 @@ function getQuote(input) {
       base.reasons.push('Party of ' + adults + ' exceeds the verified quad rider capacity (' + riders + '); our team confirms the larger-vehicle rate.');
       return base;
     }
-    lines.push({ label: svc.name + ' — quad (up to ' + riders + ' riders)', low: p.min, high: p.max, note: p.basisNote || 'per quad' });
+    lines.push({ label: svc.name + ' — quad (up to ' + riders + ' riders)', low: p.min, high: p.max, note: 'per quad' });
     base.status = 'quoted';
     base.basis = 'per_quad';
     base.totalLow = p.min;
@@ -237,7 +237,7 @@ function getQuote(input) {
 
   // Per-boat charters are priced per vessel, not per guest.
   if (p.basis === 'per_boat') {
-    lines.push({ label: svc.name + ' — per boat', low: p.min, high: p.max, note: p.basisNote || 'per boat' });
+    lines.push({ label: svc.name + ' — per boat', low: p.min, high: p.max, note: 'per boat' });
     base.status = 'quoted';
     base.basis = 'per_boat';
     base.totalLow = p.min;
@@ -276,7 +276,7 @@ function getQuote(input) {
       label: svc.name + ' — ' + days + ' day' + (days > 1 ? 's' : '') + ' × ' + money(dailyRate) + '/' + unitNoun + '/day',
       low: total,
       high: total,
-      note: p.basisNote || 'per ' + unitNoun + ' per day',
+      note: 'per ' + unitNoun + ' per day',
     });
     base.status = 'quoted';
     base.basis = p.basis;

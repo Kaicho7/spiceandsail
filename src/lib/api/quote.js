@@ -39,7 +39,6 @@ exports.handler = async function (event) {
         priceDisplay: onRequest ? null : p.display,
         onRequest: onRequest,
         basis: p.basis || null,
-        basisNote: p.basisNote || '',
         tieredDisplay: p.tieredDisplay || null,
         includes: s.includes || [],
       };
@@ -58,7 +57,6 @@ exports.handler = async function (event) {
         includes: s.includes || [],
         pricing: {
           basis: p.basis || null,
-          basisNote: p.basisNote || '',
           min: p.min == null ? null : p.min,
           max: p.max == null ? null : p.max,
           display: p.display || null,

@@ -67,19 +67,7 @@
      Data Loading
      ========================================================================== */
   function loadCatalogue() {
-    // Load from inline data attribute or fetch
-    var dataEl = document.getElementById('sns-catalogue-data');
-    if (dataEl) {
-      try {
-        var data = JSON.parse(dataEl.textContent);
-        state.services = data.services || [];
-        state.hotels = data.hotels || [];
-        state.zones = data.zones || [];
-        state.config = data.config || {};
-        return Promise.resolve();
-      } catch (e) { console.warn('Inline catalogue parse failed', e); }
-    }
-    // Fallback: fetch from API
+    // Public catalogue is always fetched on demand; no inline data payload is shipped.
     return fetch('/api/catalogue', { credentials: 'same-origin' })
       .then(function(r) { return r.json(); })
       .then(function(data) {

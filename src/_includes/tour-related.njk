@@ -1,0 +1,39 @@
+{% if tour_slug and tours %}
+<section class="tour-section related-tours">
+  <h2>Related Tours You Might Like</h2>
+  <div class="cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+    {% set current_tour = null %}
+    {% set related_tours = [] %}
+    {% for t in tours %}
+      {% if t.seo_slug == tour_slug or t.slug == tour_slug %}
+        {% set current_tour = t %}
+      {% endif %}
+    {% endfor %}
+    {% if current_tour %}
+      {% for t in tours %}
+        {% if (t.seo_slug != tour_slug and t.slug != tour_slug) and t.category == current_tour.category and related_tours.length < 4 %}
+          <article class="card reveal" data-category="{{ t.category }}">
+            {% if t.photos and t.photos[0] %}
+              <div class="card-image">
+                <img src="{{ t.photos[0].src | cdnFile }}" alt="{{ t.photos[0].alt or t.title }}" loading="lazy">
+              </div>
+            {% endif %}
+            <div class="card-content">
+              <span class="card-badge">{{ t.category | attractionTypeLabel }}</span>
+              <h3 class="card-title"><a href="/tours/{{ t.seo_slug or t.slug }}/">{{ t.title }}</a></h3>
+              <p class="card-description">{{ t.short_description or t.description | truncate(120) }}</p>
+              <div class="card-footer">
+                <span class="card-price">{{ t.price.display }} <span class="price-basis">per person</span></span>
+                <a href="/tours/{{ t.seo_slug or t.slug }}/" class="btn btn-primary btn-sm">View Details</a>
+              </div>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+  <p style="text-align:center;margin-top:1.5rem;">
+    <a href="/tours/" class="btn btn-secondary">Browse All Tours →</a>
+  </p>
+</section>
+{% endif %}

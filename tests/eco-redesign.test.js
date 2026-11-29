@@ -144,18 +144,19 @@ test('redesign: tour and transfer booking CTAs use the same verified concierge l
 
 test('redesign: hotel directory loads all 198 properties progressively and keeps search complete', () => {
   const page = read('src/pages/hotels.njk');
+  const controller = read('src/pages/js/hotels-page.js.njk');
   const fragment = read('src/pages/hotels-more.json.njk');
   const partial = read('src/_includes/hotel-card.njk');
   const helper = read('scripts/add-responsive-images.js');
   assert.ok(page.includes('hotels.hotels.slice(0, 16)'));
   assert.ok(page.includes("{{ 'hotels_showing' | t }} 16 {{ 'hotels_of' | t }} {{ hotels.hotels | length }} {{ 'hotels_curated_properties' | t }}"), 'count indicator must match the initial 16 cards');
-  assert.ok(page.includes('The first 16 properties remain available.'), 'fallback must not promise 48 cards');
+  assert.ok(controller.includes('The first 16 properties remain available.'), 'fallback must not promise 48 cards');
   assert.ok(!page.includes('Showing 48'), 'stale 48-card count must be removed');
   assert.ok(!page.includes('first 48'), 'stale 48-card fallback must be removed');
   assert.ok(page.includes('id="load-more-hotels"'));
   assert.ok(page.includes('data-total-hotels="{{ hotels.hotels | length }}"'));
-  assert.ok(page.includes("ensureAllCardsLoaded().then(filterHotels)"));
-  assert.ok(page.includes("fetch('/data/hotels-more.json'"));
+  assert.ok(controller.includes("ensureAllCardsLoaded().then(filterHotels)"));
+  assert.ok(controller.includes("fetch('/data/hotels-more.json'"));
   assert.ok(fragment.includes('permalink: /data/hotels-more.json'));
   assert.ok(fragment.includes('hotels.hotels.slice(16)'));
   assert.ok(fragment.includes('hotel-card.njk'));
@@ -168,10 +169,12 @@ test('redesign: hotel directory loads all 198 properties progressively and keeps
 
 test('redesign: hotel search and filters have a single progressive controller', () => {
   const page = read('src/pages/hotels.njk');
+  const controller = read('src/pages/js/hotels-page.js.njk');
   assert.ok(!page.includes('<!-- Client-side Unified Filter & Search Script -->'));
-  assert.strictEqual(page.split('function filterHotels()').length - 1, 1);
-  assert.ok(page.includes('function ensureAllCardsLoaded()'));
-  assert.ok(page.includes("fetch('/data/hotels-more.json'"));
+  assert.ok(page.includes('<script src="/js/hotels-page.js?v=20261129" defer></script>'));
+  assert.strictEqual(controller.split('function filterHotels()').length - 1, 1);
+  assert.ok(controller.includes('function ensureAllCardsLoaded()'));
+  assert.ok(controller.includes("fetch('/data/hotels-more.json'"));
 });
 
 test('redesign: built hotel directory keeps the full catalogue in deferred batches', () => {
@@ -230,6 +233,7 @@ test('redesign: transfer calculator labels, visible accessible names and contras
 
 test('redesign: transfer calculator only quotes verified destinations and hands supported routes to concierge', () => {
   const transfers = read('src/pages/transfers.njk');
+  const transferController = read('src/pages/js/transfer-calculator.js.njk');
   const catalogue = JSON.parse(read('src/data/concierge-catalogue.json'));
   const verifiedTransfers = catalogue.services.filter(service => service.type === 'transfer').map(service => service.slug);
   assert.deepStrictEqual(verifiedTransfers.sort(), [
@@ -249,18 +253,18 @@ test('redesign: transfer calculator only quotes verified destinations and hands 
   assert.ok(transfers.includes('data-slug="airport-transfer-znz-to-matemwe"'));
   assert.ok(transfers.includes('data-zone="Kiwengwa / Pongwe"'));
   assert.ok(transfers.includes('data-slug="airport-transfer-znz-to-kizimkazi"'));
-  assert.ok(transfers.includes("fetch('/api/quote'"));
-  assert.ok(transfers.includes("window.snsConcierge.openBooking(options)"));
-  assert.ok(transfers.includes('serviceSlug: route.slug'));
-  assert.ok(transfers.includes('guests: route.passengers'));
-  assert.ok(transfers.includes("'Flight number: ' + route.flight"));
-  assert.ok(transfers.includes("paxEl.reportValidity()") && transfers.includes("dateEl.reportValidity()"));
-  assert.ok(!transfers.includes('function getFareNumbers'), 'browser must not compute transfer fares');
-  assert.ok(!transfers.includes('return [35, 40]') && !transfers.includes('return [50, 60]'));
+  assert.ok(transferController.includes("fetch('/api/quote'"));
+  assert.ok(transferController.includes("window.snsConcierge.openBooking(options)"));
+  assert.ok(transferController.includes('serviceSlug: route.slug'));
+  assert.ok(transferController.includes('guests: route.passengers'));
+  assert.ok(transferController.includes("'Flight number: ' + route.flight"));
+  assert.ok(transferController.includes("paxEl.reportValidity()") && transferController.includes("dateEl.reportValidity()"));
+  assert.ok(!transferController.includes('function getFareNumbers'), 'browser must not compute transfer fares');
+  assert.ok(!transferController.includes('return [35, 40]') && !transferController.includes('return [50, 60]'));
   assert.ok(transfers.includes('calc-concierge-btn'));
   assert.ok(!transfers.includes("open('airport-transfer-znz-to-nungwikendwa')"), 'secondary concierge shortcut must not force a fixed route');
-  assert.ok(transfers.includes('function formatQuoteDisplay(quote)'));
-  assert.ok(transfers.includes('lastQuote = quote'));
+  assert.ok(transferController.includes('function formatQuoteDisplay(quote)'));
+  assert.ok(transferController.includes('lastQuote = quote'));
   assert.ok(!transfers.includes('reserve%20a%20Private%20Airport%20Transfer%20to%20Nungwi'), 'static fallback must not force Nungwi');
   const site = JSON.parse(read('src/data/site.json'));
   assert.strictEqual(site.contact.whatsapp, catalogue.config.whatsappNumber, 'site links and concierge must use the same configured business number');

@@ -57,7 +57,6 @@ exports.handler = async function (event) {
       max: s.pricing.max,
       display: s.pricing.display,
       tieredDisplay: s.pricing.tieredDisplay,
-      basisNote: s.pricing.basisNote,
       childRate: s.pricing.childRate
     } : null,
     includes: s.includes,

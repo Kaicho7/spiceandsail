@@ -118,13 +118,13 @@
         "Pemba Island"
       ],
       "hasMap": "{{ site.social.google_maps }}"
-    }{% if tour_slug %}{% set tour_review_count = 0 %}{% set tour_rating_sum = 0 %}{% for r in (reviews | default(data.reviews) | default([])) %}{% if r.approved == true and r.service == tour_slug %}{% set tour_review_count = tour_review_count + 1 %}{% set tour_rating_sum = tour_rating_sum + r.rating %}{% endif %}{% endfor %}{% set tour_avg_rating = 0 %}{% if tour_review_count > 0 %}{% set tour_avg_rating = tour_rating_sum / tour_review_count %}{% endif %}{% set tour_min = tour_slug | catMin %}{% set tour_max = tour_slug | catMax %}{% set cleanTourTitle = (tour_name or computedTitle) | cleanTourName %}{% if tour_review_count > 0 %},
+    }{% if tour_slug %}{% set tour_review_count = 0 %}{% set tour_rating_sum = 0 %}{% for r in (reviews | default(data.reviews) | default([])) %}{% if r.approved == true and r.service == tour_slug %}{% set tour_review_count = tour_review_count + 1 %}{% set tour_rating_sum = tour_rating_sum + r.rating %}{% endif %}{% endfor %}{% set tour_avg_rating = 0 %}{% if tour_review_count > 0 %}{% set tour_avg_rating = tour_rating_sum / tour_review_count %}{% endif %}{% set tour_min = tour_slug | catMin %}{% set tour_max = tour_slug | catMax %}{% set cleanTourTitle = (tour_name or computedTitle) | cleanTourName %}{% set priceValidUntil = "2027-12-31" %}{% set tourService = (conciergeCat.services | default([]) | findBySlug(tour_slug)) %}{% if tour_review_count > 0 %},
     {
       "@type": "Product",
       "@id": "{{ SITE_URL | safe }}{{ page.url }}#product",
       "name": "{{ cleanTourTitle }}",
       "description": "{{ pageDesc }}",
-      "image": "{{ SITE_URL | safe }}{{ ogImage }}",
+      "image": {"@type": "ImageObject", "url": "{{ SITE_URL | safe }}{{ ogImage }}"},
       "brand": {
         "@type": "Brand",
         "name": "Spice and Sail Zanzibar"
@@ -142,6 +142,7 @@
         "lowPrice": {{ tour_min }},
         "highPrice": {{ tour_max }},
         "offerCount": "1",
+        "priceValidUntil": "{{ priceValidUntil }}",
         "url": "{{ SITE_URL | safe }}{{ page.url }}"
       }{% endif %}
     }{% endif %},
@@ -171,6 +172,7 @@
         "priceCurrency": "USD",
         "lowPrice": {{ tour_min }},
         "highPrice": {{ tour_max }},
+        "priceValidUntil": "{{ priceValidUntil }}",
         "url": "{{ SITE_URL | safe }}{{ page.url }}"
       }{% endif %}
     }{% endif %}{% if page.url != '/' and not tour_slug and not hasBreadcrumbNav %},
@@ -198,12 +200,12 @@
         {
           "@type": "Question",
           "name": "What is included in the {{ cleanTourTitle }} price?",
-          "acceptedAnswer": { "@type": "Answer", "text": "{{ pageDesc }} All marine park fees, guide fees, and transfers where applicable are included. Our team confirms the final quote with exact inclusions before booking." }
+          "acceptedAnswer": { "@type": "Answer", "text": {% if tourService and tourService.includes %}{{ ("Included: " + (tourService.includes | join(", ")) + ". Our team confirms exact inclusions and the final quote before booking.") | json | safe }}{% else %}{{ ("This experience includes the listed activities and all mandatory guide and conservation fees where applicable. Our team confirms exact inclusions and the final quote before booking: " + pageDesc) | json | safe }}{% endif %} }
         },
         {
           "@type": "Question",
           "name": "Can I customize the {{ cleanTourTitle }} duration or itinerary?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes — most tours are flexible. Morning or afternoon departures, add visits, extend to full-day. WhatsApp us to discuss your preferences." }
+          "acceptedAnswer": { "@type": "Answer", "text": {{ ("Published duration: " + (tourService.duration or "varies by date") + ". Ask our team about alternative departure times or added stops; availability and any extra cost are confirmed before booking.") | json | safe }} }
         },
         {
           "@type": "Question",

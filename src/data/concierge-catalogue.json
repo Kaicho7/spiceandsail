@@ -57,7 +57,14 @@
       }
     ],
     "childPolicy": "Ages 6–14 at the published child rate on excursions; under 6 free except marine park fees.",
-    "sharedMinGuests": 6
+    "sharedMinGuests": 6,
+    "whyBookDirect": [
+      "Zero deposit - pay on arrival",
+      "Local Zanzibari guides, not outsourced",
+      "Transparent pricing - no hidden fees",
+      "Free itinerary customization",
+      "Direct WhatsApp support before and during your trip"
+    ]
   },
   "hotels": [
     {
@@ -264,7 +271,8 @@
         "Entry fees to museums are not included — budget $5–10 extra",
         "Wear comfortable walking shoes; Stone Town has uneven surfaces",
         "Bring a hat and water; midday sun is intense",
-        "Licensed guides charge per group, not per person — perfect for families"
+        "Licensed guides charge per group, not per person — perfect for families",
+        "No pickup needed - meets at Forodhani Gardens, Stone Town."
       ],
       "whatToExpect": [
         "2–4 hour guided walk led by a Zanzibar-licensed guide",
@@ -273,7 +281,7 @@
         "Browse the Darajani and Forodhani markets",
         "Stroll the seafront promenade and the Old City gates"
       ],
-      "description": "Walk through the heart of Zanzibar's UNESCO World Heritage site with a licensed local guide. Discover 200 years of history — from the Sultan's palace to the bustling-forbidden market scene, the House of Wonders, and the Old Fort.",
+      "description": "Walk through the heart of Zanzibar's UNESCO World Heritage site with a licensed local guide. Discover 200 years of history — from the Sultan's palace to the bustling Darajani market scene, the House of Wonders, and the Old Fort.",
       "meetingPoint": "Forodhani Gardens, Stone Town waterfront",
       "interests": [
         "culture",
@@ -318,7 +326,9 @@
       "importantNotes": [
         "Tipping pressure: some guides take visitors to craft shops — we only work with transparent operators",
         "Bring cash for optional lunch ($5–10)",
-        "Wear long sleeves if you have sensitive skin (spice contact)"
+        "Wear long sleeves if you have sensitive skin (spice contact)",
+        "Pickup supplement: Stone Town +$20/vehicle, North/East/South +$40-55/vehicle (round trip). Kizimbani: no supplement (local launch).",
+        "No entry fee - farm visit included; optional lunch $5-10 cash."
       ],
       "whatToExpect": [
         "3–4 hour farm tour with a local expert guide",
@@ -365,7 +375,8 @@
         "depositPercent": 0,
         "depositAmount": 0,
         "savingsVsViator": 25,
-        "savingsPercent": 45
+        "savingsPercent": 45,
+        "childRate": 15
       },
       "includes": [
         "Village walk, seaweed/craft visit, local lunch",
@@ -374,7 +385,9 @@
       "importantNotes": [
         "This is a community experience — respectful dress (shoulders and knees covered) is required",
         "Donation goes directly to the village development fund",
-        "Not a staged performance — real community interaction"
+        "Not a staged performance — real community interaction",
+        "Pickup supplement: +$40-75/vehicle by zone. Local launch: no supplement.",
+        "No entry fee - community experience. Respectful dress required."
       ],
       "whatToExpect": [
         "2–4 hour guided village visit",
@@ -413,10 +426,11 @@
         "sourceFiles": "Zanzibar_Master_Venture_Plan.md; GetYourGuide 2026 listing",
         "verified": true,
         "viatorAnchor": 125,
-        "depositPercent": 0,
+        "depositPercent": 20,
         "depositAmount": 0,
         "savingsVsViator": 50,
-        "savingsPercent": 40
+        "savingsPercent": 40,
+        "childRate": 30
       },
       "includes": [
         "Guide, transport, entry fees vary by package"
@@ -424,7 +438,8 @@
       "importantNotes": [
         "This is a high-intent bundle — book early, especially June–October and December–January",
         "Lunch at spice farm is typically a set Zanzibar menu",
-        "Bring swimwear for the Prison Island snorkeling portion"
+        "Bring swimwear for the Prison Island snorkeling portion",
+        "Museum entry fees ($5-10) and Prison Island fees ($15-23) not included - budget extra."
       ],
       "whatToExpect": [
         "Morning: Stone Town walking tour with licensed guide (2 hours)",
@@ -478,7 +493,8 @@
         "Marine conservation fee: $10 for non-EAC adults (included in our price)",
         "Bring a towel, hat, sunscreen (reef-safe), and swimwear",
         "Limited daily capacity — booking essential",
-        "Copycat products and overcrowding are key risks — we only recommend the licensed Safari Blue"
+        "Copycat products and overcrowding are key risks — we only recommend the licensed Safari Blue",
+        "Pickup supplement: Stone Town +$40/vehicle, North/East +$70-85/vehicle (round trip). Fumba: no supplement (local launch)."
       ],
       "whatToExpect": [
         "Full-day dhow sailing trip (7–9 hours)",
@@ -487,7 +503,7 @@
         "Fresh fruit, water, and soft drinks throughout",
         "Menai Bay conservation fee included in package price"
       ],
-      "description": "Zanzibar's most famous dhow excursion: cruise to the Menai Bay Conservation Area, snorkel over vibrant coral reefs, feast on a seafood barbecue on a private sandbank, and visit Kwale Island. Operated by the original Safari Blue since 1990.",
+      "description": "Zanzibar's most famous dhow excursion: cruise to the Menai Bay Conservation Area, snorkel over vibrant coral reefs, feast on a seafood barbecue on a private sandbank, and visit Kwale Island. Operated by the original Safari Blue since 1995.",
       "meetingPoint": "Fumba Peninsula — pickup from Stone Town hotels available",
       "interests": [
         "ocean",
@@ -517,11 +533,11 @@
       "duration": "3–6 hours",
       "pricing": {
         "basis": "per_person",
-        "min": 45,
-        "max": 115,
-        "display": "$45–$115",
-        "tieredDisplay": "Shared small-group (max 8): $45 pp + $25 marine fee • Kendwa departure: $55 pp incl fees • Private 2 guests: $85–95 pp (includes $25 marine fee) • Premium private: $105–115 pp",
-        "basisNote": "per person; shared $45 pp + $25 marine fee, private 2 guests $85–95 pp incl $25 marine fee; benchmark: shared typical $55, fee $25 since 1 Nov 2026",
+        "min": 75,
+        "max": 95,
+        "display": "$75–$95",
+        "tieredDisplay": "Shared boat 2-3 guests: $85 pp (Matemwe) / $95 pp (Nungwi) | 4+ guests: $75 pp | Private boat upgrade: +$120/group",
+        "basisNote": "All-inclusive: marine conservation fee ($25), boat, guide, gear, fruit and drinks included. No hidden fees.",
         "sourceQuality": "Published 2025-26 operator benchmark (market study); legacy partner rate lists (2026 re-typed)",
         "sourceFiles": "Zanzibar Star Tours, Mnemba Island Tours, Tulia Zanzibar, Azur Zanzibar Tours, snorkelingzanzibar.com",
         "verified": true,
@@ -544,7 +560,9 @@
         "Marine conservation fee: $25 for non-EAC adults (included in our price)",
         "Best condition: June–October and December–March",
         "Avoid \"guaranteed dolphin\" claims — these are unethical and often illegal",
-        "Weather dependent; trips may be rescheduled in rough seas"
+        "Weather dependent; trips may be rescheduled in rough seas",
+        "Marine conservation fee: $25/person (Mnemba Special Area, MIMCA) - INCLUDED in listed price. No surprise cash demands.",
+        "Shared boat is the standard SKU. Private boat upgrade: +$120/group. Distant pickup: Stone Town +$60/vehicle, East/South +$75-85/vehicle (round trip)."
       ],
       "whatToExpect": [
         "3–6 hour boat trip to Mnemba Atoll marine reserve",
@@ -553,7 +571,7 @@
         "Fresh fruit, water, and soft drinks on board",
         "Snorkel gear provided (mask, snorkel, life jacket)"
       ],
-      "description": "Snorkel the pristine waters of Mnemba Atoll, Zanzibar's premier marine conservation area. Spot green sea turtles, observe colorful fish over healthy coral reefs, and enjoy fruit and water on a traditional dhow.",
+      "description": "Snorkel the pristine waters of Mnemba Atoll, Zanzibar's premier marine conservation area. Spot green sea turtles, observe colorful fish over healthy coral reefs, and enjoy fruit and water on a motorized boat.",
       "meetingPoint": "Matemwe, Nungwi, or Kendwa — pickup from nearby hotels included",
       "interests": [
         "ocean",
@@ -602,7 +620,9 @@
         "Peak season (June–October) gets crowded — book early morning for fewer people",
         "Bring reef-safe sunscreen and a hat",
         "Lunch at Nakupenda is typically a simple seafood grill — add $10–15 if desired",
-        "Prison Island entry $23 and Nakupenda sandbank fee $10 are included in the quoted all-in rate."
+        "Prison Island entry $23 and Nakupenda sandbank fee $10 are included in the quoted all-in rate.",
+        "Island + marine conservation fees: $15-23/person (Changuu entrance + marine conservation) - included in listed price. No hidden fees.",
+        "Pickup supplement: North/East/South +$60-80/vehicle (round trip). Stone Town: no supplement (local launch)."
       ],
       "whatToExpect": [
         "Boat transfer from Stone Town (20 minutes)",
@@ -635,11 +655,11 @@
       "duration": "Half day",
       "pricing": {
         "basis": "per_person",
-        "min": 115,
-        "max": 185,
-        "display": "$115–$185",
-        "tieredDisplay": "2 guests: $145 pp • 3 guests: $125 pp • 4–6 guests: $115 pp",
-        "basisNote": "per person; group-size tiered; anchored at Easy Travel published rates (2 guests $145, 3 guests $125, 4–6 guests $115)",
+        "min": 75,
+        "max": 85,
+        "display": "$75–$85",
+        "tieredDisplay": "Shared boat 2-3 guests: $85 pp | 4-6 guests: $75 pp | Private boat: +$100/group",
+        "basisNote": "All-inclusive: marine reserve fee ($10), boat, guide, seafood BBQ lunch. No hidden fees.",
         "sourceQuality": "Easy Travel official published group-size tiers + top-operator benchmark",
         "sourceFiles": "Easy Travel & Tours rate card",
         "verified": true,
@@ -647,7 +667,8 @@
         "depositPercent": 20,
         "depositAmount": 23,
         "savingsVsViator": 40,
-        "savingsPercent": 26
+        "savingsPercent": 26,
+        "childRate": 15
       },
       "includes": [
         "Fresh seafood & seasonal fruit lunch on sandbank included"
@@ -655,7 +676,8 @@
       "importantNotes": [
         "Best at low tide — timing depends on tides, not departure time",
         "Bring your own towel or rent one on-site ($3)",
-        "Very popular with cruise ship passengers — book early morning for quiet"
+        "Very popular with cruise ship passengers — book early morning for quiet",
+        "Pickup supplement: North/East/South +$60-80/vehicle (round trip). Stone Town: no supplement (local launch)."
       ],
       "whatToExpect": [
         "Boat transfer from Stone Town (30 minutes)",
@@ -687,10 +709,10 @@
       "duration": "Full day",
       "pricing": {
         "basis": "per_person",
-        "min": 115,
-        "max": 135,
-        "display": "$115–$135",
-        "basisNote": "per person; marine sanctuary day pass, boat transfer, guided snorkel and lunch included",
+        "min": 110,
+        "max": 115,
+        "display": "$110–$115",
+        "basisNote": "All-inclusive: Chumbe Island Coral Park day trip tariff (max 14 guests/day). Includes scheduled boat from Mbweni, guided snorkeling, lunch.",
         "sourceQuality": "Historical price list + 2026 market range",
         "sourceFiles": "zanzibar things to do.docx; 2026 market guides",
         "verified": true,
@@ -698,7 +720,8 @@
         "depositPercent": 20,
         "depositAmount": 23,
         "savingsVsViator": 35,
-        "savingsPercent": 23
+        "savingsPercent": 23,
+        "childRate": 55
       },
       "includes": [
         "Boat, marine-biology guide, snorkeling, lunch, day room"
@@ -707,7 +730,9 @@
         "Advance booking essential — strictly limited to 14 visitors per day",
         "All profits support the Chumbe Conservation Fund",
         "Bring your own snorkel mask if you have one",
-        "No single supplement for solo travelers"
+        "No single supplement for solo travelers",
+        "Chumbe Island Coral Park day trip: $110-115/person (all-inclusive). Max 14 guests/day. Book 48h in advance.",
+        "Weather dependent - boat crossing may be cancelled in rough seas. Monsoon (Mar-May) may affect departures."
       ],
       "whatToExpect": [
         "Full-day trip from Mbweni (south of Stone Town)",
@@ -766,7 +791,9 @@
         "Weather dependent — trips may be rescheduled if seas are rough",
         "Bring a light jacket; evenings can get cool on the water",
         "Perfect as a romantic experience or group activity",
-        "Private charters available at higher end of price range"
+        "Private charters available at higher end of price range",
+        "Pickup supplement: +$20-70/vehicle by zone. Stone Town: no supplement (local launch).",
+        "No entry fee - cruise only."
       ],
       "whatToExpect": [
         "2–3 hour sunset cruise on a traditional wooden dhow",
@@ -835,7 +862,7 @@
         "Snorkeling in the lagoon after dolphin viewing",
         "Fresh fruit and water included"
       ],
-      "description": "Kizimkazi on Zanzibar's southeast coast is the one of Zanzibar's best-known dolphin-watching locations where you can see wild bottlenose dolphins in their natural habitat. We only work with operators certified by the Zanzibar Marine Conservation Society.",
+      "description": "Kizimkazi on Zanzibar's southeast coast is one of Zanzibar's best-known dolphin-watching locations where you can see wild bottlenose dolphins in their natural habitat. We only work with operators certified by the Zanzibar Marine Conservation Society.",
       "meetingPoint": "Kizimkazi fishing village, southeast coast (pickup from nearby hotels included)",
       "interests": [
         "ocean",
@@ -886,7 +913,8 @@
         "Park entry fee included (varies by nationality)",
         "Best visited early morning or late afternoon for wildlife activity",
         "Wear long pants and closed shoes; the forest is humid and buggy",
-        "Combine with a south-coast day including Kuza Cave, The Rock, and lunch at a beach club"
+        "Combine with a south-coast day including Kuza Cave, The Rock, and lunch at a beach club",
+        "Pickup supplement: Stone Town +$45/vehicle, North +$75/vehicle (round trip). Paje/Jambiani: no supplement (local launch)."
       ],
       "whatToExpect": [
         "2–4 hour guided walk through mangrove and coastal forest",
@@ -934,7 +962,8 @@
         "depositPercent": 0,
         "depositAmount": 0,
         "savingsVsViator": 70,
-        "savingsPercent": 74
+        "savingsPercent": 74,
+        "childRate": 20
       },
       "includes": [
         "Cave swim, village/seaweed visit (optional Swahili lunch available locally)"
@@ -973,10 +1002,10 @@
       "duration": "8–10 hours",
       "pricing": {
         "basis": "per_person",
-        "min": 400,
-        "max": 800,
-        "display": "$400–$800",
-        "basisNote": "per person",
+        "min": 495,
+        "max": 550,
+        "display": "$495–$550",
+        "basisNote": "All-inclusive: TANAPA park fee ($53.10), domestic flights, 4x4, lunch, guide. No hidden fees.",
         "sourceQuality": "Existing strategy + 2026 market range",
         "sourceFiles": "Zanzibar_Master_Venture_Plan.md; 2026 market guides",
         "verified": true,
@@ -1023,7 +1052,8 @@
         "depositPercent": 30,
         "depositAmount": 120,
         "savingsVsViator": 150,
-        "savingsPercent": 27
+        "savingsPercent": 27,
+        "childRate": 200
       },
       "includes": [
         "Flights, game drive, park fees, lunch"
@@ -1032,7 +1062,8 @@
         "Flight-dependent — weather permitting only",
         "Must use a licensed mainland operator (we handle this)",
         "Minimum 2 passengers for charter flights — single supplement applies",
-        "Best months: June–October and December–March (dry seasons)"
+        "Best months: June–October and December–March (dry seasons)",
+        "TANAPA park fees ($53.10/day incl. 18% VAT) + domestic flights + 4x4 + lunch included in listed price. No hidden fees."
       ],
       "whatToExpect": [
         "Morning flight from Zanzibar to Mikumi / Mtemere airstrip (~45 min)",
@@ -1061,10 +1092,10 @@
       "duration": "3 days / 2 nights",
       "pricing": {
         "basis": "per_person",
-        "min": 900,
+        "min": 2100,
         "max": 2500,
-        "display": "$900–$2500",
-        "basisNote": "per person ($900–$1,200 tented camp; $1,800–$2,500 luxury lodge with return flights & game drives)",
+        "display": "$2,100–$2,500",
+        "basisNote": "All-inclusive: TANAPA park fees ($82.60 x 3 days), domestic flights, 4x4, camp, meals. No hidden fees.",
         "sourceQuality": "Existing demo package + 2026 market range",
         "sourceFiles": "zanzibar-tours/packages/core/src/seed.ts; 2026 market guides",
         "verified": true,
@@ -1075,7 +1106,8 @@
         "depositPercent": 30,
         "depositAmount": 270,
         "savingsVsViator": 450,
-        "savingsPercent": 33
+        "savingsPercent": 33,
+        "childRate": 900
       },
       "includes": [
         "Flights, park fees, 4x4, guide, full board"
@@ -1245,10 +1277,10 @@
       "duration": "5 Days / 4 Nights",
       "pricing": {
         "basis": "per_person",
-        "min": 890,
-        "max": 1250,
-        "display": "$890–$1,250",
-        "basisNote": "per person",
+        "min": 1450,
+        "max": 1950,
+        "display": "$1,450–$1,950",
+        "basisNote": "All-inclusive: Mikumi fly-in, private 40ft catamaran, executive transfers, 5-star accommodation.",
         "sourceQuality": "Direct air charter & licensed operator",
         "sourceFiles": "Spice and Sail Operations",
         "verified": true,
@@ -1297,10 +1329,13 @@
         "depositPercent": 20,
         "depositAmount": 30,
         "savingsVsViator": 35,
-        "savingsPercent": 19
+        "savingsPercent": 19,
+        "childRate": 30
       },
       "includes": [],
-      "importantNotes": [],
+      "importantNotes": [
+        "No entry fee - activity only."
+      ],
       "whatToExpect": [],
       "description": "Swimming with Horses - a rare Zanzibar experience offered by our team. Covered by verified packages where listed; exact rate confirmed by our team.",
       "meetingPoint": "",
@@ -1340,7 +1375,9 @@
         "savingsPercent": 23
       },
       "includes": [],
-      "importantNotes": [],
+      "importantNotes": [
+        "No entry fee - activity only."
+      ],
       "whatToExpect": [],
       "description": "Off-Road Quad / Buggy Safari - a rare Zanzibar experience offered by our team. Covered by verified packages where listed; exact rate confirmed by our team.",
       "meetingPoint": "",
@@ -1376,10 +1413,14 @@
         "depositPercent": 20,
         "depositAmount": 16,
         "savingsVsViator": 25,
-        "savingsPercent": 24
+        "savingsPercent": 24,
+        "childRate": 15
       },
       "includes": [],
-      "importantNotes": [],
+      "importantNotes": [
+        "Tide-dependent - low tide required for cave access.",
+        "Kuza Cave entry fee included in listed price."
+      ],
       "whatToExpect": [],
       "description": "Maalum & Kuza Secret Cave Swim - a rare Zanzibar experience offered by our team. Covered by verified packages where listed; exact rate confirmed by our team.",
       "meetingPoint": "",
@@ -1416,10 +1457,14 @@
         "depositPercent": 20,
         "depositAmount": 20,
         "savingsVsViator": 35,
-        "savingsPercent": 26
+        "savingsPercent": 26,
+        "childRate": 20
       },
       "includes": [],
-      "importantNotes": [],
+      "importantNotes": [
+        "Tide-dependent - Moses Road only walkable at low tide.",
+        "Marine reserve fee included in listed price."
+      ],
       "whatToExpect": [],
       "description": "Uzi Island 'Moses Road' Tidal Expedition - a rare Zanzibar experience offered by our team. Covered by verified packages where listed; exact rate confirmed by our team.",
       "meetingPoint": "",
@@ -1455,7 +1500,8 @@
         "depositPercent": 20,
         "depositAmount": 30,
         "savingsVsViator": 45,
-        "savingsPercent": 23
+        "savingsPercent": 23,
+        "childRate": 15
       },
       "includes": [
         "Licensed sanctuary entry & guided educational tour",
@@ -1520,7 +1566,8 @@
         "Weather dependent — trips may be rescheduled if seas are rough",
         "Bring reef-safe sunscreen, hat, and camera",
         "Private charters available at higher end of price range",
-        "Minimum 2 passengers; maximum 6 per catamaran"
+        "Minimum 2 passengers; maximum 6 per catamaran",
+        "No entry fee - charter only."
       ],
       "whatToExpect": [
         "4–6 hour private catamaran sailing cruise",
@@ -1563,7 +1610,8 @@
         "depositPercent": 30,
         "depositAmount": 117,
         "savingsVsViator": 130,
-        "savingsPercent": 25
+        "savingsPercent": 25,
+        "childRate": 100
       },
       "includes": [
         "Return flights or speedboat, 4x4 game drive, Wami River boat safari, park fees, lunch"
@@ -1616,7 +1664,8 @@
         "depositPercent": 30,
         "depositAmount": 225,
         "savingsVsViator": 200,
-        "savingsPercent": 21
+        "savingsPercent": 21,
+        "childRate": 350
       },
       "includes": [
         "Return domestic flights, all 4x4 game drives, sunset Rufiji River boat safari, park conservation fees, full-board accommodation, lunch and water"

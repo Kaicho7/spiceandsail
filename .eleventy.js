@@ -21,6 +21,7 @@ module.exports = function(eleventyConfig) {
   // Passthrough copy for static assets - copy contents of public to output root
   eleventyConfig.addPassthroughCopy({"public/css": "css"});
   eleventyConfig.addPassthroughCopy({"public/js": "js"});
+  eleventyConfig.addPassthroughCopy({"public/.well-known": ".well-known"});
   eleventyConfig.addPassthroughCopy({"public/fonts": "fonts"});
   eleventyConfig.addPassthroughCopy({"public/images": "images"});
   eleventyConfig.addPassthroughCopy({"public/favicon.ico": "favicon.ico"});
@@ -140,9 +141,9 @@ module.exports = function(eleventyConfig) {
     conciergeCatalogue = JSON.parse(fs.readFileSync(path.join("./src", "data", "concierge-catalogue.json"), "utf8"));
     // Strip internal fields from services before they reach templates or public HTML
     const _strip = function(s) {
-      const { sourceFiles, sourceQuality, basisNote, childSource, ladderSource, parkFeeSource, viatorAnchor, ...pub } = s;
+      const { sourceFiles, sourceQuality, basisNote, childSource, ladderSource, parkFeeSource, viatorAnchor, savingsVsViator, savingsPercent, ...pub } = s;
       if (pub.pricing) {
-        const { sourceFiles: _a, sourceQuality: _b, basisNote: _c, childSource: _d, ladderSource: _e, parkFeeSource: _f, viatorAnchor: _g, ...p } = pub.pricing;
+        const { sourceFiles: _a, sourceQuality: _b, basisNote: _c, childSource: _d, ladderSource: _e, parkFeeSource: _f, viatorAnchor: _g, savingsVsViator: _h, savingsPercent: _i, ...p } = pub.pricing;
         pub.pricing = p;
       }
       return pub;

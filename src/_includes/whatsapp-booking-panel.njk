@@ -1,3 +1,5 @@
+{% set wp_slug = booking_slug or page.fileSlug %}
+{% set wp_svc = (conciergeCat.services | default([]) | findBySlug(wp_slug)) %}
 <section class="sns-wa-booking-panel" aria-labelledby="sns-wa-booking-title">
   <div class="sns-wa-booking-heading">
     <div>
@@ -29,3 +31,19 @@
   <p class="sns-wa-booking-note">Our local team confirms availability and the final quote. You can continue in the concierge or contact us directly by WhatsApp.</p>
   {% endif %}
 </section>
+{% if conciergeCat and conciergeCat.config and conciergeCat.config.whyBookDirect %}
+<section class="sns-wa-booking-panel sns-why-book-direct" aria-labelledby="sns-wa-why-book-direct-title">
+  <div class="sns-wa-booking-heading">
+    <div>
+      <span class="swahili-kicker"><strong>Karibu</strong><span>Why book direct</span></span>
+      <h2 id="sns-wa-why-book-direct-title">Why book with us directly</h2>
+      <p>We publish verified rates and handle every booking ourselves — no broker markup, no hidden layers.</p>
+    </div>
+  </div>
+  <ul class="sns-why-list">
+    {% for reason in conciergeCat.config.whyBookDirect %}
+    <li>{{ reason }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

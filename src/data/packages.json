@@ -73,12 +73,12 @@
     "description": "The ultimate Tanzania dual-world escape: fly directly from Zanzibar into Mikumi National Park for thrilling big game 4x4 safaris (elephants, lions, giraffes), followed by luxury coastal living with a private sunset catamaran yacht charter and Mnemba reef snorkeling.",
     "duration": "5 Days / 4 Nights",
     "price": {
-      "min": 890.0,
-      "max": 1250.0,
+      "min": 1450,
+      "max": 1950,
       "basis": "per person",
-      "display": "$890–$1,250"
+      "display": "$1,450–$1,950"
     },
-    "price_display": "$890–$1,250",
+    "price_display": "$1,450–$1,950",
     "includes": [
       "Same-day or overnight fly-in return flights Zanzibar ⇄ Mikumi airstrip",
       "4x4 open-sided pop-up safari game drive with certified naturalist",

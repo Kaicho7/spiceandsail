@@ -4,7 +4,6 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { execSync } = require('node:child_process');
 const { InMemoryStore, getGlobalStore, setGlobalStore } = require('../src/lib/concierge/store');
 const { validateLead } = require('../src/lib/concierge/validate');
 const { guardrail } = require('../src/lib/concierge/guardrail');
@@ -17,14 +16,9 @@ const { checkReply, collectApprovedPrices } = require('../src/lib/concierge/guar
 setGlobalStore(new InMemoryStore());
 const store = getGlobalStore();
 
-// Build once before all tests that need dist/
-test.before(async () => {
-  // Only build if dist doesn't exist or is stale
-  const distPath = path.join(__dirname, '..', 'dist');
-  if (!fs.existsSync(distPath)) {
-    execSync('npm run build', { stdio: 'pipe', timeout: 300000, cwd: path.join(__dirname, '..') });
-  }
-});
+// NOTE: dist/ must be pre-built (npm run build) before running tests.
+// Tests no longer trigger a build themselves to avoid parallel-build races
+// when node --test runs files concurrently.
 
 test('gate 3: client-supplied total or deposit is ignored', () => {
   const result = quotePlan(['stone-town-walking-tour'], 2, 0);

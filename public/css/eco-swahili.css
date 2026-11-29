@@ -98,6 +98,7 @@ button,input,select,textarea{max-width:100%}
 .container{width:100%;max-width:var(--max-width);margin:0 auto;padding-inline:clamp(1rem,3vw,2rem)}
 .content{padding:0 0 clamp(2rem,4vw,3.5rem)}
 .section{padding-block:clamp(2.75rem,5vw,4.75rem)}
+main>.section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .section-alt{background:var(--card);border-block:1px solid var(--border)}
 .section-gradient{background:linear-gradient(180deg,var(--stone) 0%,var(--stone-deep) 52%,var(--stone) 100%)}
 .section-dark{background:var(--wood);color:var(--stone)}
@@ -231,6 +232,13 @@ main:not(.home) .hero-subtitle{max-width:64ch;margin:0 auto;color:#efe5d6;font-s
 .sns-wa-booking-note{margin:var(--space-3) 0 0;color:var(--muted);font-size:var(--text-xs);line-height:1.5}
 .sns-wa-booking-general{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3)}
 .sns-wa-booking-general p{max-width:52ch;margin:0;color:var(--muted);font-size:var(--text-sm)}
+
+/* Why Book Direct */
+.sns-why-book-direct{margin-top:var(--space-5)}
+.sns-why-book-direct .sns-wa-booking-heading h2{font-size:var(--text-xl)}
+.sns-why-list{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-2)}
+.sns-why-list li{position:relative;padding-left:var(--space-5);color:var(--wood-soft);font-size:var(--text-sm);line-height:1.55}
+.sns-why-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--palm);font-weight:800}
 
 /* Quick Links & Stats Bar */
 .quick-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--space-5);max-width:var(--max-width);margin:0 auto;padding:var(--space-6) clamp(1rem,3vw,2rem)}

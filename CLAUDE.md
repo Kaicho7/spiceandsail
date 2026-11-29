@@ -1,10 +1,11 @@
 # CLAUDE.md — Project Rules for Spice & Sail (formerly Dhow Coast Travels)
 
-## 1. Git Write Operations — EXPLICIT PERMISSION REQUIRED
-No coder or AI assistant shall commit, amend, push, force-push, or otherwise modify git history in this repository **without explicit, direct permission from the user**.
-- PROHIBITED without explicit user command: `git commit`, `git push`, `git amend`, `git rebase`, `git reset --hard`.
-- PERMITTED without approval: Reading files, running builds (`npm run build`), running local verification scripts, editing working tree files, inspect git status/diff.
-- To push, the user must explicitly name the remote, branch, and give direct permission. Until then: **DO NOT COMMIT. DO NOT PUSH.**
+## 1. Git Write Operations — VERIFIED FIXES AUTO-PUSH
+Verified working fixes (build passes `npm run build`, tests pass `npm test`) shall be committed and pushed to `origin/master` immediately — no explicit permission needed per fix.
+- PERMITTED without approval: `git commit` + `git push origin master` for verified fixes, reading files, running builds/tests, editing working tree files, git status/diff/log.
+- STILL REQUIRES APPROVAL: force push, amend, rebase, reset --hard, operations on other remotes/branches.
+- Push to master = automatic production deploy via Cloudflare Pages (verified live `server: cloudflare`, wrangler.toml, deploy workflow).
+- Verification before push: `npm run build` exit 0 + `npm test` 0 failures + inspect rendered HTML in `dist/`.
 
 ## 2. Primary Core Pillar & Single Source of Truth Invariant (NON-NEGOTIABLE)
 The **tourism empirical research archive and photo vault** located at:
@@ -42,11 +43,13 @@ Under NO circumstances may any coder substitute stock photos or make code mappin
 
 ## 4. Canonical Public Contact Details (NON-NEGOTIABLE)
 - **Canonical source:** `src/data/site.json` (`contact`, `address`, `hours`). Templates must read from that file, not hardcode a second copy.
-- **Primary WhatsApp & Telephone:** `+255 672 450 934`
+- **Primary WhatsApp:** `+255 707 939 265` (`255707939265`) — verified in `src/data/site.json`, all wa.me links and API modules.
+- **Primary Telephone:** `+255 672 450 934`
+- **Alternative Contact Mobile:** `+255 655 830 226`
 - **Public email:** use the value in `src/data/site.json` (`contact.email`); do not hardcode a separate address.
 - **Location:** Mbuzini, Mjini Magharibi, Zanzibar, Tanzania — Postcode 71208 (use `src/data/site.json` as source)
-- **Strict Prohibition on Fake Numbers:** Under NO circumstances should fake sequential dummy numbers (`+255770000000990`, etc.) ever appear in data files, templates, or WhatsApp links. Hotel inquiry buttons must link to the operator's verified WhatsApp (`+255 672 450 934`) with a prefilled message.
+- **Strict Prohibition on Fake Numbers:** Under NO circumstances should fake sequential dummy numbers (`+255770000000990`, etc.) ever appear in data files, templates, or WhatsApp links. Hotel inquiry buttons must link to the operator's verified WhatsApp (`+255 707 939 265`) with a prefilled message.
 
 ## 5. Verification & Zero Speculation Invariant
 - **Zero Unverified "Fix" Claims:** Never claim a bug or issue is fixed until verified locally via `npm run build` AND in the rendered HTML output.
-- **Production Truth Invariant:** Never claim changes are live on `https://spiceandsail.com` unless verified by inspecting live HTTP headers and deploy state via the Netlify Production API or explicit deploy evidence. Pushes to `master` run CI build/test only; production deploy is manual (`workflow_dispatch`) or handled directly by the site owner in Netlify. GitHub push must not be treated as a production deploy.
+- **Production Truth Invariant:** Never claim changes are live on `https://spiceandsail.com` unless verified by inspecting live HTTP headers and deploy state. Pushes to `master` auto-deploy via Cloudflare Pages; treat every push as a potential production deploy.

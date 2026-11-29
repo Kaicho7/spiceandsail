@@ -15,14 +15,14 @@ npm run preview:local
 
 CI runs build/tests on push. Cloudflare Pages automatically deploys from the
 GitHub repository on each push to master. Production updates are deployed via
-Cloudflare Pages — no manual Netlify dispatch required.
+Cloudflare Pages — no manual deploy dispatch required.
 
 Node 22 is pinned in `.nvmrc`. Environment variables are documented in
 `.env.example`.
 
 ## Structure
 
-- `src/pages/` — Eleventy pages (EN, `it/`, `de/`)
+- `src/pages/` — Eleventy pages (EN plus `it/`, `de/`, `fr/`, `pl/`, `ar/`, `ru/`)
 - `src/_includes/` — layout, SEO/JSON-LD, header, footer, tour FAQ
 - `src/data/` — site facts, catalogue, hotels, tours, packages, translations
 - `src/lib/concierge/` — deterministic replies, pricing, validation, security

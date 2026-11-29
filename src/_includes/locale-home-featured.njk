@@ -1,0 +1,39 @@
+{# Shared localized-home media/reviews parity block. Uses verified site imagery and the same trusted review component as the English homepage. #}
+<section class="section" style="padding: 4rem 1.5rem; background: #FBF9F5;">
+  <div class="container" style="max-width: 1100px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <span style="color: var(--clay-text, #9a391c); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem;">{{ "section_our_services" | t(lang) }}</span>
+      <h2 style="font-size: 2.25rem; color: #0C1A24; margin-top: 0.5rem;">{{ "section_discover" | t(lang) }}</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+      <a href="{% if lang == 'it' or lang == 'de' %}/{{ lang }}/tour/safari-blue/{% else %}/tours/safari-blue/{% endif %}" style="text-decoration: none; color: inherit;">
+        <article class="card" style="background: #fff; border: 1.5px solid #e2e8ed; border-radius: 16px; overflow: hidden;">
+          <img src="{{ 'safari-blue-zanzibar-menai-bay-sandbank-dhow.jpg' | cdnFile }}" alt="{{ 'safari-blue-zanzibar-menai-bay-sandbank-dhow.jpg' | canonicalAlt }}" loading="lazy" style="display: block; width: 100%; height: 190px; object-fit: cover;">
+          <div style="padding: 1.25rem;">
+            <h3 style="font-size: 1.25rem; color: #0C1A24; margin-bottom: 0.5rem;">{{ "card_safari_blue" | t(lang) }}</h3>
+            <p style="color: #5c727f; line-height: 1.6; margin: 0;">{{ "card_safari_blue_desc" | t(lang) }}</p>
+          </div>
+        </article>
+      </a>
+      <a href="{% if lang == 'it' or lang == 'de' or lang == 'fr' %}/{{ lang }}/tour/mnemba-snorkeling/{% else %}/tours/mnemba-snorkeling/{% endif %}" style="text-decoration: none; color: inherit;">
+        <article class="card" style="background: #fff; border: 1.5px solid #e2e8ed; border-radius: 16px; overflow: hidden;">
+          <img src="{{ 'mnemba-atoll-snorkeling-tour-zanzibar.jpg' | cdnFile }}" alt="{{ 'mnemba-atoll-snorkeling-tour-zanzibar.jpg' | canonicalAlt }}" loading="lazy" style="display: block; width: 100%; height: 190px; object-fit: cover;">
+          <div style="padding: 1.25rem;">
+            <h3 style="font-size: 1.25rem; color: #0C1A24; margin-bottom: 0.5rem;">{{ "card_mnemba" | t(lang) }}</h3>
+            <p style="color: #5c727f; line-height: 1.6; margin: 0;">{{ "card_mnemba_desc" | t(lang) }}</p>
+          </div>
+        </article>
+      </a>
+      <a href="{% if lang == 'it' or lang == 'de' %}/{{ lang }}/tour/spice-farm/{% else %}/tours/spice-farm/{% endif %}" style="text-decoration: none; color: inherit;">
+        <article class="card" style="background: #fff; border: 1.5px solid #e2e8ed; border-radius: 16px; overflow: hidden;">
+          <img src="{{ 'zanzibar-spice-farm-tour-fresh-nutmeg-cloves.jpg' | cdnFile }}" alt="{{ 'zanzibar-spice-farm-tour-fresh-nutmeg-cloves.jpg' | canonicalAlt }}" loading="lazy" style="display: block; width: 100%; height: 190px; object-fit: cover;">
+          <div style="padding: 1.25rem;">
+            <h3 style="font-size: 1.25rem; color: #0C1A24; margin-bottom: 0.5rem;">{{ "card_spice_farm" | t(lang) }}</h3>
+            <p style="color: #5c727f; line-height: 1.6; margin: 0;">{{ "card_spice_farm_desc" | t(lang) }}</p>
+          </div>
+        </article>
+      </a>
+    </div>
+  </div>
+</section>
+{% include "reviews-list.njk" %}

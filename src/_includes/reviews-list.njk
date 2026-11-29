@@ -17,7 +17,7 @@
   {% set avgRating = ratingSum / reviewCount %}
 {% endif %}
 
-<section class="reviews-section" id="reviews-section" {% if reviewCount == 0 %}style="display:none"{% endif %}>
+<section class="reviews-section" id="reviews-section" data-service-slug="{{ serviceSlug }}" {% if reviewCount == 0 %}style="display:none"{% endif %}>
   <div class="container">
     <div class="section-header reveal">
       <span class="section-tag">Guest Reviews</span>
@@ -41,7 +41,7 @@
       {% for r in (reviews | default(data.reviews) | default([])) %}
         {% if r.approved == true %}
           {% if serviceSlug == "" or r.service == serviceSlug %}
-      <article class="review-card">
+      <article class="review-card" data-review-id="{{ r.id }}">
         <div class="review-header">
           <div class="review-author-info">
             <span class="review-author">{{ r.author }}</span>
@@ -83,6 +83,7 @@
     {% endif %}
   </div>
 </section>
+<script src="/js/live-reviews.js" defer></script>
 
 <style>
 .reviews-section {
@@ -105,11 +106,11 @@
 .summary-rating {
   font-size: 2.5rem;
   font-weight: 800;
-  color: #D4AF37;
+  color: #87611d;
 }
 .summary-max {
   font-size: 1rem;
-  color: #94a3b8;
+  color: #475569;
 }
 .summary-count {
   font-size: 1rem;
@@ -153,7 +154,7 @@
 }
 .review-location {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: #475569;
 }
 .review-stars {
   display: flex;
