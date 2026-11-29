@@ -600,3 +600,31 @@ work plus the next planned item (ferry guide from historical keyword research).
 ### Verification
 - `git diff --check` -> exit 0.
 - `npm run build` and `npm test` outputs are recorded below in this run.
+
+## 2026-11-30 — Autonomous growth / AI-visibility pass
+
+### Evidence re-confirmed this session
+
+- GSC `Queries.csv` (Nov export): 244 queries, 252 impressions on hotel-name queries (avg position 27.2), 125 on tour-money queries (avg position 44.3). Top money gaps: stone town walking tour (pos 75.7), zanzibar spice tour price (77), stone town guided tour (96.5), kuza cave (60.9), zanzibar sea safaris (56).
+- GSC coverage drilldown: 52 historic 404 paths. Most are already covered by existing `/it/hotels/*`, `/de/hotels/*`, `/it/attractions/*`, `/de/attractions/*` wildcards and `/de/contact/` redirects; two retired Netlify function paths were not covered and are now added.
+- Antigravity session `ed6bae7f` (gemini-4-hydrogen-medium) contained the same GSC/GA4 analysis: key events inflated by auto-collected events; recommended turning OFF `page_view`, `user_engagement`, `scroll`, `session_start` as key events; 404 redirects; structured-data fixes; real reviews and local citations.
+- Google API access: no service-account JSON key, no GSC/GA4 MCP connector, no browser session (browser engine fails to start). Google automation remains blocked on credentials, not on analysis.
+- Cloudflare API token in env verifies as `Invalid API Token` — Email Obfuscation cannot be toggled from here.
+
+### Changes in this pass
+
+- Added `src/pages/llms.txt.njk` and `src/pages/llms-full.txt.njk` with verified contact details, published rate ranges, booking flow and FAQ answers.
+- `src/robots.txt.njk`: explicit allow rules for AI answer/search crawlers.
+- `_redirects`: retired Netlify function aliases to `/api/quote` and `/api/reviews`.
+- `src/_includes/footer.njk`: planning links to the previously orphaned conversion pages.
+- `src/_includes/seo.njk`: aggregateRating now requires at least 5 approved reviews (was 1).
+
+### Verification
+
+- `npm run build` -> exit 0; 183 sitemap URLs, all self-canonical; all image refs resolve.
+- `npm test` -> 162 tests, 162 pass, 0 fail.
+- `dist/llms.txt` and `dist/llms-full.txt` exist with canonical WhatsApp number, published rate ranges and FAQ.
+- `dist/robots.txt` allows GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot and Google-Extended; no `Disallow: /`.
+- `dist/_redirects` contains both retired Netlify function aliases.
+- Built homepage links to all five previously orphaned planning pages.
+- 0 built pages carry an aggregateRating with reviewCount below 5.

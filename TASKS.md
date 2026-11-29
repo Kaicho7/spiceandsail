@@ -82,3 +82,16 @@ Rule: tick a task only after its Check command exits 0. Record the command outpu
 - [ ] Label static FX rates as indicative.
 - [ ] Migrate functions off legacy `exports.handler` before July 2027.
 - [ ] Add behavioural tests for links, redirects, and functions.
+
+## P3 — Growth / AI visibility (autonomous session 2026-11-30)
+
+- [x] Add `/llms.txt` and `/llms-full.txt` with verified contact, published rate ranges, booking flow and FAQ.
+  - Check: `npm run build` exits 0; `dist/llms.txt` and `dist/llms-full.txt` exist and contain the canonical WhatsApp number.
+- [x] Explicitly allow AI crawlers in `robots.txt` (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended).
+  - Check: `dist/robots.txt` contains each user-agent and `Allow: /`; no `Disallow: /`.
+- [x] Redirect retired Netlify function paths that GSC reports as 404 (`/.netlify/functions/quote`, `/reviews`) to `/api/*`.
+  - Check: `_redirects` contains both aliases; `npm run build` exits 0.
+- [x] Internal-link the orphaned conversion pages from the global footer.
+  - Check: built pages contain links to `/compare-tours/`, `/budget-calculator/`, `/custom-itinerary/`.
+- [x] Stop emitting `aggregateRating` from 1–2 self-served reviews.
+  - Check: no built page has `reviewCount` below 5 in JSON-LD.
