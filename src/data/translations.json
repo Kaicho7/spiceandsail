@@ -2890,6 +2890,51 @@
       "pl": "Potwierdzone przez nasz zespół",
       "ar": "مؤكد من فريقنا",
       "ru": "Подтверждается нашей командой"
+    },
+    "reviews_title": {
+      "en": "What Our Guests Say",
+      "it": "Cosa dicono i nostri ospiti",
+      "de": "Was unsere Gäste sagen",
+      "fr": "Ce que disent nos voyageurs",
+      "pl": "Co mówią nasi goście",
+      "ar": "ماذا يقول ضيوفنا",
+      "ru": "Что говорят наши гости"
+    },
+    "reviews_subtitle": {
+      "en": "Real reviews from travellers who booked with us. No incentives, no filters.",
+      "it": "Recensioni reali di viaggiatori che hanno prenotato con noi. Nessun incentivo, nessun filtro.",
+      "de": "Echte Bewertungen von Reisenden, die bei uns gebucht haben. Keine Anreize, keine Filter.",
+      "fr": "De vrais avis de voyageurs ayant réservé avec nous. Sans incitation, sans filtre.",
+      "pl": "Prawdziwe opinie podróżnych, którzy zarezerwowali u nas. Bez zachęt, bez filtrów.",
+      "ar": "آراء حقيقية من مسافرين حجزوا معنا. لا حوافز ولا تصفية.",
+      "ru": "Реальные отзывы путешественников, забронировавших у нас. Без вознаграждений и фильтров."
+    },
+    "reviews_trust": {
+      "en": "Verified guests · WhatsApp bookings",
+      "it": "Ospiti verificati · Prenotazioni WhatsApp",
+      "de": "Verifizierte Gäste · WhatsApp-Buchungen",
+      "fr": "Voyageurs vérifiés · Réservations WhatsApp",
+      "pl": "Zweryfikowani goście · Rezerwacje WhatsApp",
+      "ar": "ضيوف موثقون · حجوزات واتساب",
+      "ru": "Проверенные гости · Бронирования WhatsApp"
+    },
+    "reviews_summary_rating": {
+      "en": "out of 5",
+      "it": "su 5",
+      "de": "von 5",
+      "fr": "sur 5",
+      "pl": "na 5",
+      "ar": "من 5",
+      "ru": "из 5"
+    },
+    "reviews_count_word": {
+      "en": "review",
+      "it": "recensione",
+      "de": "Bewertung",
+      "fr": "avis",
+      "pl": "opinia",
+      "ar": "رأي",
+      "ru": "отзыв"
     }
   }
 }

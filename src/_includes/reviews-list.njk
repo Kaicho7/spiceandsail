@@ -20,9 +20,9 @@
 <section class="reviews-section" id="reviews-section" data-service-slug="{{ serviceSlug }}" {% if reviewCount == 0 %}style="display:none"{% endif %}>
   <div class="container">
     <div class="section-header reveal">
-      <span class="section-tag">Guest Reviews</span>
-      <h2>What Our Guests Say</h2>
-      <p class="section-subtitle">Real reviews from travellers who booked with us. No incentives, no filters.</p>
+      <span class="section-tag">{{ "reviews_title" | t(lang | default('en')) }}</span>
+      <h2>{{ "reviews_title" | t(lang | default('en')) }}</h2>
+      <p class="section-subtitle">{{ "reviews_subtitle" | t(lang | default('en')) }}</p>
     </div>
 
     <div class="reviews-summary-bar reveal">
@@ -32,9 +32,9 @@
       {% endif %}
       <span class="summary-rating">{{ avgRating | round(1) }}</span>
       <span class="summary-max">/ 5</span>
-      <span class="summary-count">{{ reviewCount }} review{{ reviewPlural }}</span>
+      <span class="summary-count">{{ reviewCount }} {{ "reviews_count_word" | t(lang | default('en')) }}{{ reviewPlural }}</span>
       <span class="summary-divider">·</span>
-      <span class="summary-trust">Verified guests · WhatsApp bookings</span>
+      <span class="summary-trust">{{ "reviews_trust" | t(lang | default('en')) }}</span>
     </div>
 
     <div class="reviews-grid reveal">

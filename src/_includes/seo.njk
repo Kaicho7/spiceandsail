@@ -15,7 +15,7 @@
 <meta name="description" content="{{ pageDesc | seoDesc }}">
 {% if metaRobots or previewRobots %}<meta name="robots" content="{{ previewRobots or metaRobots }}">{% endif %}
 <link rel="canonical" href="{{ SITE_URL }}{{ page.url }}">
-{% if preload_image %}<link rel="preload" as="image" href="{{ preload_image | cdnFile }}" fetchpriority="high">{% endif %}
+{% if preload_image %}<link rel="preload" as="image" href="{{ preload_image | cdnFile }}"{% if preload_srcset %} imagesrcset="{{ preload_srcset }}"{% endif %}{% if preload_sizes %} imagesizes="{{ preload_sizes }}"{% endif %} fetchpriority="high">{% endif %}
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ SITE_URL }}{{ page.url }}">
 <meta property="og:title" content="{{ pageTitle | seoTitle }}">

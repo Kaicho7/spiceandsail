@@ -204,14 +204,14 @@ test('redesign: first tour card and directory hero images are eagerly loaded', (
   const transfers = read('src/pages/transfers.njk');
   assert.ok(tours.includes('loading="{% if loop.index <= 2 %}eager{% else %}lazy{% endif %}"'));
   assert.ok(tours.includes('fetchpriority="high"'));
-  assert.ok(seo.includes('<link rel="preload" as="image" href="{{ preload_image | cdnFile }}" fetchpriority="high">'));
+  assert.ok(seo.includes('<link rel="preload" as="image" href="{{ preload_image | cdnFile }}"') && seo.includes('fetchpriority="high">'), 'SEO preload must use the canonical image with high fetchpriority');
   for (const page of [hotels, transfers]) {
     assert.ok(page.includes('class="page-header-bg-image"'));
     assert.ok(page.includes('sizes="100vw"'));
     assert.ok(page.includes('loading="eager"'));
     assert.ok(page.includes('fetchpriority="high"'));
   }
-  assert.ok(!hotels.includes('preload_image:'));
+  assert.ok(hotels.includes('preload_image:') && hotels.includes('preload_srcset:'), 'hotels hero must preload the LCP image with responsive sources');
   assert.ok(!transfers.includes('preload_image:'));
 });
 

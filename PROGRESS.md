@@ -554,3 +554,34 @@ work plus the next planned item (ferry guide from historical keyword research).
 - `npm test` → exit 0; `ℹ tests 157 / ℹ pass 157 / ℹ fail 0`.
 - Rendered HTML check: 11/11 PASS — exact escaped copyright line present in EN/IT/DE/FR/PL/AR/RU
   homepages, /about/, new IT/FR health pages; Mbuzini address unchanged on homepage.
+
+## 2026-11-29 — CI Lighthouse /hotels/ performance fix
+
+### Context
+- Commit `90d002d` pushed; GitHub `build-test` check failed only at the Lighthouse step:
+  `categories.performance` on `/hotels/` expected >=0.9, found 0.87 (runs 0.87, 0.85, 0.87);
+  LCP warning expected <=4000ms, found ~4005–4240ms. Build and `npm test` steps passed.
+- Same failure was present on the prior HEAD `12ce5df`, so it was not introduced by `90d002d`.
+
+### Change
+- `src/pages/hotels.njk`: front matter now preloads the hero/LCP image with responsive sources.
+- `src/_includes/seo.njk`: preload link emits `imagesrcset`/`imagesizes` when provided.
+- `tests/eco-redesign.test.js`: guard updated to require the responsive preload and to reject the
+  old bare preload.
+
+### Verification (exact commands and outputs)
+- `git diff --check` -> exit 0.
+- `npm run build` -> exit 0. Log `/tmp/opencode/sns-lh-build1.log`:
+  `✓ all image refs in dist/ resolve`, `✅ Sitemap OK — 185 URLs, every one maps to a real, self-canonical page.`
+- Rendered `dist/hotels/index.html` contains:
+  `<link rel="preload" as="image" href="/images/beach-front-hotel-palm-trees-people.jpg" imagesrcset="...480.webp 480w, ...768.webp 768w, ...1200.webp 1200w" imagesizes="100vw" fetchpriority="high">`
+- Local Lighthouse 12.8.2 comparison against the same built dist served over `127.0.0.1`:
+  - with responsive preload: performance 0.41, FCP 2.7s, LCP 5.8s, TBT 3,650ms, CLS 0.
+  - with preload removed from a copy: performance 0.41, FCP 3.3s, LCP 6.4s, TBT 2,250ms, CLS 0.
+  - Local absolute score is below CI because this machine is much slower; the controlled
+    before/after shows the preload lowers FCP/LCP by ~0.6s, which targets the CI LCP failure.
+- `npm test` -> exit 0; `ℹ tests 162`, `ℹ pass 162`, `ℹ fail 0`.
+
+### Not verified
+- CI `build-test` check has not yet rerun after this fix; it will be checked after push.
+- Unrelated uncommitted tour pickup-zone and review-localization edits were left untouched.

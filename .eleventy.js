@@ -469,6 +469,14 @@ module.exports = function(eleventyConfig) {
   } catch(e) {
     toursData = {};
   }
+  eleventyConfig.addGlobalData("tourMeta", () => {
+    const list = toursData.tours || toursData || [];
+    const map = {};
+    for (const t of list) {
+      map[t.seo_slug || t.slug] = { meeting_point: t.meeting_point || "", location: t.location || "" };
+    }
+    return map;
+  });
   
   // Map tour slug → existing image filename (1-to-1 mandatory verified assets)
   const slugMap = {
@@ -495,8 +503,7 @@ module.exports = function(eleventyConfig) {
 
   // Map blog slug → existing image filename for blog post hero images
   const blogSlugMap = {
-    "best-time-to-visit-zanzibar": "aerial-beach-zanzibar-turquoise-water.jpg",
-    "best-time-to-visit-zanzibar-2025": "aerial-beach-zanzibar-turquoise-water.jpg",
+    "best-time-to-visit-zanzibar-2026": "aerial-beach-zanzibar-turquoise-water.jpg",
     "nungwi-vs-kendwa": "nungwi-beach-aerial-resort-turquoise-water.jpg",
     "packing-guide-zanzibar": "beach-walk-person-colorful-dress.jpg",
     "responsible-tourism-zanzibar": "women-walking-beach-zanzibar-village.jpg",
@@ -505,17 +512,16 @@ module.exports = function(eleventyConfig) {
     "stone-town-walking-tour-guide": "stone-town-walking-tour-people-photograph.jpg",
     "swahili-phrasebook-zanzibar": "zanzibar-tea-vendor-stone-town.jpg",
     "zanzibar-airport-transfer-cost-2026": "white-minivan-zanzibar-transfer-vehicle.jpg",
-    "zanzibar-airport-transfer-guide": "zanzibar-airport-transfer-private-minivan-taxi.jpg",
     "zanzibar-in-december": "dhow-sail-sunset-zanzibar-water.jpg",
     "zanzibar-itinerary-3-days": "aerial-coastal-town-beach-turquoise-water.jpg",
     "zanzibar-itinerary-5-days": "aerial-beach-boat-turquoise-water.jpg",
     "zanzibar-itinerary-7-days": "zanzibar-beach-palm-trees-thatched-huts.jpg",
-    "zanzibar-malaria-health-guide-2025": "beach-walk-person-colorful-dress.jpg",
+    "zanzibar-malaria-health-guide-2026": "beach-walk-person-colorful-dress.jpg",
     "zanzibar-mandatory-insurance": "zanzibar-airport-transfer-private-minivan-taxi.jpg",
     "zanzibar-marine-fees-explained": "underwater-fish-coral-reef-zanzibar.jpg",
-    "zanzibar-marine-park-fees-2025": "underwater-fish-coral-reef-zanzibar.jpg",
-    "zanzibar-packing-list-2025": "zanzibar-beach-palm-trees-thatched-huts.jpg",
-    "zanzibar-visa-guide-2025": "zanzibar-airport-transfer-private-minivan-taxi.jpg",
+    "zanzibar-marine-fees-2026": "underwater-fish-coral-reef-zanzibar.jpg",
+    "zanzibar-packing-list-2026": "zanzibar-beach-palm-trees-thatched-huts.jpg",
+    "zanzibar-visa-guide-2026": "zanzibar-airport-transfer-private-minivan-taxi.jpg",
     "dar-es-salaam-to-zanzibar-ferry-guide": "dhow-sail-ship-sea-zanzibar.jpg"
   };
 

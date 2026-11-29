@@ -1,0 +1,47 @@
+{% if tour_slug %}
+{% set tour_meta = (tourMeta | default({}))[tour_slug] %}
+{% set meeting_point = tour_meta.meeting_point if tour_meta else "" %}
+<section class="tour-section pickup-zones-section">
+  <h2>Hotel Pickup Zones for This Tour</h2>
+  <p style="color:var(--muted);font-size:var(--text-sm);line-height:1.6;">Pickup is confirmed at booking from the zones below. Where a tour departs from a fixed meeting point, we can normally still arrange a hotel transfer to it — see the verified transfer prices (per private vehicle) so you know what to expect.</p>
+  <div style="overflow-x:auto;">
+    <table class="pickup-zones-table" style="width:100%;border-collapse:collapse;font-size:var(--text-sm);">
+      <thead>
+        <tr style="text-align:left;background:var(--stone);color:var(--wood);">
+          <th style="padding:.7rem .9rem;border:1px solid var(--border);">Pickup zone</th>
+          <th style="padding:.7rem .9rem;border:1px solid var(--border);">Tour access</th>
+          <th style="padding:.7rem .9rem;border:1px solid var(--border);">Private transfer (per vehicle)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);"><strong>Stone Town</strong></td>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);">{{ "Pickup from hotels available" if "Stone Town" in meeting_point or "stone town" in (meeting_point | lower) else "Transfer to meeting point available" }}</td>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);">{% catPrice "airport-transfer-znz-to-stone-town" %}</td>
+        </tr>
+        <tr>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);"><strong>Nungwi / Kendwa</strong></td>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);">{{ "Pickup from hotels included" if "Nungwi" in meeting_point or "Kendwa" in meeting_point else "Hotel transfer to meeting point" }}</td>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);">{% catPrice "airport-transfer-znz-to-nungwikendwa" %}</td>
+        </tr>
+        <tr>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);"><strong>Matemwe / Kiwengwa</strong></td>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);">{{ "Pickup from hotels included" if "Matemwe" in meeting_point else "Hotel transfer to meeting point" }}</td>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);">{% catPrice "airport-transfer-znz-to-matemwe" %}</td>
+        </tr>
+        <tr>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);"><strong>Paje / Jambiani</strong></td>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);">{{ "Pickup from hotels included" if "Jambiani" in meeting_point or "Paje" in meeting_point else "Hotel transfer to meeting point" }}</td>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);">{% catPrice "airport-transfer-znz-to-pajejambiani" %}</td>
+        </tr>
+        <tr>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);"><strong>Kizimkazi / Michamvi</strong></td>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);">{{ "Pickup from hotels included" if "Kizimkazi" in meeting_point else "Hotel transfer to meeting point" }}</td>
+          <td style="padding:.6rem .9rem;border:1px solid var(--border);">{% catPrice "airport-transfer-znz-to-kizimkazi" %}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="color:var(--muted);font-size:var(--text-xs);margin-top:.75rem;">Transfers are quoted per private vehicle (sedan up to 3 guests, van 4–6 guests). The exact pickup time and vehicle tier are confirmed in your quote.</p>
+</section>
+{% endif %}
