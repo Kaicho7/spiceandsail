@@ -171,6 +171,15 @@ eleventyExcludeFromCollections: true
         lastFareLabel = formatQuoteDisplay(quote);
         lastQuoteReasons = Array.isArray(quote.reasons) ? quote.reasons : [];
         updateSummary(route, lastFareLabel, lastQuoteReasons, lastQuote);
+        if (typeof window.snsTrack === 'function') {
+          window.snsTrack('transfer_quote_calculated', {
+            service_slug: route.slug,
+            funnel_stage: 'transfers',
+            guests: route.passengers,
+            quote_status: quote.status,
+            page_location: window.location.pathname
+          });
+        }
       }).catch(function () {
         if (requestId !== quoteRequestId) return;
         lastQuote = null;

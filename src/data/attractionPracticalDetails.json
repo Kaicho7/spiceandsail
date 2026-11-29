@@ -293,7 +293,7 @@
     "name": "Mnarani Marine Turtle Pond",
     "zone": "Nungwi",
     "island": "Unguja",
-    "website": "https://www.mnarani-turtles.org",
+    "website": null,
     "category": "Attraction"
   },
   "mrembo-spa-traditional-services": {
@@ -326,7 +326,7 @@
     "name": "Mrembo Spa & Traditional Services",
     "zone": "Stone Town",
     "island": "Unguja",
-    "website": "https://mrembo-spa.com",
+    "website": null,
     "category": "Attraction"
   },
   "nakupenda-sandbank": {
@@ -511,7 +511,7 @@
     "name": "Seaweed Center Paje",
     "zone": "Paje",
     "island": "Unguja",
-    "website": "https://www.seaweedcenter.com",
+    "website": null,
     "category": "Attraction"
   },
   "spice-farm-tour-kidichi": {
@@ -602,7 +602,7 @@
     "name": "Zanzibar Butterfly (Park)",
     "zone": "Jozani",
     "island": "Unguja",
-    "website": "https://www.zanzibarbutterflies.com",
+    "website": null,
     "category": "Attraction"
   },
   "zanzibar-horse-riding-nungwi": {
@@ -794,7 +794,7 @@
     "name": "Dive 360 Pemba Ltd",
     "zone": "Wambaa Gulf / Makangale (Pemba)",
     "island": "Pemba",
-    "website": "https://www.dive360pemba.com",
+    "website": null,
     "category": "Dive Center"
   },
   "dive-710": {
@@ -826,7 +826,7 @@
     "name": "Dive 710",
     "zone": "Jambiani",
     "island": "Unguja",
-    "website": "https://www.dive710.com",
+    "website": null,
     "category": "Dive Center"
   },
   "dive-point-pongwe": {
@@ -921,7 +921,7 @@
     "name": "East Africa Diving",
     "zone": "Nungwi",
     "island": "Unguja",
-    "website": "https://eastafricadiving.com",
+    "website": null,
     "category": "Dive Center"
   },
   "east-coast-reef-divers": {
@@ -953,7 +953,7 @@
     "name": "East Coast Reef Divers",
     "zone": "Jambiani",
     "island": "Unguja",
-    "website": "http://www.eastcoastreefdivers.com",
+    "website": null,
     "category": "Dive Center"
   },
   "extreme-blue": {
@@ -1016,7 +1016,7 @@
     "name": "Fun Divers Zanzibar (Pemba)",
     "zone": "Wambaa Gulf / Makangale (Pemba)",
     "island": "Pemba",
-    "website": "https://fundiverszanzibar.com",
+    "website": null,
     "category": "Dive Center"
   },
   "fundu-lagoon-710-dive": {
@@ -1206,7 +1206,7 @@
     "name": "One Ocean (Kendwa)",
     "zone": "Kendwa",
     "island": "Unguja",
-    "website": "https://zanzibaroneocean.com",
+    "website": null,
     "category": "Dive Center"
   },
   "one-ocean-dive-centre": {
@@ -1239,7 +1239,7 @@
     "name": "One Ocean Dive Centre",
     "zone": "Stone Town",
     "island": "Unguja",
-    "website": "https://www.oneocean-zanzibar.com",
+    "website": null,
     "category": "Dive Center"
   },
   "paje-dive-center": {
@@ -1333,7 +1333,7 @@
     "name": "Pemba Island Divers",
     "zone": "Chake Chake (Pemba)",
     "island": "Pemba",
-    "website": "http://www.pembaislanddivers.com",
+    "website": null,
     "category": "Dive Center"
   },
   "rising-sun-dive-centre": {
@@ -1364,7 +1364,7 @@
     "name": "Rising Sun Dive Centre",
     "zone": "Bwejuu / Dongwe",
     "island": "Unguja",
-    "website": "https://www.risingsunzanzibar.com",
+    "website": null,
     "category": "Dive Center"
   },
   "scuba-do-zanzibar": {
@@ -1459,7 +1459,7 @@
     "name": "Spanish Dancer (Kendwa)",
     "zone": "Kendwa",
     "island": "Unguja",
-    "website": "https://www.spanishdancer-divers.com",
+    "website": null,
     "category": "Dive Center"
   },
   "swahili-divers": {
@@ -1555,7 +1555,7 @@
     "name": "Airborne Kite Centre",
     "zone": "Paje",
     "island": "Unguja",
-    "website": "https://www.airbornekitecentre.com",
+    "website": null,
     "category": "Sports Center"
   },
   "aquaholics-kite-surf": {
@@ -1650,7 +1650,7 @@
     "name": "Kite Centre Zanzibar",
     "zone": "Paje",
     "island": "Unguja",
-    "website": "https://www.kitecentre-zanzibar.com",
+    "website": null,
     "category": "Sports Center"
   },
   "zanzibar-pro-kiting": {
@@ -1682,7 +1682,7 @@
     "name": "Zanzibar Pro Kiting",
     "zone": "Paje",
     "island": "Unguja",
-    "website": "https://www.zanzibarprokiting.com",
+    "website": null,
     "category": "Sports Center"
   },
   "the-rock-restaurant": {

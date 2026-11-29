@@ -170,7 +170,7 @@
     },
     "the-island-stonetown": {
       "name": "The Island Stone Town Hotel",
-      "officialSite": "https://www.theislandstonetown.com",
+      "officialSite": null,
       "officialSiteStatus": "The domain has no DNS record, so the official website is offline",
       "address": "R5RV+4J9, Kokoni Street, Zanzibar City (Malindi area), Stone Town, Zanzibar, Tanzania",
       "area": "Kokoni, Stone Town",
@@ -255,7 +255,7 @@
     },
     "mkeka-spice-lodge": {
       "name": "Mkeka Spice Lodge",
-      "officialSite": "https://www.mkekalodge.com",
+      "officialSite": null,
       "officialSiteStatus": "The domain has no DNS record, so the official website is offline",
       "address": "Unnamed Road, Jambiani, Zanzibar, Tanzania",
       "area": "Jambiani",

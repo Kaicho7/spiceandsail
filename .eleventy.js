@@ -1360,6 +1360,14 @@ module.exports = function(eleventyConfig) {
     }, null, 2);
   });
 
+  // Canonicalize the retired Mikumi tour URL in all rendered HTML. The old
+  // /tours/mikumi-nyerere-day-safari/ path 301-redirects to /safaris/mikumi-day-trip/;
+  // emitting the final URL directly avoids link-through-redirects for crawlers.
+  eleventyConfig.addTransform("canonical-mikumi-url", (content, outputPath) => {
+    if (!outputPath || !outputPath.endsWith(".html")) return content;
+    return content.replaceAll("/tours/mikumi-nyerere-day-safari/", "/safaris/mikumi-day-trip/");
+  });
+
   return {
     dir: {
       input: "src",
