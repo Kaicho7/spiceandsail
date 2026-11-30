@@ -69,3 +69,7 @@ Full raw data: ZANZIABR/b6/backlinks*.csv and zz/content_ideas_for_tanzania (6)/
 
 - Added the historic "Zanzibar taxis / taxi service / taxi fares in Zanzibar" phrasing to the exact-match landing page (verified prices only).
 - No competitor copy, claims, prices or reviews were imported - this archive is for keyword and link intelligence only.
+
+## Content-gap note
+
+The 30 content-explorer CSVs contain 37 unique titled Zanzibar/Tanzania pages with historic est. visits; the strongest are "36 Hours in Zanzibar, Tanzania" (2,271), "How to Visit Zanzibar on a Budget" (108), "The Best Zanzibar Beaches" (154) and "40 Amazing Things To See & Do in Zanzibar" (21). None contains "transfer", "taxi" or "airport" in the title. The premium content research never covered the transfer query family, which is why a dedicated exact-match transfer page was missing.
