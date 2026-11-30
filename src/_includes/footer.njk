@@ -15,7 +15,7 @@
       {% endif %}
     </div>
     <div class="footer-col">
-      <h2 class="footer-col-title">{{ "footer_bahari" | t(lang) }} <span>{{ "footer_sea_experiences" | t(lang) }}</span></h2>
+      <p class="footer-col-title">{{ "footer_bahari" | t(lang) }} <span>{{ "footer_sea_experiences" | t(lang) }}</span></p>
       <ul>
         <li><a href="{{ 'tours' | navUrl(lang) }}">{{ "footer_zanzibar_tours" | t(lang) }}</a></li>
         <li><a href="{{ 'experiences' | navUrl(lang) }}">{{ "footer_island_experiences" | t(lang) }}</a></li>
@@ -24,7 +24,7 @@
       </ul>
     </div>
     <div class="footer-col">
-      <h2 class="footer-col-title">{{ "footer_usafiri" | t(lang) }} <span>{{ "footer_getting_around" | t(lang) }}</span></h2>
+      <p class="footer-col-title">{{ "footer_usafiri" | t(lang) }} <span>{{ "footer_getting_around" | t(lang) }}</span></p>
       <ul>
         <li><a href="{{ 'transfers' | navUrl(lang) }}">{{ "footer_airport_transfers" | t(lang) }}</a></li>
         <li><a href="/zanzibar-airport-transfer/">Airport transfer prices</a></li>
@@ -34,7 +34,7 @@
       </ul>
     </div>
     <div class="footer-col">
-      <h2 class="footer-col-title">Plan your trip <span>Compare &amp; budget</span></h2>
+      <p class="footer-col-title">Plan your trip <span>Compare &amp; budget</span></p>
       <ul>
         <li><a href="/compare-tours/">Compare tours &amp; prices</a></li>
         <li><a href="/budget-calculator/">Budget calculator</a></li>
@@ -44,9 +44,9 @@
       </ul>
     </div>
     <div class="footer-col footer-contact">
-      <h2 class="footer-col-title">{{ "footer_talk_with_team" | t(lang) }}</h2>
-      <a href="tel:{{ site.contact.phone }}">{{ "footer_call" | t(lang) }} {{ site.contact.phone_display }}</a>
-      <a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener noreferrer" data-sns-event="whatsapp_footer_click" data-sns-funnel="general" data-sns-label="Footer WhatsApp">{{ "footer_whatsapp_label" | t(lang) }} {{ site.contact.whatsapp_display }}</a>
+      <p class="footer-col-title">{{ "footer_talk_with_team" | t(lang) }}</p>
+      <a href="tel:{{ site.contact.phone }}"><span class="footer-contact-label">{{ "contact_office" | t(lang) }}</span> {{ site.contact.phone_display }}</a>
+      <a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener noreferrer" data-sns-event="whatsapp_footer_click" data-sns-funnel="general" data-sns-label="Footer WhatsApp"><span class="footer-contact-label">{{ "footer_whatsapp_label" | t(lang) }}</span> {{ site.contact.whatsapp_display }}</a>
       {% if site.contact and site.contact.email %}{{ site.contact.email }}{% endif %}
       <p>{{ "footer_days_monday_saturday" | t(lang) }} · {{ site.hours.open }}–{{ site.hours.close }} EAT</p>
       {% if site.social and site.social.google_maps %}<a href="{{ site.social.google_maps }}" target="_blank" rel="noopener noreferrer">{{ "footer_find_google_maps" | t(lang) }}</a>{% endif %}

@@ -121,3 +121,35 @@ Rule: tick a task only after its Check command exits 0. Record the command outpu
   - Verification: build exit 0, tests 162/162; /self-drive/ title 57 chars, desc 149 chars; rendered page shows all three tiered rate sets, 20% deposit, $15 permit, full-to-full fuel, 6 FAQs = 6 JSON-LD questions, valid JSON-LD, no internal pricing fields leaked, cross-links to /zanzibar-airport-transfer/ and back.
 - [x] Verify the 16 curated historic link prospects.
   - Verification: 9 HTTP 200, 2 HTTP 404 (dead), 5 HTTP 403 (bot-blocked); recorded in docs/competitor-research-inventory.md. Link acceptance remains unverified; no outreach sent.
+
+## P9 — Reconciled 10-point audit fixes (2026-11-30)
+- [x] Retitle /transfers/ as the general transfers and taxi hub, keeping /zanzibar-airport-transfer/ as the exact-match airport money page.
+  - Check: rendered hub title is "Zanzibar Transfers & Taxi | Airport, Hotel & Ferry"; money page title unchanged; build exit 0.
+  - Verification: dist/transfers/index.html title and H1 "Zanzibar Transfers & Private Taxi Service"; dist/zanzibar-airport-transfer title still "Zanzibar Airport Transfer: Prices & Private Rides".
+- [x] Improve hero LCP with an early responsive preload and accurate home-hero sizes.
+  - Check: homepage head has an image preload whose fallback href is the 1200w WebP and whose imagesrcset lists 480/768/1200w; hero sizes is "(max-width: 700px) 100vw, 540px".
+  - Verification: verified in dist/index.html after build; preload no longer points at the 263 KB JPEG.
+- [x] Give each image component its own sizes hint instead of one site-wide value.
+  - Check: home hero uses 540px, wide tour/transfer heroes use 100vw, cards use the 33vw grid hint.
+  - Verification: scripts/add-responsive-images.js context detection; rendered homepage and tour page sampled.
+- [x] Make the review block honest and remove the duplicated heading; add a public Google Maps link.
+  - Check: one "What Our Guests Say" heading; copy says feedback was shared directly; no "Verified guests" or "No incentives" claim.
+  - Verification: dist/index.html rendered text; all seven language strings updated.
+- [x] Label the two phone numbers and emit E.164 numbers in schema.
+  - Check: header/footer show translated Office and WhatsApp labels; Organization telephone is +255672450934; WhatsApp contactPoint is 255707939265.
+  - Verification: dist/index.html footer labels and parsed JSON-LD.
+- [x] Add verified legal fields to Organization schema without inventing a street address.
+  - Check: legalName Phima East Africa Limited, identifier Z0000093570, email, foundingDate 2021-01-15; no duplicate streetAddress/addressLocality "Mbuzini".
+  - Verification: parsed JSON-LD from dist/index.html.
+- [x] Name a real human and a team on About, and attribute the safari guide to the safari desk.
+  - Check: About names Philip Jumbe and the Mbuzini office team; safari guide emits contributor Person Philip Jumbe and visible "Safari desk: Philip Jumbe".
+  - Verification: dist/about/index.html and dist/blog/safari-from-zanzibar-guide/index.html.
+- [x] Consolidate three overlapping trust sections into one and replace generic FAQs with six booking-decision questions.
+  - Check: one trust section with four cards; six visible FAQs equal six FAQPage questions; valid JSON-LD.
+  - Verification: dist/index.html has six <details> and six JSON-LD questions; one FAQPage node.
+- [x] Apply the remaining copy fixes: hero double ampersand, duplicate Ask sentence, banned marketing words, unverified "most booked" wording.
+  - Check: hero reads "Curated tours, private transfers..."; no duplicate ask sentence; no "unforgettable", "hidden gems", "most booked" in marketing copy.
+  - Verification: rendered homepage scan; guest review quotes left unchanged.
+- [x] Defer or cache remaining JS.
+  - Check: every local script in dist is defer/async; thank-you review capture now defers and triggers on DOMContentLoaded; static cache rules remain in _headers.
+  - Verification: dist script scan shows no non-deferred local script; _headers has immutable image/font rules and no-store HTML.

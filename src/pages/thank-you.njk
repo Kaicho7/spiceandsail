@@ -47,11 +47,11 @@ metaRobots: "noindex,nofollow"
       </script>
 
       <!-- Review Capture Script -->
-      <script src="/js/review-capture.js"></script>
+      <script src="/js/review-capture.js" defer></script>
       <script>
         // Trigger review capture if this is a post-service thank you
         // Check for service completion params
-        (function() {
+        window.addEventListener('DOMContentLoaded', function() {
           var params = new URLSearchParams(window.location.search);
           var serviceCompleted = params.get('completed') === 'true';
           var serviceType = params.get('serviceType');
@@ -71,7 +71,7 @@ metaRobots: "noindex,nofollow"
               });
             }
           }
-        })();
+        });
       </script>
     </div>
   </section>

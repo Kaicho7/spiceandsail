@@ -587,6 +587,15 @@
       "ar": "موقعنا على خرائط جوجل ↗",
       "ru": "Мы на Google Maps ↗"
     },
+    "contact_office": {
+      "en": "Office",
+      "it": "Ufficio",
+      "de": "Büro",
+      "fr": "Bureau",
+      "pl": "Biuro",
+      "ar": "المكتب",
+      "ru": "Офис"
+    },
     "footer_call": {
       "en": "Call",
       "it": "Chiamare",
@@ -642,7 +651,7 @@
       "ru": "Мы плаваем, выращиваем, ведём."
     },
     "hero_subtitle": {
-      "en": "Curated tours, seamless transfers, and multi-day packages. Marine fees included. Mbuzini based.",
+      "en": "Curated tours, private transfers, and multi-day packages. Marine fees included. Mbuzini based.",
       "it": "Tour curati, trasferimenti senza intoppi e pacchetti multi-giorno. Fee marine incluse. Sede a Mbuzini.",
       "de": "Kuratierte Touren, nahtlose Transfers und Mehrtagestouren. Marinegebühren inklusive. In Mbuzini ansässig.",
       "fr": "Excursions sélectionnées, transferts fluides et séjours multi-jours. Frais marins inclus. Basés à Mbuzini.",
@@ -1587,7 +1596,7 @@
       "ru": "Ваш надежный партнер для трансферов из аэропорта, Safari Blue, туров по фермам специй, сноркелинга в Мнемба и индивидуальных пакетов. Прозрачные цены, поддержка WhatsApp, никаких сюрпризов."
     },
     "footer_tagline": {
-      "en": "Your trusted local partner for unforgettable Zanzibar experiences since 2021.",
+      "en": "Your local partner for Zanzibar tours, transfers and island stays since 2021.",
       "it": "Il Vostro partner locale di fiducia per esperienze indimenticabili a Zanzibar dal 2021.",
       "de": "Ihr vertrauenswürdiger lokaler Partner für unvergessliche Zanzibar-Erlebnisse seit 2021.",
       "fr": "Votre partenaire local de confiance pour des expériences inoubliables à Zanzibar depuis 2021.",
@@ -2109,7 +2118,7 @@
       "ru": "Спросить в WhatsApp"
     },
     "hotels_logistics_banner": {
-      "en": "Seamless Island Logistics",
+      "en": "Island Transfers & Logistics",
       "it": "Logistica dell'Isola Senza Intoppi",
       "de": "Nahtlose Insel-Logistik",
       "fr": "Logistique Insulaire Fluide",
@@ -2901,22 +2910,22 @@
       "ru": "Что говорят наши гости"
     },
     "reviews_subtitle": {
-      "en": "Real reviews from travellers who booked with us. No incentives, no filters.",
-      "it": "Recensioni reali di viaggiatori che hanno prenotato con noi. Nessun incentivo, nessun filtro.",
-      "de": "Echte Bewertungen von Reisenden, die bei uns gebucht haben. Keine Anreize, keine Filter.",
-      "fr": "De vrais avis de voyageurs ayant réservé avec nous. Sans incitation, sans filtre.",
-      "pl": "Prawdziwe opinie podróżnych, którzy zarezerwowali u nas. Bez zachęt, bez filtrów.",
-      "ar": "آراء حقيقية من مسافرين حجزوا معنا. لا حوافز ولا تصفية.",
-      "ru": "Реальные отзывы путешественников, забронировавших у нас. Без вознаграждений и фильтров."
+      "en": "Feedback shared directly with us by guests after their trip.",
+      "it": "Feedback condiviso direttamente con noi dagli ospiti dopo il viaggio.",
+      "de": "Rückmeldungen, die Gäste uns nach ihrer Reise direkt mitgeteilt haben.",
+      "fr": "Avis partagés directement avec nous par nos voyageurs après leur séjour.",
+      "pl": "Opinie przekazane nam bezpośrednio przez gości po podróży.",
+      "ar": "آراء شاركها معنا الضيوف مباشرة بعد رحلتهم.",
+      "ru": "Отзывы, которыми гости поделились с нами напрямую после поездки."
     },
     "reviews_trust": {
-      "en": "Verified guests · WhatsApp bookings",
-      "it": "Ospiti verificati · Prenotazioni WhatsApp",
-      "de": "Verifizierte Gäste · WhatsApp-Buchungen",
-      "fr": "Voyageurs vérifiés · Réservations WhatsApp",
-      "pl": "Zweryfikowani goście · Rezerwacje WhatsApp",
-      "ar": "ضيوف موثقون · حجوزات واتساب",
-      "ru": "Проверенные гости · Бронирования WhatsApp"
+      "en": "Collected by Spice & Sail · WhatsApp bookings",
+      "it": "Raccolte da Spice & Sail · Prenotazioni WhatsApp",
+      "de": "Von Spice & Sail erfasst · WhatsApp-Buchungen",
+      "fr": "Recueillis par Spice & Sail · Réservations WhatsApp",
+      "pl": "Zebrane przez Spice & Sail · Rezerwacje WhatsApp",
+      "ar": "جمعتها Spice & Sail · حجوزات واتساب",
+      "ru": "Собраны Spice & Sail · Бронирования WhatsApp"
     },
     "reviews_summary_rating": {
       "en": "out of 5",

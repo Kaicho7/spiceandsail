@@ -63,7 +63,7 @@
           </div>
         </div>
         <div class="header-contact">
-          <a href="tel:{{ site.contact.phone }}" class="header-phone">{{ site.contact.phone_display }}</a>
+          <a href="tel:{{ site.contact.phone }}" class="header-phone" title="Office line"><span class="header-contact-label">{{ "contact_office" | t(lang) }}</span> {{ site.contact.phone_display }}</a>
           <a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener noreferrer" class="header-whatsapp">WhatsApp</a>
         </div>
       </div>

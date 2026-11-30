@@ -20,7 +20,6 @@
 <section class="reviews-section" id="reviews-section" data-service-slug="{{ serviceSlug }}" {% if reviewCount == 0 %}style="display:none"{% endif %}>
   <div class="container">
     <div class="section-header reveal">
-      <span class="section-tag">{{ "reviews_title" | t(lang | default('en')) }}</span>
       <h2>{{ "reviews_title" | t(lang | default('en')) }}</h2>
       <p class="section-subtitle">{{ "reviews_subtitle" | t(lang | default('en')) }}</p>
     </div>
@@ -79,6 +78,9 @@
       <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hi%20Spice%20%26%20Sail!%20I%20would%20like%20to%20leave%20a%20review%20for%20my%20recent%20booking." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
         💬 Leave Your Review on WhatsApp
       </a>
+      {% if site.social and site.social.google_maps %}
+      <a href="{{ site.social.google_maps }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Google Maps listing ↗</a>
+      {% endif %}
     </div>
     {% endif %}
   </div>

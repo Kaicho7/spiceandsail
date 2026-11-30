@@ -25,13 +25,13 @@
   <p class="sns-wa-booking-note">Next, the concierge checks the verified catalogue range. You can add your hotel, pickup details and contact information, then receive an enquiry reference before WhatsApp handoff. No booking is confirmed until our team replies.</p>
   {% else %}
   <div class="sns-wa-booking-general">
-    <p>Choose from tours, transfers and island experiences, then get a published rate from the verified catalogue.</p>
+    <p>Tell us your dates, group size and hotel. We will check the catalogue and reply with the next step.</p>
     <button class="sns-wa-booking-submit" type="button" data-sns-open data-sns-event="concierge_start" data-sns-funnel="general">Build my trip with the Island Concierge <span aria-hidden="true">→</span></button>
   </div>
   <p class="sns-wa-booking-note">Our local team confirms availability and the final quote. You can continue in the concierge or contact us directly by WhatsApp.</p>
   {% endif %}
 </section>
-{% if conciergeCat and conciergeCat.config and conciergeCat.config.whyBookDirect %}
+{% if not hide_why_direct and conciergeCat and conciergeCat.config and conciergeCat.config.whyBookDirect %}
 <section class="sns-wa-booking-panel sns-why-book-direct" aria-labelledby="sns-wa-why-book-direct-title">
   <div class="sns-wa-booking-heading">
     <div>

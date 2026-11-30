@@ -112,15 +112,32 @@ walk(DIST, file => {
 
     let next = tag;
     const className = attrs.class || '';
-    const isHero = /(^|\s)(tour-hero-image|home-hero-image|transfer-hero-image)(\s|$)/i.test(className);
-    const isCard = /card|thumb|gallery|tile|grid/i.test(className);
-    const defaultSizes = isCard
-      ? '(max-width: 700px) 100vw, (max-width: 1024px) 50vw, 33vw'
-      : '(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 60vw';
-    if (!attrs.sizes) next = setAttr(next, 'sizes', defaultSizes);
-    if (!sizesByImage.has(imagePath)) sizesByImage.set(imagePath, attrs.sizes || defaultSizes);
+    // The image itself often has no class; the layout class lives on its
+    // wrapper (hero-visual, card-image, gallery-item...). Read the nearest
+    // preceding class attribute so each component gets a realistic sizes hint
+    // instead of one site-wide value.
+    const near = whole.slice(Math.max(0, offset - 700), offset);
+    const classMatches = [...near.matchAll(/class="([^"]*)"/g)];
+    const contextClass = classMatches.length ? classMatches[classMatches.length - 1][1] : '';
+    const layoutClass = (className + ' ' + contextClass).toLowerCase();
+    const isHomeHero = /home-hero-image/i.test(className) || /hero-visual/.test(layoutClass);
+    const isWideHero = /(tour-hero-image|transfer-hero-image|hotel-hero-image)/i.test(className) ||
+      /\bhero\b/.test(layoutClass);
+    const isSmall = /avatar|logo|icon|badge|flag|sprite/.test(layoutClass);
+    const isCard = /card|thumb|gallery|tile|grid|preview|listing/.test(layoutClass);
+    const sizes = isHomeHero
+      ? '(max-width: 700px) 100vw, 540px'
+      : isWideHero
+        ? '100vw'
+        : isSmall
+          ? '(max-width: 700px) 25vw, 160px'
+          : isCard
+            ? '(max-width: 700px) 100vw, (max-width: 1024px) 50vw, 33vw'
+            : '(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 60vw';
+    if (!attrs.sizes) next = setAttr(next, 'sizes', sizes);
+    if (!sizesByImage.has(imagePath)) sizesByImage.set(imagePath, attrs.sizes || sizes);
     if (!attrs.decoding) next = setAttr(next, 'decoding', 'async');
-    if (isHero) {
+    if (isHomeHero || isWideHero) {
       next = setAttr(next, 'loading', 'eager');
       next = setAttr(next, 'fetchpriority', 'high');
     } else if (attrs.loading !== 'eager') {
@@ -141,8 +158,8 @@ walk(DIST, file => {
 
     // Use the original local image path as the immutable fallback. The browser
     // selects a single AVIF/WebP candidate using the declared sizes value.
-    const avif = '<source type="image/avif" srcset="' + encodeHtml(makeSrcSet(imagePath, 'avif')) + '" sizes="' + encodeHtml(attrs.sizes || defaultSizes) + '">';
-    const webp = '<source type="image/webp" srcset="' + encodeHtml(makeSrcSet(imagePath, 'webp')) + '" sizes="' + encodeHtml(attrs.sizes || defaultSizes) + '">';
+    const avif = '<source type="image/avif" srcset="' + encodeHtml(makeSrcSet(imagePath, 'avif')) + '" sizes="' + encodeHtml(attrs.sizes || sizes) + '">';
+    const webp = '<source type="image/webp" srcset="' + encodeHtml(makeSrcSet(imagePath, 'webp')) + '" sizes="' + encodeHtml(attrs.sizes || sizes) + '">';
     changed = true;
     enhanced++;
     return '<picture class="sns-responsive-picture">' + avif + webp + next + '</picture>';
@@ -160,6 +177,11 @@ walk(DIST, file => {
       if (!localSet) return tag;
       let next = setAttr(tag, 'imagesrcset', localSet);
       next = setAttr(next, 'imagesizes', sizesByImage.get(imagePath) || '100vw');
+      // Point the fallback href at the largest generated WebP instead of the
+      // original camera JPEG. Browsers that ignore imagesrcset then preload
+      // the ~24 KB variant rather than the multi-hundred-KB source.
+      const candidates = localSet.split(',').map(part => part.trim().split(/\s+/)[0]);
+      if (candidates.length) next = setAttr(next, 'href', candidates[candidates.length - 1]);
       if (next !== tag) preloadChanged = true;
       return next;
     });

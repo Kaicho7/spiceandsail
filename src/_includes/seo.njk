@@ -60,13 +60,20 @@
       "@type": ["TourOperator", "TravelAgency", "LocalBusiness"],
       "@id": "{{ SITE_URL | safe }}/#organization",
       "name": "Spice and Sail Zanzibar",
+      "legalName": "Phima East Africa Limited",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Zanzibar company registration",
+        "value": "Z0000093570"
+      },
+      "email": "{{ site.contact.email }}",
+      "foundingDate": "2021-01-15",
       "url": "{{ SITE_URL | safe }}",
       "logo": "{{ SITE_URL | safe }}/images/logo.webp",
       "image": "{{ SITE_URL | safe }}/images/sunset-dhow-cruise-zanzibar-stone-town.jpg",
       "description": "{{ site.description }}",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "{{ site.address.street }}",
         "addressLocality": "{{ site.address.city }}",
         "addressRegion": "{{ site.address.region }}",
         "postalCode": "{{ site.address.postal_code }}",
@@ -77,7 +84,22 @@
         "latitude": -6.0682,
         "longitude": 39.2495
       },
-      "telephone": "{{ site.contact.phone_display }}",
+      "telephone": "{{ site.contact.phone }}",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "reservations",
+          "telephone": "{{ site.contact.phone }}",
+          "email": "{{ site.contact.email }}",
+          "availableLanguage": ["English", "Swahili"]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "WhatsApp",
+          "telephone": "{{ site.contact.whatsapp }}",
+          "availableLanguage": ["English", "Swahili", "Italian", "German", "French", "Polish"]
+        }
+      ],
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",

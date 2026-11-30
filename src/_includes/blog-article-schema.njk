@@ -11,6 +11,12 @@
     "name": "Spice and Sail Zanzibar",
     "url": "{{ site.url | replace('http://', 'https://') }}"
   },
+  {% if contributor_name %}
+  "contributor": {
+    "@type": "Person",
+    "name": {{ contributor_name | json | safe }}
+  },
+  {% endif %}
   "publisher": {
     "@type": "Organization",
     "name": "Spice and Sail Zanzibar",
