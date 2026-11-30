@@ -699,3 +699,6 @@ work plus the next planned item (ferry guide from historical keyword research).
 - Added a whitelisted catInfo(slug, field) filter in .eleventy.js so public pages read only display, tieredDisplay, depositPercent/Amount, weeklyRate, monthlyRate, permitFee, insuranceIncluded and fuelPolicy from the catalogue. Internal fields (basisNote, savingsVsViator, sourceQuality, sourceFiles, viatorAnchor) cannot be returned.
 - Link prospects: all 16 curated URLs checked - 9 x HTTP 200, 2 x 404 (liportal.giz.de, afar.com), 5 x 403 bot-blocked (NYT, TripSavvy, World Travel Awards x3, EatOut). Link acceptance still needs a human; no outreach sent.
 - Verification: build exit 0; npm test 162/162 pass; rendered HTML has title 57 chars, description 149 chars, all tier values, no internal field leakage, 6 visible FAQs = 6 JSON-LD questions, valid JSON-LD, sitemap 184 URLs.
+
+### Scheduled follow-up
+- GSC re-check scheduled for 2026-12-10 (automation aut_22adb1ca4001vTz5S5L1bABnMC): transfer and car-rental query positions, impressions, clicks, URL inspection verdicts, compared with the 2026-11-30 baseline. No code or price changes in that job.
