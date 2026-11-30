@@ -105,3 +105,9 @@ Rule: tick a task only after its Check command exits 0. Record the command outpu
 - [x] Create exact-match /zanzibar-airport-transfer/ landing page targeting the 260/mo "zanzibar airport transfer" query (currently position 120).
   - Check: build exit 0; tests 162/162; page contains all verified per-vehicle rates, FAQPage JSON-LD and internal links from /transfers/ and footer.
   - Verification: build exit 0, tests 162/162, 184 sitemap URLs, all prices and links present in rendered page.
+
+## P6 — Mine 2019/2024 SEO research for transfer rankings (2026-11-30)
+- [x] Inventory Downloads SEO data and locate duplicate copies elsewhere on the PC.
+  - Verification: docs/seo-research-inventory.md lists verified paths for keyword sheets, 17 x 2020 SERP files, 2019 Moz backlinks, GA4/GSC exports and the stashed copies in Desktop/CODERS, jobkijiji and zanzibar-website-research.
+- [x] Turn mined transfer long-tails into internal-link equity.
+  - Verification: build exit 0, tests 162/162; all 14 English destination transfer pages + transfer-cost blog post link to /zanzibar-airport-transfer/ (15/15 in rendered HTML); landing page links to 9 destination pages; 8 visible FAQs match 8 FAQPage JSON-LD entries; JSON-LD parses; title 70 chars, description 142 chars; sitemap 184 URLs.
