@@ -677,3 +677,9 @@ work plus the next planned item (ferry guide from historical keyword research).
 - Applied: link from all 14 English transfer subpages + transfer-cost blog post to the exact-match landing page; full destination link list on the landing page matching the 2019 long-tails; 3 extra FAQs for "how to get from Zanzibar airport to my hotel / Stone Town / Nungwi or Paje" with matching FAQPage JSON-LD. Scripts default to dry-run and are idempotent (second run = no change).
 - No prices invented: every rate comes from src/data/concierge-catalogue.json. No image mappings touched.
 - Verification: build exit 0; npm test 162/162 pass; rendered HTML has 8 visible FAQs = 8 JSON-LD questions, all verified prices and destination links, valid JSON-LD, title 70 chars, description 142 chars; 15/15 destination pages link to the money page; sitemap 184 URLs.
+
+### Post-push verification (2026-11-30)
+- Cloudflare deploy confirmed: /zanzibar-airport-transfer/ HTTP 200 with 8 visible FAQs and 8 FAQPage JSON entries; /transfers/ and /transfers/airport-to-paje/ HTTP 200 with the money-page link present.
+- GSC sitemap resubmitted via API - OK.
+- URL inspection /zanzibar-airport-transfer/: verdict PASS, indexingState INDEXING_ALLOWED, lastCrawlTime 2026-11-30T03:01:38Z (previously NEUTRAL/unknown).
+- Ranking movement for "zanzibar airport transfer" (position 120 before this work) is still pending; check GSC in 7-14 days.
