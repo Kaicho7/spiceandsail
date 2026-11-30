@@ -683,3 +683,11 @@ work plus the next planned item (ferry guide from historical keyword research).
 - GSC sitemap resubmitted via API - OK.
 - URL inspection /zanzibar-airport-transfer/: verdict PASS, indexingState INDEXING_ALLOWED, lastCrawlTime 2026-11-30T03:01:38Z (previously NEUTRAL/unknown).
 - Ranking movement for "zanzibar airport transfer" (position 120 before this work) is still pending; check GSC in 7-14 days.
+
+## 2026-11-30 - Premium competitor exports mined
+- Tourism vault audited: 42 Ubersuggest CSVs (39 unique), 83 Ahrefs-style top-pages CSVs (about 32 distinct competitor domains), 56 backlink CSVs, 30 content-explorer CSVs, 632-row Screaming Frog crawl of easytravel.co.tz, 165-line Moz Keyword Explorer file, 2 x 500-term tf/idf competitor files, UTF-16 Research.csv (700 rows), 6,062-row article/keyword link map.
+- Stone Town hotel competitor sets identified in Semrush-style backlink matrices: stonetownviewinn.com, lost57.com, zenjihotel.com, theislandtown.com, rumaisahotel.info, tentoten-stonetown.com, al-johari.com, zanzibarpalacehotel.com, jamboguesthouse.co.tz, theseyyida-zanzibar.com, myafricanretreat.net.
+- Transfer competitor pages found: babusafaris.com/Zanzibar_Airport_Transfers_Shuttle_Car, colorsofzanzibar.com/transfers-in-zanzibar/, colorsofzanzibar.com/how-to-survive-zanzibar-airport/ (24 historic visits), zantours.com/vip-airport-services/.
+- 609 unique non-social source URLs link to Zanzibar competitor domains; 16 high-authority editorial prospects (CNN, NYT, Independent, AfAR, TripSavvy, World Travel Awards, Africa Geographic, etc.) listed in docs/competitor-research-inventory.md. Historic 2018-2020 data - verify before outreach; no outreach sent.
+- Historic volumes: zanzibar taxi / taxi zanzibar / zanzibar taxis 30/mo each (difficulty 20), zanzibar taxi services / taxi fares in zanzibar / transfers zanzibar 10/mo each. car rental zanzibar airport 170/mo intentionally not targeted - service mismatch.
+- Applied the historic taxi phrasing to /zanzibar-airport-transfer/ (no invented prices, no copied competitor copy). Build exit 0; tests 162/162; rendered page has 8 visible FAQs, 8 JSON-LD questions, valid JSON-LD, all verified prices.

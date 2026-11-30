@@ -111,3 +111,7 @@ Rule: tick a task only after its Check command exits 0. Record the command outpu
   - Verification: docs/seo-research-inventory.md lists verified paths for keyword sheets, 17 x 2020 SERP files, 2019 Moz backlinks, GA4/GSC exports and the stashed copies in Desktop/CODERS, jobkijiji and zanzibar-website-research.
 - [x] Turn mined transfer long-tails into internal-link equity.
   - Verification: build exit 0, tests 162/162; all 14 English destination transfer pages + transfer-cost blog post link to /zanzibar-airport-transfer/ (15/15 in rendered HTML); landing page links to 9 destination pages; 8 visible FAQs match 8 FAQPage JSON-LD entries; JSON-LD parses; title 70 chars, description 142 chars; sitemap 184 URLs.
+
+## P7 - Mine premium competitor exports (2026-11-30)
+- [x] Inventory Moz / Ubersuggest / Ahrefs-style / Semrush-style / Screaming Frog exports in the tourism vault and extract transfer + competitor intelligence.
+  - Verification: docs/competitor-research-inventory.md records 42 Ubersuggest files, 83 top-pages files, 56 backlink files, 30 content-explorer files, 1 Screaming Frog crawl, Moz keyword suggestions, 2 term-frequency files and 609 link prospects. Build exit 0, tests 162/162, rendered landing page contains the new "Zanzibar taxis / taxi fares" phrasing with 8 FAQs = 8 JSON-LD questions and valid JSON-LD.
