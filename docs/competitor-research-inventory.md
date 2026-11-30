@@ -73,3 +73,13 @@ Full raw data: ZANZIABR/b6/backlinks*.csv and zz/content_ideas_for_tanzania (6)/
 ## Content-gap note
 
 The 30 content-explorer CSVs contain 37 unique titled Zanzibar/Tanzania pages with historic est. visits; the strongest are "36 Hours in Zanzibar, Tanzania" (2,271), "How to Visit Zanzibar on a Budget" (108), "The Best Zanzibar Beaches" (154) and "40 Amazing Things To See & Do in Zanzibar" (21). None contains "transfer", "taxi" or "airport" in the title. The premium content research never covered the transfer query family, which is why a dedicated exact-match transfer page was missing.
+
+## Link prospect verification (2026-11-30)
+
+All 16 curated source URLs were requested with a plain browser user-agent:
+
+- **HTTP 200 (still live, 9):** edition.cnn.com, independent.co.uk, uproxx.com, cnnindonesia.com, tripadvisor.co.za, magazine.africageographic.com, afristay.com, eng.caexpo.org (and one CNN travel URL).
+- **HTTP 404 (dead, 2):** liportal.giz.de/tansania/wirtschaft-entwicklung; afar.com/magazine/some-of-the-worlds-best-beaches-are-hidden-in-countries-you-may-n.
+- **HTTP 403 (bot-blocked, 5):** nytimes.com, tripsavvy.com, worldtravelawards.com (3 URLs), eatout.co.za. These may still exist but were not retrievable by a scripted request.
+
+Link acceptance (dofollow / editorial policy) is UNVERIFIED — it needs a human to open each live page and check. No outreach has been sent.

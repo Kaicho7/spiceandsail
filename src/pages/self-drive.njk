@@ -1,6 +1,6 @@
 ---
-title: "Zanzibar Self-Drive & 4x4 Hire"
-description: "Explore Zanzibar at your own pace with a rental car or 4x4, flexible pickup and drop-off, and local driving advice from our team."
+title: "Zanzibar Car Rental | Self-Drive Cars, 4x4 & Scooters"
+description: "Zanzibar car rental from $30/day. Self-drive cars, 4x4s and scooters delivered to ZNZ Airport or your hotel. Permit, insurance and 20% deposit shown."
 permalink: "/self-drive/index.html"
 ---
 {% include "seo.njk" %}
@@ -9,32 +9,29 @@ permalink: "/self-drive/index.html"
 <main class="" id="main-content">
   <section class="hero">
     <div class="hero-content">
-      <h1>Self-Drive & 4x4 Hire</h1>
-      <p class="hero-subtitle">Explore Zanzibar at your own pace with a rental car, 4x4, or scooter — flexible pickup, transparent catalogue rates.</p>
+      <h1>Zanzibar Car Rental: Self-Drive Cars, 4x4s &amp; Scooters</h1>
+      <p class="hero-subtitle">Compare Zanzibar car rental and car hire rates before you fly. Self-drive cars, 4x4s and scooters delivered to ZNZ Airport, the ferry terminal or your hotel, with the permit, insurance and deposit terms shown up front.</p>
     </div>
   </section>
 
   <section class="section section-alt">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">Why Self-Drive in Zanzibar</span>
-        <h2>Freedom to Explore</h2>
-        <p>Renting a car gives you the flexibility to discover Zanzibar's diverse attractions on your own schedule. From Stone Town's historic streets to remote beaches in the south, a self-drive trip puts you in control of your adventure.</p>
+        <span class="section-tag">The Short Answer</span>
+        <h2>How much is car rental in Zanzibar?</h2>
+        <p>A Zanzibar car rental costs <strong>${{ "self-drive-compact" | catInfo("display") }}</strong> per day for a compact car, <strong>${{ "self-drive-suv-4x4" | catInfo("display") }}</strong> per day for an SUV or 4x4, and <strong>${{ "scooter-moped-rental" | catInfo("display") }}</strong> per day for a scooter. Rates fall on longer bookings. Every rental includes a temporary Zanzibar driving permit, basic insurance and delivery to your hotel or the airport.</p>
       </div>
-      <div class="highlights-grid">
-        <div class="highlight-item reveal">
-          <h3>Flexibility</h3>
-          <p>Create your own itinerary, stop at viewpoints that catch your eye, and linger as long as you like at each location. No fixed tour schedules or group constraints.</p>
-        </div>
-        <div class="highlight-item reveal delay-2">
-          <h3>Access to Remote Areas</h3>
-          <p>Reach secluded beaches, hidden coves, and villages that are difficult to access by public transport. The east and south coasts are particularly rewarding with a rental vehicle.</p>
-        </div>
-        <div class="highlight-item reveal delay-3">
-          <h3>Cost-Effective for Groups</h3>
-          <p>For families or small groups, self-drive can be more economical than multiple tour bookings, especially for a 3-7 day stay.</p>
-        </div>
+      <div class="table-responsive" style="overflow-x:auto;">
+        <table class="comparison-table" style="width:100%;border-collapse:collapse;">
+          <thead><tr style="background:#003853;color:#fff;"><th style="padding:.7rem;text-align:left;">Vehicle</th><th style="padding:.7rem;text-align:left;">Published rate</th><th style="padding:.7rem;text-align:left;">Longer-stay tiers</th><th style="padding:.7rem;text-align:right;">Weekly</th><th style="padding:.7rem;text-align:right;">Monthly</th><th style="padding:.7rem;text-align:right;">Deposit</th></tr></thead>
+          <tbody>
+            <tr><td style="padding:.7rem;">Compact car (A/C automatic)</td><td style="padding:.7rem;">${{ "self-drive-compact" | catInfo("display") }}</td><td style="padding:.7rem;">${{ "self-drive-compact" | catInfo("tieredDisplay") }}</td><td style="padding:.7rem;text-align:right;">${{ "self-drive-compact" | catInfo("weeklyRate") }}</td><td style="padding:.7rem;text-align:right;">${{ "self-drive-compact" | catInfo("monthlyRate") }}</td><td style="padding:.7rem;text-align:right;">${{ "self-drive-compact" | catInfo("depositPercent") }}%</td></tr>
+            <tr><td style="padding:.7rem;">SUV &amp; 4x4</td><td style="padding:.7rem;">${{ "self-drive-suv-4x4" | catInfo("display") }}</td><td style="padding:.7rem;">${{ "self-drive-suv-4x4" | catInfo("tieredDisplay") }}</td><td style="padding:.7rem;text-align:right;">${{ "self-drive-suv-4x4" | catInfo("weeklyRate") }}</td><td style="padding:.7rem;text-align:right;">${{ "self-drive-suv-4x4" | catInfo("monthlyRate") }}</td><td style="padding:.7rem;text-align:right;">${{ "self-drive-suv-4x4" | catInfo("depositPercent") }}%</td></tr>
+            <tr><td style="padding:.7rem;">Scooter / moped (125cc)</td><td style="padding:.7rem;">${{ "scooter-moped-rental" | catInfo("display") }}</td><td style="padding:.7rem;">${{ "scooter-moped-rental" | catInfo("tieredDisplay") }}</td><td style="padding:.7rem;text-align:right;">${{ "scooter-moped-rental" | catInfo("weeklyRate") }}</td><td style="padding:.7rem;text-align:right;">${{ "scooter-moped-rental" | catInfo("monthlyRate") }}</td><td style="padding:.7rem;text-align:right;">${{ "scooter-moped-rental" | catInfo("depositPercent") }}%</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p style="margin-top:1rem;">Rates are per vehicle or per scooter, in USD. Fuel is not included. The temporary Zanzibar driving permit (${{ "self-drive-compact" | catInfo("permitFee") }}) is processed by our rental partners before delivery. Confirm your dates and vehicle on WhatsApp for a fixed quotation.</p>
     </div>
   </section>
 
@@ -42,19 +39,19 @@ permalink: "/self-drive/index.html"
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">Vehicle Options</span>
-        <h2>Available Rental Categories</h2>
-        <p class="section-subtitle">Delivered directly to ZNZ Airport, Stone Town ferry terminal, or your beach hotel with temporary driving permits included. Rates from verified catalogue.</p>
+        <h2>Which rental suits your trip?</h2>
+        <p class="section-subtitle">Delivered directly to ZNZ Airport, Stone Town ferry terminal, or your beach hotel with temporary driving permits included.</p>
       </div>
       <div class="cards-grid">
         <div class="card reveal">
           <div class="card-image">
             <img src="{{ 'white-toyota-parked-street-zanzibar.jpg' | cdnFile }}" alt="{{ 'white-toyota-parked-street-zanzibar.jpg' | canonicalAlt }}" loading="lazy">
-            <span class="card-badge" style="background: #003853; color: #fff;">Town & Paved Roads</span>
+            <span class="card-badge" style="background: #003853; color: #fff;">Town &amp; Paved Roads</span>
           </div>
           <div class="card-content" style="padding: 1.5rem;">
             <h3 style="font-size: 1.25rem; color: #003853; margin-bottom: 0.5rem;">Compact Cars (A/C Automatic)</h3>
-            <p style="font-size: 0.9rem; color: #4e5d66; line-height: 1.5;">Ideal for couples and solo travelers navigating Stone Town, Nungwi, and the paved highways. Excellent fuel economy and effortless parking. Examples: Toyota IST, Vios, or Passo.</p>
-            <div style="margin-top: 1rem; font-size: 0.85rem; font-weight: 600; color: #0d6b5c;">✓ {% catPrice "self-drive-compact" %} &bull; Full A/C &bull; Unlimited mileage &bull; Permit included</div>
+            <p style="font-size: 0.9rem; color: #4e5d66; line-height: 1.5;">Ideal for couples and solo travelers navigating Stone Town, Nungwi, and the paved highways. Excellent fuel economy and effortless parking. Examples: Toyota IST, Vios, or Passo. Off-road driving is not permitted in this category.</p>
+            <div style="margin-top: 1rem; font-size: 0.85rem; font-weight: 600; color: #0d6b5c;">&#10003; {% catPrice "self-drive-compact" %} &bull; Full A/C &bull; Unlimited mileage &bull; Permit included</div>
           </div>
         </div>
         <div class="card reveal delay-2">
@@ -64,8 +61,8 @@ permalink: "/self-drive/index.html"
           </div>
           <div class="card-content" style="padding: 1.5rem;">
             <h3 style="font-size: 1.25rem; color: #003853; margin-bottom: 0.5rem;">SUVs &amp; 4x4 Off-Road Vehicles</h3>
-            <p style="font-size: 0.9rem; color: #4e5d66; line-height: 1.5;">High ground clearance essential for exploring secluded beaches, dirt tracks, and remote villages in the south and east. Examples: Suzuki Escudo 4WD, Toyota RAV4, or Land Cruiser Prado.</p>
-            <div style="margin-top: 1rem; font-size: 0.85rem; font-weight: 600; color: #0d6b5c;">✓ {% catPrice "self-drive-suv-4x4" %} &bull; 4WD engaged &bull; High clearance &bull; Permit included</div>
+            <p style="font-size: 0.9rem; color: #4e5d66; line-height: 1.5;">High ground clearance essential for secluded beaches, dirt tracks and remote villages in the south and east, including Kuza Cave access. Examples: Suzuki Escudo 4WD, Toyota RAV4, or Land Cruiser Prado.</p>
+            <div style="margin-top: 1rem; font-size: 0.85rem; font-weight: 600; color: #0d6b5c;">&#10003; {% catPrice "self-drive-suv-4x4" %} &bull; 4WD engaged &bull; High clearance &bull; Permit included</div>
           </div>
         </div>
         <div class="card reveal delay-3">
@@ -75,8 +72,8 @@ permalink: "/self-drive/index.html"
           </div>
           <div class="card-content" style="padding: 1.5rem;">
             <h3 style="font-size: 1.25rem; color: #003853; margin-bottom: 0.5rem;">Scooters &amp; Beach Cruisers</h3>
-            <p style="font-size: 0.9rem; color: #4e5d66; line-height: 1.5;">The ultimate way to hop between Paje, Jambiani, and Bwejuu beach bars at low tide. Fun, breezy, and easy to park right next to the turquoise lagoon.</p>
-            <div style="margin-top: 1rem; font-size: 0.85rem; font-weight: 600; color: #0d6b5c;">✓ {% catPrice "scooter-moped-rental" %} &bull; Helmet included &bull; Easy local cruising &bull; Permit included</div>
+            <p style="font-size: 0.9rem; color: #4e5d66; line-height: 1.5;">125cc automatic scooters (Honda PCX, Yamaha NMAX or Vespa-style) with helmet for rider and passenger. Perfect for Paje, Jambiani and Bwejuu beach-hopping at low tide. Not for long-distance highway travel.</p>
+            <div style="margin-top: 1rem; font-size: 0.85rem; font-weight: 600; color: #0d6b5c;">&#10003; {% catPrice "scooter-moped-rental" %} &bull; Helmet included &bull; Hotel delivery &bull; Permit included</div>
           </div>
         </div>
       </div>
@@ -87,42 +84,69 @@ permalink: "/self-drive/index.html"
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">Important Information</span>
-        <h2>Rental Guidelines</h2>
+        <h2>Rental conditions in Zanzibar</h2>
       </div>
       <div class="guidelines-grid">
         <div class="guideline-item reveal">
           <h3>Zanzibar Driving Permit</h3>
-          <p>By Zanzibar law, tourists require a local Zanzibar Temporary Driving Permit ($15, endorsed by the Zanzibar traffic police) in addition to their national license or IDP. Our rental partners process this permit in advance so you are 100% legal upon arrival. Driving is on the left.</p>
+          <p>Tourists need a local Zanzibar Temporary Driving Permit (${{ "self-drive-compact" | catInfo("permitFee") }}) in addition to a valid national licence or IDP; it is endorsed by the Zanzibar traffic police. Our rental partners process it in advance so you are legal on arrival. Driving is on the left.</p>
         </div>
         <div class="guideline-item reveal delay-2">
           <h3>Insurance</h3>
-          <p>Basic insurance included. Comprehensive coverage available at additional cost. Check what's covered regarding off-road driving and gravel roads.</p>
+          <p>Basic third-party liability insurance is included in every rental. A comprehensive upgrade is available on request — ask us to confirm exactly what it covers, particularly off-road driving and gravel tracks.</p>
         </div>
         <div class="guideline-item reveal delay-3">
           <h3>Fuel Policy</h3>
-          <p>Rentals provided with full tank, return with full tank. Fuel stations are available in Stone Town, but sparse on south and east coasts — plan accordingly.</p>
+          <p>Full tank on collection, full tank on return. Fuel is not included in the daily rate. Stations are available in Stone Town and the main towns, but are sparse on the south and east coasts — plan your refuelling.</p>
         </div>
         <div class="guideline-item reveal delay-4">
-          <h3>Age Requirements</h3>
-          <p>Minimum age 23, maximum 70. Young driver surcharge may apply for drivers under 25. Some categories may have upper age limits.</p>
+          <h3>Age &amp; Licence Rules</h3>
+          <p>Cars: minimum age 23, maximum 70; a young-driver surcharge may apply under 25. Scooters: minimum age 18, maximum 70, with a motorcycle endorsement on your licence or IDP. Helmet is mandatory by law and provided with the scooter.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:1000px;margin:0 auto;">
+      <h2>Car rental Zanzibar: frequently asked questions</h2>
+      <details class="faq-item"><summary>How much does it cost to rent a car in Zanzibar?</summary><p>A compact car is ${{ "self-drive-compact" | catInfo("display") }} per day, an SUV or 4x4 is ${{ "self-drive-suv-4x4" | catInfo("display") }} per day, and a scooter is ${{ "scooter-moped-rental" | catInfo("display") }} per day. Longer rentals are cheaper: monthly rates are ${{ "self-drive-compact" | catInfo("monthlyRate") }}, ${{ "self-drive-suv-4x4" | catInfo("monthlyRate") }} and ${{ "scooter-moped-rental" | catInfo("monthlyRate") }} respectively.</p></details>
+      <details class="faq-item"><summary>Do I need a driving permit for Zanzibar car hire?</summary><p>Yes. A temporary Zanzibar driving permit costs ${{ "self-drive-compact" | catInfo("permitFee") }} and is required in addition to your national licence or IDP. Our partners process it before the vehicle is delivered.</p></details>
+      <details class="faq-item"><summary>Is fuel included in Zanzibar car rental?</summary><p>No. Rentals use a full-to-full fuel policy: collect with a full tank and return it full. Fuel stations are sparse on the south and east coasts, so refuel in Stone Town or the main towns.</p></details>
+      <details class="faq-item"><summary>What deposit is required?</summary><p>A ${{ "self-drive-compact" | catInfo("depositPercent") }}% deposit secures the booking. Basic third-party insurance is included and a comprehensive upgrade is available on request.</p></details>
+      <details class="faq-item"><summary>Can I rent a scooter with a normal car licence?</summary><p>Your licence or IDP must carry a motorcycle endorsement for a scooter, and the minimum age is 18. A helmet for rider and passenger is included and mandatory by law. Scooters are not suitable for long highway journeys — use a car instead.</p></details>
+      <details class="faq-item"><summary>Where can I collect my rental car?</summary><p>We deliver to ZNZ Airport, Stone Town ferry terminal or your hotel anywhere on the island, with a short orientation on local driving conditions and permit handover.</p></details>
+      <p style="margin-top:1rem;">Not driving? Compare <a href="/zanzibar-airport-transfer/">fixed Zanzibar airport transfer prices</a> or the full <a href="/transfers/">transfer and taxi service</a>.</p>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type":"Question","name":"How much does it cost to rent a car in Zanzibar?","acceptedAnswer":{"@type":"Answer","text":"A compact car is $30-$35 per day, an SUV or 4x4 is $40-$55 per day, and a scooter is $20-$25 per day. Longer rentals are cheaper: monthly rates are $750, $1,050 and $450 respectively."}},
+          {"@type":"Question","name":"Do I need a driving permit for Zanzibar car hire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A temporary Zanzibar driving permit costs $15 and is required in addition to your national licence or IDP. Our partners process it before the vehicle is delivered."}},
+          {"@type":"Question","name":"Is fuel included in Zanzibar car rental?","acceptedAnswer":{"@type":"Answer","text":"No. Rentals use a full-to-full fuel policy: collect with a full tank and return it full. Fuel stations are sparse on the south and east coasts."}},
+          {"@type":"Question","name":"What deposit is required?","acceptedAnswer":{"@type":"Answer","text":"A 20% deposit secures the booking. Basic third-party insurance is included and a comprehensive upgrade is available on request."}},
+          {"@type":"Question","name":"Can I rent a scooter with a normal car licence?","acceptedAnswer":{"@type":"Answer","text":"Your licence or IDP must carry a motorcycle endorsement for a scooter, and the minimum age is 18. A helmet is included and mandatory by law. Scooters are not suitable for long highway journeys."}},
+          {"@type":"Question","name":"Where can I collect my rental car?","acceptedAnswer":{"@type":"Answer","text":"We deliver to ZNZ Airport, Stone Town ferry terminal or your hotel anywhere on the island, with a short orientation on local driving conditions and permit handover."}}
+        ]
+      }
+      </script>
     </div>
   </section>
 
   <section class="cta-section">
     <div class="cta-content reveal">
       <h2>Reserve Your Vehicle Today</h2>
-      <p>Message us on WhatsApp with your preferred vehicle type, pickup date, and duration, and we'll arrange competitive rates with trusted rental partners.</p>
+      <p>Send your dates, pickup point and preferred vehicle on WhatsApp. We will confirm the fixed rate, deposit and permit arrangements before you travel.</p>
       <div class="cta-buttons">
-        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I'm%20interested%20in%20self-drive%20rental:%20Compact%20Car%20($30-35/day)%2C%20SUV/4x4%20($40-55/day)%2C%20or%20Scooter%20($20-25/day).%20Please%20confirm%20availability%2C%20dates%2C%20and%20total%20cost." target="_blank" rel="noopener" class="btn btn-accent btn-lg">Vehicle Inquiry</a>
-        <a href="/transfers/" class="btn btn-outline btn-lg">Airport Transfers</a>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%27d%20like%20a%20Zanzibar%20car%20rental%3A%20compact%20car%2C%204x4%2C%20or%20scooter.%20Dates%20and%20pickup%3A" target="_blank" rel="noopener" class="btn btn-accent btn-lg">Check availability on WhatsApp</a>
+        <a href="/zanzibar-airport-transfer/" class="btn btn-outline btn-lg">Airport transfer prices</a>
       </div>
     </div>
   </div>
   <div class="supplementary-cta">
     {% if page.intent %}
-      <p>Still have questions about self-drive in Zanzibar? <span class="whatsapp-cta">{{ page.intent.cta_text }}</span></p>
+      <p>Still have questions about car rental in Zanzibar? <span class="whatsapp-cta">{{ page.intent.cta_text }}</span></p>
     {% else %}
       <p>Still have questions? <span class="whatsapp-cta">{{ default.intent.cta_text }}</span></p>
     {% endif %}

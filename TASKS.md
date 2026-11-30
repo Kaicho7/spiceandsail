@@ -115,3 +115,9 @@ Rule: tick a task only after its Check command exits 0. Record the command outpu
 ## P7 - Mine premium competitor exports (2026-11-30)
 - [x] Inventory Moz / Ubersuggest / Ahrefs-style / Semrush-style / Screaming Frog exports in the tourism vault and extract transfer + competitor intelligence.
   - Verification: docs/competitor-research-inventory.md records 42 Ubersuggest files, 83 top-pages files, 56 backlink files, 30 content-explorer files, 1 Screaming Frog crawl, Moz keyword suggestions, 2 term-frequency files and 609 link prospects. Build exit 0, tests 162/162, rendered landing page contains the new "Zanzibar taxis / taxi fares" phrasing with 8 FAQs = 8 JSON-LD questions and valid JSON-LD.
+
+## P8 - Car rental and scooter pages (2026-11-30)
+- [x] Check rental pages against catalogue and rate research; publish verified tiered rates and conditions.
+  - Verification: build exit 0, tests 162/162; /self-drive/ title 57 chars, desc 149 chars; rendered page shows all three tiered rate sets, 20% deposit, $15 permit, full-to-full fuel, 6 FAQs = 6 JSON-LD questions, valid JSON-LD, no internal pricing fields leaked, cross-links to /zanzibar-airport-transfer/ and back.
+- [x] Verify the 16 curated historic link prospects.
+  - Verification: 9 HTTP 200, 2 HTTP 404 (dead), 5 HTTP 403 (bot-blocked); recorded in docs/competitor-research-inventory.md. Link acceptance remains unverified; no outreach sent.

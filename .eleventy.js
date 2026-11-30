@@ -183,6 +183,20 @@ module.exports = function(eleventyConfig) {
   });
 
   // Tiered price display - shows "From $X (shared) / From $Y (private)" with tooltip
+  // Public-only catalogue field access. Internal pricing fields never leave this whitelist.
+  const CAT_PUBLIC_PRICING_FIELDS = new Set([
+    "display", "tieredDisplay", "depositPercent", "depositAmount",
+    "weeklyRate", "monthlyRate", "permitFee", "insuranceIncluded", "fuelPolicy"
+  ]);
+  eleventyConfig.addFilter("catInfo", (slug, field) => {
+    if (!CAT_PUBLIC_PRICING_FIELDS.has(field)) return "";
+    const svc = catService(slug);
+    if (!svc) return "";
+    const p = svc.pricing || {};
+    const v = p[field];
+    return v == null ? "" : String(v);
+  });
+
   eleventyConfig.addFilter("catPriceTiered", (slug) => {
     const svc = catService(slug);
     if (!svc) return "Our team will confirm the price.";
