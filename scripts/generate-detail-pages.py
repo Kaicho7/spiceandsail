@@ -624,6 +624,40 @@ for h in hotels_build:
     )
     (PAGES_HOTELS / f"{slug}.njk").write_text(front + content)
 
+# Verified tour prices for attractions that have a catalogue-backed day tour.
+# All other attractions get an empty block and keep the generic "ask for a quote" copy.
+ATTRACTION_PRICED_TOURS = {
+    "kuza-cave": ("Kuza Cave + seaweed farm tour", "$25–$130 per person", "Jozani Forest", "$50–$95 per person"),
+}
+
+def attraction_quick_answer(slug, name):
+    item = ATTRACTION_PRICED_TOURS.get(slug)
+    if not item:
+        return ""
+    tour, price, alt, alt_price = item
+    return (
+        '<section class="section section-alt" id="quick-answer"><div class="container">'
+        '<h2>' + esc(name) + ': the short answer</h2>'
+        '<p>The ' + esc(tour) + ' is published at <strong>' + esc(price) + '</strong>. '
+        'Tell us where you are staying and our team will confirm the visit duration, pickup options, '
+        'and whether cave admission or guiding is included in your quote. Child rates and any transport '
+        'supplements are confirmed per booking. Most services require no deposit and no card details are '
+        'collected on the site.</p>'
+        '<div class="table-responsive" style="overflow-x:auto;"><table class="comparison-table" '
+        'style="width:100%;border-collapse:collapse;font-size:0.92rem;"><thead><tr>'
+        '<th>Option</th><th>Published rate</th><th>Which to choose</th></tr></thead><tbody>'
+        '<tr><td>' + esc(tour) + '</td><td>' + esc(price) + '</td><td>Combine the cave with a nearby seaweed farm visit.</td></tr>'
+        '<tr><td>' + esc(alt) + '</td><td>' + esc(alt_price) + '</td><td>Choose a forest and red colobus walk instead.</td></tr>'
+        '</tbody></table></div>'
+        '<p style="margin-top:1rem;"><a href="/compare-tours/">Compare tours</a> &middot; '
+        '<a href="/budget-calculator/">Budget calculator</a> &middot; '
+        '<a href="/custom-itinerary/">Custom itinerary</a></p>'
+        '<p style="margin-top:0.75rem;"><a class="btn btn-primary" '
+        'href="https://wa.me/' + WHATSAPP + '?text=I%27d%20like%20to%20visit%20' + esc(name).replace(" ", "%20") + '" '
+        'target="_blank" rel="noopener">Ask about ' + esc(name) + ' on WhatsApp</a></p>'
+        '</div></section>'
+    )
+
 print(f"Generating {len(attractions_build)} attraction pages in src/pages/attractions/...")
 for a in attractions_build:
     slug = a["slug"]
@@ -642,6 +676,7 @@ for a in attractions_build:
         "nearbyTours": nearby_tours(a.get("zone", "Zanzibar")),
         "faqHtml": faq_html,
         "whatsapp": WHATSAPP,
+        "quickAnswerHtml": attraction_quick_answer(slug, name),
         "waMsg": wa_msg,
         "cdnPhotoUrl": photo,
         "schemaJson": attraction_schema(name, slug, photo, a, faq_items),
@@ -651,8 +686,8 @@ for a in attractions_build:
         "---\n"
         "layout: layouts/base.njk\n"
         f'permalink: "/attractions/{slug}/"\n'
-        f"title: {yaml_str(make_title(name, a.get('zone') or 'Zanzibar'))}\n"
-        f"description: {yaml_str(truncate(desc))}\n"
+        f"title: {yaml_str('Kuza Cave, Zanzibar: Visit & Tour Prices | Spice and Sail' if slug == 'kuza-cave' else make_title(name, a.get('zone') or 'Zanzibar'))}\n"
+        f"description: {yaml_str('Plan a Kuza Cave visit in Jambiani. Kuza Cave and seaweed tour $25–$130 per person. Confirm admission and pickup on WhatsApp.' if slug == 'kuza-cave' else truncate(desc))}\n"
         "lang: en\n"
         f'og_image: "{photo}"\n'
         f'preload_image: "{photo.replace("/images/", "", 1)}"\n'

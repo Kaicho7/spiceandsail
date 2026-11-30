@@ -1,6 +1,6 @@
 ---
-title: "Zanzibar Tours & Day Trips"
-description: "Browse Zanzibar tours and day trips with marine fees included: Stone Town, spice farms, Safari Blue, Nakupenda, Jozani and more."
+title: "Zanzibar Tours & Walking Tours: Prices | Spice and Sail"
+description: "Published Zanzibar tour prices: Stone Town walk $35–90, spice farm $40–75, Safari Blue $85–150 per person. Book on WhatsApp."
 permalink: "/tours/index.html"
 ---
 {% include "seo.njk" %}
@@ -9,7 +9,7 @@ permalink: "/tours/index.html"
 <main class="" id="main-content">
   <header class="page-header">
     <h1>Zanzibar Tours & Day Trips</h1>
-    <p class="page-meta">Book directly with Spice and Sail in Zanzibar. All prices shown include marine park fees, guide fees, and transfers where applicable. WhatsApp-first booking with transparent planning rates and direct availability confirmation from our local team.</p>
+    <p class="page-meta">Published per-person rates are listed below. Fees, child rates and pickup supplements are shown on each service page and confirmed in your quote. Book directly with Spice and Sail on WhatsApp — no card details on the site and most services need no deposit.</p>
 
     <nav class="tour-filters" aria-label="Filter tours by type">
       <button class="filter-btn active" data-filter="all">All Tours</button>
@@ -25,6 +25,28 @@ permalink: "/tours/index.html"
   {% include "reviews-list.njk" %}
 
   <section class="cards tour-grid">
+
+  <section class="section section-alt" id="quick-answer">
+    <div class="container">
+      <h2>Zanzibar tours: the short answer</h2>
+      <p>Spice and Sail publishes verified rates per person: Stone Town walking tour $35–$90, Jozani Forest $50–$95, Kuza Cave and seaweed farm $25–$130, Mnemba snorkelling $75–$95, Prison Island and Nakupenda $85–$95, and Safari Blue $85–$150. Durations, pickup areas, fees and child rates are listed on each service page and confirmed in your quote.</p>
+      <div class="table-responsive" style="overflow-x:auto;">
+        <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+          <table class="comparison-table"><thead><tr><th>Tour</th><th>Published rate (per person)</th><th>Note</th></tr></thead><tbody>
+<tr><td>Stone Town walking tour</td><td>$35–$90</td><td>On foot, 2–4 hours</td></tr>
+<tr><td>Jozani Forest</td><td>$50–$95</td><td>Park fee listed per service</td></tr>
+<tr><td>Spice farm tour</td><td>$40–$75</td><td>Sensory farm visit near Stone Town</td></tr>
+<tr><td>Kuza Cave + seaweed farm</td><td>$25–$130</td><td>Cultural visit in Jambiani</td></tr>
+<tr><td>Mnemba snorkelling</td><td>$75–$95</td><td>Motorised boat, all-inclusive published rate</td></tr>
+<tr><td>Prison Island + Nakupenda</td><td>$85–$95</td><td>Nakupenda is a sandbank</td></tr>
+<tr><td>Safari Blue</td><td>$85–$150</td><td>Boat day in Menai Bay</td></tr>
+</tbody></table>
+        </table>
+      </div>
+      <p style="margin-top:1rem;"><a href="/compare-tours/">Compare tours</a> · <a href="/budget-calculator/">Budget calculator</a> · <a href="/custom-itinerary/">Custom itinerary</a></p>
+      <p style="margin-top:0.75rem;"><a class="btn btn-primary" href="https://wa.me/255707939265?text=I%27d%20like%20to%20book%20a%20Zanzibar%20tour" target="_blank" rel="noopener">Ask about Zanzibar tours on WhatsApp</a></p>
+    </div>
+  </section>
     <h2 class="visually-hidden">All Tours &amp; Excursions</h2>
     {% for tour in tours %}
       {% set svc = (conciergeCat.services | selectattr('slug', 'equalto', tour.slug) | first) %}
@@ -108,6 +130,20 @@ permalink: "/tours/index.html"
       <p>Marine tours may be rescheduled for safety. We offer flexible rebooking or full refunds if conditions prevent departure.</p>
     </details>
   </section>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://spiceandsail.com/tours/#faq",
+    "mainEntity": [
+      {"@type":"Question","name":"How much do Zanzibar tours cost?","acceptedAnswer":{"@type":"Answer","text":"Published per-person rates: Stone Town walking tour $35–$90, Jozani Forest $50–$95, Kuza Cave and seaweed farm $25–$130, Mnemba snorkelling $75–$95, Prison Island and Nakupenda $85–$95, Safari Blue $85–$150. The team confirms the final rate for your dates and group size."}},
+      {"@type":"Question","name":"Which tours have a deposit?","acceptedAnswer":{"@type":"Answer","text":"Most services require no deposit. Selected boat combinations, including the Stone Town spice and Prison Island combo, require 20%. No card details are collected on the website."}},
+      {"@type":"Question","name":"Are park and marine fees included?","acceptedAnswer":{"@type":"Answer","text":"Fees are listed on each service page. Mnemba snorkelling is published as all-inclusive. Confirm what your quote covers before booking."}},
+      {"@type":"Question","name":"How do I book a Zanzibar tour?","acceptedAnswer":{"@type":"Answer","text":"Send dates, group size and the service name on WhatsApp to +255 707 939 265. The team confirms availability and the final rate."}}
+    ]
+  }
+  </script>
 </main>
 
 {% include "footer.njk" %}

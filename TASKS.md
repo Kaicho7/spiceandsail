@@ -95,3 +95,8 @@ Rule: tick a task only after its Check command exits 0. Record the command outpu
   - Check: built pages contain links to `/compare-tours/`, `/budget-calculator/`, `/custom-itinerary/`.
 - [x] Stop emitting `aggregateRating` from 1–2 self-served reviews.
   - Check: no built page has `reviewCount` below 5 in JSON-LD.
+
+## P4 — Money-page content rewrite (2026-11-30)
+- [x] Rewrite 5 money-query pages with verified catalogue prices, comparison tables, planning links, WhatsApp CTAs and FAQ schema: stone-town-walking-tour, kuza-cave, spice-prison-combo, /tours/, areas/stone-town.
+  - Check: build exit 0; tests 162/162; rendered pages show $35–$90, $25–$130, $75–$165 and links to /compare-tours/, /budget-calculator/, /custom-itinerary/.
+  - Verification: build exit 0, tests 162/162, 5 rendered pages checked (prices, links, JSON-LD, title/desc lengths).
