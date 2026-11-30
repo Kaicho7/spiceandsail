@@ -14,6 +14,8 @@ Old keyword/SERP research found in `~/Downloads` and duplicate copies stashed el
 | Already in this repo | — | `src/data/researched-keywords.json` (508–552 keywords per source), `../spiceandsail-content-pack/content/researched-keywords.json` |
 | 2019 backlinks | `~/Downloads/moz-inbound-links-for-ztrans_co_tz-2019-12-30_*.csv`, `.../www_kearsleys_com-2019-12-30_*.csv` | — |
 | 2020 SERPs | `~/Downloads/SERPs - 2020-11-*.csv` (19 files) + `SERPs (n).csv` | `~/jobkijiji/zanzibar-easytrip/seo/uploads/` |
+| Taxi SERP research | `~/LeadScout_Project_Vault/07_DATA_EXPORTS/zanzibar_taxi_SERPs.csv` (11 ranked results for the taxi query family) | — |
+| Backlink archive | `~/Downloads/moz-inbound-links-for-*.csv` | `.../tourism/ZANZIABR/b6/backlinks (n).csv` — 44 backlink CSVs in the research vault |
 | GA4/GSC exports | `~/Downloads/Google_organic_search_traffic_Landing_page_+_query_string.csv`, `Traffic_acquisition_*.csv` | — |
 
 ## Transfer keyword goldmine (mined from the 2019/2024 files)
@@ -21,6 +23,7 @@ Old keyword/SERP research found in `~/Downloads` and duplicate copies stashed el
 - 22 exact transfer long-tails in `Keywords (2).csv`, including `transfer zanzibar airport {paje, jambiani, nungwi, matemwe, kiwengwa, bwejuu, stone town}`, `zanzibar private airport transfers`, `hotel transfer zanzibar`, `airport transfers from zanzibar`, `airport transfers in zanzibar`, `tanzania airport transfers`, `zanzibar airport transfers reviews`, `zanzibar airport transfers tripadvisor`, `dar es salaam airport transfer to zanzibar`.
 - 891 unique airport/taxi/transfer terms in `keywords_historical.csv`; the commercially relevant subset is the `how to get from zanzibar airport to {hotel, stone town, nungwi, paje, jambiani, matemwe}` and `zanzibar airport to X taxi price` families. The rest is mostly unrelated airport-authority/jobs and ZNZ abbreviations in other languages.
 - `keyword_clusters.csv` already marks **Airport transfers** as P0, intent transactional, target `/transfers/`.
+- `zanzibar_taxi_SERPs.csv` shows the domains competing for the taxi query family: zanzitaxi.com, taxiinzanzibar.com, thezanzibus.com/transport-options, tripadvisor.com (Taxis & Shuttles category), friendlytaxiandtours.com, getyourguide.com, reddit.com, instagram.com. These are competitor/citation targets, not sources to copy claims from.
 - Live DataForSEO (2026-11-30) gives the head term `zanzibar airport transfer` 260 searches/month at low competition; old research supplies the long-tail coverage that the head-term page was missing.
 
 ## Applied 2026-11-30
