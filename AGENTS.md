@@ -92,3 +92,98 @@ Under NO circumstances may any coder substitute stock photos or make code mappin
 
 - **Zero Unverified "Fix" Claims:** Never claim a bug or issue is fixed until it is verified locally via `npm run build` AND in the rendered HTML output.
 - **Production Truth Invariant:** Never claim changes are live on `https://spiceandsail.com` unless verified by inspecting live HTTP headers and deploy state via Cloudflare Pages dashboard. **Push to `master` = automatic production deploy via Cloudflare Pages.** Treat every push as a potential production deploy.
+
+
+---
+
+## 6. External Service Access — Cloudflare, GSC, GA4 (ALL CODERS)
+
+This section documents where credentials, tokens, and access methods live for the three core external services. **Do not hardcode secrets in code**; read from the documented locations.
+
+### 6.1 Cloudflare (DNS, Pages, Workers, KV, Analytics)
+
+| Item | Value / Location |
+|------|------------------|
+| **Zone ID** | `0d5fc7ee0d4ef04cd5ba675e032a22bd` (spiceandsail.com) |
+| **Account** | Cloudflare dashboard → spiceandsail.com |
+| **Pages Project** | `spiceandsail` (connected to GitHub `Kaicho7/spiceandsail`, branch `master`) |
+| **Deploy Trigger** | Push to `origin/master` = automatic production deploy |
+| **KV Namespace** | `SNS_KV` (bind in Pages → Settings → Functions → KV bindings) |
+| **Wrangler Config** | `wrangler.toml` / `wrangler.jsonc` in project root (if present) |
+| **API Token (for CLI/CI)** | Create in Cloudflare → My Profile → API Tokens → "Edit zone DNS", "Zone:Page", "Zone:Workers", "Account:KV" — store in CI secret `CLOUDFLARE_API_TOKEN` |
+| **Zone Analytics / Web Analytics** | Script `https://analytics.ahrefs.com/analytics.js` (key in `seo.njk`); native Cloudflare Web Analytics available in dashboard |
+| **Custom Cache Rules** | Dashboard → Caching → Cache Rules (overrides `_headers` for HTML/JS); current live JS shows `max-age=14400` via dashboard rule |
+| **Local Dev** | `npx wrangler pages dev dist` (requires `CLOUDFLARE_API_TOKEN` or `wrangler login`) |
+
+**Key files:**
+- `_headers` → copied to `dist/_headers` by Eleventy (static asset caching, CSP, security headers)
+- `wrangler.toml` (if present) for Pages Functions local dev
+- `.env.example` documents required env vars for Pages Functions (KV, webhooks, email, GA, GTM)
+
+### 6.2 Google Search Console (GSC)
+
+| Item | Value / Location |
+|------|------------------|
+| **Property** | `sc-domain:spiceandsail.com` (domain property) |
+| **Service Account** | `config-google-spiceandsail-gsc@steady-life-515917-r7.iam.gserviceaccount.com` |
+| **Service Account Key (JSON)** | `/home/efatha/Downloads/steady-life-515917-r7-74d7bf342049.json` (gitignored, local only) |
+| **OAuth Scope** | `https://www.googleapis.com/auth/webmasters.readonly` |
+| **Token Minting** | Use the service account key to sign a JWT (RS256) with `openssl`, exchange for access token at `https://oauth2.googleapis.com/token` |
+| **Python Helper** | See `scripts/gsc_token.py` (if created) or mint inline: |
+| | ```python |
+| | import json, time, jwt, requests |
+| | key = json.load(open('/home/efatha/Downloads/steady-life-515917-r7-74d7bf342049.json')) |
+| | now = int(time.time()) |
+| | payload = { 'iss': key['client_email'], 'scope': 'https://www.googleapis.com/auth/webmasters.readonly', 'aud': 'https://oauth2.googleapis.com/token', 'iat': now, 'exp': now + 3600 } |
+| | signed = jwt.encode(payload, key['private_key'], algorithm='RS256') |
+| | tok = requests.post('https://oauth2.googleapis.com/token', data={'grant_type': 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion': signed}).json()['access_token'] |
+| | ``` |
+| **Sitemap** | `https://spiceandsail.com/sitemap.xml` (declared in `robots.txt`, resubmitted via API after each deploy) |
+| **URL Inspection** | Use `urlInspection.index.inspect` with the access token; current baseline (2026-11-30): `/zanzibar-airport-transfer/` PASS, `/self-drive/` PASS |
+| **Automation** | `aut_22adb1ca4001vTz5S5L1bABnMC` scheduled for 2026-12-10 recheck (positions, impressions, clicks) |
+
+### 6.3 Google Analytics 4 (GA4)
+
+| Item | Value / Location |
+|------|------------------|
+| **Measurement ID** | `G-V7XLPED9L3` (in `src/data/site.json` → `ga_measurement_id`) |
+| **Property ID** | `565365055` |
+| **Data Stream** | Web stream for `https://spiceandsail.com` |
+| **Key Events (8)** | `whatsapp_click`, `concierge_start`, `concierge_booking_opened`, `lead_submitted`, `review_submitted`, `scroll_depth_90`, `video_play`, `file_download` |
+| **Consent Gating** | GA4 script (`/js/sns-ga4-config.js`) **only loads** when `localStorage['sns-analytics-consent'] === 'granted'` (see `sns-consent.js`) |
+| **GTM** | Not currently configured (`GTM_ID` placeholder in `.env.example`) |
+| **BigQuery Link** | Not configured |
+| **Access** | GA4 UI → Admin → Property → Data Streams → Measurement ID; or service account with `https://www.googleapis.com/auth/analytics.readonly` |
+
+**Implementation files:**
+- `src/data/site.json` — `ga_measurement_id` (single source of truth)
+- `src/_includes/seo.njk` — conditionally injects `<script src="/js/sns-ga4-config.js" data-measurement-id="...">` when `analytics.measurementId` exists
+- `public/js/sns-ga4-config.js` — uses `requestIdleCallback` to load `gtag`; respects consent
+- `public/js/sns-consent.js` — manages `sns-analytics-consent` localStorage key, banner UI
+
+### 6.4 Quick Access Commands (for any coder)
+
+```bash
+# Cloudflare: verify deploy status
+curl -sS -I https://spiceandsail.com/ | grep -i cf-cache-status
+
+# Cloudflare: list Pages deployments (needs CLOUDFLARE_API_TOKEN)
+npx wrangler pages deployment list --project-name=spiceandsail
+
+# GSC: mint token & inspect URL (needs service account key)
+python3 -c "
+import json, time, jwt, requests
+key=json.load(open('/home/efatha/Downloads/steady-life-515917-r7-74d7bf342049.json'))
+now=int(time.time())
+p={'iss':key['client_email'],'scope':'https://www.googleapis.com/auth/webmasters.readonly','aud':'https://oauth2.googleapis.com/token','iat':now,'exp':now+3600}
+t=requests.post('https://oauth2.googleapis.com/token',data={'grant_type':'urn:ietf:params:oauth:grant-type:jwt-bearer','assertion':jwt.encode(p,key['private_key'],'RS256')}).json()['access_token']
+print(t[:40]+'...')
+"
+
+# GA4: verify measurement ID in built HTML
+grep -o 'G-V7XLPED9L3' dist/index.html
+
+# Full stack verify (build + test + live headers)
+cd /home/efatha/spiceandsail && npm run build && npm test && curl -sS -I https://spiceandsail.com/ | head -5
+```
+
