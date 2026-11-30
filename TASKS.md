@@ -100,3 +100,8 @@ Rule: tick a task only after its Check command exits 0. Record the command outpu
 - [x] Rewrite 5 money-query pages with verified catalogue prices, comparison tables, planning links, WhatsApp CTAs and FAQ schema: stone-town-walking-tour, kuza-cave, spice-prison-combo, /tours/, areas/stone-town.
   - Check: build exit 0; tests 162/162; rendered pages show $35–$90, $25–$130, $75–$165 and links to /compare-tours/, /budget-calculator/, /custom-itinerary/.
   - Verification: build exit 0, tests 162/162, 5 rendered pages checked (prices, links, JSON-LD, title/desc lengths).
+
+## P5 — Transfer rankings (2026-11-30)
+- [x] Create exact-match /zanzibar-airport-transfer/ landing page targeting the 260/mo "zanzibar airport transfer" query (currently position 120).
+  - Check: build exit 0; tests 162/162; page contains all verified per-vehicle rates, FAQPage JSON-LD and internal links from /transfers/ and footer.
+  - Verification: build exit 0, tests 162/162, 184 sitemap URLs, all prices and links present in rendered page.

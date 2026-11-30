@@ -663,3 +663,9 @@ work plus the next planned item (ferry guide from historical keyword research).
 - GSC sitemap resubmitted with a fresh service-account access token - OK.
 - URL inspection: homepage and all five rewritten pages return verdict PASS.
 - Live HTTP 200 on all five pages; each contains the new "the short answer" section.
+
+## 2026-11-30 - Transfer ranking work
+- Live GSC: only 3 transfer queries with impressions (zanzibar airport transfer pos 120, zanzibar airport transfers pos 89, hotels near zanzibar airport pos 53). Transfer pages rank well when shown (/transfers/ pos 6, airport-to-nungwi pos 4) but get almost no impressions - the gap is query coverage, not page quality.
+- DataForSEO volume check: "zanzibar airport transfer" 260/mo (low competition, CPC $3.06), "zanzibar taxi service" 110/mo, "zanzibar airport taxi" 90/mo, "zanzibar transfers" 50/mo.
+- Created exact-match /zanzibar-airport-transfer/ landing page: direct price answer, per-vehicle rate table for all 6 zones, inclusions, visible FAQ, FAQPage + Service/AggregateOffer JSON-LD, WhatsApp CTA, internal links from /transfers/ hub and global footer.
+- Build exit 0; tests 162/162; sitemap 184 URLs, all self-canonical.
