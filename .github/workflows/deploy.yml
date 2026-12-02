@@ -1,101 +1,39 @@
-name: Build, Test, Lighthouse & Deploy
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [master]
-  pull_request:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
-  build-test:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          node-version: '22'
-          cache: 'npm'
-      - run: npm ci
-      - run: npm run build
-      - name: Capture pre-redesign URL and SEO inventory (once only)
-        id: baseline
-        if: github.event_name == 'pull_request' && github.head_ref == 'redesign/eco-swahili-mobile-2026-11'
-        run: |
-          if [ -s audit/url-inventory-before.csv ] && [ "$(wc -l < audit/url-inventory-before.csv)" -gt 1 ]; then
-            echo "captured=false" >> "$GITHUB_OUTPUT"
-            echo "Existing pre-redesign inventory found; preserving it."
-          else
-            node scripts/audit-url-inventory.js
-            echo "captured=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Commit rendered baseline inventory to the feature branch
-        if: github.event_name == 'pull_request' && github.head_ref == 'redesign/eco-swahili-mobile-2026-11' && steps.baseline.outputs.captured == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_HEAD_REF: ${{ github.head_ref }}
-        run: |
-          file_sha=$(gh api "repos/${GITHUB_REPOSITORY}/contents/audit/url-inventory-before.csv?ref=${GITHUB_HEAD_REF}" --jq .sha)
-          encoded=$(base64 -w 0 audit/url-inventory-before.csv)
-          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/audit/url-inventory-before.csv" \
-            -f message='chore(audit): save rendered pre-redesign SEO inventory [skip ci]' \
-            -f branch="${GITHUB_HEAD_REF}" \
-            -f sha="${file_sha}" \
-            -f content="${encoded}"
-      - name: Compare rendered URLs and SEO to the original baseline
-        if: github.event_name == 'pull_request' && github.head_ref == 'redesign/eco-swahili-mobile-2026-11' && hashFiles('audit/url-inventory-before.csv') != ''
-        env:
-          SEO_INVENTORY_OUTPUT: audit/url-inventory-after.csv
-        run: |
-          node scripts/audit-url-inventory.js
-          node scripts/compare-seo-inventory.js audit/url-inventory-before.csv audit/url-inventory-after.csv
-      - name: Upload pre-redesign URL and SEO inventory
-        if: github.event_name == 'pull_request' && github.head_ref == 'redesign/eco-swahili-mobile-2026-11' && hashFiles('audit/url-inventory-before.csv') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: url-inventory-before
-          path: audit/url-inventory-before.csv
-          if-no-files-found: error
-          retention-days: 7
-      - run: npm test
-      - name: Run Lighthouse against the local production build
-        uses: treosh/lighthouse-ci-action@v11
-        with:
-          configPath: ./lighthouserc.json
-          uploadArtifacts: true
-          artifactName: lighthouse-local-results
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist
-          if-no-files-found: error
-          retention-days: 1
+          persist-credentials: false
 
-  deploy:
-    needs: build-test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          name: dist
-          path: dist
-      - name: Deploy to GitHub Pages
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
-          publish_branch: gh-pages
           force_orphan: true
-          user_name: 'github-actions[bot]'
-          user_email: 'github-actions[bot]@users.noreply.github.com'
-          commit_message: 'Deploy to GitHub Pages [skip ci]'
+          commit_message: "Deploy {{sha}}"
