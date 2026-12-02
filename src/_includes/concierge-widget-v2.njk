@@ -93,7 +93,7 @@
               <input type="number" class="sns-input-number" id="sns-dream-pax" name="dreamPax" min="1" max="20" value="2" required>
             </div>
             <div class="sns-step-actions">
-              <button type="button" class="sns-btn-next" onclick="window.snsConciergeV2.nextDreamStep()">Continue →</button>
+              <button type="button" class="sns-btn-next" data-sns-v2-action="nextDreamStep">Continue →</button>
             </div>
           </div>
 
@@ -152,8 +152,8 @@
               </label>
             </div>
             <div class="sns-step-actions">
-              <button type="button" class="sns-btn-back" onclick="window.snsConciergeV2.prevDreamStep()">← Back</button>
-              <button type="button" class="sns-btn-next" id="sns-dream-btn-generate" onclick="window.snsConciergeV2.generateDreamItinerary()">Generate Itinerary →</button>
+              <button type="button" class="sns-btn-back" data-sns-v2-action="prevDreamStep">← Back</button>
+              <button type="button" class="sns-btn-next" id="sns-dream-btn-generate" data-sns-v2-action="generateDreamItinerary">Generate Itinerary →</button>
             </div>
           </div>
 
@@ -162,8 +162,8 @@
             <h3 id="dream-step-3-title" class="visually-hidden">Your Visual Itinerary</h3>
             <div class="sns-dream-builder__itinerary" id="sns-dream-itinerary"></div>
             <div class="sns-step-actions">
-              <button type="button" class="sns-btn-back" onclick="window.snsConciergeV2.prevDreamStep()">← Change Style</button>
-              <button type="button" class="sns-btn-next" onclick="window.snsConciergeV2.goToDreamQuote()">View Quote →</button>
+              <button type="button" class="sns-btn-back" data-sns-v2-action="prevDreamStep">← Change Style</button>
+              <button type="button" class="sns-btn-next" data-sns-v2-action="goToDreamQuote">View Quote →</button>
             </div>
           </div>
 
@@ -172,11 +172,11 @@
             <h3 id="dream-step-4-title" class="visually-hidden">Trip Quote Summary</h3>
             <div class="sns-dream-builder__summary" id="sns-dream-summary"></div>
             <div class="sns-step-actions">
-              <button type="button" class="sns-btn-back" onclick="window.snsConciergeV2.prevDreamStep()">← Edit Itinerary</button>
-              <button type="button" class="sns-btn-payment" onclick="window.snsConciergeV2.openDreamPayment()">
+              <button type="button" class="sns-btn-back" data-sns-v2-action="prevDreamStep">← Edit Itinerary</button>
+              <button type="button" class="sns-btn-payment" data-sns-v2-action="openDreamPayment">
                 <span>💳 Secure Booking</span>
               </button>
-              <button type="button" class="sns-btn-whatsapp-direct" onclick="window.snsConciergeV2.openDirectWhatsApp()">
+              <button type="button" class="sns-btn-whatsapp-direct" data-sns-v2-action="openDirectWhatsApp">
                 <span>💬 Book via WhatsApp</span>
               </button>
             </div>
@@ -249,8 +249,8 @@
             </p>
 
             <div class="sns-step-actions">
-              <button type="button" class="sns-btn-back" onclick="window.snsConciergeV2.goToStep(1)">← Change Experience</button>
-              <button type="button" class="sns-btn-next" id="sns-btn-get-quote" onclick="window.snsConciergeV2.getQuote()">Get My Quote →</button>
+              <button type="button" class="sns-btn-back" data-sns-v2-action="goToStep" data-sns-v2-step="1">← Change Experience</button>
+              <button type="button" class="sns-btn-next" id="sns-btn-get-quote" data-sns-v2-action="getQuote">Get My Quote →</button>
             </div>
           </fieldset>
 
@@ -297,11 +297,11 @@
             </p>
 
             <div class="sns-step-actions">
-              <button type="button" class="sns-btn-back" onclick="window.snsConciergeV2.goToStep(2)">← Back</button>
-              <button type="button" class="sns-btn-payment" id="sns-btn-payment" onclick="window.snsConciergeV2.openPaymentOptions()">
+              <button type="button" class="sns-btn-back" data-sns-v2-action="goToStep" data-sns-v2-step="2">← Back</button>
+              <button type="button" class="sns-btn-payment" id="sns-btn-payment" data-sns-v2-action="openPaymentOptions">
                 <span>💳 Choose Payment Method</span>
               </button>
-              <button type="button" class="sns-btn-whatsapp-direct" id="sns-btn-whatsapp-direct" onclick="window.snsConciergeV2.openDirectWhatsApp()">
+              <button type="button" class="sns-btn-whatsapp-direct" id="sns-btn-whatsapp-direct" data-sns-v2-action="openDirectWhatsApp">
                 <span>💬 Book via WhatsApp</span>
               </button>
               <button type="submit" class="sns-btn-submit">Send Request</button>
@@ -316,7 +316,7 @@
           <legend id="step-hotel-title" class="visually-hidden">Hotel Booking</legend>
           <div class="sns-service-grid" id="sns-hotel-grid" aria-label="Select a hotel"></div>
           <div class="sns-step-actions">
-            <button type="button" class="sns-btn-back" onclick="window.snsConciergeV2.goToStep(3)">← Back</button>
+            <button type="button" class="sns-btn-back" data-sns-v2-action="goToStep" data-sns-v2-step="3">← Back</button>
           </div>
         </fieldset>
       </div>
@@ -330,7 +330,7 @@
   <div class="sns-payment-panel">
     <header class="sns-payment-header">
       <h3 id="payment-modal-title">Secure Payment Options</h3>
-      <button class="sns-payment-close" onclick="document.getElementById('sns-payment-modal').hidden=true" aria-label="Close">&times;</button>
+      <button class="sns-payment-close" type="button" data-sns-v2-action="closePayment" aria-label="Close">&times;</button>
     </header>
     <div class="sns-payment-body">
       <p class="sns-payment-deposit" id="sns-payment-deposit"></p>

@@ -46,7 +46,7 @@ permalink: /budget-calculator/index.html
           <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="sunset"> Sunset Dhow ($30-85)</label>
         </div>
 
-        <button onclick="calculate()" style="background:#003853;color:#fff;border:none;padding:0.75rem 2rem;border-radius:8px;font-size:1rem;cursor:pointer;font-weight:600;">Calculate Budget</button>
+        <button id="budget-calculate" type="button" style="background:#003853;color:#fff;border:none;padding:0.75rem 2rem;border-radius:8px;font-size:1rem;cursor:pointer;font-weight:600;">Calculate Budget</button>
       </div>
 
       <div id="results" style="display:none;background:#fff;border:2px solid #003853;border-radius:12px;padding:2rem;">
@@ -130,6 +130,8 @@ function calculate() {
   document.getElementById('perday').textContent = '$' + Math.round(perDay).toLocaleString();
   document.getElementById('results').style.display = 'block';
 }
+
+document.getElementById('budget-calculate').addEventListener('click', calculate);
 </script>
 
 {% include "footer.njk" %}

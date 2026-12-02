@@ -4,7 +4,6 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { execSync } = require('node:child_process');
 
 // NOTE: dist/ must be pre-built (npm run build) before running tests.
 // Tests no longer trigger a build themselves to avoid parallel-build races
@@ -38,8 +37,18 @@ test('privacy: contact consent is required (attribute required)', () => {
 });
 
 test('privacy: no banned phrases in dist/', () => {
-  const result = execSync('grep -rl "24/7\\|instant checkout\\|lock instantly\\|25-35%" dist/ 2>/dev/null | wc -l', { encoding: 'utf8', cwd: path.join(__dirname, '..') });
-  assert.strictEqual(parseInt(result.trim()), 0, 'No banned phrases should exist in dist/');
+  const root = path.join(__dirname, '..', 'dist');
+  const banned = /24\/7|instant checkout|lock instantly|25-35%/i;
+  const files = [];
+  (function visit(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const item = path.join(dir, entry.name);
+      if (entry.isDirectory()) visit(item);
+      else if (entry.isFile()) files.push(item);
+    }
+  })(root);
+  const matches = files.filter((file) => banned.test(fs.readFileSync(file, 'utf8')));
+  assert.deepStrictEqual(matches, [], `No banned phrases should exist in dist/: ${matches.join(', ')}`);
 });
 
 test('privacy: privacy notice version stored', () => {

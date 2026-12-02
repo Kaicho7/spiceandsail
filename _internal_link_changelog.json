@@ -1,0 +1,332 @@
+[
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/dar-es-salaam-to-zanzibar-ferry-guide.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/packing-guide-zanzibar.njk",
+    "status": "LINKED",
+    "anchor": "Zanzibar Inbound Insurance (ZIC)",
+    "target": "/blog/zanzibar-mandatory-insurance/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/packing-guide-zanzibar.njk",
+    "status": "LINKED",
+    "anchor": "Visa",
+    "target": "/blog/zanzibar-visa-guide-2025/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/packing-guide-zanzibar.njk",
+    "status": "ANCHOR_NOT_FOUND",
+    "anchor": "Stone Town tours",
+    "target": "/tours/stone-town-walking-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/packing-guide-zanzibar.njk",
+    "status": "LINKED",
+    "anchor": "Travel insurance",
+    "target": "/blog/zanzibar-mandatory-insurance/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/responsible-tourism-zanzibar.njk",
+    "status": "LINKED",
+    "anchor": "dolphin-watching",
+    "target": "/tours/kizimkazi-dolphin-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/responsible-tourism-zanzibar.njk",
+    "status": "LINKED",
+    "anchor": "Kuza Cave",
+    "target": "/attractions/kuza-cave/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/responsible-tourism-zanzibar.njk",
+    "status": "LINKED",
+    "anchor": "Seaweed farm",
+    "target": "/tours/kuza-cave-seaweed/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/safari-blue-vs-mnemba-snorkeling.njk",
+    "status": "LINKED",
+    "anchor": "dolphin spotting",
+    "target": "/tours/kizimkazi-dolphin-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/safari-blue-vs-mnemba-snorkeling.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/stone-town-walking-tour-guide.njk",
+    "status": "LINKED",
+    "anchor": "Walking Tour",
+    "target": "/tours/stone-town-walking-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/stone-town-walking-tour-guide.njk",
+    "status": "LINKED",
+    "anchor": "Spice Farm Tour",
+    "target": "/tours/stone-town-spice-prison-combo/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/swahili-phrasebook-zanzibar.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-airport-transfer-cost-2026.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-in-december.njk",
+    "status": "LINKED",
+    "anchor": "ZIC",
+    "target": "/blog/zanzibar-mandatory-insurance/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-itinerary-3-days.njk",
+    "status": "LINKED",
+    "anchor": "Prison Island",
+    "target": "/attractions/prison-island-changuu/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-itinerary-3-days.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town walking tour",
+    "target": "/tours/stone-town-walking-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-itinerary-3-days.njk",
+    "status": "LINKED",
+    "anchor": "Kuza Cave",
+    "target": "/attractions/kuza-cave/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-itinerary-3-days.njk",
+    "status": "LINKED",
+    "anchor": "spice farm",
+    "target": "/tours/stone-town-spice-prison-combo/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-itinerary-5-days.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town walking tour",
+    "target": "/tours/stone-town-walking-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-itinerary-5-days.njk",
+    "status": "LINKED",
+    "anchor": "Prison Island",
+    "target": "/attractions/prison-island-changuu/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-itinerary-5-days.njk",
+    "status": "LINKED",
+    "anchor": "Kuza Cave",
+    "target": "/attractions/kuza-cave/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-itinerary-7-days.njk",
+    "status": "LINKED",
+    "anchor": "Prison Island",
+    "target": "/attractions/prison-island-changuu/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-itinerary-7-days.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town walking tour",
+    "target": "/tours/stone-town-walking-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-itinerary-7-days.njk",
+    "status": "LINKED",
+    "anchor": "Kuza Cave",
+    "target": "/attractions/kuza-cave/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-malaria-health-guide-2026.njk",
+    "status": "LINKED",
+    "anchor": "horse riding",
+    "target": "/attractions/zanzibar-horse-riding-nungwi/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-malaria-health-guide-2026.njk",
+    "status": "LINKED",
+    "anchor": "travel insurance",
+    "target": "/blog/zanzibar-mandatory-insurance/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-marine-fees-explained.njk",
+    "status": "LINKED",
+    "anchor": "Prison Island",
+    "target": "/attractions/prison-island-changuu/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/blog/zanzibar-marine-fees-explained.njk",
+    "status": "LINKED",
+    "anchor": "Dolphin Tours (Kizimkazi)",
+    "target": "/tours/kizimkazi-dolphin-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/chumbe-island.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/jozani-forest.njk",
+    "status": "LINKED",
+    "anchor": "Kuza Cave",
+    "target": "/attractions/kuza-cave/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/jozani-forest.njk",
+    "status": "ANCHOR_NOT_FOUND",
+    "anchor": "Kuza Cave and seaweed farm",
+    "target": "/tours/kuza-cave-seaweed/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/nakupenda-sandbank.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/prison-island-nakupenda.njk",
+    "status": "LINKED",
+    "anchor": "Changuu (Prison Island)",
+    "target": "/attractions/prison-island-changuu/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/prison-island-nakupenda.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/safari-blue.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/spice-farm.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/stone-town-spice-prison-combo.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/stone-town-spice-prison-combo.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town walking tour",
+    "target": "/tours/stone-town-walking-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/stone-town-spice-prison-combo.njk",
+    "status": "LINKED",
+    "anchor": "Prison Island",
+    "target": "/attractions/prison-island-changuu/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/stone-town-walking-tour.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/sunset-dhow-cruise.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours/village-community-tour.njk",
+    "status": "LINKED",
+    "anchor": "seaweed farming",
+    "target": "/tours/kuza-cave-seaweed/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/attractions.njk",
+    "status": "LINKED",
+    "anchor": "custom tour packages",
+    "target": "/tours/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/attractions.njk",
+    "status": "LINKED",
+    "anchor": "UNESCO sites",
+    "target": "/areas/stone-town/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town walking tour",
+    "target": "/tours/stone-town-walking-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/tours.njk",
+    "status": "LINKED",
+    "anchor": "Kuza Cave and seaweed farm",
+    "target": "/tours/kuza-cave-seaweed/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/areas/stone-town.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town walking tour",
+    "target": "/tours/stone-town-walking-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/areas/stone-town.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town + spice farm + Prison Island combo",
+    "target": "/tours/stone-town-spice-prison-combo/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/areas.njk",
+    "status": "LINKED",
+    "anchor": "Fundu Lagoon",
+    "target": "/hotels/fundu-lagoon/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/compare-tours.njk",
+    "status": "LINKED",
+    "anchor": "Stone Town walking tour",
+    "target": "/tours/stone-town-walking-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/compare-tours.njk",
+    "status": "LINKED",
+    "anchor": "Kizimkazi dolphin tour",
+    "target": "/tours/kizimkazi-dolphin-tour/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/compare-tours.njk",
+    "status": "LINKED",
+    "anchor": "Prison Island",
+    "target": "/attractions/prison-island-changuu/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/family-travel.njk",
+    "status": "LINKED",
+    "anchor": "Prison Island (Changuu)",
+    "target": "/attractions/prison-island-changuu/"
+  },
+  {
+    "file": "/home/efatha/spiceandsail/src/pages/family-travel.njk",
+    "status": "LINKED",
+    "anchor": "Kizimkazi",
+    "target": "/tours/kizimkazi-dolphin-tour/"
+  }
+]

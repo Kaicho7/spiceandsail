@@ -1,9 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { execSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
 
-test('hygiene: BUILD_TOKEN and local artifacts are not tracked', () => {
-  const tracked = execSync('git ls-files', { encoding: 'utf8' }).split('\n');
+test('hygiene: local artifacts are absent from the worktree', () => {
+  const root = path.join(__dirname, '..');
   const forbidden = [
     'BUILD_TOKEN',
     'Run',
@@ -12,8 +13,7 @@ test('hygiene: BUILD_TOKEN and local artifacts are not tracked', () => {
     'handoff-source.zip',
   ];
   for (const f of forbidden) {
-    assert.strictEqual(tracked.includes(f), false, `${f} should not be tracked`);
+    assert.strictEqual(fs.existsSync(path.join(root, f)), false, `${f} should not exist`);
   }
-  const netlifyFiles = tracked.filter(f => f.startsWith('.netlify/'));
-  assert.strictEqual(netlifyFiles.length, 0, '.netlify/ files should not be tracked');
+  assert.strictEqual(fs.existsSync(path.join(root, '.netlify')), false, '.netlify/ should not exist');
 });

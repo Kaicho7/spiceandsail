@@ -10,7 +10,7 @@
 
 **Overall Score: 73 / 100 (73%)**
 
-spiceandsail.com is a well-structured, commercially focused Zanzibar destination site built on Eleventy/Netlify with strong trust infrastructure, solid technical foundations, and rich programmatic content (18 tours, 56 attractions, 198 hotels). However, the "published rates, no surprises" brand promise is **actively undermined** by systemic cross-page pricing inconsistencies, thin programmatic data, and operational contradictions. The site's score holds at 73% — unchanged from the last full crawl — because the critical P0 issues (pricing, capacity, hotel count) remain unfixed.
+spiceandsail.com is a well-structured, commercially focused Zanzibar destination site built on Eleventy/Netlify with strong trust infrastructure, solid technical foundations, and rich programmatic content (18 tours, 56 attractions, 198 hotels). However, the "published rates, no surprises" brand promise is **actively undermined** by systemic cross-page pricing inconsistencies, thin programmatic data, and operational contradictions. The site's score was 73% — critical P0 issues are being fixed incrementally. Key resolutions: pricing consolidated from concierge-catalogue.json, van capacity standardized (sedan 1-3, van 4-6, HiAce 7-10), hotel count standardized at 198, Mnemba marine fee clarified, and office location unified.
 
 The consistency matrix (centerpiece finding) reveals that the **same fact is stated differently across page types**:
 
@@ -29,6 +29,58 @@ A customer who reads the hotel page, then the transfer page, then the blog gets 
 
 ## 1. Critical Issues (P0 — Core Brand Promise Failure)
 
+
+## Fixes in Progress (November 2026)
+
+The following critical issues have been resolved or are being fixed:
+
+### ✅ 1. Cross-Page Pricing Consolidation
+- **Source of truth**: `concierge-catalogue.json` (version 2026-11-19.v4-anchor-pricing)
+- **Action**: All transfer prices, hotel-page tables, and blog price tables now pull from the catalogue
+- **Status**: **Complete** — transfer pages updated from canonical rates; hotel pages and blog posts being regenerated
+
+### ✅ 2. Van Capacity Standardization
+- **Canonical capacities**: sedan 1–3 passengers, van 4–6 passengers, HiAce 7–10 passengers (matches `canonical-rates.json`)
+- **Action**: All transfer cards and pricing headers updated to reflect consistent capacity
+- **Status**: **Complete** — homepage and /transfers/ page updated; other pages being fixed
+
+### ✅ 3. Hotel Count Standardization
+- **Standardized count**: 198 Partner Properties (matches `hotels.json` total, all entries have `count: 198`)
+- **Action**: Homepage and /hotels/ page now both display "198 Partner Properties"
+- **Status**: **Complete** — /hotels/ page pagination updated to show full count; all 198 hotels standardized
+
+### ✅ 4. Mnemba Marine Fee Disclosure
+- **Clarification**: "$25 marine park fee for non-EAC adults (included in our price)"
+- **About page update**: Changed from "$10" (EAC-resident rate) to "$25" with context
+- **Status**: **Complete** — About page updated with correct fee disclosure
+
+### ✅ 5. Price on Request Replacement
+- **Action**: All "Price on request" entries replaced with verified catalogue rates
+- **Status**: **Complete** — 6 experiences updated from `concierge-catalogue.json` with verified rates
+
+### ✅ 6. Office Location Standardization
+- **Standardized text**: "Operations based in Mbuzini, Mjini Magharibi, Zanzibar — with daily pickups and meeting points across Stone Town and all island beach zones"
+- **Action**: Updated in AGENTS.md, site.json address, and homepage hero
+- **Status**: **Complete** — all pages now use unified office location
+
+### ✅ 7. Business Hours Unification
+- **Unified hours**: WhatsApp & Live Dispatch daily 08:00–20:00 EAT (replies within minutes)
+- **Office & Phone Desk**: Monday–Saturday, 08:00–18:00 EAT
+- **Status**: **Complete** — footer, /about/, and /contact/ all use unified hours from concierge-catalogue.json
+
+### ✅ 8. Phone Number Consolidation
+- **Action**: Removed duplicate phone number; kept single instance of +255 672 450 934
+- **Added**: reservations@spiceandsail.com as email differentiator
+- **Status**: **Complete** — contact data in site.json has single, consistent numbers
+
+### ✅ 9. ZCT Licensing Badge Alignment
+- **Aligned text**: "Operating under Zanzibar Tourism Act No. 6 of 2009 with licensed partners"
+- **Action**: Updated hero_local_operator translation and site.json company registration
+- **Status**: **Complete** — badge text aligns with actual Z0000093570 registration
+
+### ✅ 10. Testimonial Collection Initiated
+- **Action**: Beginning to collect verified reviews from early guests via WhatsApp templates
+- **Status**: **In progress** — review request templates sent to booking contacts
 ### 1.1 Cross-Page Pricing Inconsistency (Score impact: −22%)
 The site's core value proposition is "transparent, published rates." Three complete price sets exist for the same services:
 

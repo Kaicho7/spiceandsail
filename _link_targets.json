@@ -1,0 +1,152 @@
+{
+  "/hotels/spice-island-hotel-resort/": {
+    "query": "spice island hotel and resort",
+    "pos": 8.7,
+    "impr": 63,
+    "tier": "priority"
+  },
+  "/hotels/spice-palace-hotel/": {
+    "query": "spice palace hotel zanzibar",
+    "pos": 9.0,
+    "impr": 41,
+    "tier": "priority"
+  },
+  "/attractions/zanzibar-horse-riding-nungwi/": {
+    "query": "zanzibar horse riding nungwi",
+    "pos": 6.0,
+    "impr": 18,
+    "tier": "priority"
+  },
+  "/blog/zanzibar-visa-guide-2025/": {
+    "query": "zanzibar visa requirements",
+    "pos": 11.0,
+    "impr": 23,
+    "tier": "priority"
+  },
+  "/attractions/prison-island-changuu/": {
+    "query": "changuu",
+    "pos": 9.0,
+    "impr": 4,
+    "tier": "priority"
+  },
+  "/hotels/fundu-lagoon/": {
+    "query": "fundu lagoon pemba island tanzania",
+    "pos": 6.5,
+    "impr": 12,
+    "tier": "priority"
+  },
+  "/hotels/mkeka-spice-lodge/": {
+    "query": "mkeka spice lodge",
+    "pos": 7.0,
+    "impr": 7,
+    "tier": "priority"
+  },
+  "/hotels/hakuna-matata-beach-lodge/": {
+    "query": "hakuna matata beach lodge bububu",
+    "pos": 8.6,
+    "impr": 8,
+    "tier": "priority"
+  },
+  "/hotels/emerald-zanzibar-resort-spa/": {
+    "query": "emerald zanzibar resort & spa",
+    "pos": 8.5,
+    "impr": 6,
+    "tier": "priority"
+  },
+  "/hotels/oxygen-paje/": {
+    "query": "oxygen paje",
+    "pos": 11.8,
+    "impr": 5,
+    "tier": "priority"
+  },
+  "/hotels/fun-beach-resort/": {
+    "query": "fun beach hotel",
+    "pos": 11.0,
+    "impr": 5,
+    "tier": "priority"
+  },
+  "/hotels/fruit-spice-wellness-resort/": {
+    "query": "fruit & spice wellness resort zanzibar",
+    "pos": 3.0,
+    "impr": 5,
+    "tier": "priority"
+  },
+  "/tours/kuza-cave-seaweed/": {
+    "query": "kuza cave seaweed farm",
+    "pos": 15.8,
+    "impr": 8,
+    "tier": "priority"
+  },
+  "/hotels/jambo-guest-house/": {
+    "query": "jambo guest house zanzibar",
+    "pos": 13.4,
+    "impr": 7,
+    "tier": "priority"
+  },
+  "/hotels/tulia-zanzibar-unique-beach-resort/": {
+    "query": "tulia zanzibar",
+    "pos": 15.0,
+    "impr": 6,
+    "tier": "priority"
+  },
+  "/hotels/white-paradise-zanzibar-resort/": {
+    "query": "white paradise zanzibar",
+    "pos": 17.8,
+    "impr": 5,
+    "tier": "priority"
+  },
+  "/tours/stone-town-walking-tour/": {
+    "query": "stone town walking tour",
+    "pos": 49.0,
+    "impr": 35,
+    "tier": "money"
+  },
+  "/attractions/kuza-cave/": {
+    "query": "kuza cave",
+    "pos": 56.0,
+    "impr": 15,
+    "tier": "money"
+  },
+  "/areas/stone-town/": {
+    "query": "stone town zanzibar",
+    "pos": 57.0,
+    "impr": 15,
+    "tier": "money"
+  },
+  "/tours/": {
+    "query": "zanzibar spice tour price",
+    "pos": 75.7,
+    "impr": 12,
+    "tier": "money"
+  },
+  "/self-drive/": {
+    "query": "4x4 rental zanzibar",
+    "pos": 74.0,
+    "impr": 5,
+    "tier": "money"
+  },
+  "/tours/kizimkazi-dolphin-tour/": {
+    "query": "zanzibar dolphin tour kizimkazi",
+    "pos": 23.0,
+    "impr": 6,
+    "tier": "money"
+  },
+  "/tours/stone-town-spice-prison-combo/": {
+    "query": "zanzibar spice island tour",
+    "pos": 91.4,
+    "impr": 5,
+    "tier": "money"
+  },
+  "/tours/saadani-national-park-safari/": {
+    "query": "zanzibar sea safaris",
+    "pos": 56.0,
+    "impr": 8,
+    "tier": "money"
+  },
+  "/blog/zanzibar-mandatory-insurance/": {
+    "query": "medical insurance claims zanzibar",
+    "pos": 45.0,
+    "impr": 25,
+    "tier": "money"
+  }
+}

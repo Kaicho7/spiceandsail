@@ -1028,6 +1028,27 @@
       modal.querySelector('.sns-concierge-backdrop').addEventListener('click', closeConcierge);
     }
 
+    // Declarative actions keep the widget compatible with a strict script-src
+    // policy: templates never need inline onclick handlers.
+    document.addEventListener('click', function(e) {
+      var button = e.target.closest('[data-sns-v2-action]');
+      if (!button) return;
+      var action = button.getAttribute('data-sns-v2-action');
+      if (action === 'nextDreamStep') nextDreamStep();
+      else if (action === 'prevDreamStep') prevDreamStep();
+      else if (action === 'generateDreamItinerary') generateDreamItinerary();
+      else if (action === 'goToDreamQuote') goToDreamQuote();
+      else if (action === 'openDreamPayment') openDreamPayment();
+      else if (action === 'openDirectWhatsApp') openDirectWhatsApp();
+      else if (action === 'getQuote') getQuote();
+      else if (action === 'openPaymentOptions') openPaymentOptions();
+      else if (action === 'goToStep') goToStep(Number(button.getAttribute('data-sns-v2-step')));
+      else if (action === 'closePayment') {
+        var paymentModal = el('sns-payment-modal');
+        if (paymentModal) paymentModal.hidden = true;
+      }
+    });
+
     // Close payment modal on backdrop
     var payModal = el('sns-payment-modal');
     if (payModal) {
