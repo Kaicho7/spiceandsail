@@ -4,9 +4,9 @@ const test = require('node:test');
 const assert = require('node:assert');
 
 class FakeKV {
-  constructor() { this.m = new Map(); }
+  constructor() { this.m = new Map(); this.options = new Map(); }
   async get(k) { return this.m.has(k) ? this.m.get(k) : null; }
-  async put(k, v) { this.m.set(k, v); }
+  async put(k, v, options) { this.m.set(k, v); this.options.set(k, options); }
   async delete(k) { this.m.delete(k); }
   async list(o) { const keys = [...this.m.keys()].filter(k => k.startsWith((o && o.prefix) || '')).map(name => ({ name })); return { keys, list_complete: true }; }
 }
@@ -41,6 +41,24 @@ test('POST /api/lead saves to KV and returns an SP reference', async () => {
   const out = await res.json();
   assert.match(out.reference, /^SP-\d{4}-\d+$/);
   assert.ok(kv.m.has('lead:' + out.reference), 'lead must be persisted in KV');
+});
+
+test('KV data uses retention TTLs and supports per-record expiry overrides', async () => {
+  const { KVStore } = require('../src/lib/cf/kv-store');
+  const kv = new FakeKV();
+  const store = new KVStore(kv);
+
+  await store.setJSON('lead:SP-2026-000001', { name: 'Guest' });
+  await store.setJSON('review_submit:hash', { reviewId: 'rev_0123456789abcdef' });
+  await store.setJSON('review:service:rev_0123456789abcdef', { id: 'rev_0123456789abcdef' }, { expirationTtl: 120 });
+  await store.setJSON('rl:ip:route', { count: 1 });
+  await store.setJSON('other:data', { value: true });
+
+  assert.strictEqual(kv.options.get('lead:SP-2026-000001').expirationTtl, 94608000);
+  assert.strictEqual(kv.options.get('review_submit:hash').expirationTtl, 7776000);
+  assert.strictEqual(kv.options.get('review:service:rev_0123456789abcdef').expirationTtl, 120);
+  assert.strictEqual(kv.options.get('rl:ip:route').expirationTtl, 7200);
+  assert.strictEqual(kv.options.get('other:data'), undefined);
 });
 
 test('lead: old camelCase widget payload also works (normaliser)', async () => {
@@ -91,6 +109,8 @@ test('reviews: moderate requires STAFF_PASSCODE (503/401/200) and GET aggregates
     assert.strictEqual(subRes.status, 201);
     const { reviewId } = await subRes.json();
     assert.ok(reviewId);
+    const storedReview = JSON.parse(kv.m.get('review:safari-blue:' + reviewId));
+    assert.strictEqual(storedReview.phone, undefined, 'review records must not retain customer phone numbers');
 
     delete process.env.STAFF_PASSCODE;
     const unconf = await call('reviews', 'POST', {
@@ -135,4 +155,24 @@ test('reviews: moderate requires STAFF_PASSCODE (503/401/200) and GET aggregates
     if (prevPass === undefined) delete process.env.STAFF_PASSCODE;
     else process.env.STAFF_PASSCODE = prevPass;
   }
+});
+
+test('reviews: reject oversized payloads, invalid ratings, and unrecognized services', async () => {
+  const kv = new FakeKV();
+  const base = {
+    action: 'submit',
+    bookingRef: 'SP-2026-000123',
+    phone: '+255707939265',
+    serviceSlug: 'safari-blue',
+    rating: 5,
+  };
+
+  const oversized = await call('reviews', 'POST', Object.assign({}, base, { text: 'x'.repeat(17000) }), kv);
+  assert.strictEqual(oversized.status, 413);
+
+  const invalidRating = await call('reviews', 'POST', Object.assign({}, base, { rating: 5.5 }), kv);
+  assert.strictEqual(invalidRating.status, 400);
+
+  const unknownService = await call('reviews', 'POST', Object.assign({}, base, { serviceSlug: 'not-a-service' }), kv);
+  assert.strictEqual(unknownService.status, 400);
 });

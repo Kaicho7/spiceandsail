@@ -177,7 +177,7 @@ key=json.load(open('/home/efatha/Downloads/steady-life-515917-r7-74d7bf342049.js
 now=int(time.time())
 p={'iss':key['client_email'],'scope':'https://www.googleapis.com/auth/webmasters.readonly','aud':'https://oauth2.googleapis.com/token','iat':now,'exp':now+3600}
 t=requests.post('https://oauth2.googleapis.com/token',data={'grant_type':'urn:ietf:params:oauth:grant-type:jwt-bearer','assertion':jwt.encode(p,key['private_key'],'RS256')}).json()['access_token']
-print(t[:40]+'...')
+print('Access token minted successfully' if t else 'Token minting failed')
 "
 
 # GA4: verify measurement ID in built HTML
@@ -186,4 +186,87 @@ grep -o 'G-V7XLPED9L3' dist/index.html
 # Full stack verify (build + test + live headers)
 cd /home/efatha/spiceandsail && npm run build && npm test && curl -sS -I https://spiceandsail.com/ | head -5
 ```
+
+## 7. Audit Findings — 2026-12-03 (Read-Only)
+
+These are verified open findings from a local build/code review and read-only
+checks of the live site, Search Console, GA4, and Cloudflare. Do not treat this
+record as evidence that any issue has been fixed. No live forms, bookings,
+payments, or service settings were changed.
+
+**Local implementation follow-up — 2026-12-03:** the contact address and
+business-hours mismatches are fixed in the working tree; the payment-link
+fallback, review bounds/retention, and lead analytics event names are updated;
+and the GitHub workflow now builds and tests `master`. The local build and all
+167 tests pass. These changes have not been pushed or deployed. Legacy KV
+records still need a separate retention migration, and remote GA4 event
+settings, GSC discrepancies, Cloudflare deployment gating, and live behavior
+remain unmodified/unverified.
+
+### Application and release checks
+- **Resolved locally — Contact location placeholder:** `/contact/` and localized Contact pages
+  render the literal `{{ site.address.short }}` in the map/location paragraph.
+  The value is stored in `src/data/translations.json`; the translation filter
+  does not evaluate nested Nunjucks expressions. All seven Contact templates now
+  use explicit address interpolation.
+- **Resolved locally — Conflicting business hours:** `src/data/site.json` and public Contact
+  pages say Mon–Sat 09:00–17:00 EAT, while
+  `src/data/concierge-catalogue.json` configures 08:00–20:00. Chat replies and
+  online/offline logic use the latter. The catalogue now uses the published
+  Mon–Sat 09:00–17:00 EAT schedule.
+- **Updated locally — Release workflow mismatch:** the prior tracked GitHub Actions workflow,
+  `.github/workflows/deploy.yml`, runs on pushes to `main`, publishes to GitHub
+  Pages, and does not run `npm test`. It now runs build and tests on `master`
+  pushes and pull requests. Cloudflare's independent Git integration is not
+  gated by this workflow; latest observed production source was `84e9d16`.
+- **Resolved locally — Payment-link error path:** `src/lib/api/payment-link.js` references
+  block-scoped `bookingRef` from its `catch` block. A forced local store-read
+  failure reproduced `ReferenceError: bookingRef is not defined`; a regression
+  test now verifies the fallback response.
+- **Updated locally — Review input bounds:** `src/lib/api/reviews.js` now limits
+  payload/field sizes, validates ratings, contacts, and service slugs, avoids
+  storing phone numbers, and stores reviews individually. New lead, payment,
+  and review records expire after three years; review/payment deduplication
+  records expire after 90 days. Records written before these TTLs existed still
+  need a one-time migration.
+- The previous build/test baseline was 159/162. The Lighthouse expectations
+  now match the current configuration; the local ignored `BUILD_TOKEN` artifact
+  was removed and must never be committed. Current build and test results are
+  recorded in the implementation follow-up above.
+
+### SEO and Search Console
+- A rendered-page inventory found 385 HTML pages with titles, descriptions,
+  canonicals, language attributes, one H1, and image alt attributes; no title
+  duplicates or title/description length violations were found.
+- Sitemap is fetched by GSC with zero errors/warnings and 184 submitted URLs.
+  GSC reports 0 indexed in the sitemap summary, while all six sampled priority
+  URL inspections passed and were “Submitted and indexed.” Recheck this
+  discrepancy in GSC after processing updates; do not infer deindexing from the
+  summary alone.
+- GSC URL inspection passed for `/`, `/tours/`, `/transfers/`,
+  `/zanzibar-airport-transfer/`, `/hotels/`, and `/health-safety/`. The legacy
+  `/tours/mikumi-nyerere-day-safari/` path redirects to the indexed
+  `/safaris/mikumi-day-trip/` canonical.
+- GSC performance, 2026-09-01 through 2026-11-30: 16 clicks, 1,609
+  impressions, 0.99% CTR, average position 32.4. The preceding 90-day query
+  returned no rows. The local `_gsc_last3months.json` snapshot (2026-12-02)
+  reports 1 click/800 impressions and is not the current source of truth.
+
+### GA4, Cloudflare, and credential handling
+- GA4 read-only report, 2026-11-05 through 2026-12-02: 50 sessions, 29 users,
+  47 engaged sessions, and 299 key events; the preceding 28-day report returned
+  no rows. `fare_calculator_open` recorded 73 key events despite not appearing
+  in the documented key-event list. Both contact and concierge forms now emit
+  the documented `lead_submitted` event with a `lead_source` parameter. Remote
+  GA4 key-event settings have not been changed.
+- Cloudflare read-only access confirmed 25 production deployments; the latest
+  observed deployment was from `master` at `84e9d16`. Live responses returned
+  HTTP 200 through Cloudflare and included HSTS, CSP, `nosniff`, frame
+  protection, and Permissions Policy headers.
+- The documented GSC service-account key and local `.env.local` were both
+  observed with mode `664`; `.env.local` contains a `STAFF_PASSCODE` variable.
+  Both files are now restricted to owner-only mode `600`. Do not print or paste
+  credential values.
+- The GSC token example above must only report success/failure; never print any
+  portion of an access token.
 

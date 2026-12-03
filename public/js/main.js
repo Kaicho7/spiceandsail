@@ -195,9 +195,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // Emit GA4 custom lead conversion event
-        trackEvent('contact_form_lead_submitted', {
+        trackEvent('lead_submitted', {
           event_category: 'Lead',
           event_label: field('interests') || 'general_inquiry',
+          lead_source: 'contact_form',
           reference: res.data.reference || ''
         });
 

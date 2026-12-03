@@ -21,7 +21,7 @@
       }
     },
     "largeGroupThreshold": 8,
-    "replyWindow": "within a few hours during business hours (Mon-Sat, 08:00-20:00 EAT)",
+    "replyWindow": "within 2 hours during business hours (Mon–Sat, 09:00–17:00 EAT)",
     "businessHours": {
       "days": [
         1,
@@ -31,10 +31,10 @@
         5,
         6
       ],
-      "start": 8,
-      "end": 20,
+      "start": 9,
+      "end": 17,
       "tz": "Africa/Dar_es_Salaam",
-      "description": "WhatsApp & Live Dispatch daily 08:00-20:00 EAT (replies within minutes); Office & Phone Desk: Mon-Sat 08:00-18:00 EAT"
+      "description": "WhatsApp and office support Monday–Saturday, 09:00–17:00 EAT; replies within two hours during business hours."
     },
     "privacyNoticeVersion": "1.0",
     "childPricing": "on_request",

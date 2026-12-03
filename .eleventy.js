@@ -2,8 +2,9 @@ module.exports = function(eleventyConfig) {
   const fs = require("fs");
   const path = require("path");
   let analyticsId = "";
+  let siteData = {};
   try {
-    const siteData = JSON.parse(fs.readFileSync(path.join(__dirname, "src", "data", "site.json"), "utf8"));
+    siteData = JSON.parse(fs.readFileSync(path.join(__dirname, "src", "data", "site.json"), "utf8"));
     analyticsId = siteData.ga_measurement_id || "";
     console.log("[Eleventy] GA analyticsId from site.json:", analyticsId);
   } catch (e) {
@@ -62,6 +63,11 @@ module.exports = function(eleventyConfig) {
   // Ensure t() filter uses the enhanced translate function
   eleventyConfig.addNunjucksFilter("t", function(key, lang) {
     return translate(key, lang);
+  });
+
+  eleventyConfig.addNunjucksFilter("siteAddress", function(value) {
+    const shortAddress = siteData.address && siteData.address.short || "";
+    return String(value).replace(/\{\{\s*site\.address\.short\s*\}\}/g, shortAddress);
   });
 
   // Add a debug filter to list available translation keys

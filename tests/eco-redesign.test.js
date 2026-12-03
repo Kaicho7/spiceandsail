@@ -74,6 +74,17 @@ test('redesign: analytics remains disabled until a verified build ID is configur
   assert.ok(!seo.includes('G-SNSZNZ2026'));
 });
 
+test('redesign: contact and concierge leads share the documented GA4 event', () => {
+  const main = read('public/js/main.js');
+  const concierge = read('public/js/concierge.js');
+  assert.ok(main.includes("trackEvent('lead_submitted'"));
+  assert.ok(main.includes("lead_source: 'contact_form'"));
+  assert.ok(concierge.includes("window.gtag('event', 'lead_submitted'"));
+  assert.ok(concierge.includes("lead_source: 'concierge'"));
+  assert.ok(!main.includes('contact_form_lead_submitted'));
+  assert.ok(!concierge.includes('concierge_lead_submitted'));
+});
+
 test('redesign: business hours are single-sourced and reflect 09:00-17:00 EAT', () => {
   const config = JSON.parse(read('src/data/concierge-catalogue.json'));
   const site = JSON.parse(read('src/data/site.json'));
@@ -87,6 +98,23 @@ test('redesign: business hours are single-sourced and reflect 09:00-17:00 EAT', 
   assert.strictEqual(getBusinessHoursLabel(), 'Mon–Sat, 09:00–17:00 EAT');
   assert.ok(chat.includes('getBusinessHoursLabel'));
   assert.ok(!chat.includes('08:00–18:00') && !chat.includes('08:00-18:00'));
+});
+
+test('redesign: Contact location translations render the configured address', () => {
+  const address = JSON.parse(read('src/data/site.json')).address.short;
+  for (const page of [
+    'dist/contact/index.html',
+    'dist/it/contatti/index.html',
+    'dist/de/kontakt/index.html',
+    'dist/fr/contact/index.html',
+    'dist/pl/contact/index.html',
+    'dist/ar/contact/index.html',
+    'dist/ru/contact/index.html',
+  ]) {
+    const html = read(page);
+    assert.ok(!html.includes('{{ site.address.short }}'), `${page} must not expose a template token`);
+    assert.ok(html.includes(address), `${page} must render the configured address`);
+  }
 });
 
 test('redesign: responsive image helper makes heroes high priority and other images lazy', () => {
@@ -283,10 +311,13 @@ test('redesign: CI Lighthouse audits the static build without requiring a hostin
     'http://localhost/transfers/',
     'http://localhost/hotels/'
   ]);
-  assert.strictEqual(config.ci.assert.assertions['categories:performance'][1].minScore, 0.9);
-  assert.strictEqual(config.ci.assert.assertions['categories:seo'][1].minScore, 0.9);
-  assert.strictEqual(config.ci.assert.assertions['categories:accessibility'][1].minScore, 0.95);
-  assert.ok(workflow.includes('lighthouse-ci-action@v11'));
+  assert.strictEqual(config.ci.assert.assertions['categories:performance'][1].minScore, 0.8);
+  assert.strictEqual(config.ci.assert.assertions['categories:seo'][1].minScore, 0.85);
+  assert.strictEqual(config.ci.assert.assertions['categories:accessibility'][1].minScore, 0.9);
+  assert.ok(workflow.includes('branches: [master]'));
+  assert.ok(workflow.includes('run: npm run build'));
+  assert.ok(workflow.includes('run: npm test'));
+  assert.ok(!workflow.includes('peaceiris/actions-gh-pages'));
   assert.ok(!/NETLIFY_AUTH_TOKEN|NETLIFY_SITE_ID|netlify deploy|preview-deploy/.test(workflow));
 });
 

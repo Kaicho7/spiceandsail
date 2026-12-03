@@ -10,6 +10,12 @@
 const { corsHeaders, isAllowedOrigin, checkRateLimit, getClientIP } = require('../concierge/security');
 const { getGlobalStore, createStore, setGlobalStore } = require('../concierge/store');
 const { catalogue, CONFIG } = require('../concierge/catalogue');
+const { isPayloadTooLarge, isValidE164 } = require('../concierge/validate');
+
+const REVIEW_RETENTION_SECONDS = 3 * 365 * 24 * 60 * 60;
+const REVIEW_RETENTION_MS = REVIEW_RETENTION_SECONDS * 1000;
+const VALID_LANGUAGES = new Set(['en', 'it', 'de', 'fr', 'pl']);
+const SERVICE_SLUGS = new Set((catalogue.services || []).map(service => service.slug));
 
 function ensureStore() {
   try { getGlobalStore(); } catch (e) {
@@ -44,6 +50,65 @@ async function payloadHash(body) {
   });
   const hash = await sha256Hex(key);
   return hash.slice(0, 16);
+}
+
+function reviewKey(serviceSlug, reviewId) {
+  return 'review:' + serviceSlug + ':' + reviewId;
+}
+
+function keyName(item) {
+  return typeof item === 'string' ? item : item && (item.key || item.name);
+}
+
+function isExpiredReview(review) {
+  const createdAt = Date.parse(review && review.createdAt);
+  return Number.isFinite(createdAt) && Date.now() - createdAt >= REVIEW_RETENTION_MS;
+}
+
+function remainingReviewTtl(review) {
+  const createdAt = Date.parse(review && review.createdAt);
+  return Number.isFinite(createdAt)
+    ? Math.max(60, Math.ceil((createdAt + REVIEW_RETENTION_MS - Date.now()) / 1000))
+    : 60;
+}
+
+async function loadReviews(store, serviceSlug) {
+  const reviews = [];
+  const seenIds = new Set();
+  const newKeys = await store.list(serviceSlug ? 'review:' + serviceSlug + ':' : 'review:');
+  for (const item of newKeys || []) {
+    const key = keyName(item);
+    if (!key) continue;
+    const review = await store.getJSON(key);
+    if (review && review.id && !isExpiredReview(review) && !seenIds.has(review.id)) {
+      seenIds.add(review.id);
+      reviews.push(review);
+    }
+  }
+
+  const legacyKeys = serviceSlug
+    ? ['reviews:' + serviceSlug]
+    : (await store.list('reviews:')).map(keyName).filter(Boolean);
+  for (const key of legacyKeys) {
+    const stored = await store.getJSON(key);
+    for (const review of stored && Array.isArray(stored.reviews) ? stored.reviews : []) {
+      if (review && review.id && !isExpiredReview(review) && !seenIds.has(review.id)) {
+        seenIds.add(review.id);
+        reviews.push(review);
+      }
+    }
+  }
+
+  return reviews.sort((a, b) => {
+    const aCreatedAt = Date.parse(a.createdAt);
+    const bCreatedAt = Date.parse(b.createdAt);
+    return (Number.isFinite(bCreatedAt) ? bCreatedAt : 0) -
+      (Number.isFinite(aCreatedAt) ? aCreatedAt : 0);
+  });
+}
+
+function validBookingRef(value) {
+  return typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(value);
 }
 
 // Review request templates (multilingual)
@@ -138,35 +203,18 @@ exports.handler = async function (event) {
     // GET /review-capture?serviceSlug=... - returns review stats for display
     const url = new URL(event.rawUrl);
     const serviceSlug = url.searchParams.get('serviceSlug');
-    const limit = parseInt(url.searchParams.get('limit') || '10', 10);
+    const requestedLimit = parseInt(url.searchParams.get('limit') || '10', 10);
+    const limit = Number.isFinite(requestedLimit) ? Math.max(1, Math.min(50, requestedLimit)) : 10;
+
+    if (serviceSlug && !SERVICE_SLUGS.has(serviceSlug)) {
+      return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Unknown service' }) };
+    }
     
     ensureStore();
     const store = getGlobalStore();
     
     try {
-      let reviews = [];
-      if (serviceSlug) {
-        const key = 'reviews:' + serviceSlug;
-        const stored = await store.getJSON(key);
-        reviews = (stored && stored.reviews) || [];
-      } else {
-        const keys = await store.list('reviews:');
-        const seenIds = new Set();
-        for (const item of keys || []) {
-          const k = typeof item === 'string' ? item : item && (item.key || item.name);
-          if (!k) continue;
-          const stored = await store.getJSON(k);
-          if (stored && Array.isArray(stored.reviews)) {
-            for (const r of stored.reviews) {
-              if (r && r.id) {
-                if (seenIds.has(r.id)) continue;
-                seenIds.add(r.id);
-              }
-              reviews.push(r);
-            }
-          }
-        }
-      }
+      const reviews = await loadReviews(store, serviceSlug);
       
       const approved = reviews.filter(r => r.status === 'approved');
       const avgRating = approved.length ? (approved.reduce((sum, r) => sum + r.rating, 0) / approved.length).toFixed(1) : null;
@@ -190,7 +238,8 @@ exports.handler = async function (event) {
         })
       };
     } catch (e) {
-      return { statusCode: 200, headers: headers, body: JSON.stringify({ total: 0, approved: 0, avgRating: null, reviews: [] }) };
+      console.error('[REVIEWS READ ERROR]', e && e.message);
+      return { statusCode: 503, headers: headers, body: JSON.stringify({ error: 'Reviews are temporarily unavailable' }) };
     }
   }
 
@@ -200,6 +249,10 @@ exports.handler = async function (event) {
 
   if (origin && !isAllowedOrigin(origin)) {
     return { statusCode: 403, headers: headers, body: JSON.stringify({ error: 'Origin not allowed' }) };
+  }
+
+  if (isPayloadTooLarge(event.body)) {
+    return { statusCode: 413, headers: headers, body: JSON.stringify({ error: 'Payload too large' }) };
   }
 
   ensureStore();
@@ -216,15 +269,26 @@ exports.handler = async function (event) {
   try { body = JSON.parse(event.body); } catch (e) {
     return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Invalid JSON' }) };
   }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Invalid request body' }) };
+  }
 
-  const action = body.action || 'request';
+  const action = body.action === undefined ? 'request' : body.action;
+  if (!['request', 'submit', 'moderate'].includes(action)) {
+    return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Invalid action' }) };
+  }
 
   if (action === 'request') {
     // Trigger a review request (sent via WhatsApp by the client or via webhook)
     const { bookingRef, phone, serviceSlug, serviceName, language = 'en', name } = body;
     
-    if (!bookingRef || !phone || !serviceSlug) {
+    if (!validBookingRef(bookingRef) || !isValidE164(phone) || !SERVICE_SLUGS.has(serviceSlug)) {
       return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Missing required fields: bookingRef, phone, serviceSlug' }) };
+    }
+    if ((name !== undefined && (typeof name !== 'string' || name.length > 120)) ||
+        (serviceName !== undefined && (typeof serviceName !== 'string' || serviceName.length > 120)) ||
+        !VALID_LANGUAGES.has(language)) {
+      return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Invalid review request fields' }) };
     }
 
     // Check if review already requested for this booking
@@ -237,7 +301,7 @@ exports.handler = async function (event) {
       }
     } catch (e) { /* continue */ }
 
-    const svc = catalogue.services?.find(s => s.slug === serviceSlug) || { name: serviceName || serviceSlug };
+    const svc = catalogue.services.find(s => s.slug === serviceSlug);
     const template = getTemplate(language);
     
     const gbpLink = (process.env.GBP_REVIEW_LINK || '').trim();
@@ -256,8 +320,6 @@ exports.handler = async function (event) {
     // Store idempotency record
     await store.setJSON(idempotencyKey, { 
       sentAt: new Date().toISOString(),
-      bookingRef,
-      phone,
       serviceSlug,
       language,
     });
@@ -280,12 +342,16 @@ exports.handler = async function (event) {
     // Submit a review (from customer via WhatsApp reply or website form)
     const { bookingRef, phone, serviceSlug, rating, text, authorName, source = 'direct' } = body;
     
-    if (!bookingRef || !phone || !serviceSlug || !rating) {
+    const numericRating = Number(rating);
+    if (!validBookingRef(bookingRef) || !isValidE164(phone) || !SERVICE_SLUGS.has(serviceSlug) ||
+        !Number.isInteger(numericRating) || numericRating < 1 || numericRating > 5) {
       return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Missing required fields: bookingRef, phone, serviceSlug, rating' }) };
     }
-
-    if (rating < 1 || rating > 5) {
-      return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Rating must be 1-5' }) };
+    if ((text !== undefined && (typeof text !== 'string' || text.length > 2000)) ||
+        (authorName !== undefined && (typeof authorName !== 'string' || authorName.length > 100)) ||
+        (source !== undefined && (typeof source !== 'string' || source.length > 32)) ||
+        (body.language !== undefined && !VALID_LANGUAGES.has(body.language))) {
+      return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Invalid review fields' }) };
     }
 
     // Idempotency check
@@ -299,38 +365,29 @@ exports.handler = async function (event) {
     } catch (e) { /* continue */ }
 
     const reviewId = generateReviewId();
+    const service = catalogue.services.find(s => s.slug === serviceSlug);
     const review = {
       id: reviewId,
       bookingRef,
-      phone,
       serviceSlug,
-      serviceName: body.serviceName,
-      rating: parseInt(rating, 10),
-      text: text || '',
-      authorName: authorName || 'Anonymous',
+      serviceName: service.name,
+      rating: numericRating,
+      text: (text || '').trim(),
+      authorName: (authorName || 'Anonymous').trim(),
       source,
       status: 'pending', // pending, approved, rejected
       createdAt: new Date().toISOString(),
       language: body.language || 'en',
     };
 
-    // Store review
-    const key = 'reviews:' + serviceSlug;
-    let stored = { reviews: [] };
-    try {
-      stored = (await store.getJSON(key)) || { reviews: [] };
-    } catch (e) { /* new */ }
-    if (!stored || typeof stored !== 'object') stored = { reviews: [] };
-    stored.reviews = stored.reviews || [];
-    stored.reviews.unshift(review); // newest first
-    await store.setJSON(key, stored);
+    await store.setJSON(reviewKey(serviceSlug, reviewId), review);
 
     // Store idempotency record
     await store.setJSON(idempotencyKey, { reviewId, submittedAt: new Date().toISOString() });
 
     // If 5-star, trigger Google/TripAdvisor redirect suggestion
     let redirectSuggestion = null;
-    if (rating === 5) {
+    if (numericRating === 5) {
       redirectSuggestion = {
         message: 'Would you also share your experience on Google or TripAdvisor?',
         gbpLink: (process.env.GBP_REVIEW_LINK || '').trim(),
@@ -366,23 +423,39 @@ exports.handler = async function (event) {
 
     const { reviewId, serviceSlug, status } = body;
     
-    if (!reviewId || !serviceSlug || !status) {
+    if (typeof reviewId !== 'string' || !/^rev_[a-f0-9]{16}$/.test(reviewId) ||
+        !SERVICE_SLUGS.has(serviceSlug) || !['approved', 'rejected'].includes(status)) {
       return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Missing required fields' }) };
     }
 
-    const key = 'reviews:' + serviceSlug;
+    const key = reviewKey(serviceSlug, reviewId);
     try {
-      const stored = await store.getJSON(key);
-      if (stored && stored.reviews) {
-        const review = stored.reviews.find(r => r.id === reviewId);
-        if (review) {
-          review.status = status; // approved, rejected
-          review.moderatedAt = new Date().toISOString();
-          await store.setJSON(key, stored);
+      const review = await store.getJSON(key);
+      if (review && !isExpiredReview(review)) {
+        review.status = status;
+        review.moderatedAt = new Date().toISOString();
+        await store.setJSON(key, review, { expirationTtl: remainingReviewTtl(review) });
+        return { statusCode: 200, headers: headers, body: JSON.stringify({ success: true, message: 'Review moderated' }) };
+      }
+
+      const legacyKey = 'reviews:' + serviceSlug;
+      const stored = await store.getJSON(legacyKey);
+      if (stored && Array.isArray(stored.reviews)) {
+        const activeReviews = stored.reviews.filter(r => r && !isExpiredReview(r));
+        const legacyReview = activeReviews.find(r => r.id === reviewId);
+        if (legacyReview) {
+          legacyReview.status = status;
+          legacyReview.moderatedAt = new Date().toISOString();
+          stored.reviews = activeReviews;
+          const remainingTtls = activeReviews.map(remainingReviewTtl);
+          await store.setJSON(legacyKey, stored, { expirationTtl: Math.min(...remainingTtls) });
           return { statusCode: 200, headers: headers, body: JSON.stringify({ success: true, message: 'Review moderated' }) };
         }
       }
-    } catch (e) { /* not found */ }
+    } catch (e) {
+      console.error('[REVIEW MODERATION ERROR]', e && e.message);
+      return { statusCode: 503, headers: headers, body: JSON.stringify({ error: 'Review moderation is temporarily unavailable' }) };
+    }
     
     return { statusCode: 404, headers: headers, body: JSON.stringify({ error: 'Review not found' }) };
   }

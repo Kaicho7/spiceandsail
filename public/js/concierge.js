@@ -554,9 +554,10 @@
       if (ref) {
         state.lastReference = ref;
         if (typeof window.gtag === 'function') {
-          window.gtag('event', 'concierge_lead_submitted', {
+          window.gtag('event', 'lead_submitted', {
             event_category: 'Lead',
             event_label: serviceName(),
+            lead_source: 'concierge',
             booking_reference: ref
           });
         }

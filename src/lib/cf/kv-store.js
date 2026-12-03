@@ -9,12 +9,19 @@
  */
 'use strict';
 
+const THREE_YEARS = 3 * 365 * 24 * 60 * 60;
+const NINETY_DAYS = 90 * 24 * 60 * 60;
+
 // KV expirations must be >= 60 seconds.
 function ttlFor(key) {
   if (key.startsWith('rl:')) return 7200;      // rate-limit windows
   if (key.startsWith('_res:')) return 3600;    // reference reservations
   if (key.startsWith('idem:')) return 86400;   // double-submit protection
-  return undefined;                            // leads etc. are kept forever
+  if (key.startsWith('review_request:') || key.startsWith('review_submit:') ||
+      key.startsWith('payment_link:')) return NINETY_DAYS;
+  if (key.startsWith('lead:') || key.startsWith('payment:') ||
+      key.startsWith('review:') || key.startsWith('reviews:')) return THREE_YEARS;
+  return undefined;
 }
 
 class KVStore {
@@ -26,7 +33,10 @@ class KVStore {
     if (opts && opts.onlyIfNew) {
       if ((await this._kv.get(key)) !== null) return false;
     }
-    const ttl = ttlFor(key);
+    const requestedTtl = opts && opts.expirationTtl;
+    const ttl = Number.isInteger(requestedTtl) && requestedTtl >= 60
+      ? requestedTtl
+      : ttlFor(key);
     const str = typeof value === 'string' ? value : JSON.stringify(value);
     await this._kv.put(key, str, ttl ? { expirationTtl: ttl } : undefined);
     return true;

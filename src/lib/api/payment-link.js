@@ -249,6 +249,7 @@ exports.handler = async function (event) {
   // Idempotency key
   const hash = await payloadHash(body);
   const idempotencyKey = `payment_link:${hash}:${depositAmount}`;
+  let bookingRef;
 
   try {
     // Check for existing payment links FIRST (before generating new reference)
@@ -274,7 +275,7 @@ exports.handler = async function (event) {
     }
 
     // Only generate new reference if no existing record
-    const bookingRef = generateReference();
+    bookingRef = generateReference();
 
     // Build payment links for all configured providers
     const paymentLinks = await buildPaymentLinks(quote, svc, depositConfig, body.adults || 2, body.children || 0, bookingRef);
