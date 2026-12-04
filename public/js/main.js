@@ -319,6 +319,12 @@ document.addEventListener('DOMContentLoaded', function () {
       };
       trackEvent('whatsapp_conversion_click', waParams);
       trackEvent('whatsapp_click', waParams);
+    } else if (href.indexOf('tel:') === 0 && !link.hasAttribute('data-sns-event')) {
+      trackEvent('phone_call_click', {
+        funnel_stage: inferFunnelStage(window.location.pathname),
+        event_label: (link.innerText || href).trim().slice(0, 80),
+        page_location: window.location.pathname
+      });
     }
   }, { passive: true });
 });

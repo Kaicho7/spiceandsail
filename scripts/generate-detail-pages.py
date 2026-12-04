@@ -610,12 +610,17 @@ for h in hotels_build:
     }
     content = render(hotel_tpl, data)
     robots = "index,follow" if is_partner else "noindex,follow"
+    zone_label = h.get("zone") or "Zanzibar"
+    if is_partner and from_rate is not None:
+        meta_desc = f"{name} in {zone_label}, Zanzibar — direct partner rates from ${from_rate}/night, airport transfer options, and fast WhatsApp booking."
+    else:
+        meta_desc = truncate(lede_source)
     front = (
         "---\n"
         "layout: layouts/base.njk\n"
         f'permalink: "/hotels/{slug}/"\n'
-        f"title: {yaml_str(make_title(name, h.get('zone') or 'Zanzibar'))}\n"
-        f"description: {yaml_str(truncate(lede_source))}\n"
+        f"title: {yaml_str(make_title(name, zone_label))}\n"
+        f"description: {yaml_str(truncate(meta_desc, 158))}\n"
         "lang: en\n"
         f'metaRobots: "{robots}"\n'
         f'og_image: "{photo}"\n'

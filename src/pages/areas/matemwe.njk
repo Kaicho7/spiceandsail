@@ -1,6 +1,6 @@
 ---
-title: "Matemwe"
-description: "Northeast coast -- kite-surfing hub, Mnemba Atoll gateway, long tidal walks, quiet village vibe. 50 min from airport."
+title: "Matemwe Zanzibar: Beaches & Mnemba"
+description: "Matemwe, Zanzibar: quiet northeast beaches, Mnemba Atoll snorkeling ($75–$95), beachfront stays, and fixed ZNZ airport transfers ($40–$50)."
 permalink: "/areas/matemwe/"
 areaDataKey: "Matemwe"
 ---
@@ -9,7 +9,7 @@ areaDataKey: "Matemwe"
 {% include "header.njk" %}
 
 <main class="" id="main-content">
-  <section class="area-hero" style="background: linear-gradient(rgba(0, 61, 92, 0.78), rgba(0, 38, 59, 0.88)), url('{{ title | zoneImg | cdnFile }}')) center/cover no-repeat; color: #fff;">
+  <section class="area-hero" style="background: linear-gradient(rgba(0, 61, 92, 0.78), rgba(0, 38, 59, 0.88)), url('{{ areaDataKey | zoneImg | cdnFile }}')) center/cover no-repeat; color: #fff;">
     <div class="area-hero-content">
       <div class="area-tags">
         <span class="area-tag">Northeast Coast</span>
@@ -29,9 +29,9 @@ areaDataKey: "Matemwe"
         <h2>Matemwe Quick Stats</h2>
       </div>
       <div class="stats-grid" style="max-width: 800px; margin: 0 auto;">
-        <div class="stat-item reveal"><span class="stat-number">{{ hotels.hotels | filterByZone(title) | length }}</span><span class="stat-label">Partner Hotels</span></div>
-        <div class="stat-item reveal"><span class="stat-number">{{ attractions.attractions | filterByZone(title) | length }}</span><span class="stat-label">Attractions</span></div>
-        <div class="stat-item reveal"><span class="stat-number">{{ tours | filterByZone(title) | length }}</span><span class="stat-label">Recommended Tours</span></div>
+        <div class="stat-item reveal"><span class="stat-number">{{ hotels.hotels | filterByZone(areaDataKey) | length }}</span><span class="stat-label">Partner Hotels</span></div>
+        <div class="stat-item reveal"><span class="stat-number">{{ attractions.attractions | filterByZone(areaDataKey) | length }}</span><span class="stat-label">Attractions</span></div>
+        <div class="stat-item reveal"><span class="stat-number">{{ tours | filterByZone(areaDataKey) | length }}</span><span class="stat-label">Recommended Tours</span></div>
         <div class="stat-item reveal"><span class="stat-number">{{ areaData.climate.bestSwimMonths }}</span><span class="stat-label">Best Swim Months</span></div>
         <div class="stat-item reveal"><span class="stat-number">{{ areaData.transport.fromAirport.timeMin }}-{{ areaData.transport.fromAirport.timeMax }} min</span><span class="stat-label">From Airport</span></div>
         <div class="stat-item reveal"><span class="stat-number">{{ areaData.practical.atms.split(' ')[0] }} ATMs</span><span class="stat-label">In Area</span></div>
@@ -172,7 +172,7 @@ areaDataKey: "Matemwe"
         </div>
       </div>
       <div class="cards-grid hotel-grid">
-{% for hotel in hotels.hotels | filterByZone(title) %}
+{% for hotel in hotels.hotels | filterByZone(areaDataKey) %}
   <article class="card hotel-card reveal" data-tier="{{ hotel.tier }}" data-zone="{{ hotel.zone }}" data-island="{{ hotel.island }}">
     <div class="card-image" style="position:relative;">
       {% set hImg = hotel | hotelPhoto %}
@@ -206,7 +206,7 @@ areaDataKey: "Matemwe"
         <p class="section-subtitle">Local attractions, dive centers, and activity providers in Matemwe / Kigomani.</p>
       </div>
       <div class="cards-grid attraction-grid">
-{% for attraction in attractions.attractions | filterByZone(title) %}
+{% for attraction in attractions.attractions | filterByZone(areaDataKey) %}
   <article class="card attraction-card reveal" data-type="{{ attraction.category }}">
     <div class="card-image" style="position:relative;">
       <img src="{{ (attraction.name | attractionImg(attraction.category)) | cdnFile }}" alt="{{ attraction.name }}" loading="lazy">
@@ -235,7 +235,7 @@ areaDataKey: "Matemwe"
         <p class="section-subtitle">The best day tours and experiences starting from Matemwe / Kigomani.</p>
       </div>
       <div class="cards-grid tour-grid">
-{% for tour in tours | filterByZone(title) %}
+{% for tour in tours | filterByZone(areaDataKey) %}
   <article class="card tour-card reveal" data-category="{{ tour.category }}">
     <div class="card-image" style="position:relative;">
       <img src="{{ (__slugMap[tour.seo_slug] or __slugMap[tour.slug] or 'default-tour-hero.jpg') | cdnFile }}" alt="{{ tour.title }}" loading="lazy">
