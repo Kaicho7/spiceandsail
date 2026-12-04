@@ -236,8 +236,23 @@
   }
 
   /* --------------------------------------------------------------- analytics */
+  var GA4_KEY_EVENT_MAP = {
+    open: 'concierge_start',
+    lead: 'lead_submitted',
+    whatsapp: 'whatsapp_click'
+  };
   function track(name, params) {
-    try { if (typeof window.gtag === 'function') window.gtag('event', 'sns_chat_' + name, params || {}); } catch (e) {}
+    try {
+      if (typeof window.gtag !== 'function') return;
+      var payload = params || {};
+      window.gtag('event', 'sns_chat_' + name, payload);
+      var keyEvent = GA4_KEY_EVENT_MAP[name];
+      if (keyEvent) {
+        var keyPayload = Object.assign({ lead_source: 'concierge', page_location: window.location.pathname }, payload);
+        if (name === 'lead' && payload.ref && !keyPayload.reference) keyPayload.reference = payload.ref;
+        window.gtag('event', keyEvent, keyPayload);
+      }
+    } catch (e) {}
   }
 
   /* -------------------------------------------------------------------- utils */

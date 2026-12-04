@@ -310,13 +310,15 @@ document.addEventListener('DOMContentLoaded', function () {
     var href = link.getAttribute('href') || '';
     if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
       var ctaContext = link.getAttribute('data-sns-hotel') || link.getAttribute('data-sns-tour') || link.getAttribute('title') || link.innerText.trim() || 'WhatsApp CTA';
-      trackEvent('whatsapp_conversion_click', {
+      var waParams = {
         event_category: 'Engagement',
         funnel_stage: inferFunnelStage(href + ' ' + window.location.pathname),
         event_label: ctaContext.slice(0, 100),
         page_location: window.location.pathname,
         link_url: href
-      });
+      };
+      trackEvent('whatsapp_conversion_click', waParams);
+      trackEvent('whatsapp_click', waParams);
     }
   }, { passive: true });
 });

@@ -76,7 +76,7 @@ alternate_ar: "https://spiceandsail.com/ar/"
           <div class="card" style="background: #FBF9F5; border: 1.5px solid #e2e8ed; border-radius: 16px; padding: 2.5rem; text-align: center; transition: transform 0.2s, box-shadow 0.2s;">
             <div style="font-size: 3rem; margin-bottom: 1rem;">🐢</div>
             <h3 style="font-size: 1.5rem; color: #0C1A24; margin-bottom: 0.75rem;">{{ "card_mnemba" | t(lang) }}</h3>
-            <p style="color: #5c727f; line-height: 1.6;">{{ "card_mnemba_desc" | t(lang) }}</p>
+            <p style="color: #5c727f; line-height: 1.6;">{{ "card_mnemba_desc" | t(lang) | safe }}</p>
             <div style="margin-top: 1.5rem; font-weight: 700; color: #005f8a;">{% catPrice "mnemba-snorkeling" %}</div>
           </div>
         </a>

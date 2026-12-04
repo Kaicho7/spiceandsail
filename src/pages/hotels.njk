@@ -1,6 +1,6 @@
 ---
 title: "Where to Stay in Zanzibar: Best Hotels by Area | Spice & Sail"
-description: "Curated Zanzibar partner hotels across Nungwi, Kendwa, {{ 'hotels_zone_stone_town' | t }}, Paje, and Matemwe. Verified rates, airport transfers, and hotel tour pickups."
+description: "Curated Zanzibar partner hotels across Nungwi, Kendwa, Stone Town, Paje, and Matemwe. Verified rates, airport transfers, and hotel tour pickups."
 permalink: "/hotels/index.html"
 preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
 ---
@@ -16,7 +16,7 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
       <span style="display: inline-block; background: var(--dct-gold, #D4AF37); color: #0C1A24; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 0.35rem 1rem; border-radius: 50px; margin-bottom: 1rem;">{{ 'hotels_badge' | t }}</span>
       <h1 style="font-size: 2.8rem; line-height: 1.15; margin-bottom: 1rem; color: #ffffff;">{{ 'hotels_main_title' | t }}</h1>
       <p style="font-size: 1.15rem; line-height: 1.6; color: #e0e8ec; margin-bottom: 2rem;">
-        Explore Zanzibar's beachfront resorts, boutique villas, and historic {{ 'hotels_zone_stone_town' | t }} retreats across Unguja and Pemba. <strong>{{ 'hotels_main_desc' | t }}</strong>
+        {{ 'hotels_main_desc' | t | safe }}
       </p>
       <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
         <a href="/transfers/" class="btn btn-primary btn-lg" style="background: var(--dct-gold, #D4AF37); border-color: var(--dct-gold, #D4AF37); color: #0C1A24; font-weight: 700;">
@@ -51,7 +51,7 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
               <p class="card-description">{{ hotel.summary | truncate(120) }}</p>
               <div class="card-footer">
                 {% if hotel.fromRate > 0 %}
-                  <span class="card-price">{{ 'hotels_from_rate' | t }} \${{ hotel.fromRate }} <span class="price-basis">{{ 'hotels_rate_unit' | t }}</span></span>
+                  <span class="card-price">{{ 'hotels_from_rate' | t }}{{ hotel.fromRate }} <span class="price-basis">{{ 'hotels_rate_unit' | t }}</span></span>
                 {% else %}
                   <span class="card-price">{{ 'hotels_seasonal_rates' | t }} <span class="price-basis">{{ 'hotels_confirmed_by_team' | t }}</span></span>
                 {% endif %}
@@ -151,8 +151,8 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
   <!-- Lightweight, server-rendered index keeps every hotel discoverable without shipping 198 full card DOM trees. -->
   <section aria-labelledby="all-properties-heading" style="padding: 1.5rem 1rem; background: #fff; border-bottom: 1px solid #edf2f7;">
     <div class="container" style="max-width: 1240px; margin: 0 auto;">
-      <h2 id="all-properties-heading" style="margin: 0 0 .4rem; color: #003853; font-size: 1.35rem;">{{ 'hotels_browse_all' | t }} {{ hotels.hotels | length }} {{ 'hotels_listed_for_discovery' | t }}</h2>
-      <p style="margin: 0 0 1rem; color: #64748b; font-size: .9rem;">{{ 'hotels_every_property_listed' | t }}</p>
+      <h2 id="all-properties-heading" style="margin: 0 0 .4rem; color: #003853; font-size: 1.35rem;">{{ 'hotels_browse_all' | t(lang, {count: hotels.hotels | length}) }}</h2>
+      <p style="margin: 0 0 1rem; color: #64748b; font-size: .9rem;">{{ 'hotels_listed_for_discovery' | t(lang) }}</p>
       <ul class="hotel-index-list">
         {% for hotel in hotels.hotels %}
         <li>

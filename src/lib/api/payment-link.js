@@ -7,6 +7,7 @@
 'use strict';
 
 const { corsHeaders, isAllowedOrigin, checkRateLimit, getClientIP } = require('../concierge/security');
+const { isPayloadTooLarge } = require('../concierge/validate');
 const { getGlobalStore, createStore, setGlobalStore } = require('../concierge/store');
 const { getQuote } = require('../concierge/pricing');
 const { catalogue, CONFIG } = require('../concierge/catalogue');
@@ -134,37 +135,9 @@ function buildPaymentLinks(quote, svc, depositConfig, adults, children, bookingR
     });
   }
   
-  // 4. Pesapal - Payment Links
-  // Active in Tanzania, supports M-Pesa + Cards
-  if (process.env.PESAPAL_CONSUMER_KEY && process.env.PESAPAL_CONSUMER_SECRET) {
-    paymentLinks.push({
-      provider: 'pesapal',
-      name: 'Pesapal Payment Link',
-      description: 'Pay via M-Pesa or Visa/Mastercard',
-      icon: '💙',
-      primary: false,
-      generateUrl: async () => {
-        // Pesapal Payment Page format
-        return `https://pay.pesapal.com/v3/api/Transactions/SubmitOrderRequest?amount=${depositAmount > 0 ? depositAmount : totalAmount}&currency=USD&description=${encodeURIComponent(`Spice & Sail: ${svc.name}`)}&callback_url=${encodeURIComponent(`${process.env.URL || 'https://spiceandsail.com'}/payment/callback?provider=pesapal&ref=${bookingRef}`)}&reference=${bookingRef}`;
-      },
-      supports: ['M-Pesa', 'Visa', 'Mastercard'],
-    });
-  }
-  
-  // 5. DPO/Network International (existing in codebase)
-  if (process.env.DPO_COMPANY_TOKEN && process.env.DPO_SERVICE_TYPE) {
-    paymentLinks.push({
-      provider: 'dpo',
-      name: 'DPO Pay / Network International',
-      description: 'Pay via M-Pesa, Airtel Money, Tigo Pesa, Visa, Mastercard',
-      icon: '🌐',
-      primary: false,
-      generateUrl: async () => {
-        return `https://secure.3gdirectpay.com/pay?v=2&merchant_id=${process.env.DPO_COMPANY_TOKEN}&service_type=${process.env.DPO_SERVICE_TYPE}&amount=${depositAmount > 0 ? depositAmount : totalAmount}&currency=USD&description=${encodeURIComponent(`Spice & Sail: ${svc.name}`)}&order_id=${bookingRef}`;
-      },
-      supports: ['M-Pesa', 'Airtel Money', 'Tigo Pesa', 'Visa', 'Mastercard'],
-    });
-  }
+  // 4–5. Pesapal v3 & DPO require server-to-server token creation (SubmitOrderRequest / createToken);
+  // never expose secret API tokens in client-side query strings or link directly to POST API endpoints.
+  // Until server-side session creation is wired, fall back to WhatsApp payment instructions below.
   
   // If no providers configured, return manual WhatsApp fallback
   if (paymentLinks.length === 0) {
@@ -199,6 +172,10 @@ exports.handler = async function (event) {
 
   if (origin && !isAllowedOrigin(origin)) {
     return { statusCode: 403, headers: headers, body: JSON.stringify({ error: 'Origin not allowed' }) };
+  }
+
+  if (isPayloadTooLarge(event.body)) {
+    return { statusCode: 413, headers: headers, body: JSON.stringify({ error: 'Payload too large' }) };
   }
 
   ensureStore();

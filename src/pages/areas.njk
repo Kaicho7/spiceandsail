@@ -95,7 +95,7 @@ permalink: "/areas/index.html"
               </div>
               <p class="card-meta" style="margin-top: 0.75rem; font-size: 0.8rem;">{{ zone.hotel_count }}{% if zone.hotel_count == 1 %} hotel{% else %} hotels{% endif %} · {{ zone.attraction_count }}{% if zone.attraction_count == 1 %} attraction{% else %} attractions{% endif %} · {{ zone.tours | length }}{% if zone.tours | length == 1 %} recommended tour{% else %} recommended tours{% endif %}</p>
               <div class="card-footer" style="justify-content: flex-start; border-top: none; padding-top: 0;">
-                <a href="/areas/{{ zone.slug }}/" class="btn btn-primary btn-sm">{{ "areas_explore_zone" | t(lang, {zone: zone.name}) }} →</a>
+                <a href="/areas/{{ zone.slug }}/" class="btn btn-primary btn-sm">{{ "areas_explore_zone" | t(lang, {zone: zone.name}) }}</a>
               </div>
             </div>
           </article>

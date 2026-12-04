@@ -82,6 +82,15 @@
   /* ==========================================================================
      UI Rendering
      ========================================================================== */
+  function escHtml(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function renderServiceGrid() {
     var grid = el('sns-service-grid');
     if (!grid) return;
@@ -97,13 +106,13 @@
       var categoryLabels = { MAR: '🌊 Marine', CUL: '🌿 Culture', NAT: '🌳 Nature', SAF: '🦁 Safari', PKG: '📦 Package', EXP: '✨ Experience', TRF: '🚗 Transfer' };
       var cat = categoryLabels[svc.category] || svc.category;
       
-      return '<label class="sns-service-card" data-slug="' + svc.slug + '">' +
-        '<input type="radio" name="sns-service" value="' + svc.slug + '" aria-label="Select ' + svc.name + '">' +
+      return '<label class="sns-service-card" data-slug="' + escHtml(svc.slug) + '">' +
+        '<input type="radio" name="sns-service" value="' + escHtml(svc.slug) + '" aria-label="Select ' + escHtml(svc.name) + '">' +
         '<div class="sns-service-content">' +
-          '<span class="sns-service-category">' + cat + '</span>' +
-          '<span class="sns-service-title">' + svc.name + '</span>' +
-          '<span class="sns-service-desc">' + (svc.duration || '') + '</span>' +
-          '<span class="sns-service-price">' + displayPrice + '</span>' +
+          '<span class="sns-service-category">' + escHtml(cat) + '</span>' +
+          '<span class="sns-service-title">' + escHtml(svc.name) + '</span>' +
+          '<span class="sns-service-desc">' + escHtml(svc.duration || '') + '</span>' +
+          '<span class="sns-service-price">' + escHtml(displayPrice) + '</span>' +
         '</div>' +
       '</label>';
     }).join('');
@@ -127,13 +136,13 @@
     grid.innerHTML = displayHotels.map(function(hotel) {
       var pricing = hotel.pricing || {};
       var displayPrice = pricing.display || 'Rate on request';
-      return '<label class="sns-service-card" data-hotel="' + hotel.slug + '">' +
-        '<input type="radio" name="sns-hotel" value="' + hotel.slug + '" aria-label="Select ' + hotel.name + '">' +
+      return '<label class="sns-service-card" data-hotel="' + escHtml(hotel.slug) + '">' +
+        '<input type="radio" name="sns-hotel" value="' + escHtml(hotel.slug) + '" aria-label="Select ' + escHtml(hotel.name) + '">' +
         '<div class="sns-service-content">' +
           '<span class="sns-service-category">🏨 Hotel</span>' +
-          '<span class="sns-service-title">' + hotel.name + '</span>' +
-          '<span class="sns-service-desc">' + hotel.location + '</span>' +
-          '<span class="sns-service-price">' + displayPrice + '</span>' +
+          '<span class="sns-service-title">' + escHtml(hotel.name) + '</span>' +
+          '<span class="sns-service-desc">' + escHtml(hotel.location) + '</span>' +
+          '<span class="sns-service-price">' + escHtml(displayPrice) + '</span>' +
         '</div>' +
       '</label>';
     }).join('');
@@ -151,7 +160,7 @@
     if (!container) return;
     container.innerHTML = (replies || []).map(function(label) {
       var isWA = label.toLowerCase().includes('whatsapp') || label.toLowerCase().includes('chat');
-      return '<button type="button" class="sns-chat-quick-btn' + (isWA ? ' sns-quick-wa' : '') + '" data-action="' + (isWA ? 'whatsapp' : 'reply') + '">' + label + '</button>';
+      return '<button type="button" class="sns-chat-quick-btn' + (isWA ? ' sns-quick-wa' : '') + '" data-action="' + (isWA ? 'whatsapp' : 'reply') + '">' + escHtml(label) + '</button>';
     }).join('');
 
     $$('.sns-chat-quick-btn', container).forEach(function(btn) {
@@ -168,7 +177,7 @@
     if (!messagesEl) return;
     var div = document.createElement('div');
     div.className = 'sns-chat-bubble bot';
-    div.innerHTML = text;
+    div.textContent = text;
     messagesEl.appendChild(div);
     messagesEl.scrollTop = messagesEl.scrollHeight;
     if (quickReplies) renderQuickReplies(quickReplies);
@@ -741,12 +750,12 @@
         var isManual = link.manual || false;
         var primaryClass = link.primary ? ' primary' : '';
         var supports = link.supports ? link.supports.join(', ') : '';
-        return '<button type="button" class="sns-payment-option' + primaryClass + '" data-url="' + (link.url || '') + '" data-manual="' + isManual + '" data-provider="' + link.provider + '">' +
-          '<span class="sns-payment-icon">' + (link.icon || '💳') + '</span>' +
+        return '<button type="button" class="sns-payment-option' + primaryClass + '" data-url="' + escHtml(link.url || '') + '" data-manual="' + escHtml(isManual) + '" data-provider="' + escHtml(link.provider) + '">' +
+          '<span class="sns-payment-icon">' + escHtml(link.icon || '💳') + '</span>' +
           '<div class="sns-payment-info">' +
-            '<strong class="sns-payment-name">' + link.name + '</strong>' +
-            '<span class="sns-payment-desc">' + link.description + '</span>' +
-            '<span class="sns-payment-supports">Supports: ' + supports + '</span>' +
+            '<strong class="sns-payment-name">' + escHtml(link.name) + '</strong>' +
+            '<span class="sns-payment-desc">' + escHtml(link.description) + '</span>' +
+            '<span class="sns-payment-supports">Supports: ' + escHtml(supports) + '</span>' +
           '</div>' +
           '<span class="sns-payment-arrow">→</span>' +
         '</button>';

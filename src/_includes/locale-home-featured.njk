@@ -20,7 +20,7 @@
           <img src="{{ 'mnemba-atoll-snorkeling-tour-zanzibar.jpg' | cdnFile }}" alt="{{ 'mnemba-atoll-snorkeling-tour-zanzibar.jpg' | canonicalAlt }}" loading="lazy" style="display: block; width: 100%; height: 190px; object-fit: cover;">
           <div style="padding: 1.25rem;">
             <h3 style="font-size: 1.25rem; color: #0C1A24; margin-bottom: 0.5rem;">{{ "card_mnemba" | t(lang) }}</h3>
-            <p style="color: #5c727f; line-height: 1.6; margin: 0;">{{ "card_mnemba_desc" | t(lang) }}</p>
+            <p style="color: #5c727f; line-height: 1.6; margin: 0;">{{ "card_mnemba_desc" | t(lang) | safe }}</p>
           </div>
         </article>
       </a>

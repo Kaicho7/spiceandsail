@@ -2,10 +2,9 @@
  * Review Capture System - platform-neutral handler
  * Builds a post-service WhatsApp review request with configured GBP/TripAdvisor links.
  */
-const { isAllowedOrigin, checkRateLimit, getClientIP } = require('../concierge/security');
+const { corsHeaders, isAllowedOrigin, checkRateLimit, getClientIP } = require('../concierge/security');
 const { getGlobalStore, createStore, setGlobalStore } = require('../concierge/store');
-
-const HEADERS = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
+const { isPayloadTooLarge, isValidE164 } = require('../concierge/validate');
 
 function ensureStore() {
   try { getGlobalStore(); } catch (e) {
@@ -14,13 +13,24 @@ function ensureStore() {
 }
 
 exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, headers: HEADERS, body: JSON.stringify({ error: 'Method Not Allowed' }) };
+  const reqOrigin = event.headers && (event.headers.origin || event.headers.Origin);
+  const headers = Object.assign({ 'Cache-Control': 'no-store' }, corsHeaders(reqOrigin));
+
+  if (event.httpMethod === 'OPTIONS') {
+    return { statusCode: 204, headers, body: '' };
   }
 
-  const origin = event.headers.origin || event.headers.Origin || event.headers.referer || event.headers.Referer;
+  if (event.httpMethod !== 'POST') {
+    return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method Not Allowed' }) };
+  }
+
+  const origin = reqOrigin || (event.headers && (event.headers.referer || event.headers.Referer));
   if (origin && !isAllowedOrigin(origin)) {
-    return { statusCode: 403, headers: HEADERS, body: JSON.stringify({ error: 'Origin not allowed' }) };
+    return { statusCode: 403, headers, body: JSON.stringify({ error: 'Origin not allowed' }) };
+  }
+
+  if (isPayloadTooLarge(event.body)) {
+    return { statusCode: 413, headers, body: JSON.stringify({ error: 'Payload too large' }) };
   }
 
   ensureStore();
@@ -28,15 +38,30 @@ exports.handler = async (event) => {
   const ip = getClientIP(event);
   const rl = await checkRateLimit(ip, 'review-capture', 10, 3600000, store);
   if (!rl.allowed) {
-    return { statusCode: 429, headers: HEADERS, body: JSON.stringify({ error: 'Too many requests. Please try again later.' }) };
+    return { statusCode: 429, headers, body: JSON.stringify({ error: 'Too many requests. Please try again later.' }) };
+  }
+
+  let body;
+  try {
+    body = JSON.parse(event.body);
+  } catch (e) {
+    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Invalid JSON' }) };
+  }
+
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Invalid request body' }) };
   }
 
   try {
-    const { phone, serviceType, serviceName, bookingRef, language = 'en' } = JSON.parse(event.body);
+    const { phone, serviceType, serviceName, bookingRef, language = 'en' } = body;
 
-    if (!phone || !serviceType) {
-      return { statusCode: 400, headers: HEADERS, body: JSON.stringify({ error: 'Missing required fields: phone, serviceType' }) };
+    if (!phone || !serviceType || typeof serviceType !== 'string' || !isValidE164(phone)) {
+      return { statusCode: 400, headers, body: JSON.stringify({ error: 'Missing or invalid required fields: phone, serviceType' }) };
     }
+
+    const displayService = (typeof serviceName === 'string' && serviceName.trim())
+      ? serviceName.trim().slice(0, 120)
+      : serviceType.trim().slice(0, 120);
 
     // Review links are owner-configured; never substitute placeholder URLs.
     const gbpLink = (process.env.GBP_REVIEW_LINK || '').trim();
@@ -47,7 +72,7 @@ exports.handler = async (event) => {
     const templates = {
       en: {
         greeting: 'Jambo! Thank you for choosing Spice & Sail Zanzibar.',
-        service: `We hope you enjoyed your ${serviceName}.`,
+        service: `We hope you enjoyed your ${displayService}.`,
         ask: 'Your feedback helps us improve and helps other travelers choose with confidence.',
         gbp: '📍 Google Review (takes 30 seconds):',
         ta: '⭐ TripAdvisor Review:',
@@ -57,7 +82,7 @@ exports.handler = async (event) => {
       },
       it: {
         greeting: 'Jambo! Grazie per aver scelto Spice & Sail Zanzibar.',
-        service: `Speriamo che abbiate apprezzato il vostro ${serviceName}.`,
+        service: `Speriamo che abbiate apprezzato il vostro ${displayService}.`,
         ask: 'Il tuo feedback ci aiuta a migliorare e aiuta altri viaggiatori a scegliere con fiducia.',
         gbp: '📍 Recensione Google (30 secondi):',
         ta: '⭐ Recensione TripAdvisor:',
@@ -67,7 +92,7 @@ exports.handler = async (event) => {
       },
       de: {
         greeting: 'Jambo! Vielen Dank, dass Sie Spice & Sail Zanzibar gewählt haben.',
-        service: `Wir hoffen, Sie haben Ihr ${serviceName} genossen.`,
+        service: `Wir hoffen, Sie haben Ihr ${displayService} genossen.`,
         ask: 'Ihr Feedback hilft uns, uns zu verbessern, und anderen Reisenden bei der Entscheidung.',
         gbp: '📍 Google Bewertung (30 Sekunden):',
         ta: '⭐ TripAdvisor Bewertung:',
@@ -77,7 +102,7 @@ exports.handler = async (event) => {
       },
       fr: {
         greeting: 'Jambo! Merci d\'avoir choisi Spice & Sail Zanzibar.',
-        service: `Nous espérons que vous avez apprécié votre ${serviceName}.`,
+        service: `Nous espérons que vous avez apprécié votre ${displayService}.`,
         ask: 'Votre avis nous aide à nous améliorer et aide les autres voyageurs à choisir en confiance.',
         gbp: '📍 Avis Google (30 secondes) :',
         ta: '⭐ Avis TripAdvisor :',
@@ -87,7 +112,7 @@ exports.handler = async (event) => {
       },
       pl: {
         greeting: 'Jambo! Dziękujemy za wybranie Spice & Sail Zanzibar.',
-        service: `Mamy nadzieję, że podobało Ci się Twoje ${serviceName}.`,
+        service: `Mamy nadzieję, że podobało Ci się Twoje ${displayService}.`,
         ask: 'Twoja opinia pomaga nam się doskonalić i innym podróżnym w podejmowaniu decyzji.',
         gbp: '📍 Recenzja Google (30 sekund):',
         ta: '⭐ Recenzja TripAdvisor:',
@@ -105,11 +130,11 @@ exports.handler = async (event) => {
     // Build the WhatsApp message; it is returned for the client to send manually.
     const message = [t.greeting, t.service, t.ask, ...reviewLinks, t.direct, t.thanks, t.unsubscribe].join('\n\n');
 
-    console.log(`[REVIEW REQUEST] Service: ${serviceName || 'n/a'}, Ref: ${bookingRef || 'n/a'}`);
+    console.log(`[REVIEW REQUEST] Service: ${displayService || 'n/a'}, Ref: ${bookingRef || 'n/a'}`);
 
     return {
       statusCode: 200,
-      headers: HEADERS,
+      headers,
       body: JSON.stringify({
         success: true,
         message: 'Review request prepared',
@@ -124,7 +149,7 @@ exports.handler = async (event) => {
     console.error('[REVIEW CAPTURE ERROR]', error.message);
     return {
       statusCode: 500,
-      headers: HEADERS,
+      headers,
       body: JSON.stringify({ error: 'Internal server error' })
     };
   }

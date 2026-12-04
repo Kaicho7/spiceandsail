@@ -45,13 +45,28 @@ module.exports = function(eleventyConfig) {
     translationsData = JSON.parse(fs.readFileSync(path.join("./src", "data", "translations.json"), "utf8"));
   } catch (e) { translationsData = { strings: {} }; }
 
-  function translate(key, lang) {
+  function translate(key, lang, vars) {
+    if (lang && typeof lang === 'object') {
+      vars = lang;
+      lang = 'en';
+    }
     const langCode = lang || 'en';
     const entry = translationsData.strings[key];
-    if (entry && entry[langCode]) return entry[langCode];
-    if (entry && entry.en) return entry.en;
-    console.warn(`Missing translation: ${key} @ ${langCode || 'en'}`);
-    return key;
+    let text;
+    if (entry && entry[langCode]) text = entry[langCode];
+    else if (entry && entry.en) text = entry.en;
+    else {
+      console.warn(`Missing translation: ${key} @ ${langCode || 'en'}`);
+      return key;
+    }
+    if (vars && typeof vars === 'object') {
+      text = text.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (match, name) =>
+        Object.prototype.hasOwnProperty.call(vars, name) && vars[name] !== undefined && vars[name] !== null
+          ? String(vars[name])
+          : match
+      );
+    }
+    return text;
   }
 
   
@@ -61,8 +76,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addGlobalData("translationsData", () => translationsData);
 
   // Ensure t() filter uses the enhanced translate function
-  eleventyConfig.addNunjucksFilter("t", function(key, lang) {
-    return translate(key, lang);
+  eleventyConfig.addNunjucksFilter("t", function(key, lang, vars) {
+    return translate(key, lang, vars);
   });
 
   eleventyConfig.addNunjucksFilter("siteAddress", function(value) {

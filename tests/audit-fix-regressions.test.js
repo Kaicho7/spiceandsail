@@ -108,3 +108,67 @@ test('audit: localized homepages have imagery and the trusted reviews component'
     assert.match(html, /src="\/js\/live-reviews\.js"/, lang + ' homepage must load the review sync');
   }
 });
+
+test('audit: hotels and areas pages render interpolated translations cleanly', () => {
+  const hotelsHtml = read(built('hotels/index.html'));
+  const areasHtml = read(built('areas/index.html'));
+  assert.doesNotMatch(hotelsHtml, /\{\{[^}]+\}\}/, 'hotels/index.html must not contain raw Nunjucks braces');
+  assert.doesNotMatch(hotelsHtml, /\\\$/, 'hotels/index.html must not contain escaped dollar signs');
+  assert.doesNotMatch(areasHtml, /\{\{[^}]+\}\}/, 'areas/index.html must not contain raw Nunjucks braces');
+  assert.doesNotMatch(areasHtml, /→\s*→/, 'areas/index.html must not render duplicate arrows');
+  assert.match(areasHtml, /Explore Stone Town →/);
+  assert.match(hotelsHtml, /Browse all 198 Zanzibar properties/);
+  assert.doesNotMatch(hotelsHtml, /&lt;strong&gt;/, 'hotels/index.html must not double-escape <strong>');
+  assert.doesNotMatch(read(built('ru/index.html')), /&lt;bdi/, 'ru/index.html must not double-escape <bdi>');
+  assert.doesNotMatch(read(built('ar/index.html')), /&lt;bdi/, 'ar/index.html must not double-escape <bdi>');
+});
+
+test('audit: retired marketplace pages are absent from dist and redirected cleanly', () => {
+  assert.strictEqual(fs.existsSync(built('marketplace/index.html')), false, 'dist/marketplace/index.html must not exist');
+  assert.strictEqual(fs.existsSync(built('marketplace/submit/index.html')), false, 'dist/marketplace/submit/index.html must not exist');
+  const redirects = read(path.join(ROOT, '_redirects'));
+  assert.doesNotMatch(redirects, /\b301!/, '_redirects must not use unsupported 301! force syntax');
+  assert.match(redirects, /^\/marketplace\s+\/experiences\/\s+301$/m);
+  assert.match(redirects, /^\/marketplace\/\s+\/experiences\/\s+301$/m);
+  assert.match(redirects, /^\/marketplace\/\*\s+\/experiences\/\s+301$/m);
+});
+
+test('audit: active sns-chat widget emits documented GA4 key events', () => {
+  const snsChat = read(path.join(ROOT, 'public/js/sns-chat.js'));
+  assert.ok(snsChat.includes("'concierge_start'"));
+  assert.ok(snsChat.includes("'lead_submitted'"));
+  assert.ok(snsChat.includes("'whatsapp_click'"));
+});
+
+test('audit: review-capture and payment-link enforce payload bounds and safe responses', async () => {
+  const { handler: rcHandler } = require('../src/lib/api/review-capture');
+  const { handler: plHandler } = require('../src/lib/api/payment-link');
+
+  const optRes = await rcHandler({ httpMethod: 'OPTIONS', headers: { origin: 'https://spiceandsail.com' } });
+  assert.strictEqual(optRes.statusCode, 204);
+  assert.strictEqual(optRes.headers['Access-Control-Allow-Origin'], 'https://spiceandsail.com');
+
+  const badPhone = await rcHandler({
+    httpMethod: 'POST',
+    headers: { origin: 'https://spiceandsail.com', 'x-forwarded-for': '203.0.113.41' },
+    body: JSON.stringify({ phone: 'not-a-phone', serviceType: 'tour' }),
+  });
+  assert.strictEqual(badPhone.statusCode, 400);
+
+  const bigRc = await rcHandler({
+    httpMethod: 'POST',
+    headers: { origin: 'https://spiceandsail.com' },
+    body: 'x'.repeat(20000),
+  });
+  assert.strictEqual(bigRc.statusCode, 413);
+
+  const bigPl = await plHandler({
+    httpMethod: 'POST',
+    headers: { origin: 'https://spiceandsail.com' },
+    body: 'x'.repeat(20000),
+  });
+  assert.strictEqual(bigPl.statusCode, 413);
+
+  const plSrc = read(path.join(ROOT, 'src/lib/api/payment-link.js'));
+  assert.doesNotMatch(plSrc, /merchant_id=\$\{process\.env\.DPO_COMPANY_TOKEN\}/);
+});
