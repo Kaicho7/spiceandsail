@@ -5,7 +5,7 @@
   'use strict';
 
   var DISMISS_KEY = 'sns-trust-bar-dismissed';
-  var ROTATE_MS = 3500;
+  var ROTATE_MS = 2500;
 
   function isDismissed() {
     try {
@@ -86,21 +86,10 @@
 
     setTimeout(function () {
       setVisibility(true);
-    }, 1800);
+    }, 600);
 
-    var lastScroll = window.scrollY;
-    window.addEventListener('scroll', function () {
-      if (window.innerWidth > 768 || isDismissed()) {
-        setVisibility(false);
-        return;
-      }
-      var currentScroll = window.scrollY;
-      if (currentScroll > lastScroll && currentScroll > 80) {
-        setVisibility(false);
-      } else if (currentScroll + 8 < lastScroll || currentScroll <= 40) {
-        setVisibility(true);
-      }
-      lastScroll = currentScroll;
+    window.addEventListener('resize', function () {
+      setVisibility(window.innerWidth <= 768 && !isDismissed());
     }, { passive: true });
   }
 

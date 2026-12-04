@@ -50,7 +50,7 @@
 
 {% if analytics and analytics.measurementId %}
 {# GA4 config uses requestIdleCallback in /js/sns-ga4-config.js #}
-<script src="/js/sns-ga4-config.js" data-sns-ga4-config data-measurement-id="{{ analytics.measurementId }}" defer></script>
+<script src="/js/sns-ga4-config.js?v={{ assetVersion }}" data-sns-ga4-config data-measurement-id="{{ analytics.measurementId }}" defer></script>
 {% endif %}
 
 <script type="application/ld+json">

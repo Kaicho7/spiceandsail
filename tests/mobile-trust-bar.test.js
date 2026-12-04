@@ -25,4 +25,5 @@ test('mobile trust bar is a compact 36px single-line ticker and skip-link is hid
   const homeHtml = fs.readFileSync(path.join(ROOT, 'dist', 'index.html'), 'utf8');
   assert.ok(homeHtml.includes('id="snsTrustClose"'), 'built HTML must include dismiss button');
   assert.ok(homeHtml.includes('sns-trust-badge__text'), 'built HTML must include single-line badge text spans');
+  assert.match(homeHtml, /\/js\/sns-trust-bar\.js\?v=[a-z0-9]+/i, 'trust-bar script must be cache-busted');
 });
