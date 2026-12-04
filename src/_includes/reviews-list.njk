@@ -75,13 +75,16 @@
 
     {% if reviewCount > 0 %}
     <div class="reviews-cta reveal">
-      <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hi%20Spice%20%26%20Sail!%20I%20would%20like%20to%20leave%20a%20review%20for%20my%20recent%20booking." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-        💬 Leave Your Review on WhatsApp
-      </a>
       {% if site.social and site.social.google_maps %}
-      <a href="{{ site.social.google_maps }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Google Maps listing ↗</a>
+      <a href="{{ site.social.google_maps }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">★ Read &amp; Leave an Independent Google Review ↗</a>
       {% endif %}
+      <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hi%20Spice%20%26%20Sail!%20Everything%20was%20as%20described%20and%20priced%20—%20I%27d%20like%20to%20share%20my%20trip%20feedback." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        💬 Post-Trip Feedback on WhatsApp
+      </a>
     </div>
+    <p style="text-align:center;margin:0.75rem auto 0;max-width:60ch;font-size:0.82rem;color:#475569;">
+      Reviews displayed above were shared directly with Spice &amp; Sail by confirmed guests and are shown separately from external platforms. Travelled with us? Was everything as described and priced? Share an independent review on our <a href="{{ site.social.google_maps }}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#003853;">Google Business Profile</a>.
+    </p>
     {% endif %}
   </div>
 </section>

@@ -23,7 +23,7 @@
               <h3 class="card-title"><a href="/tours/{{ t.seo_slug or t.slug }}/">{{ t.title }}</a></h3>
               <p class="card-description">{{ t.short_description or t.description | truncate(120) }}</p>
               <div class="card-footer">
-                <span class="card-price">{{ t.price.display }} <span class="price-basis">per person</span></span>
+                <span class="card-price">{% catPrice t.slug %} <span class="price-basis">per person</span></span>
                 <a href="/tours/{{ t.seo_slug or t.slug }}/" class="btn btn-primary btn-sm">View Details</a>
               </div>
             </div>
@@ -32,8 +32,9 @@
       {% endfor %}
     {% endif %}
   </div>
-  <p style="text-align:center;margin-top:1.5rem;">
+  <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+    <a href="/compare-tours/" class="btn btn-primary">Compare Tour Prices &amp; Deposits →</a>
     <a href="/tours/" class="btn btn-secondary">Browse All Tours →</a>
-  </p>
+  </div>
 </section>
 {% endif %}

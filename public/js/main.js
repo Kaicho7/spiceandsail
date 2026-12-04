@@ -307,6 +307,14 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
+    var bookingBtn = e.target.closest('[data-sns-booking-open]');
+    if (bookingBtn) {
+      trackEvent('quote_started', {
+        funnel_stage: inferFunnelStage(window.location.pathname),
+        page_location: window.location.pathname
+      });
+    }
+
     var link = e.target.closest('a');
     if (!link) return;
     var href = link.getAttribute('href') || '';
@@ -322,6 +330,11 @@ document.addEventListener('DOMContentLoaded', function () {
       };
       trackEvent('whatsapp_conversion_click', waParams);
       trackEvent('whatsapp_click', waParams);
+      if (waParams.funnel_stage === 'transfers') {
+        trackEvent('whatsapp_click_transfer', waParams);
+      } else if (waParams.funnel_stage === 'tours' || waParams.funnel_stage === 'packages' || waParams.funnel_stage === 'safaris') {
+        trackEvent('whatsapp_click_tour', waParams);
+      }
     } else if (href.indexOf('tel:') === 0 && !link.hasAttribute('data-sns-event')) {
       trackEvent('phone_call_click', {
         funnel_stage: inferFunnelStage(window.location.pathname),

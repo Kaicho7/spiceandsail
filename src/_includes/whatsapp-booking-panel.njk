@@ -20,8 +20,21 @@
       <input id="sns-booking-guests-{{ page.fileSlug }}" name="guests" type="number" min="1" max="50" step="1" value="2" inputmode="numeric" required aria-describedby="sns-booking-guests-help">
       <small id="sns-booking-guests-help">Enter your exact group size (1–50). For larger groups, add details in the concierge notes.</small>
     </div>
-    <button class="sns-wa-booking-submit" type="submit">Continue with Island Concierge <span aria-hidden="true">→</span></button>
+    <button class="sns-wa-booking-submit" type="submit">{% if booking_kind == "transfer" %}Reserve transfer, pay driver on arrival{% else %}Request final tour confirmation{% endif %} <span aria-hidden="true">→</span></button>
   </form>
+  {% if wp_svc and wp_svc.pricing %}
+  <div class="sns-payment-summary" style="margin-top:0.85rem;padding:0.75rem 1rem;background:rgba(255,255,255,0.85);border:1px solid var(--border);border-radius:10px;font-size:0.84rem;color:var(--wood);display:grid;gap:0.25rem;">
+    <div><strong>Due now:</strong> {% if wp_svc.pricing.depositPercent > 0 %}{{ wp_svc.pricing.depositPercent }}% deposit{% if wp_svc.pricing.depositAmount %} (from ${{ wp_svc.pricing.depositAmount }}){% endif %} only after Mbuzini desk confirmation{% else %}$0 advance deposit (0% upfront){% endif %}</div>
+    <div><strong>Due on {% if booking_kind == "transfer" %}arrival{% else %}tour day{% endif %}:</strong> {% if wp_svc.pricing.depositPercent > 0 %}Remaining balance on arrival or via secure payment link{% else %}Full confirmed rate paid directly on {% if booking_kind == "transfer" %}arrival{% else %}the day{% endif %}{% endif %}</div>
+    <div><strong>Accepted payment methods:</strong> USD cash (2013+ notes), EUR, TZS, or secure DPO / Pesapal card link on confirmation</div>
+  </div>
+  {% endif %}
+  <ul class="sns-trust-compact" style="margin:0.75rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem 1.15rem;font-size:0.8rem;color:var(--wood-soft);font-weight:600;">
+    <li>✓ Marine fees included where stated</li>
+    <li>✓ <a href="/cancellation/" style="color:inherit;text-decoration:underline;">Free cancellation &gt;24h</a></li>
+    <li>✓ Human confirmation from Mbuzini</li>
+    <li>✓ Weather refund or priority reschedule for marine trips</li>
+  </ul>
   <p class="sns-wa-booking-note">Next, the concierge checks the verified catalogue range. You can add your hotel, pickup details and contact information, then receive an enquiry reference before WhatsApp handoff. No booking is confirmed until our team replies.</p>
   {% else %}
   <div class="sns-wa-booking-general">

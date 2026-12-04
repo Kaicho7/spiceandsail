@@ -10,6 +10,9 @@ const { normalizeCountry } = require('./geo');
 
 const ALLOWED_EVENTS = new Set([
   'whatsapp_click',
+  'whatsapp_click_transfer',
+  'whatsapp_click_tour',
+  'quote_started',
   'phone_call_click',
   'concierge_start',
   'concierge_booking_opened',

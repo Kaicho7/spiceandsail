@@ -92,9 +92,9 @@ permalink: "/tours/index.html"
           <div class="card-footer">
             <a href="{% if tour.category == 'PKG' %}/packages/{% else %}/tours/{% endif %}{{ tour.seo_slug }}/" class="btn btn-sm">Details &amp; Booking</a>
             {% if svc %}
-              <button type="button" class="btn btn-primary btn-sm" data-sns-booking-open data-service-slug="{{ tour.slug }}">Book Now</button>
+              <button type="button" class="btn btn-primary btn-sm" data-sns-booking-open data-service-slug="{{ tour.slug }}">Request Confirmation</button>
             {% endif %}
-            <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%20would%20like%20details%20and%20a%20quote%20for%20{{ tour.title | urlencode }}." target="_blank" rel="noopener noreferrer" class="sns-card-whatsapp" data-trip-whatsapp aria-label="Ask on WhatsApp about {{ tour.title }}">Ask on WhatsApp</a>
+            <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%20would%20like%20details%20and%20a%20quote%20for%20{{ tour.title | urlencode }}." target="_blank" rel="noopener noreferrer" class="sns-card-whatsapp" data-trip-whatsapp aria-label="Check availability on WhatsApp about {{ tour.title }}">Check Availability</a>
           </div>
         </div>
       </article>

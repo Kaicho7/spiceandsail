@@ -11,6 +11,9 @@
   var GEO_STORAGE_KEY = 'sns-geo';
   var TRACK_EVENTS = {
     whatsapp_click: true,
+    whatsapp_click_transfer: true,
+    whatsapp_click_tour: true,
+    quote_started: true,
     phone_call_click: true,
     concierge_start: true,
     concierge_booking_opened: true,
