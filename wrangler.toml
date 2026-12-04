@@ -3,6 +3,9 @@ name = "spiceandsail"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-22"
 
+[vars]
+TURNSTILE_SITE_KEY = "0x4AAAAAAGf1D6Elw7w7D2QB"
+
 # The Island Concierge stores leads in Cloudflare KV.
 [[kv_namespaces]]
 binding = "SNS_KV"
