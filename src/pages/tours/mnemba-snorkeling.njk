@@ -43,7 +43,11 @@ alternate_fr: "https://spiceandsail.com/fr/tour/mnemba-snorkeling/"
         <p class="table-note" style="margin-top: 1rem; font-size: 0.85rem; color: #4e5d66;">Rates from verified catalogue. Private rates include boat, snorkel gear, fruit/water, guide, and $25 marine conservation fee. Best condition: June–October and December–March.</p>
       </div>
 
-      <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg">Check price & book</button>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg">Check price &amp; book</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%27d%20like%20an%20exact%20quote%20for%20Mnemba%20Atoll%20Snorkeling." target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg" data-sns-event="tour_hero_whatsapp_click" data-sns-funnel="tours" data-sns-tour="Mnemba Atoll Snorkeling">💬 Quote on WhatsApp</a>
+      </div>
+      <p style="margin:.75rem 0 0;font-size:.88rem;color:#e0e8ec;">20% marine deposit · $25 marine fee included in private rate · 100% weather refund · Replies &lt;15 min (09:00–17:00 EAT)</p>
     </div>
   </section>
 

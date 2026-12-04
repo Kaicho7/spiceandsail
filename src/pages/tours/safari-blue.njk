@@ -57,7 +57,11 @@ alternate_de: "https://spiceandsail.com/de/tour/safari-blue/"
         </div>
       </div>
 
-      <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg">Check price & book</button>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg">Check price &amp; book</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%27d%20like%20an%20exact%20quote%20for%20Safari%20Blue%20(dates%20%26%20guests)." target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg" data-sns-event="tour_hero_whatsapp_click" data-sns-funnel="tours" data-sns-tour="Safari Blue">💬 Quote on WhatsApp</a>
+      </div>
+      <p style="margin:.75rem 0 0;font-size:.88rem;color:#e0e8ec;">20% marine deposit to lock boat &amp; crew · $10 Menai Bay fee included · 100% weather refund · Replies &lt;15 min (09:00–17:00 EAT)</p>
     </div>
   </section>
 

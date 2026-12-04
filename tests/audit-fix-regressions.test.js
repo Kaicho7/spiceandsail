@@ -200,4 +200,17 @@ test('audit: zero orphan sitemap URLs, valid social links, header WhatsApp prefi
 
   const header = read(path.join(ROOT, 'src/_includes/header.njk'));
   assert.match(header, /wa\.me\/\{\{\s*site\.contact\.whatsapp\s*\}\}\?text=/);
+
+  const over60 = [];
+  walk(DIST, (file) => {
+    if (!file.endsWith('.html')) return;
+    const html = read(file);
+    if (/noindex/i.test(html)) return;
+    const m = html.match(/<title>(.*?)<\/title>/is);
+    if (m) {
+      const t = m[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").trim();
+      if (t.length > 60) over60.push(`${t.length}: ${path.relative(DIST, file)} (${t})`);
+    }
+  });
+  assert.deepEqual(over60, [], 'indexable titles exceeding 60 chars:\n' + over60.join('\n'));
 });

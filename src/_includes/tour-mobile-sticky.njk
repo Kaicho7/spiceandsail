@@ -4,8 +4,11 @@
       <span class="sticky-cta-title">{{ (tour_name or title) | cleanTourName }}</span>
       <span class="sticky-cta-price">From {% catPrice tour_slug %}</span>
     </div>
-    <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%20would%20like%20to%20book%20{{ title | urlencode }}" target="_blank" rel="noopener" class="btn-whatsapp-sticky" data-sns-event="tour_sticky_whatsapp_click" data-sns-funnel="tours" data-sns-tour="{{ (tour_name or title) | cleanTourName }}">
-      💬 Book on WhatsApp
-    </a>
+    <div style="display:flex;gap:.45rem;align-items:center;">
+      <a href="tel:{{ site.contact.phone }}" class="btn btn-outline btn-sm" data-sns-event="phone_call_click" data-sns-funnel="tours" data-sns-tour="{{ (tour_name or title) | cleanTourName }}" style="white-space:nowrap;">📞 Call</a>
+      <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%20would%20like%20to%20book%20{{ title | urlencode }}" target="_blank" rel="noopener" class="btn-whatsapp-sticky" data-sns-event="tour_sticky_whatsapp_click" data-sns-funnel="tours" data-sns-tour="{{ (tour_name or title) | cleanTourName }}">
+        💬 Book on WhatsApp
+      </a>
+    </div>
   </div>
 </div>

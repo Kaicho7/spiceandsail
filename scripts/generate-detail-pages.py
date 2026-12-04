@@ -92,9 +92,9 @@ def yaml_str(s):
 
 def make_title(name, zone):
     for candidate in (f"{name} — {zone} | Spice & Sail", f"{name} | Spice & Sail"):
-        if len(candidate) <= 70:
+        if len(candidate) <= 60:
             return candidate
-    return name[:60].rstrip() + " | Spice & Sail"
+    return name[:45].rstrip() + " | Spice & Sail"
 
 
 def json_ld(obj):
@@ -627,18 +627,40 @@ for h in hotels_build:
 # Verified tour prices for attractions that have a catalogue-backed day tour.
 # All other attractions get an empty block and keep the generic "ask for a quote" copy.
 ATTRACTION_PRICED_TOURS = {
-    "kuza-cave": ("Kuza Cave + seaweed farm tour", "$25–$130 per person", "Jozani Forest", "$50–$95 per person"),
+    "kuza-cave": ("Kuza Cave + seaweed farm tour", "$25–$130 per person", "/tours/kuza-cave-seaweed/", "Jozani Forest", "$50–$95 per person", "/tours/jozani-forest/"),
+}
+
+ZONE_AREA_URLS = {
+    "Stone Town": "/areas/stone-town/",
+    "Nungwi": "/areas/nungwi/",
+    "Kendwa": "/areas/kendwa/",
+    "Paje": "/areas/paje/",
+    "Jambiani": "/areas/jambiani/",
+    "Kiwengwa": "/areas/kiwengwa/",
+    "Pongwe / Michamvi": "/areas/pongwe/",
+    "Bwejuu / Dongwe": "/areas/bwejuu/",
+    "Michamvi / Pingwe": "/areas/michamvi/",
+    "Kizimkazi / Dimbani": "/areas/kizimkazi/",
+    "Fumba / Mbweni": "/areas/fumba/",
+    "Matemwe / Kigomani": "/areas/matemwe/",
+    "Chake Chake (Pemba)": "/areas/chake-chake/",
+    "Wambaa Gulf / Makangale (Pemba)": "/areas/wambaa-gulf/",
+    "Fukuchani": "/areas/nungwi/",
+    "Kama / Bububu": "/areas/stone-town/",
+    "Kidichi / Kizimbani": "/areas/stone-town/",
+    "Mangapwani": "/areas/stone-town/",
+    "Jozani": "/areas/paje/",
 }
 
 def attraction_quick_answer(slug, name):
     item = ATTRACTION_PRICED_TOURS.get(slug)
     if not item:
         return ""
-    tour, price, alt, alt_price = item
+    tour, price, tour_url, alt, alt_price, alt_url = item
     return (
         '<section class="section section-alt" id="quick-answer"><div class="container">'
         '<h2>' + esc(name) + ': the short answer</h2>'
-        '<p>The ' + esc(tour) + ' is published at <strong>' + esc(price) + '</strong>. '
+        '<p>The <a href="' + esc(tour_url) + '">' + esc(tour) + '</a> is published at <strong>' + esc(price) + '</strong>. '
         'Tell us where you are staying and our team will confirm the visit duration, pickup options, '
         'and whether cave admission or guiding is included in your quote. Child rates and any transport '
         'supplements are confirmed per booking. Most services require no deposit and no card details are '
@@ -646,8 +668,8 @@ def attraction_quick_answer(slug, name):
         '<div class="table-responsive" style="overflow-x:auto;"><table class="comparison-table" '
         'style="width:100%;border-collapse:collapse;font-size:0.92rem;"><thead><tr>'
         '<th>Option</th><th>Published rate</th><th>Which to choose</th></tr></thead><tbody>'
-        '<tr><td>' + esc(tour) + '</td><td>' + esc(price) + '</td><td>Combine the cave with a nearby seaweed farm visit.</td></tr>'
-        '<tr><td>' + esc(alt) + '</td><td>' + esc(alt_price) + '</td><td>Choose a forest and red colobus walk instead.</td></tr>'
+        '<tr><td><a href="' + esc(tour_url) + '">' + esc(tour) + '</a></td><td>' + esc(price) + '</td><td>Combine the cave with a nearby seaweed farm visit.</td></tr>'
+        '<tr><td><a href="' + esc(alt_url) + '">' + esc(alt) + '</a></td><td>' + esc(alt_price) + '</td><td>Choose a forest and red colobus walk instead.</td></tr>'
         '</tbody></table></div>'
         '<p style="margin-top:1rem;"><a href="/compare-tours/">Compare tours</a> &middot; '
         '<a href="/budget-calculator/">Budget calculator</a> &middot; '
@@ -669,6 +691,7 @@ for a in attractions_build:
     data = {
         "attractionNameHtml": esc(name),
         "zoneHtml": esc(a.get("zone") or "Zanzibar"),
+        "zoneUrl": esc(ZONE_AREA_URLS.get(a.get("zone") or "", "/areas/")),
         "islandHtml": esc(a.get("island") or "Zanzibar"),
         "categoryHtml": esc(a.get("category") or "Attraction"),
         "ledeHtml": esc(truncate(desc, 240)),

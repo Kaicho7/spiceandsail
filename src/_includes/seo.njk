@@ -140,7 +140,8 @@
         "Fumba",
         "Pemba Island"
       ],
-      "hasMap": "{{ site.social.google_maps }}"
+      "hasMap": "{{ site.social.google_maps }}",
+      "knowsLanguage": ["en", "sw", "it", "de", "fr", "pl", "ar", "ru"]
     }{% if tour_slug %}{% set tour_review_count = 0 %}{% set tour_rating_sum = 0 %}{% for r in (reviews | default(data.reviews) | default([])) %}{% if r.approved == true and r.service == tour_slug %}{% set tour_review_count = tour_review_count + 1 %}{% set tour_rating_sum = tour_rating_sum + r.rating %}{% endif %}{% endfor %}{% set tour_avg_rating = 0 %}{% if tour_review_count > 0 %}{% set tour_avg_rating = tour_rating_sum / tour_review_count %}{% endif %}{% set tour_min = tour_slug | catMin %}{% set tour_max = tour_slug | catMax %}{% set cleanTourTitle = (tour_name or computedTitle) | cleanTourName %}{% set priceValidUntil = "2027-12-31" %}{% set tourService = (conciergeCat.services | default([]) | findBySlug(tour_slug)) %}{% if tour_review_count >= 5 %},
     {
       "@type": "Product",

@@ -34,21 +34,27 @@ permalink: "/about/index.html"
       <div class="section-header reveal">
         <span class="section-tag">Who You Talk To</span>
         <h2>The People Behind Your Booking</h2>
-        <p class="section-subtitle">A small Mbuzini team, named so you know who is answering.</p>
+        <p class="section-subtitle">A local Mbuzini team replying within 15 minutes during desk hours ({{ site.hours.days }} {{ site.hours.open }}–{{ site.hours.close }} EAT) and first thing next morning after hours.</p>
       </div>
-      <div class="cards-grid" style="max-width: 900px; margin: 0 auto;">
+      <div class="cards-grid" style="max-width: 1000px; margin: 0 auto;">
         <article class="card reveal">
+          <div class="card-image">
+            <img src="{{ 'dhow-sailboat-turquoise-ocean-zanzibar.jpg' | cdnFile }}" alt="Traditional Zanzibar dhow sailing with Spice and Sail local crew" loading="lazy">
+          </div>
           <div class="card-content">
             <h3>Philip Jumbe</h3>
-            <p class="card-meta">Safaris &amp; mainland planning</p>
-            <p>Philip runs our Zanzibar-to-mainland safari desk: flight seats, park permits and camp availability. Ask for him directly at <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+            <p class="card-meta">Founder &amp; Mainland Safaris / Operations Lead</p>
+            <p>Philip oversees Zanzibar-to-mainland fly-in safaris (Selous/Nyerere, Mikumi, Serengeti), partner hotel contracts, and park permits. Contact directly at <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> or <a href="tel:{{ site.contact.phone }}">{{ site.contact.phone_display }}</a>.</p>
           </div>
         </article>
         <article class="card reveal delay-1">
+          <div class="card-image">
+            <img src="{{ 'silver-van-parked-by-ocean-palms.jpg' | cdnFile }}" alt="Spice and Sail private air-conditioned transfer vehicle in Zanzibar" loading="lazy">
+          </div>
           <div class="card-content">
-            <h3>The Mbuzini office team</h3>
-            <p class="card-meta">Tours, transfers &amp; partner hotels</p>
-            <p>The office answers WhatsApp, checks published rates and confirms your driver, guide and pickup time before you pay. No call centre, no reseller.</p>
+            <h3>Mbuzini Dispatch &amp; Reservations Desk</h3>
+            <p class="card-meta">Transfers, Day Tours &amp; Multilingual Guides (EN/IT/DE/FR/PL)</p>
+            <p>Our Mbuzini dispatch team monitors incoming ZNZ flights, confirms your driver and licensed guide before payment, and replies directly on <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%27d%20like%20to%20speak%20with%20the%20Mbuzini%20team." target="_blank" rel="noopener noreferrer">WhatsApp ({{ site.contact.whatsapp_display }})</a>.</p>
           </div>
         </article>
       </div>
