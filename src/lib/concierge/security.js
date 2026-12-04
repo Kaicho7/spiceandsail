@@ -134,6 +134,44 @@ function getClientIP(event) {
   return '0.0.0.0';
 }
 
+/**
+ * Verify a Cloudflare Turnstile token when TURNSTILE_SECRET_KEY is configured.
+ * Skips gracefully when no secret is set (local/unit tests).
+ */
+async function verifyTurnstileToken(token, ip) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return { ok: true, skipped: true };
+
+  const clean = typeof token === 'string' ? token.trim() : '';
+  if (!clean) {
+    if (process.env.TURNSTILE_ENFORCE === 'true') {
+      return { ok: false, reason: 'missing_token' };
+    }
+    return { ok: true, missing: true };
+  }
+
+  try {
+    const form = new URLSearchParams();
+    form.set('secret', secret);
+    form.set('response', clean);
+    if (ip && ip !== 'unknown') form.set('remoteip', ip);
+
+    const resp = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form.toString(),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!resp.ok) return { ok: true, error: 'upstream_' + resp.status };
+    const data = await resp.json();
+    if (data && data.success === true) return { ok: true };
+    return { ok: false, codes: (data && data['error-codes']) || ['verification_failed'] };
+  } catch (e) {
+    // Fail open on transient network timeout so guests aren't blocked
+    return { ok: true, error: 'timeout' };
+  }
+}
+
 module.exports = {
   isAllowedOrigin,
   corsHeaders,
@@ -141,4 +179,5 @@ module.exports = {
   checkBotSignals,
   getClientIP,
   getAllowedOrigins,
+  verifyTurnstileToken,
 };

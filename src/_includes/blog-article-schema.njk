@@ -2,6 +2,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
+  "inLanguage": "{{ lang or 'en' }}",
   "headline": {{ (title or page.fileSlug) | json | safe }},
   "description": {{ (description or '') | json | safe }},
   "image": "{{ site.url | replace('http://', 'https://') }}{{ og_image or (page.inputPath | rawImage) }}",

@@ -12,7 +12,7 @@
 'use strict';
 
 const { validateLead, isPayloadTooLarge, normalizeE164, ALLOWED_FIELDS } = require('../concierge/validate');
-const { corsHeaders, checkRateLimit, checkBotSignals, getClientIP, isAllowedOrigin } = require('../concierge/security');
+const { corsHeaders, checkRateLimit, checkBotSignals, getClientIP, isAllowedOrigin, verifyTurnstileToken } = require('../concierge/security');
 const { generateReference } = require('../concierge/reference');
 const { getGlobalStore, createStore, setGlobalStore } = require('../concierge/store');
 const { CONFIG } = require('../concierge/catalogue');
@@ -136,6 +136,84 @@ async function payloadHash(body) {
   return (await sha256Hex(key)).slice(0, 16);
 }
 
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** Build branded guest confirmation email (sent when lead.email is supplied) */
+function buildGuestConfirmationEmail(lead, reference) {
+  const businessNumber = (CONFIG && CONFIG.whatsappNumber) ? CONFIG.whatsappNumber : '255707939265';
+  const waUrl = 'https://wa.me/' + businessNumber + '?text=' + encodeURIComponent('Hi Spice & Sail! My reference is ' + reference + '.');
+  const lines = [
+    'Karibu ' + lead.name + '!',
+    '',
+    'Thank you for contacting Spice & Sail Zanzibar. Your planning reference is: ' + reference,
+    '',
+    'Enquiry summary:',
+    lead.services ? '- Requested: ' + lead.services : null,
+    lead.date ? '- Preferred date: ' + lead.date : null,
+    lead.travellers ? '- Travellers: ' + lead.travellers : null,
+    lead.nights ? '- Hotel nights: ' + lead.nights : null,
+    lead.rooms ? '- Hotel rooms: ' + lead.rooms : null,
+    '',
+    'What happens next:',
+    'Our local team in Mbuzini, Zanzibar confirms final availability, exact inclusions, and any secure deposit link within business hours (Monday-Saturday, 09:00-17:00 EAT).',
+    'No payment has been charged.',
+    '',
+    'Need a faster reply? Message us anytime on WhatsApp with reference ' + reference + ':',
+    waUrl,
+    '',
+    'Warm regards,',
+    'Spice & Sail Zanzibar (Phima East Africa Limited)',
+    'https://spiceandsail.com',
+  ].filter(Boolean).join('\n');
+
+  const rowsHtml = [
+    ['Reference', reference],
+    lead.services ? ['Requested Services', lead.services] : null,
+    lead.date ? ['Preferred Date', lead.date] : null,
+    lead.travellers ? ['Travellers', String(lead.travellers)] : null,
+    lead.nights ? ['Hotel Nights', String(lead.nights)] : null,
+    lead.rooms ? ['Hotel Rooms', String(lead.rooms)] : null,
+  ].filter(Boolean).map(([k, v]) =>
+    '<tr><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#475569;font-weight:600;">' + escapeHtml(k) +
+    '</td><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#0C1A24;">' + escapeHtml(v) + '</td></tr>'
+  ).join('');
+
+  const html = '<!DOCTYPE html><html><body style="margin:0;padding:24px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#0C1A24;">' +
+    '<div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">' +
+    '<div style="background:#003853;color:#ffffff;padding:24px 28px;">' +
+    '<div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#D4AF37;font-weight:700;">Spice &amp; Sail Zanzibar</div>' +
+    '<h1 style="margin:8px 0 0;font-size:22px;line-height:1.3;">Enquiry Received — ' + escapeHtml(reference) + '</h1>' +
+    '</div>' +
+    '<div style="padding:24px 28px;line-height:1.6;">' +
+    '<p style="margin-top:0;">Karibu <strong>' + escapeHtml(lead.name) + '</strong>,</p>' +
+    '<p>Thank you for reaching out to our Zanzibar team. We have logged your enquiry under reference <strong>' + escapeHtml(reference) + '</strong>. No payment has been taken.</p>' +
+    '<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">' + rowsHtml + '</table>' +
+    '<p style="background:#f0f9ff;border-left:4px solid #005f8a;padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px;color:#0C1A24;">' +
+    '<strong>Next step:</strong> Our local team confirms final availability, exact inclusions, and any secure payment link within business hours (Monday–Saturday, 09:00–17:00 EAT).' +
+    '</p>' +
+    '<div style="margin:24px 0;text-align:center;">' +
+    '<a href="' + escapeHtml(waUrl) + '" style="display:inline-block;background:#25D366;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:8px;">Continue on WhatsApp</a>' +
+    '</div>' +
+    '<p style="font-size:12px;color:#64748b;margin-bottom:0;">Spice &amp; Sail Zanzibar · Mbuzini, Mjini Magharibi, Zanzibar · <a href="https://spiceandsail.com" style="color:#005f8a;">spiceandsail.com</a></p>' +
+    '</div></div></body></html>';
+
+  return {
+    from: 'Spice & Sail Zanzibar <bookings@spiceandsail.com>',
+    reply_to: (CONFIG && CONFIG.businessEmail) ? CONFIG.businessEmail : 'philip.jumbe@spiceandsail.com',
+    to: lead.email,
+    subject: 'Your Zanzibar Enquiry Reference: ' + reference + ' | Spice & Sail',
+    text: lines,
+    html: html,
+  };
+}
+
 /** Try to send alerts (best-effort, never blocks save) */
 async function sendAlerts(lead, reference) {
   const results = [];
@@ -187,6 +265,22 @@ async function sendAlerts(lead, reference) {
       results.push({ channel: 'email', status: resp.ok ? 'sent' : 'failed' });
     } catch (e) {
       results.push({ channel: 'email', status: 'error' });
+    }
+  }
+
+  // Instant guest confirmation email via Resend when guest email is provided
+  if (process.env.RESEND_API_KEY && lead.email) {
+    try {
+      const guestMail = buildGuestConfirmationEmail(lead, reference);
+      const resp = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + process.env.RESEND_API_KEY },
+        body: JSON.stringify(guestMail),
+        signal: AbortSignal.timeout(5000),
+      });
+      results.push({ channel: 'guest_email', status: resp.ok ? 'sent' : 'failed' });
+    } catch (e) {
+      results.push({ channel: 'guest_email', status: 'error' });
     }
   }
 
@@ -245,6 +339,17 @@ exports.handler = async function (event) {
 
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Invalid request body' }) };
+  }
+
+  // Verify Cloudflare Turnstile token before normalizing (never persist token)
+  const turnstileToken = body.turnstile_token || body['cf-turnstile-response'] || null;
+  if (turnstileToken !== null) {
+    delete body.turnstile_token;
+    delete body['cf-turnstile-response'];
+  }
+  const turnstileCheck = await verifyTurnstileToken(turnstileToken, ip);
+  if (!turnstileCheck.ok) {
+    return { statusCode: 403, headers: headers, body: JSON.stringify({ error: 'Security verification failed. Please retry.' }) };
   }
 
   // Map the widget's payload shape onto the allowlisted schema

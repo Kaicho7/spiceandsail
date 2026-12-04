@@ -15,7 +15,7 @@ eleventyExcludeFromCollections: true
 <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/"/>
 </url>
 {%- for page in collections.all %}
-{%- if page.url and page.url.indexOf("/404") == -1 and page.url.indexOf("/thank-you") == -1 and page.url.indexOf("/bookings") == -1 and not page.url.startsWith("/payment/") and page.url != "/tours/mikumi-nyerere-day-safari/" and not page.url.endsWith(".html") and page.url != "/sitemap.xml" and page.url != "/" and not page.url.startsWith("/hotels/") and not page.url.startsWith("/attractions/") and not page.url | startsWith("/blog/") %}
+{%- if page.url and page.url.indexOf("/404") == -1 and page.url.indexOf("/thank-you") == -1 and page.url.indexOf("/bookings") == -1 and not page.url.startsWith("/payment/") and page.url != "/tours/mikumi-nyerere-day-safari/" and not page.url.endsWith(".html") and not page.url.endsWith(".txt") and page.url != "/sitemap.xml" and page.url != "/" and not page.url.startsWith("/hotels/") and not page.url.startsWith("/attractions/") and not page.url | startsWith("/blog/") %}
 <url><loc>{{ site.url }}{{ page.url }}</loc><lastmod>{{ page.inputPath | fileMtime }}</lastmod><changefreq>weekly</changefreq><priority>{% if page.url == "/about/" or page.url == "/contact/" %}0.8{% else %}0.6{% endif %}</priority>
 {%- set altEn = page.data.alternate_en %}
 {%- set altIt = page.data.alternate_it %}
@@ -49,10 +49,31 @@ eleventyExcludeFromCollections: true
 {%- for page in collections.all %}
 {%- if page.url and page.url | startsWith("/blog/") and not page.url.endsWith(".html") and page.url != "/blog/" %}
 <url><loc>{{ site.url }}{{ page.url }}</loc><lastmod>{{ page | blogDate }}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
-{%- set altIt = page.data.alternate_it %}
-{%- set altDe = page.data.alternate_de %}
+{%- set altEn = page.data.alternate_en -%}
+{%- set altIt = page.data.alternate_it -%}
+{%- set altDe = page.data.alternate_de -%}
+{%- set altFr = page.data.alternate_fr -%}
+{%- set altPl = page.data.alternate_pl -%}
+{%- set altAr = page.data.alternate_ar -%}
+{%- set altRu = page.data.alternate_ru -%}
+{%- set selfUrl = site.url + page.url -%}
+{%- if altEn or altIt or altDe or altFr or altPl or altAr or altRu -%}
+{%- if page.data.lang == "it" %}{% set altIt = selfUrl %}
+{%- elif page.data.lang == "de" %}{% set altDe = selfUrl %}
+{%- elif page.data.lang == "fr" %}{% set altFr = selfUrl %}
+{%- elif page.data.lang == "pl" %}{% set altPl = selfUrl %}
+{%- elif page.data.lang == "ar" %}{% set altAr = selfUrl %}
+{%- elif page.data.lang == "ru" %}{% set altRu = selfUrl %}
+{%- else %}{% set altEn = selfUrl %}{% endif -%}
+{%- if altEn %}<xhtml:link rel="alternate" hreflang="en" href="{{ altEn }}"/>{% endif %}
 {%- if altIt %}<xhtml:link rel="alternate" hreflang="it" href="{{ altIt }}"/>{% endif %}
 {%- if altDe %}<xhtml:link rel="alternate" hreflang="de" href="{{ altDe }}"/>{% endif %}
+{%- if altFr %}<xhtml:link rel="alternate" hreflang="fr" href="{{ altFr }}"/>{% endif %}
+{%- if altPl %}<xhtml:link rel="alternate" hreflang="pl" href="{{ altPl }}"/>{% endif %}
+{%- if altAr %}<xhtml:link rel="alternate" hreflang="ar" href="{{ altAr }}"/>{% endif %}
+{%- if altRu %}<xhtml:link rel="alternate" hreflang="ru" href="{{ altRu }}"/>{% endif %}
+<xhtml:link rel="alternate" hreflang="x-default" href="{{ altEn or selfUrl }}"/>
+{%- endif %}
 </url>
 {%- endif %}
 {%- endfor %}

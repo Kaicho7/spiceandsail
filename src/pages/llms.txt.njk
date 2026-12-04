@@ -4,7 +4,7 @@ eleventyExcludeFromCollections: true
 ---
 # Spice & Sail Zanzibar
 
-> Zanzibar tour operator and trip planner based in Mbuzini, Zanzibar, Tanzania. We arrange airport transfers, Stone Town and spice tours, Mnemba snorkelling, Safari Blue, Jozani Forest, mainland safaris, and hotel stays. Prices published on our site are verified catalogue ranges; our team confirms the final rate and availability on WhatsApp before any payment. We do not take card details online.
+> Zanzibar tour operator and trip planner based in Mbuzini, Zanzibar, Tanzania (operated by Phima East Africa Limited, Reg. No. Z0000093570). We arrange airport transfers, Stone Town and spice tours, Mnemba snorkelling, Safari Blue, Jozani Forest, mainland fly-in safaris, multi-day packages, car/scooter rentals, and partner hotel stays. Prices published on our site are verified catalogue ranges; our team confirms final availability and rates on WhatsApp before any payment. We do not take card details online.
 
 ## Contact
 
@@ -16,20 +16,22 @@ eleventyExcludeFromCollections: true
 - Hours: Monday-Saturday, {{ site.hours.open }}-{{ site.hours.close }} EAT
 - Google Maps: {{ site.social.google_maps }}
 
-## Published rate ranges (USD, per person unless stated)
+## Machine-Readable Endpoints
 
-- Stone Town walking tour: $35-$90 per person
-- Jozani Forest and red colobus walk: $50-$95 per person
-- Mnemba Atoll snorkelling: $75-$95 per person
-- Safari Blue / Menai Bay dhow day: $85-$150 per person
-- Prison Island + Nakupenda sandbank: $85-$95 per person
-- Kizimkazi dolphin tour: $60-$140 per person
-- Airport transfer ZNZ to Stone Town: $18 sedan / $35 van per vehicle
-- Airport transfer ZNZ to Nungwi or Kendwa: $45 sedan / $50 van per vehicle
+- Public Service & Hotel Catalogue (JSON): {{ site.url }}/api/catalogue
+- Live Quote Calculator (JSON): {{ site.url }}/api/quote?slug=safari-blue&adults=2
+- Verified Guest Reviews (JSON): {{ site.url }}/api/reviews
+- XML Sitemap (with hreflang alternates): {{ site.url }}/sitemap.xml
+- Extended Markdown Reference: {{ site.url }}/llms-full.txt
 
-Rates are per-person or per-vehicle as labelled. Park, marine and infrastructure fees are quoted separately where applicable. Children's rates and group sizes are confirmed by our team.
+## Published Rate Ranges (USD)
+{% for svc in conciergeCat.services %}
+- {{ svc.name }} ({{ svc.type }}): {{ svc.pricing.display }}{% if svc.duration %} | {{ svc.duration }}{% endif %}{% if svc.pricing.depositPercent > 0 %} | {{ svc.pricing.depositPercent }}% deposit{% else %} | 0% deposit{% endif %}
+{%- endfor %}
 
-## Key pages
+Rates are per-person, per-vehicle, or per-day as labelled in `/api/catalogue`. Park, marine and infrastructure fees are listed on each service page. Children's rates and group sizes are confirmed by our team.
+
+## Key Pages
 
 - Tours: {{ site.url }}/tours/
 - Compare tours and prices: {{ site.url }}/compare-tours/
@@ -38,12 +40,12 @@ Rates are per-person or per-vehicle as labelled. Park, marine and infrastructure
 - Airport transfers: {{ site.url }}/transfers/
 - Mainland safaris: {{ site.url }}/safaris/
 - Holiday packages: {{ site.url }}/packages/
-- Hotels: {{ site.url }}/hotels/
-- Areas: {{ site.url }}/areas/
-- Travel guide: {{ site.url }}/travel-guide/
-- Health and safety: {{ site.url }}/health-safety/
-- Full details: {{ site.url }}/llms-full.txt
+- Partner hotels: {{ site.url }}/hotels/
+- Island areas: {{ site.url }}/areas/
+- Travel guide & ZIC insurance: {{ site.url }}/travel-guide/
+- Health & safety: {{ site.url }}/health-safety/
+- Italian / Deutsch / Français / Polski / العربية / Русский: {{ site.url }}/it/ | {{ site.url }}/de/ | {{ site.url }}/fr/ | {{ site.url }}/pl/ | {{ site.url }}/ar/ | {{ site.url }}/ru/
 
 ## Booking
 
-Send dates, group size and the service name on WhatsApp. Our team replies with availability, the confirmed rate and a secure payment link if applicable. No booking is confirmed until our team confirms it.
+Send dates, group size and the service name on WhatsApp or via our Island Concierge. Our team replies with availability, the confirmed rate and a secure local payment link where a deposit applies. No booking is confirmed until our team confirms it.

@@ -179,7 +179,8 @@ document.addEventListener('DOMContentLoaded', function () {
           field('message')
         ].filter(Boolean).join('\n') || undefined,
         consent_contact: consentChecked,
-        session_id: 'contact-form-' + Date.now()
+        session_id: 'contact-form-' + Date.now(),
+        turnstile_token: field('cf-turnstile-response') || undefined
       };
 
       fetch('/api/lead', {

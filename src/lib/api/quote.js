@@ -76,6 +76,7 @@ exports.handler = async function (event) {
         whatsappNumber: CONFIG.whatsappNumber || '255707939265',
         privacyNoticeVersion: CONFIG.privacyNoticeVersion || '1.0',
         replyWindow: CONFIG.replyWindow || 'within business hours',
+        turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || null,
         services: services,
         packages: packages,
         hotels: (publicHotelRates.hotels || []).map(function (h) {

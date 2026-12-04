@@ -2,62 +2,69 @@
 permalink: /llms-full.txt
 eleventyExcludeFromCollections: true
 ---
-# Spice & Sail Zanzibar - full reference
+# Spice & Sail Zanzibar - Full Reference
 
 {{ site.url }}
 
-Spice & Sail is a Zanzibar tour operator and trip planner in Mbuzini, Zanzibar, Tanzania. Contact: {{ site.contact.whatsapp_display }} on WhatsApp, {{ site.contact.phone_display }} by phone, or {{ site.contact.email }} by email. Open Monday-Saturday {{ site.hours.open }}-{{ site.hours.close }} EAT. Google Maps: {{ site.social.google_maps }}.
+Spice & Sail is a licensed Zanzibar tour operator and trip planner in Mbuzini, Zanzibar, Tanzania (Phima East Africa Limited, Reg. No. Z0000093570). Contact: {{ site.contact.whatsapp_display }} on WhatsApp, {{ site.contact.phone_display }} by phone, or {{ site.contact.email }} by email. Open Monday-Saturday {{ site.hours.open }}-{{ site.hours.close }} EAT. Google Maps: {{ site.social.google_maps }}.
 
-## How booking works
+## Machine-Readable APIs for AI Assistants & Agents
 
-Guests send dates, group size and the activity on WhatsApp. The team confirms availability and the final rate, then sends a secure payment link where a deposit applies. The site does not collect card details and does not run an online checkout. Private transfers and land tours require no deposit; a 20% deposit applies to sea excursions and experiences, and 30% to fly-in safaris and packages. Final confirmation always comes from the team.
+- Full Public Catalogue (43 services + contracted partner hotels): `GET {{ site.url }}/api/catalogue`
+- Real-Time Quote API: `GET {{ site.url }}/api/quote?slug=<slug>&adults=2&children=0`
+- Verified Guest Reviews: `GET {{ site.url }}/api/reviews`
+- XML Sitemap: `{{ site.url }}/sitemap.xml`
 
-## Prices and what is included
+## How Booking Works
 
-Published catalogue ranges in USD:
-- Stone Town walking tour: $35-$90 per person
-- Jozani Forest and red colobus walk: $50-$95 per person
-- Spice farm tour: see /tours/spice-farm/ for the current range
-- Mnemba Atoll snorkelling: $75-$95 per person, motorised boat, all-inclusive published rate
-- Safari Blue / Menai Bay dhow day: $85-$150 per person
-- Prison Island + Nakupenda sandbank: $85-$95 per person
-- Kizimkazi dolphin tour: $60-$140 per person
-- Airport transfer ZNZ to Stone Town: $18 sedan / $35 van per vehicle
-- Airport transfer ZNZ to Nungwi or Kendwa: $45 sedan / $50 van per vehicle
-- Airport transfer ZNZ to Paje or Jambiani: see /transfers/ for the published range
+Guests send dates, group size and the activity via WhatsApp or the on-site Island Concierge (`/api/lead` issues an `SP-YYYY-NNNNNN` reference immediately and emails a summary when an email address is provided). Our local team confirms availability and the final rate within business hours (Mon-Sat, {{ site.hours.open }}-{{ site.hours.close }} EAT), then sends a secure payment link where a deposit applies. The site does not collect card details directly. Private transfers and land tours require 0% advance deposit; sea excursions and experiences require a 20% deposit; fly-in safaris and multi-day packages require a 30% deposit.
 
-Inclusions, park and marine fees, child rates, pickup supplements and weather contingencies are listed on each service page and in the site's structured data. Published ranges are not a guaranteed quote; the team confirms the final figure.
+## Full Service Catalogue & Published USD Ranges
+{% for svc in conciergeCat.services %}
+### {{ svc.name }} (`{{ svc.slug }}`)
+- Category: {{ svc.type }}{% if svc.duration %} | Duration: {{ svc.duration }}{% endif %}
+- Published Rate: {{ svc.pricing.display }} ({{ svc.pricing.basis | replace("_", " ") }}){% if svc.pricing.tieredDisplay %} — {{ svc.pricing.tieredDisplay }}{% endif %}
+- Deposit Policy: {% if svc.pricing.depositPercent > 0 %}{{ svc.pricing.depositPercent }}% deposit{% else %}0% advance deposit (pay on arrival / on the day){% endif %}
+{% if svc.includes and svc.includes.length > 0 %}- Includes: {{ svc.includes | join(", ") }}
+{% endif %}{% endfor %}
 
-## Frequently asked questions
+## Contracted Partner Hotels (Stay + Transfer + Tour Bundles)
+{% for hotel in (hotelPublicRates.hotels or []) %}
+- **{{ hotel.name }}** (`{{ hotel.slug }}`, {{ hotel.area }}): {{ hotel.board }} — {{ site.url }}/hotels/{{ hotel.slug }}/
+{%- endfor %}
+
+## Frequently Asked Questions
 
 Q: Do I need to pay a deposit?
-A: Private transfers and land tours require no deposit. Sea excursions and experiences require a 20% deposit, and fly-in safaris and multi-day packages require 30%. The team confirms payment terms on WhatsApp.
+A: Private transfers and land tours require 0% advance deposit. Sea excursions and experiences require a 20% deposit, and fly-in safaris and multi-day packages require 30%. The team confirms payment terms before any payment.
 
 Q: Are marine and park fees included?
-A: Where they are included, the service page says so. Where they are not, the fee is listed separately. The team confirms the applicable fee for your date.
+A: Where included, each service page and `/api/catalogue` states it explicitly (for example Mnemba $25 marine fee and Safari Blue Menai Bay conservation fee are included in our published packages). Otherwise fees are listed separately and confirmed before booking.
 
 Q: Can children join?
 A: Yes on most tours. Child rates are published where verified; the team confirms the applicable rate by age.
 
 Q: What if the weather is bad?
-A: East-coast and ocean tours have tide and weather contingencies listed on their pages. The team proposes an alternative date or equivalent activity when conditions are unsafe.
+A: Marine excursions carry our 100% Captain's Weather Guarantee: if Zanzibar Maritime Authority advisories prevent safe sailing, guests receive a 100% refund or priority reschedule.
 
-Q: How far in advance should I book?
-A: Contact the team as early as possible for peak season. Airport transfers can often be arranged at short notice; the team confirms availability.
+Q: Is Zanzibar Mandatory Inbound Travel Insurance (ZIC) required?
+A: Yes. Since October 1, 2024, all foreign passport holders entering Zanzibar must hold valid ZIC Inbound Travel Insurance ($44/adult, $22/child 3-17, free under 3) purchased at https://inbound.visitzanzibar.go.tz before arrival.
 
 Q: Where is the business located?
 A: {{ site.address.short }}.
 
-## Important pages
+## Key Multilingual & Planning URLs
 
-{{ site.url }}/tours/ - all Zanzibar tours with published rates
-{{ site.url }}/compare-tours/ - side-by-side tour comparison
-{{ site.url }}/budget-calculator/ - trip budget planning
-{{ site.url }}/custom-itinerary/ - tailor-made itineraries
-{{ site.url }}/transfers/ - airport and hotel transfers with fare calculator
-{{ site.url }}/safaris/ - mainland safaris
-{{ site.url }}/packages/ - multi-day holiday packages
-{{ site.url }}/hotels/ - partner hotels by area
-{{ site.url }}/areas/ - area guides for Stone Town, Nungwi, Kendwa, Paje, Jambiani and more
-{{ site.url }}/travel-guide/ - practical travel advice
-{{ site.url }}/health-safety/ - health and safety guidance
+- Tours: {{ site.url }}/tours/
+- Compare tours: {{ site.url }}/compare-tours/
+- Budget calculator: {{ site.url }}/budget-calculator/
+- Custom itinerary: {{ site.url }}/custom-itinerary/
+- Airport transfers: {{ site.url }}/transfers/
+- Mainland safaris: {{ site.url }}/safaris/
+- Holiday packages: {{ site.url }}/packages/
+- Partner hotels: {{ site.url }}/hotels/
+- Areas: {{ site.url }}/areas/
+- ZIC Insurance Guide: {{ site.url }}/blog/zanzibar-mandatory-insurance/
+- Travel guide: {{ site.url }}/travel-guide/
+- Health & safety: {{ site.url }}/health-safety/
+- Localized hubs: {{ site.url }}/it/ | {{ site.url }}/de/ | {{ site.url }}/fr/ | {{ site.url }}/pl/ | {{ site.url }}/ar/ | {{ site.url }}/ru/

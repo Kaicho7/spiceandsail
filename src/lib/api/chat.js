@@ -7,7 +7,7 @@
  */
 'use strict';
 
-const { corsHeaders, checkRateLimit, getClientIP, isAllowedOrigin } = require('../concierge/security');
+const { corsHeaders, checkRateLimit, getClientIP, isAllowedOrigin, verifyTurnstileToken } = require('../concierge/security');
 const { getGlobalStore, createStore, setGlobalStore } = require('../concierge/store');
 const { recommend } = require('../concierge/recommend');
 const { getQuote } = require('../concierge/pricing');
@@ -33,11 +33,11 @@ function detectIntent(text, profile) {
   const lower = (text || '').toLowerCase();
   const prof = profile || {};
 
-  if (/\b(how long to|how long does it take|travel time|drive time|distance to|how far|quanto tempo|wie lange|combien de temps)\b/i.test(lower)) return 'travel_time';
+  if (/\b(how long to|how long does it take|travel time|drive time|distance to|how far|quanto tempo|wie lange|combien de temps|ile czasu|как долго)\b/i.test(lower)) return 'travel_time';
   if (/\b(larger group|large group|big group|more than 4|minivan|coaster|luggage|valigie|gepäck)\b/i.test(lower)) return 'group_luggage';
-  if (/\b(what('?s| is) included|what to bring|inclusions?|what do i bring|bring along|what is in it|cosa include|was ist inklusive|que comprend)\b/i.test(lower)) return 'inclusions';
-  if (/\b(cancel|cancellation|refund|reschedule|weather policy|bad weather|cancellazione|stornierung|annulation)\b/i.test(lower)) return 'cancellation';
-  if (/\b(how do i pay|payment|pay for|payment method|pay by|mpesa|m-pesa|cash|card|deposit|prepayment|down.?payment|pagamento|anzahlung|acompte)\b/i.test(lower)) return 'payments';
+  if (/\b(what('?s| is) included|what to bring|inclusions?|what do i bring|bring along|what is in it|cosa include|was ist inklusive|que comprend|co jest w cenie|что включено)\b/i.test(lower)) return 'inclusions';
+  if (/\b(cancel|cancellation|refund|reschedule|weather policy|bad weather|cancellazione|stornierung|annulation|anulowanie|отмена)\b/i.test(lower)) return 'cancellation';
+  if (/\b(how do i pay|payment|pay for|payment method|pay by|mpesa|m-pesa|cash|card|deposit|prepayment|down.?payment|pagamento|anzahlung|acompte|płatność|zadatek|оплата|депозит)\b/i.test(lower)) return 'payments';
   if (/\b(honeymoon|romantic|anniversary|couples?\s+trip|luna di miele|flitterwochen|lune de miel)\b/i.test(lower)) return 'honeymoon';
   if (/\b(availab(?:le|ility)|spots? left|seats? left|sold out|booked out|open on|disponibilit[àa]|verfügbarkeit|disponibilit[ée])\b/i.test(lower)) return 'availability';
   if (/\b(private|shared|join (?:a )?group|group tours?|small group|semi.?private|privato|condiviso|privat|geteilt)\b/i.test(lower) && /\b(tours?|trips?|excursions?|dhow|safari|boat|snorkel|escursion|ausflug)\b/i.test(lower)) return 'tour_type';
@@ -67,7 +67,7 @@ function detectIntent(text, profile) {
   if (/\b(self.?drive|rent a car|car rental|car hire|scooter|moped|motorbike|noleggio|mietwagen)\b/i.test(lower)) return 'rentals_list';
   if (/\b(marine (?:park )?fees?|conservation fees?|infrastructure tax|tourist tax|park fees?|hidden fees?|levy|tasse marine)\b/i.test(lower)) return 'fees_overview';
 
-  if (/\b(get a quote|price|cost|how much|quote|rate|quanto costa|prezzo|preventivo|was kostet|preis|combien|prix|tarif)\b/i.test(lower)) {
+  if (/\b(get a quote|price|cost|how much|quote|rate|quanto costa|prezzo|preventivo|was kostet|preis|combien|prix|tarif|cena|ile kosztuje|цена|сколько стоит)\b/i.test(lower) || /(كم السعر|سعر|تكلفة)/.test(lower)) {
     if (prof.activeSlug && prof.activeSlug !== 'general') return 'quote';
     return 'quote';
   }
@@ -86,8 +86,8 @@ function detectIntent(text, profile) {
   if (/\b(show all tours|view all tours|all tours|list tours|see all tours|browse tours|tutti i tour|alle touren)\b/i.test(lower)) return 'all_tours';
   if (/\b(recommend|suggest|what should|best|popular|must.?do|plan my (zanzibar )?trip|help me plan|itinerary|consigli|empfehlen|recommander)\b/i.test(lower)) return 'recommend';
 
-  if (/\b(transfer|transfers|airport|pickup|drop.?off|trasferiment|flughafen|aeroporto|transfert)\b/i.test(lower)) return 'transfer';
-  if (/\b(visas?|insurance|health|safety|malaria|yellow.?fever|travel info|travel advice|entry requirements|dress code|currency|cash|atm|tzs|sim|esim|airalo|ramadan|tipping|visto|assicurazione|versicherung|visum)\b/i.test(lower)) return 'info';
+  if (/\b(transfer|transfers|airport|pickup|drop.?off|trasferiment|flughafen|aeroporto|transfert|lotnisko|трансфер|аэропорт)\b/i.test(lower) || /(توصيل|مطار)/.test(lower)) return 'transfer';
+  if (/\b(visas?|insurance|health|safety|malaria|yellow.?fever|travel info|travel advice|entry requirements|dress code|currency|cash|atm|tzs|sim|esim|airalo|ramadan|tipping|visto|assicurazione|versicherung|visum|ubezpieczenie|wiza|страховка|виза)\b/i.test(lower) || /(تأمين|تأشيرة|فيزا)/.test(lower)) return 'info';
   if (/\b(hours|open|close|when|contact|orari|öffnungszeiten)\b/i.test(lower)) return 'hours';
   if (/\b(languages?|italian|italiano|german|deutsch|french|fran[cç]ais|polish|polski|arabic|russian|driver language|guide language|multilingual|speak english|speak italian|speak german|speak french|speak polish)\b/i.test(lower)) return 'language';
   if (matched.length > 0) return 'quote';
@@ -908,6 +908,11 @@ exports.handler = async function (event) {
     return { statusCode: 400, headers: headers, body: JSON.stringify({ error: 'Invalid JSON' }) };
   }
 
+  const turnstileCheck = await verifyTurnstileToken(body && body.turnstile_token, ip);
+  if (!turnstileCheck.ok) {
+    return { statusCode: 403, headers: headers, body: JSON.stringify({ error: 'Security verification failed. Please retry.' }) };
+  }
+
   const profile = body.profile || {};
   const history = Array.isArray(body.history) ? body.history.slice(-10) : [];
   const userMessage = (body.message || '').trim();
@@ -1039,7 +1044,7 @@ exports.handler = async function (event) {
 function buildSimpleSystemPrompt(profile, deterministicResult, lang) {
   const replyWindow = CONFIG.replyWindow || 'within a few hours during business hours';
   const afterHours = !isWithinBusinessHours();
-  const targetLang = ({ it: 'Italian', de: 'German', fr: 'French' })[lang] || 'English';
+  const targetLang = ({ it: 'Italian', de: 'German', fr: 'French', pl: 'Polish', ar: 'Arabic', ru: 'Russian' })[lang] || 'English';
 
   return 'You are the Spice & Sail Island Concierge — a warm, expert Zanzibar & Tanzania travel consultant. ' +
     'Reply concisely and helpfully in ' + targetLang + '. Use the DETERMINISTIC DATA and GUEST PROFILE provided — never invent prices, discounts, or availability. ' +

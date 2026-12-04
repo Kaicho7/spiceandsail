@@ -13,6 +13,7 @@
 
 <title>{{ pageTitle | seoTitle }}</title>
 <meta name="description" content="{{ pageDesc | seoDesc }}">
+{% if site.verification and site.verification.bing %}<meta name="msvalidate.01" content="{{ site.verification.bing }}">{% endif %}
 {% if metaRobots or previewRobots %}<meta name="robots" content="{{ previewRobots or metaRobots }}">{% endif %}
 <link rel="canonical" href="{{ SITE_URL }}{{ page.url }}">
 {% if preload_image %}<link rel="preload" as="image" href="{{ preload_image | cdnFile }}" fetchpriority="high">{% endif %}
@@ -45,7 +46,7 @@
 {% set defaultEnUrl = alternate_en or (currentUrl if langCode == 'en' else SITE_URL + '/') %}
 <link rel="alternate" hreflang="x-default" href="{{ defaultEnUrl }}">
 {% endif %}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://*.gstatic.com https://maps.gstatic.com https://maps.googleapis.com https://www.google.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; script-src 'self' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://static.cloudflareinsights.com https://analytics.ahrefs.com; connect-src 'self' https://*.google-analytics.com https://www.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://cloudflareinsights.com https://analytics.ahrefs.com; frame-src 'self' https://maps.google.com https://www.google.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; font-src 'self' data:; img-src 'self' data: https://*.google-analytics.com https://www.google-analytics.com https://www.googletagmanager.com https://translate.google.com https://*.gstatic.com https://maps.gstatic.com https://maps.googleapis.com https://www.google.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; script-src 'self' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://static.cloudflareinsights.com https://analytics.ahrefs.com https://challenges.cloudflare.com; connect-src 'self' https://*.google-analytics.com https://www.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://cloudflareinsights.com https://analytics.ahrefs.com https://challenges.cloudflare.com; frame-src 'self' https://maps.google.com https://www.google.com https://challenges.cloudflare.com;">
 
 
 {% if analytics and analytics.measurementId %}
@@ -142,24 +143,39 @@
       ],
       "hasMap": "{{ site.social.google_maps }}",
       "knowsLanguage": ["en", "sw", "it", "de", "fr", "pl", "ar", "ru"]
-    }{% if tour_slug %}{% set tour_review_count = 0 %}{% set tour_rating_sum = 0 %}{% for r in (reviews | default(data.reviews) | default([])) %}{% if r.approved == true and r.service == tour_slug %}{% set tour_review_count = tour_review_count + 1 %}{% set tour_rating_sum = tour_rating_sum + r.rating %}{% endif %}{% endfor %}{% set tour_avg_rating = 0 %}{% if tour_review_count > 0 %}{% set tour_avg_rating = tour_rating_sum / tour_review_count %}{% endif %}{% set tour_min = tour_slug | catMin %}{% set tour_max = tour_slug | catMax %}{% set cleanTourTitle = (tour_name or computedTitle) | cleanTourName %}{% set priceValidUntil = "2027-12-31" %}{% set tourService = (conciergeCat.services | default([]) | findBySlug(tour_slug)) %}{% if tour_review_count >= 5 %},
+    }{% if tour_slug %}{% set tour_review_count = 0 %}{% set tour_rating_sum = 0 %}{% for r in (reviews | default(data.reviews) | default([])) %}{% if r.approved == true and r.service == tour_slug %}{% set tour_review_count = tour_review_count + 1 %}{% set tour_rating_sum = tour_rating_sum + r.rating %}{% endif %}{% endfor %}{% set tour_avg_rating = 0 %}{% if tour_review_count > 0 %}{% set tour_avg_rating = tour_rating_sum / tour_review_count %}{% endif %}{% set tour_min = tour_slug | catMin %}{% set tour_max = tour_slug | catMax %}{% set cleanTourTitle = (tour_name or computedTitle) | cleanTourName %}{% set priceValidUntil = "2027-12-31" %}{% set tourService = (conciergeCat.services | default([]) | findBySlug(tour_slug)) %}{% set isTransferSlug = (tourService and tourService.type == 'transfer') or page.url.startsWith('/transfers/') %}{% if (not isTransferSlug) and (tour_review_count >= 1 or (tour_min != null and tour_max != null)) %},
     {
       "@type": "Product",
       "@id": "{{ SITE_URL | safe }}{{ page.url }}#product",
-      "name": "{{ cleanTourTitle }}",
-      "description": "{{ pageDesc }}",
+      "name": {{ cleanTourTitle | json | safe }},
+      "description": {{ pageDesc | json | safe }},
       "image": {"@type": "ImageObject", "url": "{{ SITE_URL | safe }}{{ ogImage }}"},
       "brand": {
         "@type": "Brand",
         "name": "Spice and Sail Zanzibar"
-      },
+      }{% if tour_review_count >= 1 %},
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": {{ tour_avg_rating | round(1) }},
         "reviewCount": {{ tour_review_count }},
         "bestRating": "5",
         "worstRating": "1"
-      }{% if tour_min != null and tour_max != null %},
+      },
+      "review": [
+        {%- set revSep = false -%}
+        {%- for r in (reviews | default(data.reviews) | default([])) -%}
+          {%- if r.approved == true and r.service == tour_slug -%}
+            {%- if revSep %},{% endif %}{%- set revSep = true -%}
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": {{ r.author | json | safe }} },
+          "datePublished": "{{ r.date }}",
+          "reviewRating": { "@type": "Rating", "ratingValue": {{ r.rating }}, "bestRating": "5", "worstRating": "1" },
+          "reviewBody": {{ r.text | json | safe }}
+        }
+          {%- endif -%}
+        {%- endfor -%}
+      ]{% endif %}{% if tour_min != null and tour_max != null %},
       "offers": {
         "@type": "AggregateOffer",
         "priceCurrency": "USD",
@@ -173,9 +189,11 @@
     {
       "@type": "TouristTrip",
       "@id": "{{ SITE_URL | safe }}{{ page.url }}#touristtrip",
-      "name": "{{ cleanTourTitle }}",
-      "description": "{{ pageDesc }}",
-      "image": "{{ SITE_URL | safe }}{{ ogImage }}",
+      "inLanguage": "{{ lang or 'en' }}",
+      "dateModified": "{{ page.inputPath | fileMtime }}",
+      "name": {{ cleanTourTitle | json | safe }},
+      "description": {{ pageDesc | json | safe }},
+      "image": {"@type": "ImageObject", "url": "{{ SITE_URL | safe }}{{ ogImage }}"},
       "touristType": "Leisure",
       "itinerary": {
         "@type": "ItemList",
@@ -185,8 +203,8 @@
             "position": 1,
             "item": {
               "@type": "TouristAttraction",
-              "name": "{{ cleanTourTitle }}",
-              "description": "{{ pageDesc }}"
+              "name": {{ cleanTourTitle | json | safe }},
+              "description": {{ pageDesc | json | safe }}
             }
           }
         ]
@@ -203,6 +221,7 @@
     {
       "@type": "BreadcrumbList",
       "@id": "{{ SITE_URL | safe }}{{ page.url }}#breadcrumbs",
+      "inLanguage": "{{ lang or 'en' }}",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -213,13 +232,14 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "{{ pageTitle }}"
+          "name": {{ pageTitle | json | safe }}
         }
       ]
     }{% endif %}{% if tour_slug and (page.url.includes('/tours/') or page.url.includes('/experiences/') or page.url.includes('/packages/')) %},
     {
       "@type": "FAQPage",
       "@id": "{{ SITE_URL | safe }}{{ page.url }}#faq",
+      "inLanguage": "{{ lang or 'en' }}",
       "mainEntity": [
         {
           "@type": "Question",

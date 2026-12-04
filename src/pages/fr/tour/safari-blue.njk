@@ -1,0 +1,112 @@
+---
+tour_slug: "safari-blue"
+title: "Safari Blue Dhow Journée Complète"
+description: "Naviguez vers la baie de Menai avec l'excursion originale Safari Blue à Zanzibar : snorkeling sur récifs coralliens, déjeuner barbecue et île de Kwale."
+permalink: "/fr/tour/safari-blue/index.html"
+lang: fr
+alternate_en: "https://spiceandsail.com/tours/safari-blue/"
+alternate_it: "https://spiceandsail.com/it/tour/safari-blue/"
+alternate_de: "https://spiceandsail.com/de/tour/safari-blue/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-palm) 0%, var(--dct-ocean) 100%);">
+    <div class="tour-hero-content">
+      {% set featured = page.inputPath | featuredImage %}
+      {% set cdnSrc = page.inputPath | cdnImage %}
+      <img src="{{ cdnSrc }}" alt="{{ featured.featuredAlt or page.title }}" class="tour-hero-image" loading="lazy">
+
+      <span class="card-badge badge-marine">Excursion Marine</span>
+      <h1>Safari Blue / Croisière en dhow à Menai Bay</h1>
+      <p class="tour-meta">7–9 heures · Fumba → Baie de Menai → Île de Kwale</p>
+      <div class="tour-price-box">
+        <span class="price-label">À partir de</span>
+        <span class="price-amount">{% catPrice "safari-blue" %}</span>
+        <span class="price-note">par personne</span>
+      </div>
+      <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Bonjour%20Spice%20%26%20Sail%2C%20je%20souhaite%20r%C3%A9server%20Safari%20Blue" target="_blank" rel="noopener" class="btn btn-primary btn-lg">{{ 'btn_whatsapp_book' | t('fr') }}</a>
+      <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-secondary btn-lg" style="margin-left:.5rem;">Vérifier et réserver</button>
+    </div>
+  </section>
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Aperçu</h2>
+        <p>L'excursion en dhow la plus emblématique de Zanzibar : navigation dans la zone de conservation marine de la baie de Menai, snorkeling sur des récifs coralliens préservés, festin de fruits de mer grillés sur un banc de sable et baignade au lagon de mangrove de l'île de Kwale. Nous réservons uniquement l'opérateur officiel agréé Safari Blue.</p>
+      </section>
+      <section class="tour-section">
+        <h2>Ce qui vous attend</h2>
+        <ul class="expect-list">
+          <li>Navigation en dhow traditionnel en bois (7–9 heures)</li>
+          <li>Snorkeling guidé avec masque, tuba et gilet de sauvetage fournis</li>
+          <li>Déjeuner barbecue de fruits de mer (poisson grillé, gambas, calamars)</li>
+          <li>Fruits tropicaux frais, eau minérale et boissons fraîches tout au long de la journée</li>
+          <li>Droit d'entrée de conservation marine de Menai Bay inclus</li>
+          <li>Arrêt baignade au lagon naturel de l'île de Kwale</li>
+        </ul>
+      </section>
+
+      <section class="tour-section">
+        <h2>Moments forts en images</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <img src="{{ 'dhow-sailboat-turquoise-ocean-zanzibar.jpg' | cdnFile }}" alt="{{ 'dhow-sailboat-turquoise-ocean-zanzibar.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Dhow traditionnel en bois</span>
+          </div>
+          <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <img src="{{ 'boat-deck-view-turquoise-water-island.jpg' | cdnFile }}" alt="{{ 'boat-deck-view-turquoise-water-island.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Lagon turquoise et banc de sable</span>
+          </div>
+          <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <img src="{{ 'dhow-boat-kilimanjaro-zanzibar-ocean.jpg' | cdnFile }}" alt="{{ 'dhow-boat-kilimanjaro-zanzibar-ocean.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Voile dans la baie de Menai</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Durée &amp; Point de rendez-vous</h2>
+        <p><strong>Durée :</strong> 7–9 heures (journée complète)</p>
+        <p><strong>Point de rendez-vous :</strong> Péninsule de Fumba — transfert depuis votre hôtel à Stone Town ou sur la côte disponible</p>
+      </section>
+      <section class="tour-section">
+        <h2>Informations importantes</h2>
+        <ul class="notes-list">
+          <li>Taxe de conservation marine : 10 $ par adulte non-EAC (incluse dans notre tarif)</li>
+          <li>Prévoyez serviette, chapeau, crème solaire reef-safe et maillot de bain</li>
+          <li>Places quotidiennes limitées — réservation recommandée à l'avance</li>
+          <li>Garantie Météo Capitaine 100 % : report ou remboursement intégral si la mer empêche la sortie</li>
+        </ul>
+      </section>
+      <section class="tour-section">
+        <h2>Inclus dans la sortie</h2>
+        <ul class="includes-list">
+          <li>Dhow, équipement de snorkeling, banc de sable, déjeuner barbecue, boissons, guide anglophone/francophone sur demande</li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="info-card">
+        <h3>📍 Détails de l'excursion</h3>
+        <ul>
+          <li><span class="label">Durée :</span><span class="value">7–9 heures (journée complète)</span></li>
+          <li><span class="label">Itinéraire :</span><span class="value">Fumba → Baie de Menai → Île de Kwale</span></li>
+          <li><span class="label">Catégorie :</span><span class="value">{{ 'MAR' | attractionTypeLabel(lang) }}</span></li>
+        </ul>
+        <div class="booking-card">
+          <div class="price">{% catPrice tour_slug %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ personne</span></div>
+          <h3>Prêt à réserver ?</h3>
+          <p style="opacity: 0.8; margin-bottom: 1.25rem;">Indiquez votre date et le nombre de voyageurs sur WhatsApp. Tarif transparent, taxes marines incluses.</p>
+          <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Bonjour%20Spice%20%26%20Sail%2C%20je%20souhaite%20r%C3%A9server%20{{ title | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp : {{ site.contact.whatsapp_display }}</a>
+          <p class="note">✓ Taxes marines incluses • Acompte 20 % pour réserver le bateau &amp; repas • Garantie Météo 100 %</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+{% include "footer.njk" %}

@@ -1,0 +1,113 @@
+---
+tour_slug: "spice-farm"
+title: "Visite d'une Ferme aux Épices Zanzibar"
+description: "Visitez une ferme aux épices authentique à Kizimbani, goûtez clous de girofle, muscade, cannelle et cardamome fraîche et découvrez l'histoire de Zanzibar."
+permalink: "/fr/tour/spice-farm/index.html"
+lang: fr
+alternate_en: "https://spiceandsail.com/tours/spice-farm/"
+alternate_it: "https://spiceandsail.com/it/tour/spice-farm/"
+alternate_de: "https://spiceandsail.com/de/tour/spice-farm/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      {% set featured = page.inputPath | featuredImage %}
+      {% set cdnSrc = page.inputPath | cdnImage %}
+      <img src="{{ cdnSrc }}" alt="{{ featured.featuredAlt or page.title }}" class="tour-hero-image" loading="lazy">
+
+      <span class="card-badge badge-cultural">Tour Culturel</span>
+      <h1>Visite d'une ferme aux épices</h1>
+      <p class="tour-meta">3–4 heures · Kidichi / Kizimbani / centre de l'île</p>
+      <div class="tour-price-box">
+        <span class="price-label">À partir de</span>
+        <span class="price-amount">{% catPrice "spice-farm" %}</span>
+        <span class="price-note">par personne</span>
+      </div>
+      <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Bonjour%20Spice%20%26%20Sail%2C%20je%20souhaite%20r%C3%A9server%20la%20visite%20de%20la%20ferme%20aux%20%C3%A9pices" target="_blank" rel="noopener" class="btn btn-primary btn-lg">{{ 'btn_whatsapp_book' | t('fr') }}</a>
+      <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-secondary btn-lg" style="margin-left:.5rem;">Vérifier et réserver</button>
+    </div>
+  </section>
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Aperçu</h2>
+        <p>Partez à la découverte des plantations verdoyantes de Kizimbani ou Kidichi au cœur de Zanzibar. Votre guide local vous raconte comment l'île est devenue l'« Île aux Épices » tout en vous faisant toucher, sentir et goûter muscade fraîche, clous de girofle, cannelle, poivre noir, vanille et fruits tropicaux cueillis sur l'arbre.</p>
+      </section>
+      <section class="tour-section">
+        <h2>Ce qui vous attend</h2>
+        <ul class="expect-list">
+          <li>Visite guidée de 3 à 4 heures avec un guide certifié</li>
+          <li>Dégustation sensorielle de plus de 8 épices et fruits tropicaux de saison</li>
+          <li>Histoire du commerce des clous de girofle et des plantations de Zanzibar</li>
+          <li>Démonstration de récolte de noix de coco et tressage artisanal en feuilles de palmier</li>
+          <li>Déjeuner swahili traditionnel en option préparé à la ferme</li>
+        </ul>
+      </section>
+
+      <section class="tour-section">
+        <h2>Découverte sensorielle en images</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-clove-buds-tree-harvest.jpg' | cdnFile }}" alt="{{ 'zanzibar-clove-buds-tree-harvest.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Clous de Girofle (Karafuu)</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Boutons floraux aromatiques récoltés sur les grands girofliers de Kizimbani.</span>
+            </div>
+          </div>
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-spice-farm-tour-fresh-nutmeg-cloves.jpg' | cdnFile }}" alt="{{ 'zanzibar-spice-farm-tour-fresh-nutmeg-cloves.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Noix de Muscade &amp; Macis Frais</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Fruit ouvert devant vous révélant le macis rouge vif autour de la noix de muscade.</span>
+            </div>
+          </div>
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-cinnamon-bark-tree-harvest.jpg' | cdnFile }}" alt="{{ 'zanzibar-cinnamon-bark-tree-harvest.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Écorce de Cannelle</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Prélevée directement sur l'arbre pour sentir feuilles, racines et écorce.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Durée &amp; Point de rendez-vous</h2>
+        <p><strong>Durée :</strong> 3–4 heures (demi-journée, combinable avec Stone Town)</p>
+        <p><strong>Point de rendez-vous :</strong> Kidichi / Kizimbani (transfert depuis votre hôtel disponible)</p>
+      </section>
+      <section class="tour-section">
+        <h2>Informations importantes</h2>
+        <ul class="notes-list">
+          <li>Zéro pression commerciale : nous collaborons uniquement avec des fermes coopératives transparentes</li>
+          <li>Prévoyez un peu d'espèces pour le déjeuner swahili optionnel ($5–10) ou les épices</li>
+          <li>Aucun acompte demandé à l'avance pour cette excursion terrestre</li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="info-card">
+        <h3>📍 Détails de la visite</h3>
+        <ul>
+          <li><span class="label">Durée :</span><span class="value">3–4 heures (demi-journée)</span></li>
+          <li><span class="label">Lieu :</span><span class="value">Kidichi / Kizimbani</span></li>
+          <li><span class="label">Catégorie :</span><span class="value">{{ 'CUL' | attractionTypeLabel(lang) }}</span></li>
+        </ul>
+        <div class="booking-card">
+          <div class="price">{% catPrice tour_slug %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ personne</span></div>
+          <h3>Prêt à réserver ?</h3>
+          <p style="opacity: 0.8; margin-bottom: 1.25rem;">Envoyez votre date et nombre de personnes sur WhatsApp pour confirmation rapide.</p>
+          <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Bonjour%20Spice%20%26%20Sail%2C%20je%20souhaite%20r%C3%A9server%20{{ title | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp : {{ site.contact.whatsapp_display }}</a>
+          <p class="note">✓ Tarifs vérifiés • 0 % d'acompte requis</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+{% include "footer.njk" %}

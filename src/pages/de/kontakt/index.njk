@@ -133,6 +133,7 @@ alternate_ru: "https://spiceandsail.com/ru/contact/"
               <span>{{ "form_consent_label" | t(lang) }}</span>
             </label>
           </div>
+          {% include "turnstile-field.njk" %}
           <button type="submit" class="btn btn-primary btn-lg btn-full">{{ "btn_send_inquiry" | t(lang) }}</button>
           <p class="form-note" style="text-align: center;">{{ "form_note" | t(lang) }}</p>
         </form>

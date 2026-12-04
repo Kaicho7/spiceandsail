@@ -5,7 +5,10 @@ eleventyExcludeFromCollections: true
 User-agent: *
 Allow: /
 
-# AI search and answer engines may read public pages
+# Search engines & AI answer engines may read public pages
+User-agent: Bingbot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
@@ -21,7 +24,22 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Amazonbot
 Allow: /
 
 Sitemap: https://spiceandsail.com/sitemap.xml

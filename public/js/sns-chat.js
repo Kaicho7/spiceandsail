@@ -67,7 +67,7 @@
       err_net: "I couldn't reach the server. You can still message our team directly on WhatsApp.",
       err_limit: 'Message limit reached. Please continue on WhatsApp.',
       err_generic: 'Something went wrong. Please try again, or use WhatsApp.',
-      lang_note: 'Replies here are in English. Our team can answer in Italian, German or French on WhatsApp.',
+      lang_note: 'Concierge replies in your language; our local team confirms every booking on WhatsApp.',
       wa_hi: "Hi Spice & Sail! I'd like to book", wa_ref: 'Reference', wa_pax: 'Group', wa_date: 'Dates',
       wa_pickup: 'Pickup', wa_name: 'Name', wa_generic: 'a Zanzibar experience',
       adults_l: 'adults', children_l: 'children'
@@ -104,7 +104,7 @@
       err_net: 'Non riesco a raggiungere il server. Puoi scrivere direttamente al team su WhatsApp.',
       err_limit: 'Limite di messaggi raggiunto. Continua su WhatsApp.',
       err_generic: 'Qualcosa è andato storto. Riprova oppure usa WhatsApp.',
-      lang_note: 'Le risposte qui sono in inglese. Il nostro team risponde in italiano su WhatsApp.',
+      lang_note: 'Il concierge risponde in italiano; il nostro team conferma ogni prenotazione su WhatsApp.',
       wa_hi: 'Ciao Spice & Sail! Vorrei prenotare', wa_ref: 'Riferimento', wa_pax: 'Gruppo', wa_date: 'Date',
       wa_pickup: 'Ritiro', wa_name: 'Nome', wa_generic: "un'esperienza a Zanzibar",
       adults_l: 'adulti', children_l: 'bambini'
@@ -141,7 +141,7 @@
       err_net: 'Server nicht erreichbar. Sie können unser Team direkt per WhatsApp schreiben.',
       err_limit: 'Nachrichtenlimit erreicht. Bitte weiter per WhatsApp.',
       err_generic: 'Etwas ist schiefgelaufen. Bitte erneut versuchen oder WhatsApp nutzen.',
-      lang_note: 'Antworten hier sind auf Englisch. Unser Team antwortet auf WhatsApp gern auf Deutsch.',
+      lang_note: 'Der Concierge antwortet auf Deutsch; unser lokales Team bestätigt jede Buchung auf WhatsApp.',
       wa_hi: 'Hallo Spice & Sail! Ich möchte gern buchen', wa_ref: 'Referenz', wa_pax: 'Gruppe', wa_date: 'Datum',
       wa_pickup: 'Abholung', wa_name: 'Name', wa_generic: 'ein Erlebnis auf Sansibar',
       adults_l: 'Erwachsene', children_l: 'Kinder'
@@ -178,10 +178,121 @@
       err_net: 'Serveur inaccessible. Écrivez directement à notre équipe sur WhatsApp.',
       err_limit: 'Limite de messages atteinte. Continuez sur WhatsApp.',
       err_generic: 'Une erreur est survenue. Réessayez ou passez sur WhatsApp.',
-      lang_note: 'Les réponses ici sont en anglais. Notre équipe répond en français sur WhatsApp.',
+      lang_note: 'Le concierge répond en français ; notre équipe locale confirme chaque réservation sur WhatsApp.',
       wa_hi: 'Bonjour Spice & Sail ! Je souhaite réserver', wa_ref: 'Référence', wa_pax: 'Groupe', wa_date: 'Dates',
       wa_pickup: 'Prise en charge', wa_name: 'Nom', wa_generic: 'une expérience à Zanzibar',
       adults_l: 'adultes', children_l: 'enfants'
+    },
+    pl: {
+      title: 'Island Concierge', sub: 'Prawdziwe ceny · lokalny zespół', online: 'Spice & Sail Zanzibar',
+      person: 'Porozmawiaj z konsultantem', close: 'Zamknij czat', open: 'Napisz do nas', send: 'Wyślij',
+      placeholder: 'Zapytaj o wycieczki, transfery, ceny…',
+      welcome: '**Karibu!** Jestem Island Concierge Spice & Sail. Polecam wycieczki z naszego oficjalnego katalogu, podaję sprawdzone ceny i przekazuję zapytanie lokalnemu zespołowi.',
+      welcome2: 'Na czacie nie pobieramy płatności. Podane dane służą wyłącznie do odpowiedzi na zapytanie ([polityka prywatności](/privacy/)).',
+      plan: 'Zaplanuj wyjazd', browse: 'Zobacz wycieczki', transfer: 'Transfer z lotniska', ask: 'Zadaj pytanie',
+      q_dates: 'Kiedy podróżujesz?', q_dates_unsure: 'Jeszcze nie wiem',
+      q_who: 'Kto podróżuje?', adults: 'Dorośli', children: 'Dzieci (6–14)',
+      q_interest: 'Co Cię interesuje? Wybierz dowolnie.', q_area: 'Gdzie się zatrzymujesz?',
+      area_stone: 'Stone Town', area_north: 'Nungwi / Kendwa', area_east: 'Paje / Jambiani',
+      area_ne: 'Kiwengwa / Matemwe', area_unsure: 'Jeszcze nie zdecydowano',
+      i_beach: 'Plaża i ocean', i_culture: 'Kultura i historia', i_wild: 'Natura i przyroda',
+      i_adv: 'Przygoda', i_rom: 'Romantycznie', i_fam: 'Dla rodzin', i_any: 'Zaskocz mnie',
+      next: 'Dalej', skip: 'Pomiń', thinking: 'Szukam najlepszych opcji…',
+      cat_all: 'Wszystkie', cat_MAR: 'Morze', cat_CUL: 'Kultura', cat_NAT: 'Natura', cat_SAF: 'Safari',
+      cat_PKG: 'Pakiety', cat_EXP: 'Atrakcje', cat_TRF: 'Transfery', cat_SDR: 'Wynajem aut', cat_HTL: 'Hotele partnerskie',
+      from: 'Od', onreq: 'Cena na zapytanie', get_quote: 'Wyceń', ask_about: 'Zapytaj o to',
+      more: 'Pokaż więcej', quote_title: 'Orientacyjna wycena', for_who: 'Dla', date: 'Data',
+      nights: 'Noce', rooms: 'Pokoje', days: 'Dni', bundle_quote: 'Wycena łączona',
+      add_to_trip: '+ Dodaj do planu', added_trip: 'W planie ✓', partner_hotels: 'Hotele partnerskie',
+      recalc: 'Aktualizuj', team_confirms: 'To orientacyjna wycena, nie rezerwacja. Nasz zespół potwierdzi dostępność, cenę końcową i ewentualny zadatek przed płatnością.',
+      includes: 'W cenie', send_enquiry: 'Wyślij zapytanie', wa_btn: 'Kontynuuj na WhatsApp',
+      lead_title: 'Wyślij zapytanie', name: 'Twoje imię', wa: 'Numer WhatsApp (z prefiksem +)',
+      email: 'Email (opcjonalnie, jeśli podano WhatsApp)', consent: 'Wyrażam zgodę na kontakt w tej sprawie',
+      consent_hint: 'Wymagane do zapisania numeru zgłoszenia.', submit: 'Wyślij zapytanie', sending: 'Wysyłanie…',
+      saved: 'Otrzymaliśmy zgłoszenie! Twój numer to', saved2: 'Nasz zespół odpowiada',
+      err_name: 'Podaj swoje imię.', err_contact: 'Podaj numer WhatsApp lub adres email.',
+      err_phone: 'Użyj formatu międzynarodowego, np. +255 707 939 265.', err_consent: 'Zaznacz zgodę na kontakt.',
+      err_net: 'Brak połączenia z serwerem. Napisz bezpośrednio do naszego zespołu na WhatsApp.',
+      err_limit: 'Osiągnięto limit wiadomości. Kontynuuj na WhatsApp.',
+      err_generic: 'Coś poszło nie tak. Spróbuj ponownie lub napisz na WhatsApp.',
+      lang_note: 'Concierge odpowiada po polsku; nasz lokalny zespół potwierdza rezerwacje na WhatsApp.',
+      wa_hi: 'Cześć Spice & Sail! Chciałbym zarezerwować', wa_ref: 'Numer', wa_pax: 'Grupa', wa_date: 'Daty',
+      wa_pickup: 'Odbiór', wa_name: 'Imię', wa_generic: 'wycieczkę na Zanzibarze',
+      adults_l: 'dorośli', children_l: 'dzieci'
+    },
+    ar: {
+      title: 'مساعد الجزيرة', sub: 'أسعار حقيقية · فريق محلي', online: 'Spice & Sail زنجبار',
+      person: 'تحدث مع مستشار', close: 'إغلاق الدردشة', open: 'تحدث معنا', send: 'إرسال',
+      placeholder: 'اسأل عن الرحلات، التوصيل، الأسعار…',
+      welcome: '**كاريبو!** أنا مساعد Spice & Sail في زنجبار. أقترح من كتالوجنا الحقيقي وأعرض أسعاراً معتمدة وأمرر طلبك لفريقنا المحلي لتأكيد كل التفاصيل.',
+      welcome2: 'لا يتم تحصيل أي مدفوعات في هذه الدردشة. نستخدم بياناتك فقط للرد على طلبك ([سياسة الخصوصية](/privacy/)).',
+      plan: 'خطط لرحلتي', browse: 'تصفح الرحلات', transfer: 'توصيل المطار', ask: 'اطرح سؤالاً',
+      q_dates: 'متى تسافر؟', q_dates_unsure: 'لست متأكداً بعد',
+      q_who: 'من المسافرون؟', adults: 'البالغون', children: 'الأطفال (6–14)',
+      q_interest: 'ماذا تفضل؟ يمكنك اختيار أكثر من خيار.', q_area: 'أين تقيم؟',
+      area_stone: 'ستون تاون', area_north: 'نونغوي / كيندوا', area_east: 'باجي / جامبياني',
+      area_ne: 'كيوينغوا / ماتيموي', area_unsure: 'لم أقرر بعد',
+      i_beach: 'الشاطئ والبحر', i_culture: 'الثقافة والتاريخ', i_wild: 'الطبيعة والحياة البرية',
+      i_adv: 'المغامرة', i_rom: 'رحلة رومانسية', i_fam: 'مناسب للعائلات', i_any: 'اقترح لي',
+      next: 'متابعة', skip: 'تخطي', thinking: 'جاري البحث عن أفضل الخيارات…',
+      cat_all: 'الكل', cat_MAR: 'بحرية', cat_CUL: 'ثقافية', cat_NAT: 'طبيعة', cat_SAF: 'سفاري',
+      cat_PKG: 'باقات', cat_EXP: 'تجارب', cat_TRF: 'توصيل', cat_SDR: 'تأجير سيارات', cat_HTL: 'فنادق شريكة',
+      from: 'ابتداءً من', onreq: 'السعر عند الطلب', get_quote: 'احصل على عرض', ask_about: 'اسأل عن هذا',
+      more: 'عرض المزيد', quote_title: 'التسعيرة التقديرية', for_who: 'لـ', date: 'التاريخ',
+      nights: 'الليالي', rooms: 'الغرف', days: 'الأيام', bundle_quote: 'عرض باقة مجمّعة',
+      add_to_trip: '+ أضف للخطة', added_trip: 'في الخطة ✓', partner_hotels: 'فنادق شريكة',
+      recalc: 'تحديث', team_confirms: 'هذا سعر تقديري وليس حجزاً مؤكداً. يؤكد فريقنا التوافر والسعر النهائي وأي دفعة مقدمة قبل الدفع.',
+      includes: 'يشمل', send_enquiry: 'أرسل طلبي', wa_btn: 'المتابعة عبر واتساب',
+      lead_title: 'أرسل طلبك', name: 'الاسم', wa: 'رقم واتساب (مع رمز الدولة +)',
+      email: 'البريد الإلكتروني (اختياري مع واتساب)', consent: 'أوافق على التواصل معي بخصوص هذا الطلب',
+      consent_hint: 'مطلوب لحفظ رقم المرجع الخاص بك.', submit: 'إرسال الطلب', sending: 'جاري الإرسال…',
+      saved: 'تم استلام طلبك! رقم المرجع هو', saved2: 'يرد فريقنا',
+      err_name: 'يرجى إدخال الاسم.', err_contact: 'أضف رقم واتساب أو بريداً إلكترونياً.',
+      err_phone: 'استخدم الصيغة الدولية مثل +255 707 939 265.', err_consent: 'يرجى الموافقة على التواصل.',
+      err_net: 'تعذر الاتصال بالخادم. يمكنك مراسلة فريقنا مباشرة على واتساب.',
+      err_limit: 'تم الوصول للحد الأقصى للرسائل. تابع عبر واتساب.',
+      err_generic: 'حدث خطأ ما. حاول مرة أخرى أو استخدم واتساب.',
+      lang_note: 'يرد المساعد باللغة العربية، ويؤكد فريقنا المحلي الحجز عبر واتساب.',
+      wa_hi: 'مرحباً Spice & Sail! أرغب في حجز', wa_ref: 'المرجع', wa_pax: 'المجموعة', wa_date: 'التواريخ',
+      wa_pickup: 'نقطة الالتقاء', wa_name: 'الاسم', wa_generic: 'تجربة في زنجبار',
+      adults_l: 'بالغين', children_l: 'أطفال'
+    },
+    ru: {
+      title: 'Island Concierge', sub: 'Реальные цены · местная команда', online: 'Spice & Sail Zanzibar',
+      person: 'Связаться с менеджером', close: 'Закрыть чат', open: 'Написать нам', send: 'Отправить',
+      placeholder: 'Спросите про туры, трансферы, цены…',
+      welcome: '**Karibu!** Я Island Concierge Spice & Sail. Подбираю варианты из нашего реального каталога, показываю проверенные цены и передаю заявку нашей команде на Занзибаре.',
+      welcome2: 'В этом чате оплата не принимается. Ваши данные используются только для ответа на запрос ([политика конфиденциальности](/privacy/)).',
+      plan: 'Спланировать поездку', browse: 'Смотреть туры', transfer: 'Трансфер из аэропорта', ask: 'Задать вопрос',
+      q_dates: 'Когда вы путешествуете?', q_dates_unsure: 'Пока не определились',
+      q_who: 'Кто едет?', adults: 'Взрослые', children: 'Дети (6–14)',
+      q_interest: 'Что вам интересно? Выберите любые пункты.', q_area: 'Где вы остановитесь?',
+      area_stone: 'Стоун-Таун', area_north: 'Нунгви / Кендва', area_east: 'Падже / Джамбиани',
+      area_ne: 'Кивенгва / Матемве', area_unsure: 'Пока не решили',
+      i_beach: 'Пляжи и океан', i_culture: 'Культура и история', i_wild: 'Природа и сафари',
+      i_adv: 'Приключения', i_rom: 'Романтика', i_fam: 'Для семьи', i_any: 'Удивите меня',
+      next: 'Далее', skip: 'Пропустить', thinking: 'Подбираем лучшие варианты…',
+      cat_all: 'Все', cat_MAR: 'Море', cat_CUL: 'Культура', cat_NAT: 'Природа', cat_SAF: 'Сафари',
+      cat_PKG: 'Пакеты', cat_EXP: 'Впечатления', cat_TRF: 'Трансферы', cat_SDR: 'Аренда авто', cat_HTL: 'Отели-партнеры',
+      from: 'От', onreq: 'Цена по запросу', get_quote: 'Рассчитать', ask_about: 'Подробнее',
+      more: 'Показать ещё', quote_title: 'Расчёт стоимости', for_who: 'Для', date: 'Дата',
+      nights: 'Ночей', rooms: 'Номеров', days: 'Дней', bundle_quote: 'Общий расчёт поездки',
+      add_to_trip: '+ В план поездки', added_trip: 'В плане ✓', partner_hotels: 'Отели-партнеры',
+      recalc: 'Обновить', team_confirms: 'Это предварительный расчёт, а не бронь. Наша команда подтвердит наличие мест, итоговую цену и депозит до оплаты.',
+      includes: 'Включено', send_enquiry: 'Отправить заявку', wa_btn: 'Продолжить в WhatsApp',
+      lead_title: 'Отправить заявку', name: 'Ваше имя', wa: 'Номер WhatsApp (с кодом +)',
+      email: 'Email (необязательно, если указан WhatsApp)', consent: 'Согласие на связь по этой заявке',
+      consent_hint: 'Нужно для сохранения номера вашей заявки.', submit: 'Отправить заявку', sending: 'Отправка…',
+      saved: 'Заявка принята! Ваш номер:', saved2: 'Наша команда отвечает',
+      err_name: 'Пожалуйста, введите имя.', err_contact: 'Укажите номер WhatsApp или email.',
+      err_phone: 'Используйте международный формат, напр. +255 707 939 265.', err_consent: 'Отметьте согласие на связь.',
+      err_net: 'Нет связи с сервером. Напишите нашей команде напрямую в WhatsApp.',
+      err_limit: 'Достигнут лимит сообщений. Продолжите в WhatsApp.',
+      err_generic: 'Что-то пошло не так. Попробуйте снова или напишите в WhatsApp.',
+      lang_note: 'Консьерж отвечает на русском; наша местная команда подтверждает брони в WhatsApp.',
+      wa_hi: 'Здравствуйте, Spice & Sail! Хочу забронировать', wa_ref: 'Заявка', wa_pax: 'Группа', wa_date: 'Даты',
+      wa_pickup: 'Посадка', wa_name: 'Имя', wa_generic: 'экскурсию на Занзибаре',
+      adults_l: 'взрослых', children_l: 'детей'
     }
   };
 
@@ -190,6 +301,9 @@
     if (/^\/it(\/|$)/.test(p)) return 'it';
     if (/^\/de(\/|$)/.test(p)) return 'de';
     if (/^\/fr(\/|$)/.test(p)) return 'fr';
+    if (/^\/pl(\/|$)/.test(p)) return 'pl';
+    if (/^\/ar(\/|$)/.test(p)) return 'ar';
+    if (/^\/ru(\/|$)/.test(p)) return 'ru';
     var l = ((document.documentElement && document.documentElement.lang) || '').slice(0, 2).toLowerCase();
     return T[l] ? l : 'en';
   }
@@ -210,6 +324,7 @@
     history: [],        // [{role, content}] sent to /chat
     transcript: [],     // [{who, text}] persisted for this tab session
     catalogue: [], hotels: [], bySlug: {}, whatsapp: CFG.whatsappFallback, replyWindow: '',
+    turnstileSiteKey: null,
     formOpenedAt: 0
   };
 
@@ -688,6 +803,45 @@
   }
   function waButton() { return h('a', { class: 'sns3-btn wa', href: waUrl(), target: '_blank', rel: 'noopener noreferrer', text: '💬 ' + t('wa_btn'), onclick: function () { track('whatsapp', { ref: state.leadRef || '' }); } }); }
 
+  var tsState = { loading: false, widgetId: null, host: null, pending: null };
+  function ensureTurnstile() {
+    if (!state.turnstileSiteKey || tsState.loading || window.turnstile) return;
+    tsState.loading = true;
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.onload = function () { tsState.loading = false; };
+    s.onerror = function () { tsState.loading = false; };
+    document.head.appendChild(s);
+  }
+  function getTurnstileToken() {
+    if (!state.turnstileSiteKey || !window.turnstile) return Promise.resolve(null);
+    return new Promise(function (resolve) {
+      var done = false;
+      var finish = function (tok) { if (done) return; done = true; clearTimeout(timer); resolve(tok || null); };
+      var timer = setTimeout(function () { finish(null); }, 3000);
+      try {
+        if (!tsState.host) {
+          tsState.host = h('div', { class: 'sns3-hp', 'aria-hidden': 'true' });
+          root.appendChild(tsState.host);
+        }
+        if (tsState.widgetId == null) {
+          tsState.widgetId = window.turnstile.render(tsState.host, {
+            sitekey: state.turnstileSiteKey,
+            size: 'invisible',
+            execution: 'execute',
+            callback: function (tok) { finish(tok); },
+            'error-callback': function () { finish(null); },
+            'expired-callback': function () { finish(null); }
+          });
+        } else {
+          window.turnstile.reset(tsState.widgetId);
+        }
+        window.turnstile.execute(tsState.widgetId);
+      } catch (e) { finish(null); }
+    });
+  }
+
   /* ----------------------------------------------------------------- lead form */
   function normPhone(v) {
     var s = String(v || '').trim().replace(/[\s\-().]/g, '');
@@ -723,7 +877,11 @@
       if (msg) { err.textContent = msg; err.hidden = false; return; }
       submit.disabled = true; submit.textContent = t('sending');
       state.name = n; save();
-      post(CFG.lead, buildLead(n, p, em, hp.value), 12000).then(function (r) {
+      getTurnstileToken().then(function (tok) {
+        var payload = buildLead(n, p, em, hp.value);
+        if (tok) payload.turnstile_token = tok;
+        return post(CFG.lead, payload, 12000);
+      }).then(function (r) {
         submit.disabled = false; submit.textContent = t('submit');
         if (r.ok && r.json && /^SP-\d{4}-\d+$/.test(r.json.reference || '')) {
           state.leadRef = r.json.reference; save(); track('lead', { ref: state.leadRef });
@@ -982,6 +1140,8 @@
         });
         if (r.json.whatsappNumber && /^\d{8,15}$/.test(String(r.json.whatsappNumber))) state.whatsapp = String(r.json.whatsappNumber);
         state.replyWindow = r.json.replyWindow || '';
+        state.turnstileSiteKey = r.json.turnstileSiteKey || null;
+        if (state.turnstileSiteKey) ensureTurnstile();
         state.ready = true;
       }
     });
