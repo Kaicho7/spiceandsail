@@ -60,6 +60,11 @@
 /pages/pricing-plans/* /packages/ 301
 /packages/zanzibar-essentials-3-day/* /packages/zanzibar-essentials-3day/ 301
 
+# Singular /tour/ alias -> plural /tours/
+/tour /tours/ 301
+/tour/ /tours/ 301
+/tour/* /tours/:splat 301
+
 # Retired marketplace
 /marketplace /experiences/ 301
 /marketplace/ /experiences/ 301

@@ -172,3 +172,32 @@ test('audit: review-capture and payment-link enforce payload bounds and safe res
   const plSrc = read(path.join(ROOT, 'src/lib/api/payment-link.js'));
   assert.doesNotMatch(plSrc, /merchant_id=\$\{process\.env\.DPO_COMPANY_TOKEN\}/);
 });
+
+test('audit: zero orphan sitemap URLs, valid social links, header WhatsApp prefill, and /tour redirect', () => {
+  const sm = read(built('sitemap.xml'));
+  const locs = [...sm.matchAll(/<loc>(https:\/\/spiceandsail\.com([^<]*))<\/loc>/g)].map((m) => m[2] || '/');
+  const inlinks = new Map(locs.filter((u) => u !== '/').map((u) => [u, 0]));
+  walk(DIST, (file) => {
+    if (!file.endsWith('.html')) return;
+    const rel = '/' + path.relative(DIST, file).replace(/index\.html$/, '');
+    const html = read(file);
+    for (const m of html.matchAll(/href=["'](\/[^"'#?]+)/g)) {
+      let target = m[1];
+      if (!target.endsWith('/') && !target.includes('.')) target += '/';
+      if (target !== rel && inlinks.has(target)) {
+        inlinks.set(target, inlinks.get(target) + 1);
+      }
+    }
+  });
+  const orphans = [...inlinks.entries()].filter(([, c]) => c === 0).map(([u]) => u);
+  assert.deepEqual(orphans, [], 'sitemap URLs with 0 incoming links: ' + orphans.join(', '));
+
+  const site = JSON.parse(read(path.join(ROOT, 'src/data/site.json')));
+  assert.strictEqual(site.social.tripadvisor, '', 'dead 404 TripAdvisor URL must stay cleared until verified');
+
+  const redirects = read(path.join(ROOT, '_redirects'));
+  assert.match(redirects, /^\/tour\/\*\s+\/tours\/:splat\s+301$/m);
+
+  const header = read(path.join(ROOT, 'src/_includes/header.njk'));
+  assert.match(header, /wa\.me\/\{\{\s*site\.contact\.whatsapp\s*\}\}\?text=/);
+});

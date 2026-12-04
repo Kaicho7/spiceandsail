@@ -117,7 +117,7 @@ module.exports = function(eleventyConfig) {
     travel_guide: { en: "/travel-guide/" },
     blog: { en: "/blog/" },
     cancellation: { en: "/cancellation/" },
-    health_safety: { en: "/health-safety/", de: "/de/gesundheit-sicherheit/" },
+    health_safety: { en: "/health-safety/", de: "/de/gesundheit-sicherheit/", it: "/it/salute-sicurezza/", fr: "/fr/sante-securite/" },
     migration: { en: "/migration-calendar/" },
     packing_guide: { en: "/packing-guide/" },
     about: { en: "/about/" },
