@@ -69,12 +69,13 @@
 <div class="sns-trust-bar" id="snsTrustBar" aria-label="Trust signals">
   <div class="sns-trust-bar__inner">
     <div class="sns-trust-bar__badges" role="list" aria-label="Trust guarantees">
-      <span class="sns-trust-badge" role="listitem"><span class="sns-trust-badge__icon" aria-hidden="true">🛡️</span>{{ "footer_0_deposit" | t(lang) }}</span>
-      <span class="sns-trust-badge" role="listitem"><span class="sns-trust-badge__icon" aria-hidden="true">💎</span>{{ "footer_marine_fees" | t(lang) }}</span>
-      <span class="sns-trust-badge" role="listitem"><span class="sns-trust-badge__icon" aria-hidden="true">🌤️</span>{{ "footer_weather_guarantee" | t(lang) }}</span>
-      <span class="sns-trust-badge" role="listitem"><span class="sns-trust-badge__icon" aria-hidden="true">🗣️</span>{{ "footer_multilingual_guides" | t(lang) }}</span>
-      <span class="sns-trust-badge" role="listitem"><span class="sns-trust-badge__icon" aria-hidden="true">💰</span>{{ "footer_viator_less" | t(lang) }}</span>
+      <span class="sns-trust-badge is-active" role="listitem"><span class="sns-trust-badge__icon" aria-hidden="true">🛡️</span><span class="sns-trust-badge__text">{{ "footer_0_deposit" | t(lang) }}</span></span>
+      <span class="sns-trust-badge" role="listitem"><span class="sns-trust-badge__icon" aria-hidden="true">💎</span><span class="sns-trust-badge__text">{{ "footer_marine_fees" | t(lang) }}</span></span>
+      <span class="sns-trust-badge" role="listitem"><span class="sns-trust-badge__icon" aria-hidden="true">🌤️</span><span class="sns-trust-badge__text">{{ "footer_weather_guarantee" | t(lang) }}</span></span>
+      <span class="sns-trust-badge" role="listitem"><span class="sns-trust-badge__icon" aria-hidden="true">🗣️</span><span class="sns-trust-badge__text">{{ "footer_multilingual_guides" | t(lang) }}</span></span>
+      <span class="sns-trust-badge" role="listitem"><span class="sns-trust-badge__icon" aria-hidden="true">💰</span><span class="sns-trust-badge__text">{{ "footer_viator_less" | t(lang) }}</span></span>
     </div>
+    <button type="button" class="sns-trust-bar__close" id="snsTrustClose" aria-label="Dismiss trust banner">&times;</button>
     <div class="sns-trust-bar__cta">
       <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%27d%20like%20to%20book%20a%20Zanzibar%20tour" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" data-sns-event="whatsapp_sticky_click" data-sns-funnel="general" data-sns-label="Sticky Trust Bar WhatsApp">{{ "footer_chat_whatsapp" | t(lang) }}</a>
       <a href="tel:{{ site.contact.phone }}" class="btn btn-outline btn-sm" data-sns-event="phone_call_click" data-sns-funnel="general" data-sns-label="Sticky Trust Bar Call">Call</a>
