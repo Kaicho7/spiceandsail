@@ -214,3 +214,29 @@ test('audit: zero orphan sitemap URLs, valid social links, header WhatsApp prefi
   });
   assert.deepEqual(over60, [], 'indexable titles exceeding 60 chars:\n' + over60.join('\n'));
 });
+
+test('audit: deposit consistency, Mnemba/Safari Blue accuracy, SLA & address separation', () => {
+  const cat = JSON.parse(read(path.join(ROOT, 'src/data/concierge-catalogue.json')));
+  const zeroDepositErrors = cat.services
+    .filter((s) => s.pricing && s.pricing.depositPercent > 0 && !(s.pricing.depositAmount > 0))
+    .map((s) => s.slug);
+  assert.deepEqual(zeroDepositErrors, [], 'services with depositPercent > 0 must have depositAmount > 0');
+
+  const toursHtml = read(built('tours/index.html'));
+  assert.doesNotMatch(toursHtml, /20% deposit \(\$0\)/i);
+
+  const safariBlue = read(built('tours/safari-blue/index.html'));
+  assert.doesNotMatch(safariBlue, /Zero deposit - pay on arrival/i);
+  assert.doesNotMatch(safariBlue, /no broker markup/i);
+  assert.doesNotMatch(safariBlue, /Replies &lt;15 min/i);
+
+  const mnemba = read(built('tours/mnemba-snorkeling/index.html'));
+  assert.doesNotMatch(mnemba, /\$45–\$115/);
+  assert.doesNotMatch(mnemba, /listed separately for shared option/i);
+  assert.doesNotMatch(mnemba, /Replies &lt;15 min/i);
+
+  const contact = read(built('contact/index.html'));
+  assert.match(contact, /Operations Desk:/);
+  assert.match(contact, /Registered Office:/);
+  assert.match(contact, /Z0000093570/);
+});

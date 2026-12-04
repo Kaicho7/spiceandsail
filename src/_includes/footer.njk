@@ -3,7 +3,8 @@
     <div class="footer-brand">
       <a href="{{ 'home' | navUrl(lang) }}" class="footer-wordmark">Spice <em>&amp;</em> Sail</a>
       <p>{{ "footer_tagline" | t(lang) }}</p>
-      <p class="footer-location">{{ site.address.short }}</p>
+      <p class="footer-location"><strong>Operations Desk:</strong> {{ site.address.short }}</p>
+      {% if site.legal and site.legal.company %}<p class="footer-location"><strong>Registered Office:</strong> {{ site.legal.company }}, Malindi, Stone Town ({{ site.legal.registration }})</p>{% endif %}
       {% if site.social and (site.social.instagram or site.social.tiktok or site.social.youtube or site.social.facebook or site.social.tripadvisor) %}
       <div class="footer-social" aria-label="Social media channels">
         {% if site.social.instagram %}<a href="{{ site.social.instagram }}" target="_blank" rel="noopener noreferrer">{{ "footer_instagram" | t(lang) }}</a>{% endif %}

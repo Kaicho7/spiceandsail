@@ -151,7 +151,8 @@ alternate_ru: "https://spiceandsail.com/ru/contact/"
           </div>
           <div class="quick-pick-content">
             <h3>{{ "hub_main" | t(lang) }}</h3>
-            <p>Main Operations &amp; Depot: {{ site.address.display }}.</p>
+            <p><strong>Operations Desk:</strong> {{ site.address.display }}.</p>
+            {% if site.legal and site.legal.company %}<p style="margin-top: 0.35rem; font-size: 0.88rem; color: var(--dct-text-muted);"><strong>Registered Office:</strong> {{ site.legal.company }}, Malindi, Stone Town, Zanzibar (Reg. No. {{ site.legal.registration }}).</p>{% endif %}
             <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--dct-text-muted);">{{ "hub_serving_areas" | t(lang) }}</p>
             <p style="margin-top: 0.5rem;">
               <a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener" style="color: var(--dct-ocean); font-weight: 500;">{{ "hub_whatsapp_label" | t(lang) }}{{ site.contact.whatsapp_display }}</a><br>

@@ -38,7 +38,7 @@ function generateReference() {
 function getDepositConfig(svc) {
   if (!svc) return { percent: 0, label: 'No deposit required' };
   
-  const isSeaTour = ['safari-blue', 'mnemba-snorkeling', 'prison-island-nakupenda', 'nakupenda-sandbank', 'kizimkazi-dolphin-tour', 'sunset-dhow-cruise', 'chumbe-island'].includes(svc.slug);
+  const isSeaTour = ['safari-blue', 'mnemba-snorkeling', 'prison-island-nakupenda', 'nakupenda-sandbank', 'kizimkazi-dolphin-tour', 'sunset-dhow-cruise', 'chumbe-island', 'stone-town-spice-prison-combo'].includes(svc.slug);
   const isSafari = svc.category === 'SAF' || (svc.slug.includes('safari') && !svc.slug.includes('safari-blue'));
   const isTransfer = svc.type === 'transfer';
   const isExperience = svc.type === 'experience';

@@ -60,9 +60,9 @@
     "childPolicy": "Ages 6\u201314 at the published child rate on excursions; under 6 free except marine park fees.",
     "sharedMinGuests": 6,
     "whyBookDirect": [
-      "Zero deposit - pay on arrival",
-      "Local Zanzibari guides, not outsourced",
-      "Transparent pricing - no hidden fees",
+      "0% deposit on airport transfers & land tours; 20% deposit on sea charters",
+      "Zanzibari team handles booking, pickup & support with licensed local captains",
+      "Transparent pricing — marine conservation fees included upfront",
       "Free itinerary customization",
       "Direct WhatsApp support before and during your trip"
     ]
@@ -428,7 +428,7 @@
         "verified": true,
         "viatorAnchor": 125,
         "depositPercent": 20,
-        "depositAmount": 0,
+        "depositAmount": 15,
         "savingsVsViator": 50,
         "savingsPercent": 40,
         "childRate": 30
@@ -475,7 +475,7 @@
         "max": 150,
         "display": "$85\u2013$150",
         "tieredDisplay": "1 guest: $150 pp \u2022 2 guests: $95 pp \u2022 3\u20136 guests: $85 pp (all-in: fees, lunch, gear)",
-        "basisNote": "per person; includes $25 marine fee; group-size tiered; Stone Town pickup vs beach-hotel pickup differential; anchored at Cotis Safaris published rates",
+        "basisNote": "per person; includes $10 Menai Bay marine fee; group-size tiered; Stone Town pickup vs beach-hotel pickup differential; anchored at Cotis Safaris published rates",
         "sourceQuality": "Published 2025-26 operator benchmark (market study); legacy partner rate lists (2026 re-typed)",
         "sourceFiles": "Cotis Safaris rate card, Easy Travel group-size tiers",
         "verified": true,
@@ -546,7 +546,7 @@
         "childSource": "Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026), Table 6",
         "viatorAnchor": 85,
         "depositPercent": 20,
-        "depositAmount": 9,
+        "depositAmount": 15,
         "savingsVsViator": 40,
         "savingsPercent": 47
       },
