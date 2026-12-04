@@ -21,16 +21,23 @@ test('2026-12 audit: airport-to-jambiani route built and linked from hub and are
 });
 
 test('2026-12 audit: new comparison & ethical guides built with BlogPosting schema', () => {
-  const slugs = [
+  for (const slug of [
     'safari-blue-vs-nakupenda',
     'chumbe-vs-mnemba',
     'nungwi-vs-paje',
     'ethical-dolphin-tours-zanzibar',
-  ];
-  for (const slug of slugs) {
+    'private-vs-shared-tours-zanzibar',
+    'zanzibar-in-rainy-season',
+  ]) {
     const html = readDist(`blog/${slug}/index.html`);
     assert.match(html, /"@type":\s*"BlogPosting"/, `${slug} must emit BlogPosting schema`);
     assert.match(html, /"contributor"/, `${slug} must include named contributor`);
+  }
+
+  for (const frRoute of ['aeroport-nungwi', 'aeroport-paje', 'aeroport-stone-town']) {
+    const html = readDist(`fr/transferts/${frRoute}/index.html`);
+    assert.match(html, /"@type":\s*"Service"/, `${frRoute} must emit Service schema`);
+    assert.match(html, /hreflang="fr"/, `${frRoute} must emit French hreflang`);
   }
 });
 
