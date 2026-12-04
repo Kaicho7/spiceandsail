@@ -199,7 +199,8 @@ document.addEventListener('DOMContentLoaded', function () {
           event_category: 'Lead',
           event_label: field('interests') || 'general_inquiry',
           lead_source: 'contact_form',
-          reference: res.data.reference || ''
+          reference: res.data.reference || '',
+          transport_type: 'beacon'
         });
 
         var msg = [
@@ -315,7 +316,8 @@ document.addEventListener('DOMContentLoaded', function () {
         funnel_stage: inferFunnelStage(href + ' ' + window.location.pathname),
         event_label: ctaContext.slice(0, 100),
         page_location: window.location.pathname,
-        link_url: href
+        link_url: href,
+        transport_type: 'beacon'
       };
       trackEvent('whatsapp_conversion_click', waParams);
       trackEvent('whatsapp_click', waParams);
@@ -323,8 +325,46 @@ document.addEventListener('DOMContentLoaded', function () {
       trackEvent('phone_call_click', {
         funnel_stage: inferFunnelStage(window.location.pathname),
         event_label: (link.innerText || href).trim().slice(0, 80),
+        page_location: window.location.pathname,
+        transport_type: 'beacon'
+      });
+    } else if (link.hasAttribute('download') || /\.(pdf|docx?|xlsx?|zip)(\?|#|$)/i.test(href)) {
+      trackEvent('file_download', {
+        funnel_stage: inferFunnelStage(window.location.pathname),
+        event_label: href.slice(0, 120),
+        page_location: window.location.pathname,
+        transport_type: 'beacon'
+      });
+    }
+  }, { passive: true });
+
+  // Track 90% scroll depth once per page
+  var scroll90Tracked = false;
+  window.addEventListener('scroll', function() {
+    if (scroll90Tracked) return;
+    var doc = document.documentElement;
+    var scrollTop = window.pageYOffset || doc.scrollTop || 0;
+    var maxScroll = (doc.scrollHeight || 0) - (window.innerHeight || doc.clientHeight || 0);
+    if (maxScroll > 100 && (scrollTop / maxScroll) >= 0.9) {
+      scroll90Tracked = true;
+      trackEvent('scroll_depth_90', {
+        funnel_stage: inferFunnelStage(window.location.pathname),
         page_location: window.location.pathname
       });
     }
   }, { passive: true });
+
+  // Track interactive fare calculator usage once per page
+  var calcEl = document.getElementById('transfer-calculator');
+  if (calcEl) {
+    var calcTracked = false;
+    calcEl.addEventListener('change', function() {
+      if (calcTracked) return;
+      calcTracked = true;
+      trackEvent('fare_calculator_open', {
+        funnel_stage: 'transfers',
+        page_location: window.location.pathname
+      });
+    }, { passive: true });
+  }
 });

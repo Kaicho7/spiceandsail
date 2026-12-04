@@ -1,5 +1,5 @@
 // Spice & Sail cookie / analytics consent banner
-// Small, dismissible, no tracking before consent. Choice stored in localStorage.
+// Small, dismissible, no tracking before consent in EEA/UK/CH; opt-out available globally.
 
 (function () {
   'use strict';
@@ -23,9 +23,21 @@
 
   function hide() {
     if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
+    banner = null;
+  }
+
+  function updateStatusBadges() {
+    var consent = getConsent();
+    var label = consent === 'denied'
+      ? 'Analytics cookies: Disabled (opted out)'
+      : (consent === 'granted' ? 'Analytics cookies: Enabled' : 'Analytics cookies: Waiting for choice');
+    document.querySelectorAll('[data-sns-consent-status]').forEach(function (el) {
+      el.textContent = label;
+    });
   }
 
   function build() {
+    if (banner || !document.body) return;
     banner = document.createElement('div');
     banner.className = 'sns-consent-banner';
     banner.setAttribute('role', 'dialog');
@@ -49,6 +61,7 @@
       if (typeof window.snsGrantAnalyticsConsent === 'function') {
         window.snsGrantAnalyticsConsent();
       }
+      updateStatusBadges();
       hide();
     });
 
@@ -61,6 +74,7 @@
       if (typeof window.snsDenyAnalyticsConsent === 'function') {
         window.snsDenyAnalyticsConsent();
       }
+      updateStatusBadges();
       hide();
     });
 
@@ -71,10 +85,44 @@
     document.body.appendChild(banner);
   }
 
-  function start() {
+  window.snsShowConsentBanner = build;
+
+  var decided = false;
+  function evaluateGeo(geo) {
+    if (decided) return;
+    decided = true;
+    updateStatusBadges();
     if (getConsent()) return;
-    if (!document.body) return;
+    if (geo && geo.eea === false) return;
     build();
+  }
+
+  function start() {
+    updateStatusBadges();
+    document.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('[data-sns-consent-manage]')) {
+        e.preventDefault();
+        build();
+      }
+    });
+    document.addEventListener('sns:consent-changed', updateStatusBadges);
+
+    if (getConsent()) {
+      decided = true;
+      return;
+    }
+    if (window.__snsGeo) {
+      evaluateGeo(window.__snsGeo);
+      return;
+    }
+
+    document.addEventListener('sns:geo-resolved', function (e) {
+      evaluateGeo(e && e.detail);
+    });
+    // Fallback if sns-ga4-config.js is not present on a page
+    setTimeout(function () {
+      if (!decided) evaluateGeo({ eea: true });
+    }, 1500);
   }
 
   if (document.readyState === 'loading') {

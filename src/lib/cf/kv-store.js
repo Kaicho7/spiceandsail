@@ -10,6 +10,7 @@
 'use strict';
 
 const THREE_YEARS = 3 * 365 * 24 * 60 * 60;
+const ONE_YEAR = 365 * 24 * 60 * 60;
 const NINETY_DAYS = 90 * 24 * 60 * 60;
 
 // KV expirations must be >= 60 seconds.
@@ -17,6 +18,7 @@ function ttlFor(key) {
   if (key.startsWith('rl:')) return 7200;      // rate-limit windows
   if (key.startsWith('_res:')) return 3600;    // reference reservations
   if (key.startsWith('idem:')) return 86400;   // double-submit protection
+  if (key.startsWith('stats:')) return ONE_YEAR; // aggregate cookieless counters
   if (key.startsWith('review_request:') || key.startsWith('review_submit:') ||
       key.startsWith('payment_link:')) return NINETY_DAYS;
   if (key.startsWith('lead:') || key.startsWith('payment:') ||

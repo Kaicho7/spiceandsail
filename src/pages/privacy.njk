@@ -26,9 +26,18 @@ description: What we collect, why, who sees it, retention, and how to request de
       <dt>Consent Status</dt>
       <dd>Whether you have ticked "Contact me about this request" and/or "Send me marketing information".</dd>
 
-      <dt>Technical Data</dt>
-      <dd>IP address, browser type, device type, approximate geographical location (country-level only), pages visited on our site, referral source, and timestamp of visit — collected automatically via standard web server logs and Cloudflare Analytics.</dd>
+      <dt>Technical &amp; Usage Analytics</dt>
+      <dd>Approximate country-level location (via Cloudflare edge headers), pages visited, referral source, and aggregate interaction counts (e.g. WhatsApp clicks, concierge starts, and enquiry submissions) collected via cookieless Cloudflare Web Analytics and our first-party aggregate counters without storing IP addresses or personal identifiers. Where enabled (via explicit opt-in in the EEA, UK, and Switzerland, or by default with opt-out elsewhere), Google Analytics 4 measures site journeys and conversions.</dd>
     </dl>
+  </div>
+
+  <div style="margin-bottom: 2rem; padding: 1.25rem; border: 1px solid var(--dct-divider); border-radius: 10px; background: var(--dct-surface-alt, #f7f9fa);">
+    <h2 style="font-size: 1.3rem; color: var(--dct-ocean); margin-bottom: 0.5rem;">Analytics Preferences</h2>
+    <p style="color: var(--dct-text-muted); line-height: 1.7; margin-bottom: 0.85rem;">
+      Visitors from the EEA, UK, and Switzerland must opt in before Google Analytics loads. Visitors outside those regions may opt out at any time using the button below.
+    </p>
+    <p data-sns-consent-status style="font-weight: 600; color: var(--dct-charcoal); margin-bottom: 0.85rem;">Analytics cookies: Checking preference…</p>
+    <button type="button" class="btn btn-secondary btn-sm" data-sns-consent-manage>Manage Analytics Preferences</button>
   </div>
 
   <div style="margin-bottom: 2rem;">
@@ -77,7 +86,7 @@ description: What we collect, why, who sees it, retention, and how to request de
   <div style="border-top: 1px solid var(--dct-divider); padding-top: 2rem;">
     <h2 style="font-size: 1.5rem; color: var(--dct-ocean); margin-bottom: 1rem;">Contact</h2>
     <p style="color: var(--dct-text-muted); line-height: 1.8;">If you have questions about this privacy notice, exercise any of your rights, or wish to request data deletion, please email <a href="mailto:{{ site.contact.email }}" style="color: var(--dct-ocean);"><strong>{{ site.contact.email }}</strong></a>.</p>
-    <p style="color: var(--dct-text-muted); margin-top: 1rem; font-size: 0.9rem;">This notice was last updated on 2026-12-03.</p>
+    <p style="color: var(--dct-text-muted); margin-top: 1rem; font-size: 0.9rem;">This notice was last updated on 2026-12-04.</p>
   </div>
 </main>
 
