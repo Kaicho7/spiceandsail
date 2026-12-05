@@ -87,3 +87,42 @@ test('2026-12 audit: granular conversion tracking events enabled in track API & 
   const stored = await mem.getJSON(dayKey);
   assert.strictEqual(stored.events.whatsapp_click_transfer, 1);
 });
+
+test('2026-12 trends audit: core tour pages target tour/Zanzibar queries cleanly without markdown artifacts', () => {
+  const jozani = readDist('tours/jozani-forest/index.html');
+  assert.match(jozani, /<title>Jozani Forest Tour Zanzibar \(\$50–\$95\) \| Spice and Sail<\/title>/);
+  assert.doesNotMatch(jozani, /\*Piliocolobus kirkii\*/);
+  assert.doesNotMatch(jozani, /Marine conservation fees included/);
+
+  const prison = readDist('tours/prison-island-nakupenda/index.html');
+  assert.match(prison, /<title>Prison Island Tour &amp; Nakupenda \| Spice and Sail<\/title>/);
+  assert.match(prison, /href="\/blog\/safari-blue-vs-nakupenda\/"/);
+
+  const dolphin = readDist('tours/kizimkazi-dolphin-tour/index.html');
+  assert.match(dolphin, /<title>Dolphin Tour Zanzibar \(Kizimkazi\) \| Spice and Sail<\/title>/);
+  assert.match(dolphin, /href="\/blog\/ethical-dolphin-tours-zanzibar\/"/);
+
+  const dhow = readDist('tours/sunset-dhow-cruise/index.html');
+  assert.match(dhow, /<title>Zanzibar Sunset Dhow Cruise \(\$30–\$95\) \| Spice &amp; Sail<\/title>/);
+
+  const safariBlue = readDist('tours/safari-blue/index.html');
+  assert.match(safariBlue, /<title>Safari Blue Tour Zanzibar \(\$85–\$150\) \| Spice &amp; Sail<\/title>/);
+
+  const stoneTown = readDist('tours/stone-town-walking-tour/index.html');
+  assert.doesNotMatch(stoneTown, /Marine conservation fees included/);
+
+  const spiceFarm = readDist('tours/spice-farm/index.html');
+  assert.doesNotMatch(spiceFarm, /\*madafu\*/);
+
+  const toursHub = readDist('tours/index.html');
+  for (const href of [
+    '/tours/prison-island-nakupenda/',
+    '/tours/safari-blue/',
+    '/tours/sunset-dhow-cruise/',
+    '/tours/spice-farm/',
+    '/tours/kizimkazi-dolphin-tour/',
+    '/tours/jozani-forest/',
+  ]) {
+    assert.ok(toursHub.includes(`href="${href}"`), `tours hub quick-answer must link to ${href}`);
+  }
+});
