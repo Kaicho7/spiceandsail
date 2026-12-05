@@ -18,9 +18,11 @@ function ttlFor(key) {
   if (key.startsWith('rl:')) return 7200;      // rate-limit windows
   if (key.startsWith('_res:')) return 3600;    // reference reservations
   if (key.startsWith('idem:')) return 86400;   // double-submit protection
+  if (key.startsWith('wa_msg:')) return 86400; // WhatsApp webhook dedup (24h)
   if (key.startsWith('stats:')) return ONE_YEAR; // aggregate cookieless counters
   if (key.startsWith('review_request:') || key.startsWith('review_submit:') ||
-      key.startsWith('payment_link:')) return NINETY_DAYS;
+      key.startsWith('payment_link:') || key.startsWith('wa_conv:') ||
+      key.startsWith('wa_approval:')) return NINETY_DAYS;
   if (key.startsWith('lead:') || key.startsWith('payment:') ||
       key.startsWith('review:') || key.startsWith('reviews:')) return THREE_YEARS;
   return undefined;

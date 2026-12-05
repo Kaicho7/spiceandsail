@@ -931,6 +931,32 @@ exports.handler = async function (event) {
     return { statusCode: 429, headers: headers, body: JSON.stringify({ error: 'Session message limit reached. Please contact us on WhatsApp for extended help.' }) };
   }
 
+  const res = await runConciergeTurn({
+    message: userMessage,
+    profile: profile,
+    history: history,
+    lang: body.lang || profile.lang || 'en',
+    channel: 'web',
+  });
+
+  return {
+    statusCode: 200,
+    headers: headers,
+    body: JSON.stringify(res),
+  };
+};
+
+/**
+ * Execute a single concierge turn (reused by web /api/chat and WhatsApp Cloud webhook).
+ * Keeps deterministic entity extraction, quoting, optional LLM enhancement, and guardrails
+ * single-sourced across channels.
+ */
+async function runConciergeTurn(opts) {
+  const userMessage = String((opts && opts.message) || '').trim();
+  const profile = (opts && opts.profile) || {};
+  const history = Array.isArray(opts && opts.history) ? opts.history.slice(-10) : [];
+  const channel = (opts && opts.channel) || 'web';
+
   // Extract entities from user message and merge into profile
   const extracted = extractEntities(userMessage, profile);
   const mergedProfile = mergeProfile(profile, extracted);
@@ -962,7 +988,7 @@ exports.handler = async function (event) {
 
   // Count conversation turns from history
   const turnCount = Math.floor(history.length / 2) + 1;
-  const lang = String(body.lang || profile.lang || 'en').slice(0, 2).toLowerCase();
+  const lang = String((opts && opts.lang) || profile.lang || 'en').slice(0, 2).toLowerCase();
 
   // 1. Deterministic engine produces the base reply and data
   const deterministicResult = buildDeterministicReply(intent, userMessage, mergedProfile, turnCount);
@@ -1017,6 +1043,7 @@ exports.handler = async function (event) {
     profile: mergedProfile,
     whatsapp_url: deterministicResult.whatsapp_url || null,
     intent: intent,
+    isTerminal: isTerminal,
     matchedSlugs: matchedSlugs,
     recommendedSlugs: deterministicResult.recommendedSlugs || [],
     matchedHotels: deterministicResult.matchedHotels || hotelMentions.map(function (h) { return h.slug; }),
@@ -1028,18 +1055,16 @@ exports.handler = async function (event) {
       ? matchedSlugs
       : (mergedProfile.activeSlug ? [mergedProfile.activeSlug] : (mergedProfile.serviceSlugs || []))).concat(staySlugs))];
     responseBody.whatsapp_url = buildWhatsAppUrl(mergedProfile, targetSlugs);
-    // Append a WhatsApp prompt to the message if not already mentioning WhatsApp handoff
-    if (!finalReply.message.includes('WhatsApp')) {
+    // Append a web WhatsApp prompt only when responding in the web chat widget
+    if (channel !== 'whatsapp' && !finalReply.message.includes('WhatsApp')) {
       responseBody.message += '\n\nReady to book? Click the WhatsApp button below to send your request directly to our team!';
     }
   }
 
-  return {
-    statusCode: 200,
-    headers: headers,
-    body: JSON.stringify(responseBody),
-  };
-};
+  return responseBody;
+}
+
+exports.runConciergeTurn = runConciergeTurn;
 
 function buildSimpleSystemPrompt(profile, deterministicResult, lang) {
   const replyWindow = CONFIG.replyWindow || 'within a few hours during business hours';

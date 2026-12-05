@@ -333,3 +333,6 @@ exports.handler = async function (event) {
     };
   }
 };
+
+exports.getDepositConfig = getDepositConfig;
+exports.buildPaymentLinks = buildPaymentLinks;

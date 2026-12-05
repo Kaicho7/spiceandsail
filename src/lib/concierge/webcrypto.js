@@ -34,4 +34,33 @@ async function sha256Hex(input) {
   return toHex(new Uint8Array(digest));
 }
 
-module.exports = { sha256Hex, randomBytesHex, randomInt };
+async function hmacSha256Hex(secret, input) {
+  const enc = new TextEncoder();
+  const key = await globalThis.crypto.subtle.importKey(
+    'raw',
+    enc.encode(String(secret)),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await globalThis.crypto.subtle.sign('HMAC', key, enc.encode(String(input)));
+  return toHex(new Uint8Array(sig));
+}
+
+function timingSafeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  if (a.length !== b.length) {
+    let dummy = 0;
+    for (let i = 0; i < a.length; i++) {
+      dummy |= a.charCodeAt(i) ^ b.charCodeAt(i % (b.length || 1));
+    }
+    return false;
+  }
+  let result = 0;
+  for (let i = 0; i < a.length; i++) {
+    result |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return result === 0;
+}
+
+module.exports = { sha256Hex, hmacSha256Hex, timingSafeEqual, randomBytesHex, randomInt };
