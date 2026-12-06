@@ -38,17 +38,19 @@ test('AEO/GEO: IndexNow verification key file exists in dist/', () => {
   assert.equal(fs.readFileSync(keyFile, 'utf8').trim(), site.indexnow_key);
 });
 
-test('AEO/GEO: flagship tours emit Product, AggregateRating, Review, and inLanguage schema', () => {
+test('AEO/GEO: flagship tours emit Product, AggregateRating, Review, TouristTrip, and WebPage inLanguage schema', () => {
   for (const slug of ['safari-blue', 'stone-town-walking-tour', 'mnemba-snorkeling', 'jozani-forest']) {
     const html = fs.readFileSync(path.join(DIST, 'tours', slug, 'index.html'), 'utf8');
     const blocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map((m) => JSON.parse(m[1]));
     const graph = blocks.flatMap((b) => (Array.isArray(b['@graph']) ? b['@graph'] : [b]));
     const product = graph.find((n) => n['@type'] === 'Product');
     const trip = graph.find((n) => n['@type'] === 'TouristTrip');
+    const webPage = graph.find((n) => n['@type'] === 'WebPage');
     assert.ok(product, `${slug} must emit Product schema`);
     assert.ok(product.aggregateRating && product.aggregateRating.reviewCount >= 1, `${slug} must emit AggregateRating`);
     assert.ok(Array.isArray(product.review) && product.review.length >= 1, `${slug} must emit Review array`);
-    assert.ok(trip && trip.inLanguage === 'en', `${slug} TouristTrip must emit inLanguage`);
+    assert.ok(trip, `${slug} must emit TouristTrip schema`);
+    assert.ok(webPage && webPage.inLanguage === 'en', `${slug} WebPage must emit inLanguage`);
   }
 });
 

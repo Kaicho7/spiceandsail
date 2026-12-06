@@ -9,7 +9,7 @@ areaDataKey: "Stone Town"
 {% include "header.njk" %}
 
 <main class="" id="main-content">
-  <section class="area-hero" style="background: linear-gradient(rgba(0, 61, 92, 0.78), rgba(0, 38, 59, 0.88)), url('{{ title | zoneImg | cdnFile }}')) center/cover no-repeat; color: #fff;">
+  <section class="area-hero" style="background: linear-gradient(rgba(0, 61, 92, 0.78), rgba(0, 38, 59, 0.88)), url('{{ areaDataKey | zoneImg | cdnFile }}') center/cover no-repeat; color: #fff;">
     <div class="area-hero-content">
       <div class="area-tags">
         <span class="area-tag">UNESCO</span>
@@ -22,34 +22,32 @@ areaDataKey: "Stone Town"
     </div>
   </section>
 
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">At a Glance</span>
-
   <section class="section section-alt" id="quick-answer">
     <div class="container">
       <h2>Stone Town visits: the short answer</h2>
       <p>A guided <a href="/tours/stone-town-walking-tour/">Stone Town walking tour</a> costs <strong>$35–$90 per person</strong> and takes 2–4 hours. A transfer from ZNZ airport to Stone Town is priced separately at <strong>$18 by sedan or $35 by van, per vehicle</strong>. Send your dates, group size and accommodation area on WhatsApp and our team will confirm the meeting point, pickup options and any separately quoted entry fees.</p>
       <div class="table-responsive" style="overflow-x:auto;">
-        <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
-          <table class="comparison-table"><thead><tr><th>Option</th><th>Published rate</th><th>Which to choose</th></tr></thead><tbody>
+        <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;"><thead><tr><th>Option</th><th>Published rate</th><th>Which to choose</th></tr></thead><tbody>
 <tr><td>Stone Town guided walking tour</td><td>$35–$90 per person</td><td>A guided walk focused on Stone Town, 2–4 hours.</td></tr>
 <tr><td><a href="/tours/stone-town-spice-prison-combo/">Stone Town + spice farm + Prison Island combo</a></td><td>$75–$165 per person</td><td>Add a spice farm and Prison Island in one day. 20% deposit.</td></tr>
 <tr><td>ZNZ airport transfer to Stone Town</td><td>$18 sedan / $35 van per vehicle</td><td>Arrival or departure transfer, priced per vehicle.</td></tr>
 </tbody></table>
-        </table>
       </div>
       <p style="margin-top:1rem;"><a href="/compare-tours/">Compare tours</a> · <a href="/budget-calculator/">Budget calculator</a> · <a href="/custom-itinerary/">Custom itinerary</a></p>
       <p style="margin-top:0.75rem;"><a class="btn btn-primary" href="https://wa.me/255707939265?text=I%27d%20like%20to%20plan%20my%20Stone%20Town%20visit" target="_blank" rel="noopener">Plan your Stone Town visit on WhatsApp</a></p>
     </div>
   </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">At a Glance</span>
         <h2>Stone Town Quick Stats</h2>
       </div>
       <div class="stats-grid" style="max-width: 800px; margin: 0 auto;">
-        <div class="stat-item reveal"><span class="stat-number">{{ hotels.hotels | filterByZone(title) | length }}</span><span class="stat-label">Partner Hotels</span></div>
-        <div class="stat-item reveal"><span class="stat-number">{{ attractions.attractions | filterByZone(title) | length }}</span><span class="stat-label">Attractions</span></div>
-        <div class="stat-item reveal"><span class="stat-number">{{ tours | filterByZone(title) | length }}</span><span class="stat-label">Recommended Tours</span></div>
+        <div class="stat-item reveal"><span class="stat-number">{{ hotels.hotels | filterByZone(areaDataKey) | length }}</span><span class="stat-label">Partner Hotels</span></div>
+        <div class="stat-item reveal"><span class="stat-number">{{ attractions.attractions | filterByZone(areaDataKey) | length }}</span><span class="stat-label">Attractions</span></div>
+        <div class="stat-item reveal"><span class="stat-number">{{ tours | filterByZone(areaDataKey) | length }}</span><span class="stat-label">Recommended Tours</span></div>
         <div class="stat-item reveal"><span class="stat-number">{{ areaData.climate.bestSwimMonths }}</span><span class="stat-label">Best Swim Months</span></div>
         <div class="stat-item reveal"><span class="stat-number">{{ areaData.transport.fromAirport.timeMin }}-{{ areaData.transport.fromAirport.timeMax }} min</span><span class="stat-label">From Airport</span></div>
         <div class="stat-item reveal"><span class="stat-number">{{ areaData.practical.atms.split(' ')[0] }} ATMs</span><span class="stat-label">In Area</span></div>
@@ -190,7 +188,7 @@ areaDataKey: "Stone Town"
         </div>
       </div>
       <div class="cards-grid hotel-grid">
-{% for hotel in hotels.hotels | filterByZone(title) %}
+{% for hotel in hotels.hotels | filterByZone(areaDataKey) %}
   <article class="card hotel-card reveal" data-tier="{{ hotel.tier }}" data-zone="{{ hotel.zone }}" data-island="{{ hotel.island }}">
     <div class="card-image" style="position:relative;">
       {% set hImg = hotel | hotelPhoto %}
@@ -224,20 +222,24 @@ areaDataKey: "Stone Town"
         <p class="section-subtitle">Local attractions, dive centers, and activity providers in Stone Town.</p>
       </div>
       <div class="cards-grid attraction-grid">
-{% for attraction in attractions.attractions | filterByZone(title) %}
+{% for attraction in attractions.attractions | filterByZone(areaDataKey) %}
+  {% set detailSlug = attractionsToBuild | findBySlug(attraction.slug) %}
   <article class="card attraction-card reveal" data-type="{{ attraction.category }}">
     <div class="card-image" style="position:relative;">
       <img src="{{ (attraction.name | attractionImg(attraction.category)) | cdnFile }}" alt="{{ attraction.name }}" loading="lazy">
     </div>
     <div class="card-content">
       <span class="card-badge badge-cultural">{{ attraction.type | attractionTypeLabel }}</span>
-      <h3 class="card-title">{{ attraction.name }}</h3>
-      <p class="card-meta">{{ attraction.zone }}, {{ attraction.island }}</p>
-      {% if attraction.website %}
-        <a href="{{ attraction.website }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Website</a>
-      {% else %}
-        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hi%20Spice%20and%20Sail%2C%20please%20send%20prices%20and%20a%20bookable%20slot%20for%20{{ attraction.name | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Book via WhatsApp</a>
-      {% endif %}
+      <h3 class="card-title">{% if detailSlug %}<a href="/attractions/{{ attraction.slug }}/">{% endif %}{{ attraction.name }}{% if detailSlug %}</a>{% endif %}</h3>
+      <p class="card-meta">{{ attraction.zone }}{% if attraction.zone %}, {% endif %}{{ attraction.island }}</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        {% if detailSlug %}<a href="/attractions/{{ attraction.slug }}/" class="btn btn-secondary btn-sm">Details</a>{% endif %}
+        {% if attraction.website %}
+          <a href="{{ attraction.website }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Website</a>
+        {% else %}
+          <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hi%20Spice%20and%20Sail%2C%20please%20send%20prices%20and%20a%20bookable%20slot%20for%20{{ attraction.name | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Book via WhatsApp</a>
+        {% endif %}
+      </div>
     </div>
   </article>
 {% endfor %}
@@ -253,7 +255,7 @@ areaDataKey: "Stone Town"
         <p class="section-subtitle">The best day tours and experiences starting from Stone Town.</p>
       </div>
       <div class="cards-grid tour-grid">
-{% for tour in tours | filterByZone(title) %}
+{% for tour in tours | filterByZone(areaDataKey) %}
   <article class="card tour-card reveal" data-category="{{ tour.category }}">
     <div class="card-image" style="position:relative;">
       <img src="{{ (__slugMap[tour.seo_slug] or __slugMap[tour.slug] or 'default-tour-hero.jpg') | cdnFile }}" alt="{{ tour.title }}" loading="lazy">

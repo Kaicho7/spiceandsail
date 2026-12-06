@@ -207,19 +207,23 @@ areaDataKey: "Matemwe"
       </div>
       <div class="cards-grid attraction-grid">
 {% for attraction in attractions.attractions | filterByZone(areaDataKey) %}
+  {% set detailSlug = attractionsToBuild | findBySlug(attraction.slug) %}
   <article class="card attraction-card reveal" data-type="{{ attraction.category }}">
     <div class="card-image" style="position:relative;">
       <img src="{{ (attraction.name | attractionImg(attraction.category)) | cdnFile }}" alt="{{ attraction.name }}" loading="lazy">
     </div>
     <div class="card-content">
       <span class="card-badge badge-cultural">{{ attraction.type | attractionTypeLabel }}</span>
-      <h3 class="card-title">{{ attraction.name }}</h3>
-      <p class="card-meta">{{ attraction.zone }}, {{ attraction.island }}</p>
-      {% if attraction.website %}
-        <a href="{{ attraction.website }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Website</a>
-      {% else %}
-        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hi%20Spice%20and%20Sail%2C%20please%20send%20prices%20and%20a%20bookable%20slot%20for%20{{ attraction.name | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Book via WhatsApp</a>
-      {% endif %}
+      <h3 class="card-title">{% if detailSlug %}<a href="/attractions/{{ attraction.slug }}/">{% endif %}{{ attraction.name }}{% if detailSlug %}</a>{% endif %}</h3>
+      <p class="card-meta">{{ attraction.zone }}{% if attraction.zone %}, {% endif %}{{ attraction.island }}</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        {% if detailSlug %}<a href="/attractions/{{ attraction.slug }}/" class="btn btn-secondary btn-sm">Details</a>{% endif %}
+        {% if attraction.website %}
+          <a href="{{ attraction.website }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Website</a>
+        {% else %}
+          <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hi%20Spice%20and%20Sail%2C%20please%20send%20prices%20and%20a%20bookable%20slot%20for%20{{ attraction.name | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Book via WhatsApp</a>
+        {% endif %}
+      </div>
     </div>
   </article>
 {% endfor %}

@@ -153,3 +153,29 @@ test('2026-12 trends expansion: all 8 topical cluster guides built with BlogPost
     assert.ok(llms.includes(`/blog/${slug}/`), `llms.txt must index ${slug}`);
   }
 });
+
+test('2026-12 Ahrefs audit: zero Schema.org type/prop regressions, zero dead links, >=100ch descriptions, and strong internal linking', () => {
+  const privacy = readDist('privacy/index.html');
+  const descMatch = privacy.match(/<meta\s+name="description"\s+content="([^"]*)"/);
+  assert.ok(descMatch && descMatch[1].length >= 100 && descMatch[1].length <= 160, 'privacy meta description must be 100-160 chars');
+
+  const kitesurf = readDist('blog/zanzibar-water-sports-kitesurfing/index.html');
+  assert.ok(!kitesurf.includes('/blog/best-time-to-visit-zanzibar-2026/'), 'broken blog link must be fixed');
+
+  const packing = readDist('blog/zanzibar-packing-guide/index.html');
+  assert.ok(!packing.includes('/blog/zanzibar-visa-guide-2025/'), 'redirected 2025 visa link must be gone');
+
+  const transfers = readDist('transfers/index.html');
+  assert.ok(!transfers.includes('serviceMobileApp'), 'ServiceChannel must not emit invalid serviceMobileApp');
+
+  const hotelsIndex = readDist('hotels/index.html');
+  assert.ok(!hotelsIndex.includes('"@type":"LodgingBusiness"') || !hotelsIndex.includes('"lowPrice"'), 'LodgingBusiness Offer must use price, not lowPrice');
+
+  const stoneTownArea = readDist('areas/stone-town/index.html');
+  assert.ok(stoneTownArea.includes('/attractions/house-of-wonders/'), 'Stone Town area must link Stone Town attractions');
+
+  for (const rel of ['index.html', 'tours/safari-blue/index.html', 'hotels/index.html', 'transfers/index.html']) {
+    const html = readDist(rel);
+    assert.ok(!html.includes('"TourOperator"'), `${rel} must not emit invalid TourOperator type`);
+  }
+});

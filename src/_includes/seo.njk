@@ -59,7 +59,7 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["TourOperator", "TravelAgency", "LocalBusiness"],
+      "@type": ["TravelAgency", "LocalBusiness"],
       "@id": "{{ SITE_URL | safe }}/#organization",
       "name": "Spice and Sail Zanzibar",
       "legalName": "Phima East Africa Limited",
@@ -149,7 +149,7 @@
       "@id": "{{ SITE_URL | safe }}{{ page.url }}#product",
       "name": {{ cleanTourTitle | json | safe }},
       "description": {{ pageDesc | json | safe }},
-      "image": {"@type": "ImageObject", "url": "{{ SITE_URL | safe }}{{ ogImage }}"},
+      "image": "{{ SITE_URL | safe }}{{ ogImage }}",
       "brand": {
         "@type": "Brand",
         "name": "Spice and Sail Zanzibar"
@@ -181,19 +181,26 @@
         "priceCurrency": "USD",
         "lowPrice": {{ tour_min }},
         "highPrice": {{ tour_max }},
-        "offerCount": "1",
+        "offerCount": 1,
         "priceValidUntil": "{{ priceValidUntil }}",
         "url": "{{ SITE_URL | safe }}{{ page.url }}"
       }{% endif %}
     }{% endif %},
     {
+      "@type": "WebPage",
+      "@id": "{{ SITE_URL | safe }}{{ page.url }}#webpage",
+      "url": "{{ SITE_URL | safe }}{{ page.url }}",
+      "name": {{ pageTitle | seoTitle | json | safe }},
+      "description": {{ pageDesc | seoDesc | json | safe }},
+      "inLanguage": "{{ lang or 'en' }}",
+      "dateModified": "{{ page.inputPath | fileMtime }}"
+    },
+    {
       "@type": "TouristTrip",
       "@id": "{{ SITE_URL | safe }}{{ page.url }}#touristtrip",
-      "inLanguage": "{{ lang or 'en' }}",
-      "dateModified": "{{ page.inputPath | fileMtime }}",
       "name": {{ cleanTourTitle | json | safe }},
       "description": {{ pageDesc | json | safe }},
-      "image": {"@type": "ImageObject", "url": "{{ SITE_URL | safe }}{{ ogImage }}"},
+      "image": "{{ SITE_URL | safe }}{{ ogImage }}",
       "touristType": "Leisure",
       "itinerary": {
         "@type": "ItemList",
@@ -221,7 +228,6 @@
     {
       "@type": "BreadcrumbList",
       "@id": "{{ SITE_URL | safe }}{{ page.url }}#breadcrumbs",
-      "inLanguage": "{{ lang or 'en' }}",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -232,7 +238,8 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": {{ pageTitle | json | safe }}
+          "name": {{ pageTitle | json | safe }},
+          "item": "{{ SITE_URL | safe }}{{ page.url }}"
         }
       ]
     }{% endif %}{% if tour_slug and (page.url.includes('/tours/') or page.url.includes('/experiences/') or page.url.includes('/packages/')) %},

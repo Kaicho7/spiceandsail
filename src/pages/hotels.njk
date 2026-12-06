@@ -377,30 +377,35 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
   {% endif %}
 
   <script type="application/ld+json">
-  [
-    {% for hotel in hotels.hotels %}
-    {% if hotel.partnerStay and hotelRates.bySlug[hotel.slug] %}{% set rates = hotelRates.bySlug[hotel.slug] %}
-    {
-      "@type": "LodgingBusiness",
-      "name": {{ hotel.name | json | safe }},
-      "image": {{ ((site.url | default('https://spiceandsail.com')) + '/images/' + hotel.photo) | json | safe }},
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": {{ hotel.zone | json | safe }},
-        "addressRegion": "Zanzibar",
-        "addressCountry": "TZ"
-      },
-      "priceRange": "$${{ rates.fromRate }}–${{ rates.fromRate * 4 }}",
-      "offers": {
-        "@type": "Offer",
-        "lowPrice": {{ rates.fromRate }},
-        "priceCurrency": "USD",
-        "url": "{{ site.url | default('https://spiceandsail.com') }}/hotels/#{{ hotel.slug }}"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {%- set emittedHotel = false -%}
+      {%- for hotel in hotels.hotels -%}
+      {%- if hotel.partnerStay and hotelRates.bySlug[hotel.slug] %}{% set rates = hotelRates.bySlug[hotel.slug] -%}
+      {%- if emittedHotel %},{% endif %}{% set emittedHotel = true %}
+      {
+        "@type": "LodgingBusiness",
+        "name": {{ hotel.name | json | safe }},
+        "image": {{ ((site.url | default('https://spiceandsail.com')) + '/images/' + hotel.photo) | json | safe }},
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": {{ hotel.zone | json | safe }},
+          "addressRegion": "Zanzibar",
+          "addressCountry": "TZ"
+        },
+        "priceRange": "$${{ rates.fromRate }}–${{ rates.fromRate * 4 }}",
+        "makesOffer": {
+          "@type": "Offer",
+          "price": {{ rates.fromRate }},
+          "priceCurrency": "USD",
+          "url": "{{ site.url | default('https://spiceandsail.com') }}/hotels/{{ hotel.pageSlug }}/"
+        }
       }
-    }{% if not loop.last %},{% endif %}
-    {% endif %}
-    {% endfor %}
-  ]
+      {%- endif -%}
+      {%- endfor %}
+    ]
+  }
   </script>
 
   <!-- Statutory Levies & Mandatory Insurance Transparency Notice -->

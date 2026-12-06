@@ -46,7 +46,7 @@
     {
       "@type": "ListItem",
       "position": {{ loop.index }},
-      "name": "{{ crumb.name | escape }}",
+      "name": {{ crumb.name | json | safe }},
       "item": "{{ crumb.url }}"
     }{% if not loop.last %},{% endif %}
     {% endfor %}

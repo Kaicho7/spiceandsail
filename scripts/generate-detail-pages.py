@@ -448,7 +448,7 @@ def hotel_schema(name, slug, photo, research, h, from_rate, faq_items):
         hotel["starRating"] = {"@type": "Rating", "ratingValue": star}
     if amenities:
         hotel["amenityFeature"] = [
-            {"@type": "LocationFeatureSpecification", "name": a} for a in amenities
+            {"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in amenities
         ]
     if same_as:
         hotel["sameAs"] = same_as
