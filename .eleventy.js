@@ -571,7 +571,15 @@ module.exports = function(eleventyConfig) {
     "nungwi-vs-paje": "nungwi-beach-aerial-resort-turquoise-water.jpg",
     "ethical-dolphin-tours-zanzibar": "dolphins-swimming-near-boat-tour.jpg",
     "private-vs-shared-tours-zanzibar": "dhow-sailboat-turquoise-ocean-zanzibar.jpg",
-    "zanzibar-in-rainy-season": "jozani-forest-walking-path-green-arches.jpg"
+    "zanzibar-in-rainy-season": "jozani-forest-walking-path-green-arches.jpg",
+    "zanzibar-diving-snorkeling-guide": "divers-on-boat-zanzibar-ocean.jpg",
+    "zanzibar-vs-pemba-vs-mafia": "pemba-misali-island-reef.jpg",
+    "zanzibar-water-sports-kitesurfing": "airborne-kitesurfing-hero.jpg",
+    "zanzibar-deep-sea-fishing-guide": "fisherman-boat-turquoise-sea-zanzibar.jpg",
+    "zanzibar-vs-mainland-safari-guide": "cheetah-serengeti-savanna-tanzania.jpg",
+    "getting-around-zanzibar-transport": "white-minivan-parked-under-canopy.jpg",
+    "stone-town-forodhani-swahili-food": "zanzibar-tea-vendor-stone-town.jpg",
+    "stone-town-vs-nungwi-and-turtles": "dhow-sail-nungwi-beach-zanzibar.jpg"
   };
 
   // Map area zone name → existing image filename (for /areas/ cards and zone pages)

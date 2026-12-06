@@ -126,3 +126,30 @@ test('2026-12 trends audit: core tour pages target tour/Zanzibar queries cleanly
     assert.ok(toursHub.includes(`href="${href}"`), `tours hub quick-answer must link to ${href}`);
   }
 });
+
+test('2026-12 trends expansion: all 8 topical cluster guides built with BlogPosting schema & contributor', () => {
+  const clusterSlugs = [
+    'zanzibar-diving-snorkeling-guide',
+    'zanzibar-vs-pemba-vs-mafia',
+    'zanzibar-water-sports-kitesurfing',
+    'zanzibar-deep-sea-fishing-guide',
+    'zanzibar-vs-mainland-safari-guide',
+    'getting-around-zanzibar-transport',
+    'stone-town-forodhani-swahili-food',
+    'stone-town-vs-nungwi-and-turtles',
+  ];
+  for (const slug of clusterSlugs) {
+    const html = readDist(`blog/${slug}/index.html`);
+    assert.match(html, /"@type":\s*"BlogPosting"/, `${slug} must emit BlogPosting schema`);
+    assert.match(html, /"contributor"/, `${slug} must include named contributor`);
+  }
+
+  const visa = readDist('blog/zanzibar-visa-guide-2026/index.html');
+  assert.match(visa, /Strict Plastic Bag Ban/);
+  assert.match(visa, /TCAA/);
+
+  const llms = readDist('llms.txt');
+  for (const slug of clusterSlugs) {
+    assert.ok(llms.includes(`/blog/${slug}/`), `llms.txt must index ${slug}`);
+  }
+});
