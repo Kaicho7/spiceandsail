@@ -178,4 +178,7 @@ test('2026-12 Ahrefs audit: zero Schema.org type/prop regressions, zero dead lin
     const html = readDist(rel);
     assert.ok(!html.includes('"TourOperator"'), `${rel} must not emit invalid TourOperator type`);
   }
+
+  const about = readDist('about/index.html');
+  assert.match(about, /<noscript data-nosnippet>/, 'noscript banner must carry data-nosnippet to keep search snippets clean');
 });
