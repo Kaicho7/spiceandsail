@@ -6,7 +6,7 @@ eleventyExcludeFromCollections: true
 
 {{ site.url }}
 
-Spice & Sail is a licensed Zanzibar tour operator and trip planner in Mbuzini, Zanzibar, Tanzania (Phima East Africa Limited, Reg. No. Z0000093570). Contact: {{ site.contact.whatsapp_display }} on WhatsApp, {{ site.contact.phone_display }} by phone, or {{ site.contact.email }} by email. Open Monday-Saturday {{ site.hours.open }}-{{ site.hours.close }} EAT. Google Maps: {{ site.social.google_maps }}.
+Spice & Sail is a licensed Zanzibar tour operator and trip planner in Mbuzini, Zanzibar, Tanzania (Phima East Africa Limited, Reg. No. Z0000093570). Contact: {{ site.contact.whatsapp_display }} on WhatsApp, {{ site.contact.phone_display }} by phone, or {{ site.contact.email }} by email. Open Monday-Sunday {{ site.hours.open }}-{{ site.hours.close }} EAT. Google Maps: {{ site.social.google_maps }}.
 
 ## Machine-Readable APIs for AI Assistants & Agents
 
@@ -17,7 +17,7 @@ Spice & Sail is a licensed Zanzibar tour operator and trip planner in Mbuzini, Z
 
 ## How Booking Works
 
-Guests send dates, group size and the activity via WhatsApp or the on-site Island Concierge (`/api/lead` issues an `SP-YYYY-NNNNNN` reference immediately and emails a summary when an email address is provided). Our local team confirms availability and the final rate within business hours (Mon-Sat, {{ site.hours.open }}-{{ site.hours.close }} EAT), then sends a secure payment link where a deposit applies. The site does not collect card details directly. Private transfers and land tours require 0% advance deposit; sea excursions and experiences require a 20% deposit; fly-in safaris and multi-day packages require a 30% deposit.
+Guests send dates, group size and the activity via WhatsApp or the on-site Island Concierge (`/api/lead` issues an `SP-YYYY-NNNNNN` reference immediately and emails a summary when an email address is provided). Our local team confirms availability and the final rate within business hours (Every day, {{ site.hours.open }}-{{ site.hours.close }} EAT), then sends a secure payment link where a deposit applies. The site does not collect card details directly. Private transfers and land tours require 0% advance deposit; sea excursions and experiences require a 20% deposit; fly-in safaris and multi-day packages require a 30% deposit.
 
 ## Full Service Catalogue & Published USD Ranges
 {% for svc in conciergeCat.services %}

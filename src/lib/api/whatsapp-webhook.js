@@ -558,7 +558,7 @@ async function handleGuestMessage(opts) {
 
   const pendingFooter = '\n\n*Pending Team Confirmation (' + approvalId + '):* ' +
     'Our Zanzibar desk is verifying live availability & pickup timing now before any deposit is requested (' +
-    (CONFIG.replyWindow || 'Mon–Sat, 09:00–17:00 EAT') + ').';
+    (CONFIG.replyWindow || 'Every day, 06:00–23:00 EAT') + ').';
   const guestPendingMsg = (formattedReply + pendingFooter).slice(0, MAX_TEXT_LENGTH);
 
   await sendWhatsAppText(cfg, inbound.fromDigits, guestPendingMsg, outboundLog);

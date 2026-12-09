@@ -85,17 +85,17 @@ test('redesign: contact and concierge leads share the documented GA4 event', () 
   assert.ok(!concierge.includes('concierge_lead_submitted'));
 });
 
-test('redesign: business hours are single-sourced and reflect 09:00-17:00 EAT', () => {
+test('redesign: business hours are single-sourced and reflect 06:00-23:00 EAT every day', () => {
   const config = JSON.parse(read('src/data/concierge-catalogue.json'));
   const site = JSON.parse(read('src/data/site.json'));
   const chat = read('src/lib/api/chat.js');
   const { getBusinessHoursLabel } = require('../src/lib/concierge/catalogue');
-  assert.strictEqual(config.config.businessHours.start, 9);
-  assert.strictEqual(config.config.businessHours.end, 17);
-  assert.ok(config.config.replyWindow.includes('09:00–17:00 EAT'));
-  assert.strictEqual(site.hours.open, '09:00');
-  assert.strictEqual(site.hours.close, '17:00');
-  assert.strictEqual(getBusinessHoursLabel(), 'Mon–Sat, 09:00–17:00 EAT');
+  assert.strictEqual(config.config.businessHours.start, 6);
+  assert.strictEqual(config.config.businessHours.end, 23);
+  assert.ok(config.config.replyWindow.includes('06:00–23:00 EAT'));
+  assert.strictEqual(site.hours.open, '06:00');
+  assert.strictEqual(site.hours.close, '23:00');
+  assert.strictEqual(getBusinessHoursLabel(), 'Every day, 06:00–23:00 EAT');
   assert.ok(chat.includes('getBusinessHoursLabel'));
   assert.ok(!chat.includes('08:00–18:00') && !chat.includes('08:00-18:00'));
 });

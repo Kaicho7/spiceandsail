@@ -162,7 +162,7 @@ function buildGuestConfirmationEmail(lead, reference) {
     lead.rooms ? '- Hotel rooms: ' + lead.rooms : null,
     '',
     'What happens next:',
-    'Our local team in Mbuzini, Zanzibar confirms final availability, exact inclusions, and any secure deposit link within business hours (Monday-Saturday, 09:00-17:00 EAT).',
+    'Our local team in Mbuzini, Zanzibar confirms final availability, exact inclusions, and any secure deposit link within business hours (Every day, 06:00-23:00 EAT).',
     'No payment has been charged.',
     '',
     'Need a faster reply? Message us anytime on WhatsApp with reference ' + reference + ':',
@@ -196,7 +196,7 @@ function buildGuestConfirmationEmail(lead, reference) {
     '<p>Thank you for reaching out to our Zanzibar team. We have logged your enquiry under reference <strong>' + escapeHtml(reference) + '</strong>. No payment has been taken.</p>' +
     '<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">' + rowsHtml + '</table>' +
     '<p style="background:#f0f9ff;border-left:4px solid #005f8a;padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px;color:#0C1A24;">' +
-    '<strong>Next step:</strong> Our local team confirms final availability, exact inclusions, and any secure payment link within business hours (Monday–Saturday, 09:00–17:00 EAT).' +
+    '<strong>Next step:</strong> Our local team confirms final availability, exact inclusions, and any secure payment link within business hours (Every day, 06:00–23:00 EAT).' +
     '</p>' +
     '<div style="margin:24px 0;text-align:center;">' +
     '<a href="' + escapeHtml(waUrl) + '" style="display:inline-block;background:#25D366;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:8px;">Continue on WhatsApp</a>' +
