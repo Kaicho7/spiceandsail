@@ -171,11 +171,8 @@
     });
     document.addEventListener('click', function (event) {
       if (!event.target || !event.target.closest) return;
-      var waLink = event.target.closest('a[href*="wa.me/"]');
-      if (waLink) track('whatsapp_click', {
-        link_url: waLink.getAttribute('href'),
-        link_text: (waLink.textContent || '').trim().slice(0, 80)
-      });
+      // whatsapp_click is fired centrally by main.js (with funnel params).
+      // Firing it here too double-counted every wa.me click in GA4.
       var phoneLink = event.target.closest('a[href^="tel:"]');
       if (phoneLink) track('phone_click', { link_url: phoneLink.getAttribute('href') });
     });
