@@ -62,6 +62,21 @@ test('P1-6: homepage emits exactly one FAQPage node', () => {
   assert.equal(n, 1, `homepage FAQPage nodes: ${n}`);
 });
 
+test('homepage brand metadata and sea-safari content render', () => {
+  const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+  assert.match(home, /<title>Spice &amp; Sail Zanzibar: Tours, Transfers &amp; Packages<\/title>/);
+  assert.match(home, /<meta name="description" content="[^"]*Spice &amp; Sail Zanzibar/);
+  assert.match(home, /Zanzibar Sea Safaris &amp; Ocean Excursions/);
+});
+
+test('Kendwa car-rental link and self-drive FAQ render consistently', () => {
+  const kendwa = fs.readFileSync(path.join(DIST, 'areas', 'kendwa', 'index.html'), 'utf8');
+  const selfDrive = fs.readFileSync(path.join(DIST, 'self-drive', 'index.html'), 'utf8');
+  assert.match(kendwa, /href="\/self-drive\/"[^>]*>Kendwa Car Rental Options<\/a>/);
+  assert.match(selfDrive, /<summary>Can I rent a car in Kendwa\?<\/summary>/);
+  assert.match(selfDrive, /"name":"Can I rent a car in Kendwa\?"/);
+});
+
 test('P1-7: package page has an explicit html lang', () => {
   const p = path.join(DIST, 'packages', 'zanzibar-essentials-3day', 'index.html');
   assert.match(fs.readFileSync(p, 'utf8'), /<html lang="en">/);
