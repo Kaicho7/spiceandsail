@@ -1,0 +1,125 @@
+---
+title: "Best Hotels in Zanzibar — Spice & Sail"
+description: "Best hotels in Zanzibar: 5 contracted partner stays with direct rates, Stone Town picks, beachfront north and east picks, and 5-star hotels — each with airport transfer and nearby tour guides."
+permalink: "/best-hotels-zanzibar/index.html"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Best Hotels in Zanzibar</h1>
+      <p class="hero-subtitle">Our directory lists 198 Zanzibar properties. This page highlights the stays we can actually help with: contracted partners with direct rates, plus the most-searched hotels that now carry airport-transfer pricing and nearby-tour guides. Every hotel below links to its full guide with transfer options.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Book Direct</span>
+        <h2>Contracted Partner Hotels</h2>
+        <p class="section-subtitle">Direct rates confirmed by our team — bundled with zero-deposit airport transfers and tours in one booking.</p>
+      </div>
+      <div class="cards-grid">
+        {% for hotel in featuredPartnerHotels %}
+        <article class="card reveal">
+          <div class="card-image">
+            <img src="{{ hotel.photo | cdnFile }}" alt="{{ hotel.name }} in {{ hotel.area }}, Zanzibar" loading="lazy">
+          </div>
+          <div class="card-content">
+            <h3 class="card-title"><a href="/hotels/{{ hotel.pageSlug }}/">{{ hotel.name }}</a></h3>
+            <p class="card-meta">{{ hotel.area }} • Verified partner rate</p>
+            <p class="card-description">{{ hotel.summary | truncate(140) }}</p>
+            <div class="card-footer">
+              {% if hotel.fromRate > 0 %}<span class="card-price">From ${{ hotel.fromRate }} <span class="price-basis">{{ hotel.rateUnit }}</span></span>{% else %}<span class="card-price">Seasonal rates confirmed by our team</span>{% endif %}
+              <a href="/hotels/{{ hotel.pageSlug }}/" class="btn btn-primary btn-sm">View Hotel &amp; Transfer</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Stone Town</span>
+        <h2>Best Hotels in Stone Town</h2>
+        <p class="section-subtitle">Historic hotels inside (or minutes from) the UNESCO old town — walkable to sights, museums and the ferry terminal. The airport transfer is only 10–20 minutes.</p>
+      </div>
+      <div class="cards-grid">
+        {% for slug in ['the-island-stonetown','stone-town-view-hotel','spice-palace-hotel','africa-house-hotel','house-of-spices','jambo-guest-house','emerson-spice','emerson-on-hurumzi','doubletree-by-hilton-stone-town'] %}
+          {% set hotel = hotelsToBuild | findBySlug(slug) %}
+          {% if hotel %}
+          <article class="card reveal">
+            <div class="card-image"><img src="{{ hotel.cdnPhotoUrl }}" alt="{{ hotel.name }} in {{ hotel.zone }}, Zanzibar" loading="lazy"></div>
+            <div class="card-content">
+              <h3 class="card-title"><a href="/hotels/{{ hotel.slug }}/">{{ hotel.name }}</a></h3>
+              <p class="card-meta">{{ hotel.zone }}{% if hotel.star_rating %} • {{ hotel.star_rating }}{% endif %}</p>
+              <p class="card-description">{{ hotel.description | truncate(140) }}</p>
+              <div class="card-footer"><a href="/hotels/{{ hotel.slug }}/" class="btn btn-primary btn-sm">Transfer &amp; Tour Guide</a></div>
+            </div>
+          </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Beachfront</span>
+        <h2>Best Beachfront Hotels: North &amp; East Coasts</h2>
+        <p class="section-subtitle">Swim-all-day north (Nungwi/Kendwa) and lagoon-style east (Paje/Jambiani/Matemwe) picks, each with its own airport-transfer and nearby-tour guide.</p>
+      </div>
+      <div class="cards-grid">
+        {% for slug in ['azanzi-beach-hotel','oxygen-paje','emerald-zanzibar-resort-spa','sunshine-marine-lodge','hodi-hodi-zanzibar','konokono-beach-resort','tulia-zanzibar-unique-beach-resort','the-island-pongwe-lodge','fun-beach-resort','fruit-spice-wellness-resort','amaan-beach-bungalows','kae-funk-zanzibar','arabian-nights-hotel','zanzibar-queen-hotel','summer-dream-lodge'] %}
+          {% set hotel = hotelsToBuild | findBySlug(slug) %}
+          {% if hotel %}
+          <article class="card reveal">
+            <div class="card-image"><img src="{{ hotel.cdnPhotoUrl }}" alt="{{ hotel.name }} in {{ hotel.zone }}, Zanzibar" loading="lazy"></div>
+            <div class="card-content">
+              <h3 class="card-title"><a href="/hotels/{{ hotel.slug }}/">{{ hotel.name }}</a></h3>
+              <p class="card-meta">{{ hotel.zone }}{% if hotel.star_rating %} • {{ hotel.star_rating }}{% endif %}</p>
+              <p class="card-description">{{ hotel.description | truncate(140) }}</p>
+              <div class="card-footer"><a href="/hotels/{{ hotel.slug }}/" class="btn btn-primary btn-sm">Transfer &amp; Tour Guide</a></div>
+            </div>
+          </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Five-Star</span>
+        <h2>5-Star Hotels in This Selection</h2>
+        <p class="section-subtitle">The five-star properties among our contracted and indexed picks. Rates for contracted partners are confirmed directly; for others, send your dates and we will quote the stay with transfers and tours.</p>
+      </div>
+      <div class="cards-grid">
+        {% for hotel in hotelsToBuild %}
+          {% if hotel.indexable and hotel.star_rating == '5-Star' %}
+          <article class="card reveal">
+            <div class="card-image"><img src="{{ hotel.cdnPhotoUrl }}" alt="{{ hotel.name }} in {{ hotel.zone }}, Zanzibar" loading="lazy"></div>
+            <div class="card-content">
+              <h3 class="card-title"><a href="/hotels/{{ hotel.slug }}/">{{ hotel.name }}</a></h3>
+              <p class="card-meta">{{ hotel.zone }} • {{ hotel.star_rating }}</p>
+              <p class="card-description">{{ hotel.description | truncate(140) }}</p>
+              <div class="card-footer"><a href="/hotels/{{ hotel.slug }}/" class="btn btn-primary btn-sm">View Guide</a></div>
+            </div>
+          </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p style="text-align:center;font-size:0.85rem;color:#64748b;margin-top:1.5rem;">{{ 'hotels_indicative_rates' | t }}</p>
+      <p style="text-align:center;margin-top:1rem;">Browsing the full directory? <a href="/hotels/">See all 198 Zanzibar hotels by area</a> or calculate your <a href="/transfers/#transfer-calculator">airport transfer fare</a> first.</p>
+    </div>
+  </section>
+</main>
+
+{% include "footer.njk" %}
