@@ -61,6 +61,8 @@
       includes: 'Includes', send_enquiry: 'Send my enquiry', wa_btn: 'Continue on WhatsApp',
       pay_btn: 'Payment link', pay_title: 'Booking deposit link', pay_loading: 'Preparing payment options…',
       pay_zero: 'Zero advance deposit — pay driver on arrival.', pay_ref: 'Payment ref',
+      notes_lbl: 'Hotel / pickup, flight no., or dietary/child-seat notes (optional)',
+      notes_ph: 'e.g. Flight IZ621, My Blue Hotel, 1 child seat, vegetarian',
       lead_title: 'Send your enquiry', name: 'Your name', wa: 'WhatsApp number (with +country code)',
       email: 'Email (optional if WhatsApp given)', consent: 'Contact me about this request',
       consent_hint: 'Required to save your reference.', submit: 'Send request', sending: 'Sending…',
@@ -963,6 +965,7 @@
     var name = h('input', { type: 'text', autocomplete: 'name', value: state.name || '', 'aria-label': t('name') });
     var phone = h('input', { type: 'tel', autocomplete: 'tel', placeholder: '+255 …', inputmode: 'tel', 'aria-label': t('wa') });
     var email = h('input', { type: 'email', autocomplete: 'email', 'aria-label': t('email') });
+    var details = h('input', { type: 'text', maxlength: '250', value: state.extraNotes || '', placeholder: t('notes_ph'), 'aria-label': t('notes_lbl') });
     var consent = h('input', { type: 'checkbox', id: 'sns3-consent' });
     var hp = h('input', { type: 'text', class: 'sns3-hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', name: 'website' });
     var err = h('div', { class: 'sns3-err', role: 'alert', hidden: true });
@@ -972,13 +975,14 @@
       h('label', { text: t('name') }), name,
       h('label', { text: t('wa') }), phone,
       h('label', { text: t('email') }), email,
+      h('label', { text: t('notes_lbl') }), details,
       h('label', { class: 'sns3-check', for: 'sns3-consent' }, [consent, h('span', {}, [t('consent') + '. ', h('small', { text: t('consent_hint') })])]),
       h('div', { class: 'sns3-note' }, [rich('[privacy](/privacy/)').firstChild]),
       hp, err, h('div', { class: 'sns3-actions' }, [submit])
     ]);
     f.addEventListener('submit', function (e) {
       e.preventDefault(); err.hidden = true;
-      var n = name.value.trim(), p = normPhone(phone.value), em = email.value.trim();
+      var n = name.value.trim(), p = normPhone(phone.value), em = email.value.trim(), det = details.value.trim();
       var msg = null;
       if (n.length < 2) msg = t('err_name');
       else if (!p && !em) msg = t('err_contact');
@@ -986,7 +990,9 @@
       else if (!consent.checked) msg = t('err_consent');
       if (msg) { err.textContent = msg; err.hidden = false; return; }
       submit.disabled = true; submit.textContent = t('sending');
-      state.name = n; save();
+      state.name = n;
+      if (det) state.extraNotes = det;
+      save();
       getTurnstileToken().then(function (tok) {
         var payload = buildLead(n, p, em, hp.value);
         if (tok) payload.turnstile_token = tok;

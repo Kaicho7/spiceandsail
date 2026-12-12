@@ -211,9 +211,30 @@
     }, { passive: true });
   }
 
+  function initContextAwareWhatsAppLinks() {
+    var path = (window.location && window.location.pathname) || '/';
+    if (path === '/' || /^\/(it|de|fr|pl|ar|ru)\/?$/.test(path)) return;
+    var h1 = document.querySelector('h1');
+    var pageLabel = (h1 && h1.textContent ? h1.textContent : (document.title || '').split('|')[0]).replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!pageLabel) return;
+    var genericRe = /^(?:$|.*(?:book a zanzibar tour|have a booking enquiry|browsing your website|help planning my zanzibar trip)\.?$)/i;
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
+      if (link.hasAttribute('data-trip-whatsapp')) return;
+      try {
+        var u = new URL(link.href);
+        var currentText = (u.searchParams.get('text') || '').trim();
+        if (!genericRe.test(currentText)) return;
+        var enriched = (currentText || 'Jambo Spice & Sail!') + ' [Page: ' + pageLabel + ' (' + path + ')]';
+        u.searchParams.set('text', enriched);
+        link.href = u.toString();
+      } catch (e) {}
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initBookingForms();
     initCardWhatsAppLinks();
+    initContextAwareWhatsAppLinks();
     initClickToLoadMaps();
     initDirectBookingButtons();
     initContactAndAnalytics();

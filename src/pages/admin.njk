@@ -1,0 +1,48 @@
+---
+title: "Staff Leads Console"
+description: "Internal Spice and Sail Zanzibar team console for viewing enquiries, updating booking status, and sharing WhatsApp follow-ups."
+metaRobots: "noindex, nofollow"
+permalink: "/admin/index.html"
+eleventyExcludeFromCollections: true
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main id="main-content" style="padding: 2.5rem 1rem 4rem; background: #f8fafc; min-height: 75vh;">
+  <div class="container" style="max-width: 980px; margin: 0 auto;">
+    <div style="background: #fff; border: 1px solid #e2e8ed; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);">
+      <span class="section-tag" style="color: var(--dct-ocean); font-weight: 700; font-size: 0.8rem; text-transform: uppercase;">Team Operations Desk</span>
+      <h1 style="font-family: var(--font-display); font-size: 1.9rem; color: var(--dct-charcoal); margin: 0.35rem 0 0.5rem;">Spice &amp; Sail Leads &amp; Dispatch Console</h1>
+      <p style="color: #475569; margin: 0 0 1.25rem; font-size: 0.95rem;">Sign in with your staff passcode to view live website leads, update confirmation status, and message guests directly on WhatsApp.</p>
+
+      <form id="snsAdminAuthForm" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+        <label for="snsAdminPasscode" class="sr-only">Staff Passcode</label>
+        <input id="snsAdminPasscode" type="password" autocomplete="current-password" placeholder="Enter staff passcode" required style="flex: 1; min-width: 220px; padding: 0.7rem 0.9rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 1rem;">
+        <button id="snsAdminLoginBtn" type="submit" class="btn btn-primary" style="padding: 0.72rem 1.4rem;">Unlock Console</button>
+        <button id="snsAdminRefreshBtn" type="button" class="btn btn-secondary" hidden style="padding: 0.72rem 1.1rem;">Refresh</button>
+        <button id="snsAdminLogoutBtn" type="button" class="btn btn-secondary" hidden style="padding: 0.72rem 1.1rem;">Lock</button>
+      </form>
+      <div id="snsAdminMsg" role="alert" style="margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; color: #b91c1c;" hidden></div>
+    </div>
+
+    <section id="snsAdminStats" hidden style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;"></section>
+
+    <section id="snsAdminControls" hidden style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1rem;">
+      <label for="snsAdminStatusFilter" style="font-weight: 600; font-size: 0.9rem; color: #334155;">Filter status:</label>
+      <select id="snsAdminStatusFilter" style="padding: 0.5rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 0.92rem;">
+        <option value="all">All leads</option>
+        <option value="request_received">New (request_received)</option>
+        <option value="on_hold">On Hold</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+      <span id="snsAdminCount" style="font-size: 0.88rem; color: #64748b;"></span>
+    </section>
+
+    <section id="snsAdminList" hidden style="display: grid; gap: 1rem;"></section>
+  </div>
+</main>
+
+<script src="/js/admin-leads.js?v={{ assetVersion }}" defer></script>
+{% include "footer.njk" %}

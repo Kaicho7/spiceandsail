@@ -210,5 +210,26 @@ test('Frontend sns-chat.js has valid syntax, page context detector, payment link
   assert.ok(src.includes('detectPageSlug'));
   assert.ok(src.includes('showPaymentOptions'));
   assert.ok(src.includes('/api/payment-link'));
+  assert.ok(src.includes('notes_lbl'));
   assert.ok(!/24\/7|instant checkout|lock(ed)? (it |your \w+ )?instantly|instant card|instant deposit|voucher instantly/i.test(src));
+});
+
+test('eco-swahili.js enriches generic wa.me links and admin-leads.js parses cleanly without innerHTML', () => {
+  const eco = fs.readFileSync(path.join(ROOT, 'public/js/eco-swahili.js'), 'utf8');
+  assert.doesNotThrow(() => new Function(eco));
+  assert.ok(eco.includes('initContextAwareWhatsAppLinks'));
+
+  const adminJs = fs.readFileSync(path.join(ROOT, 'public/js/admin-leads.js'), 'utf8');
+  assert.doesNotThrow(() => new Function(adminJs));
+  assert.ok(!/innerHTML\s*=/.test(adminJs));
+
+  const adminNjk = fs.readFileSync(path.join(ROOT, 'src/pages/admin.njk'), 'utf8');
+  assert.ok(adminNjk.includes('noindex, nofollow'));
+
+  const mikumiNjk = fs.readFileSync(path.join(ROOT, 'src/pages/safaris/mikumi-day-trip.njk'), 'utf8');
+  assert.ok(mikumiNjk.includes('ranger-patrolled picnic site'));
+  assert.ok(mikumiNjk.includes('Vegetarian, vegan, halal'));
+
+  const distSitemap = fs.readFileSync(path.join(ROOT, 'dist/sitemap.xml'), 'utf8');
+  assert.ok(!distSitemap.includes('/admin/'), '/admin/ must not appear in sitemap.xml');
 });
