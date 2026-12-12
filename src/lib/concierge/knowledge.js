@@ -187,10 +187,10 @@ function dietarySafarisReply(text) {
   const waUrl = 'https://wa.me/' + BUSINESS_WHATSAPP + '?text=' + encodeURIComponent(waMsg);
 
   return {
-    message: '**Meals, Picnic Safety & Dietary Options (Vegetarian / Vegan / Halal):**\n\n' +
-      '• **Mainland Safaris (Mikumi, Nyerere / Selous, Saadani, Serengeti):** A hot packed bush picnic lunch is served inside a **designated, ranger-patrolled picnic area** (shaded seating with safe clearance — wild animals do not approach dining tables). **Vegetarian, vegan, halal, and gluten-free meals** are arranged at no extra cost with 24 hours\' notice.\n' +
-      '• **Sea & Sandbank Tours (Safari Blue, Prison Island + Nakupenda):** Fresh grilled seafood BBQ and seasonal fruit buffet — we happily prepare **vegetarian, vegan, halal, or non-seafood plates** on request.\n' +
-      '• **Spice Farm & Cultural Tours:** Traditional Swahili spiced pilau and tropical fruit tastings are naturally adaptable for vegetarian and vegan guests.\n\n' +
+    message: '**Meals, Lunch Safety & Dietary Options:**\n\n' +
+      '• **Mikumi Day Safari:** On this fly-in day trip you get **hot lunch packs in a safe place in the bush, away from wild animals**, then continue the game drive — that is how our team runs it. **Vegetarian meals can be arranged**: we coordinate with our partner in advance, so share your requirements beforehand for confirmation.\n' +
+      '• **Other Tours & Safaris:** Tell us your dietary needs in advance and our team will confirm what can be arranged for your specific tour — lunch arrangements vary by trip, so we never promise a menu we have not confirmed.\n' +
+      '• **Sea & Sandbank Tours (Safari Blue, Prison Island + Nakupenda):** The standard lunch is a seafood BBQ and seasonal fruit — if you need a vegetarian or non-seafood plate, tell us before you book and we will confirm in advance.\n\n' +
       'Tell me your **travel date, number of adults/children, and hotel area** and I\'ll calculate your exact quote (or message us on WhatsApp: ' + BUSINESS_WHATSAPP_DISPLAY + ').',
     quickReplies: ['Mikumi or Nyerere fly-in day safari', 'Safari Blue', 'Prison Island + Nakupenda sandbank', '💬 Open WhatsApp'],
     requestContact: false,
@@ -209,9 +209,9 @@ function trustCredentialsReply() {
   return {
     message: '**Spice & Sail Zanzibar — Company Credentials, Fleet & Guarantees:**\n\n' +
       '• **Registered Local Operator:** Operated by **' + company + '** (Registration No. **' + regNo + '**), headquartered at **' + location + '**.\n' +
-      '• **Private Fleet:** Air-conditioned sedans (1–3 guests), **Toyota Alphard / Noah** minivans (4–6 guests), and HiAce / Coaster minibuses (7–20+ guests), with live flight tracking and 60 minutes free airport wait.\n' +
+      '• **Private Fleet:** Air-conditioned sedans (1–3 guests), **Toyota Alphard / Noah** minivans (4–6 guests), HiAce commuter vans (up to 10 guests) and Coaster mini-coaches (up to 25 guests) for larger groups, with live flight tracking and 60 minutes free airport wait.\n' +
       '• **Licensed Marine & Safari Partners:** Qualified local boat captains, TANAPA-compliant 4x4 safari vehicles, and English/multilingual guides.\n' +
-      '• **Transparent Deposit & Refunds:** **0% deposit** on airport transfers and land walking tours (pay on arrival); **20% deposit** on sea charters; **30% deposit** on fly-in safaris & packages. Protected by our [Cancellation Policy](/cancellation/) (free >24h for sea tours, >12h for land) and **100% Captain\'s Weather Guarantee**.\n\n' +
+      '• **Transparent Deposit & Refunds:** **0% deposit** on airport transfers and land walking tours (pay on arrival); **20% deposit** on sea charters; **30% deposit** on fly-in safaris & packages. Protected by our [Cancellation Policy](/cancellation/) (free cancellation more than 24 hours before pickup; specific within-24-hours terms apply) and **100% Captain\'s Weather Guarantee**.\n\n' +
       'Need live vehicle, boat, or Nakupenda setup photos sent right away? Tap [💬 Request Media Kit on WhatsApp](' + waUrl + ') or read more on [About Us](/about/).',
     quickReplies: ['Payment methods', 'Cancellation policy', 'Get a quote', '💬 Open WhatsApp'],
     requestContact: false,

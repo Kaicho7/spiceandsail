@@ -153,3 +153,16 @@ Rule: tick a task only after its Check command exits 0. Record the command outpu
 - [x] Defer or cache remaining JS.
   - Check: every local script in dist is defer/async; thank-you review capture now defers and triggers on DOMContentLoaded; static cache rules remain in _headers.
   - Verification: dist script scan shows no non-deferred local script; _headers has immutable image/font rules and no-store HTML.
+
+## P10 — Takeover review of agy + copilot work (2026-12-12, OpenCode)
+- [x] Remove duplicate redirects added by copilot `fec12b0` (`/spice-farm-cultural/`, `/tours/zanzibar-essentials-3day/` already existed at _redirects lines 11/36).
+  - Check: `grep -c "^/spice-farm-cultural/ " _redirects` = 1 and `grep -c "^/tours/zanzibar-essentials-3day/ " _redirects` = 1 after build; live URLs still 301.
+- [x] Align Mikumi lunch + concierge dietary copy with the operator's own Radhika chat (2026-12-08): hot lunch packs in a safe place in the bush away from animals; vegetarian arranged via partner in advance. Removed unsourced "designated, ranger-patrolled picnic site", halal/gluten-free/no-extra-cost/24h guarantees, and the all-safari generalisation.
+  - Check: `grep -c "ranger-patrolled" dist/safaris/mikumi-day-trip/index.html` = 0; rendered FAQ + JSON-LD parse; `npm test` passes.
+- [x] Fix concierge trust reply: cancellation now matches `cancellation.njk` (free >24h, within-24h terms apply — not ">12h for land"); fleet sizes now match `transfers.njk` (HiAce up to 10, Coaster up to 25).
+  - Check: `npm test` concierge trust case passes.
+- [x] Fix custom-itinerary quote-time copy to canonical hours (every day 06:00–23:00 EAT per `site.json`/catalogue, not 08:00–20:00).
+  - Check: rendered `dist/custom-itinerary/index.html` contains `06:00–23:00 EAT`.
+- [x] Bound LLM fallback cascade in `tryLLM` so later providers are not started after one full per-provider timeout has elapsed.
+  - Check: `npm run build` exit 0; `npm test` 210/210.
+- Verification (2026-12-12): `npm run build` exit 0; `npm test` 210/210 pass (run independently before and after these fixes).

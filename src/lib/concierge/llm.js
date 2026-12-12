@@ -234,7 +234,12 @@ async function tryLLM(systemPrompt, userMessage, toolResults, history) {
   }
 
   let raw = null;
+  const startedAt = Date.now();
   for (let i = 0; i < attempts.length; i++) {
+    // Overall budget: each provider may wait up to TIMEOUT_MS, so stop
+    // starting new attempts once one full timeout has elapsed. This bounds
+    // the cascade instead of stacking up to 5 provider timeouts in series.
+    if (i > 0 && Date.now() - startedAt > TIMEOUT_MS) break;
     raw = await attempts[i]();
     if (raw) break;
   }

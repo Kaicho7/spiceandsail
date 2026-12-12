@@ -61,7 +61,7 @@ test('Concierge handles Mikumi dietary/picnic questions, trust/registration FAQ,
   });
   const bDiet = JSON.parse(resDiet.body);
   assert.strictEqual(bDiet.intent, 'dietary_lunch');
-  assert.match(bDiet.message, /ranger-patrolled/i);
+  assert.match(bDiet.message, /hot lunch packs in a safe place in the bush/i);
   assert.match(bDiet.message, /Vegetarian/i);
 
   // 2. Mo-style company registration & fleet trust question
@@ -227,8 +227,9 @@ test('eco-swahili.js enriches generic wa.me links and admin-leads.js parses clea
   assert.ok(adminNjk.includes('noindex, nofollow'));
 
   const mikumiNjk = fs.readFileSync(path.join(ROOT, 'src/pages/safaris/mikumi-day-trip.njk'), 'utf8');
-  assert.ok(mikumiNjk.includes('ranger-patrolled picnic site'));
-  assert.ok(mikumiNjk.includes('Vegetarian, vegan, halal'));
+  assert.ok(mikumiNjk.includes('safe place in the bush, away from wild animals'));
+  assert.ok(mikumiNjk.includes('hot lunch packs'));
+  assert.ok(!mikumiNjk.includes('ranger-patrolled'));
 
   const distSitemap = fs.readFileSync(path.join(ROOT, 'dist/sitemap.xml'), 'utf8');
   assert.ok(!distSitemap.includes('/admin/'), '/admin/ must not appear in sitemap.xml');
