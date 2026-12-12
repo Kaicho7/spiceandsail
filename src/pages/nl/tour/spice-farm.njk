@@ -1,0 +1,160 @@
+---
+tour_slug: "spice-farm"
+title: "Kruidenfarmtour Zanzibar"
+description: "Begeleide tour naar een kruidenfarm op Zanzibar: proef verse kruidnagel, nootmuskaat, kaneel en kardemom en ontdek de geschiedenis van het eiland."
+permalink: "/nl/tour/spice-farm/index.html"
+lang: nl
+alternate_en: "https://spiceandsail.com/tours/spice-farm/"
+alternate_it: "https://spiceandsail.com/it/tour/spice-farm/"
+alternate_de: "https://spiceandsail.com/de/tour/spice-farm/"
+alternate_fr: "https://spiceandsail.com/fr/tour/spice-farm/"
+alternate_es: "https://spiceandsail.com/es/tour/spice-farm/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      {% set featured = page.inputPath | featuredImage %}
+{% set cdnSrc = page.inputPath | cdnImage %}
+<img src="{{ cdnSrc }}" alt="{{ featured.featuredAlt or page.title }}" class="tour-hero-image" loading="lazy">
+
+      <span class="card-badge badge-cultural">Cultuurtocht</span>
+      <h1>Kruidenfarmtour</h1>
+      <p class="tour-meta">3–4 uur · Kidichi / Kizimbani / binnenland van het eiland</p>
+      <div class="tour-price-box">
+        <span class="price-label">Vanaf</span>
+        <span class="price-amount">{% catPrice "spice-farm" %}</span>
+        <span class="price-note">per persoon</span>
+      </div>
+      <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hallo%21%20Ik%20wil%20een%20kruidenfarmtour%20boeken" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Boek via WhatsApp</a>
+      <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-secondary btn-lg" style="margin-left:.5rem;">Controleer en boek</button>
+    </div>
+  </section>
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Overzicht</h2>
+        <p>Reis naar het weelderige binnenland van Zanzibar, naar een werkende kruidenfarm. Je gids vertelt de geschiedenis van de specerijenhandel — hoe Zanzibar het «specerijen-eiland» werd — terwijl je verse nootmuskaat, kruidnagel, kaneel en kardemom direct van de bron proeft.</p>
+      </section>
+      <section class="tour-section">
+        <h2>Wat kun je verwachten</h2>
+        <ul class="expect-list">
+      <li>Rondleiding van 3 tot 4 uur over de farm met een deskundige lokale gids</li>
+      <li>Praktische proeverij van meer dan 8 specerijen en tropische vruchten</li>
+      <li>Geschiedenis van de kruidnagelhandel en de koloniale plantages van Zanzibar</li>
+      <li>Traditionele handproef-demonstratie</li>
+      <li>Optionele lunch met lokale ingrediënten</li>
+        </ul>
+      </section>
+
+      <section class="tour-section">
+        <h2>Een zintuiglijke reis door de kruidenfarm in beeld</h2>
+        <p style="color: #5c727f; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
+          Prikkel alle vijf zintuigen tijdens een wandeling door een werkende plantage in Kizimbani: voel, ruik, schraap en proef ruwe specerijen direct van de bomen en ranken.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-clove-buds-tree-harvest.jpg' | cdnFile }}" alt="{{ 'zanzibar-clove-buds-tree-harvest.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Zanzibar-kruidnagel (karafuu)</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Aromatische bloemknoppen die van groen naar karmozijnrood verkleuren aan de hoge kruidnagelplanten.</span>
+            </div>
+          </div>
+
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-spice-farm-tour-fresh-nutmeg-cloves.jpg' | cdnFile }}" alt="{{ 'zanzibar-spice-farm-tour-fresh-nutmeg-cloves.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Verse nootmuskaat en foelie</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Geopend om het rode, kantachtige foelie rond de nootmuskaatzaadkern te onthullen.</span>
+            </div>
+          </div>
+
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-cinnamon-bark-tree-harvest.jpg' | cdnFile }}" alt="{{ 'zanzibar-cinnamon-bark-tree-harvest.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Kaneelschil oogsten</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">De bast wordt van de stam geschraapt en krult vanzelf tot zoete, aromatische stokjes.</span>
+            </div>
+          </div>
+
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-vanilla-vine-green-beans.jpg' | cdnFile }}" alt="{{ 'zanzibar-vanilla-vine-green-beans.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Vanillepeulen</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Kwetsbare orchideebloemen die met de hand worden bestoven om de felbegeerde groene vanillepeulen te produceren.</span>
+            </div>
+          </div>
+
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-coconut-climber-butterfly-man.jpg' | cdnFile }}" alt="{{ 'zanzibar-coconut-climber-butterfly-man.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">De «vlinder»-kokosklimmer</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Acrobatische palmenklimmer die Swahili-liederen zingt terwijl hij verse kokosnoten (madafu) oogst.</span>
+            </div>
+          </div>
+
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'people-leaf-crowns-tree-outdoor.jpg' | cdnFile }}" alt="{{ 'people-leaf-crowns-tree-outdoor.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Palmbladkronenceremonie</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Ambachtslieden vlechten palmbladeren met de hand tot kronen, linten, ringen en decoratieve manden voor bezoekers.</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 10px; padding: 1.25rem;">
+          <h3 style="color: #92400e; font-size: 1rem; margin-top: 0; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            🌰 Historisch erfgoed: waarom Zanzibar het «specerijen-eiland» werd
+          </h3>
+          <p style="color: #78350f; font-size: 0.88rem; line-height: 1.6; margin: 0;">
+            In de jaren 1830 verplaatste sultan Seyyid Said zijn koninklijk hof van Muscat naar Stone Town, omdat hij besefte dat het vochtige equatoriale klimaat en de vruchtbare vulkanische bodem van Zanzibar de ideale omstandigheden ter wereld boden voor specerijenteelt. Binnen enkele decennia leverde Zanzibar meer dan 70% van 's werelds kruidnagel. Tegenwoordig behouden lokale oogstcoöperaties de traditionele biologische methoden zonder chemische bestrijdingsmiddelen en ondersteunen ze het levensonderhoud van lokale farms.
+          </p>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Duur en ontmoetingspunt</h2>
+        <p><strong>Duur:</strong> 3–4 uur (halve dag)</p>
+        <p><strong>Ontmoetingspunt:</strong> Kidichi, Kizimbani of binnenland van het eiland (ophaling in Stone Town beschikbaar)</p>
+      </section>
+      <section class="tour-section">
+        <h2>Belangrijke opmerkingen</h2>
+        <ul class="notes-list">
+      <li>Druk om fooien te geven: sommige gidsen leiden bezoekers naar handwerkwinkels; wij werken alleen met transparante leveranciers</li>
+      <li>Neem contant geld mee voor de optionele lunch ($5–10)</li>
+      <li>Draag lange mouwen bij een gevoelige huid (contact met specerijen)</li>
+        </ul>
+      </section>
+      <section class="tour-section">
+        <h2>Wat is inbegrepen</h2>
+        <ul class="includes-list">
+      <li>Rondleiding over de farm, proeverij van specerijen en vruchten, bevoegde gids</li>
+      <li>Optionele traditionele Swahili-lunch ter plaatse beschikbaar ($5–$10 contant)</li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="info-card">
+        <h3>📍 Tourdetails</h3>
+        <ul>
+          <li><span class="label">Duur:</span><span class="value">3–4 uur (halve dag)</span></li>
+          <li><span class="label">Locatie:</span><span class="value">Kidichi / Kizimbani / binnenland van het eiland</span></li>
+          <li><span class="label">Categorie:</span><span class="value">{{ 'CUL' | attractionTypeLabel(lang) }}</span></li>
+        </ul>
+        <div class="booking-card">
+          <div class="price">{% catPrice tour_slug %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ persoon</span></div>
+          <h3>Klaar om te boeken?</h3>
+          <p style="opacity: 0.8; margin-bottom: 1.25rem;">Stuur ons je gewenste datum en groepsgrootte via WhatsApp. We bevestigen met een vaste prijs en alle kosten inbegrepen.</p>
+          <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hallo%20Spice%20%26%20Sail%2C%20ik%20wil%20{{ title | urlencode }} boeken" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+          <p class="note">✓ Geverifieerde planningsrange • Geen boekingsaanbetaling</p>
+        </div>
+      </div>
+    </aside>
+</div>
+</main>
+
+{% include "footer.njk" %}

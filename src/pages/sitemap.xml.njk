@@ -13,6 +13,7 @@ eleventyExcludeFromCollections: true
 <xhtml:link rel="alternate" hreflang="ar" href="{{ site.url }}/ar/"/>
 <xhtml:link rel="alternate" hreflang="ru" href="{{ site.url }}/ru/"/>
 <xhtml:link rel="alternate" hreflang="es" href="{{ site.url }}/es/"/>
+<xhtml:link rel="alternate" hreflang="nl" href="{{ site.url }}/nl/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/"/>
 </url>
 {%- for page in collections.all %}
@@ -26,8 +27,9 @@ eleventyExcludeFromCollections: true
 {%- set altAr = page.data.alternate_ar %}
 {%- set altRu = page.data.alternate_ru %}
 {%- set altEs = page.data.alternate_es %}
+{%- set altNl = page.data.alternate_nl %}
 {%- set selfUrl = site.url + page.url %}
-{%- if altEn or altIt or altDe or altFr or altPl or altAr or altRu or altEs %}
+{%- if altEn or altIt or altDe or altFr or altPl or altAr or altRu or altEs or altNl %}
 {%- if page.data.lang == "it" %}{% set altIt = selfUrl %}
 {%- elif page.data.lang == "de" %}{% set altDe = selfUrl %}
 {%- elif page.data.lang == "fr" %}{% set altFr = selfUrl %}
@@ -35,6 +37,7 @@ eleventyExcludeFromCollections: true
 {%- elif page.data.lang == "ar" %}{% set altAr = selfUrl %}
 {%- elif page.data.lang == "ru" %}{% set altRu = selfUrl %}
 {%- elif page.data.lang == "es" %}{% set altEs = selfUrl %}
+{%- elif page.data.lang == "nl" %}{% set altNl = selfUrl %}
 {%- else %}{% set altEn = selfUrl %}{% endif %}
 {%- if altEn %}<xhtml:link rel="alternate" hreflang="en" href="{{ altEn }}"/>{% endif %}
 {%- if altIt %}<xhtml:link rel="alternate" hreflang="it" href="{{ altIt }}"/>{% endif %}
@@ -44,6 +47,7 @@ eleventyExcludeFromCollections: true
 {%- if altAr %}<xhtml:link rel="alternate" hreflang="ar" href="{{ altAr }}"/>{% endif %}
 {%- if altRu %}<xhtml:link rel="alternate" hreflang="ru" href="{{ altRu }}"/>{% endif %}
 {%- if altEs %}<xhtml:link rel="alternate" hreflang="es" href="{{ altEs }}"/>{% endif %}
+{%- if altNl %}<xhtml:link rel="alternate" hreflang="nl" href="{{ altNl }}"/>{% endif %}
 <xhtml:link rel="alternate" hreflang="x-default" href="{{ altEn or selfUrl }}"/>
 {%- endif %}
 </url>
@@ -61,8 +65,9 @@ eleventyExcludeFromCollections: true
 {%- set altAr = page.data.alternate_ar -%}
 {%- set altRu = page.data.alternate_ru -%}
 {%- set altEs = page.data.alternate_es -%}
+{%- set altNl = page.data.alternate_nl -%}
 {%- set selfUrl = site.url + page.url -%}
-{%- if altEn or altIt or altDe or altFr or altPl or altAr or altRu or altEs -%}
+{%- if altEn or altIt or altDe or altFr or altPl or altAr or altRu or altEs or altNl -%}
 {%- if page.data.lang == "it" %}{% set altIt = selfUrl %}
 {%- elif page.data.lang == "de" %}{% set altDe = selfUrl %}
 {%- elif page.data.lang == "fr" %}{% set altFr = selfUrl %}
@@ -70,6 +75,7 @@ eleventyExcludeFromCollections: true
 {%- elif page.data.lang == "ar" %}{% set altAr = selfUrl %}
 {%- elif page.data.lang == "ru" %}{% set altRu = selfUrl %}
 {%- elif page.data.lang == "es" %}{% set altEs = selfUrl %}
+{%- elif page.data.lang == "nl" %}{% set altNl = selfUrl %}
 {%- else %}{% set altEn = selfUrl %}{% endif -%}
 {%- if altEn %}<xhtml:link rel="alternate" hreflang="en" href="{{ altEn }}"/>{% endif %}
 {%- if altIt %}<xhtml:link rel="alternate" hreflang="it" href="{{ altIt }}"/>{% endif %}
@@ -79,6 +85,7 @@ eleventyExcludeFromCollections: true
 {%- if altAr %}<xhtml:link rel="alternate" hreflang="ar" href="{{ altAr }}"/>{% endif %}
 {%- if altRu %}<xhtml:link rel="alternate" hreflang="ru" href="{{ altRu }}"/>{% endif %}
 {%- if altEs %}<xhtml:link rel="alternate" hreflang="es" href="{{ altEs }}"/>{% endif %}
+{%- if altNl %}<xhtml:link rel="alternate" hreflang="nl" href="{{ altNl }}"/>{% endif %}
 <xhtml:link rel="alternate" hreflang="x-default" href="{{ altEn or selfUrl }}"/>
 {%- endif %}
 </url>

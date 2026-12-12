@@ -1,0 +1,148 @@
+---
+title: "Mnemba-atol snorkelen"
+description: "Snorkelen bij het Mnemba-atol, Zanzibar: ontdek zeeschildpadden, koraalriffen en dolfijnen tijdens een begeleide boottocht."
+permalink: "/nl/tour/mnemba-snorkeling/index.html"
+lang: nl
+alternate_en: "https://spiceandsail.com/tours/mnemba-snorkeling/"
+alternate_it: "https://spiceandsail.com/it/tour/mnemba-snorkeling/"
+alternate_de: "https://spiceandsail.com/de/tour/mnemba-snorkeling/"
+alternate_fr: "https://spiceandsail.com/fr/tour/mnemba-snorkeling/"
+alternate_es: "https://spiceandsail.com/es/tour/mnemba-snorkeling/"
+tour_slug: "mnemba-snorkeling"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      {% set featured = page.inputPath | featuredImage %}
+{% set cdnSrc = page.inputPath | cdnImage %}
+<img src="{{ cdnSrc }}" alt="{{ featured.featuredAlt or page.title }}" class="tour-hero-image" loading="lazy">
+
+      <span class="card-badge badge-marine">Mariene excursie</span>
+      <h1>Snorkelen bij het Mnemba-atol / dolfijnentocht</h1>
+      <p class="tour-meta">3–6 uur · Matemwe / Nungwi / Kendwa → Mnemba-atol</p>
+      <div class="tour-price-box">
+        <span class="price-label">Vanaf</span>
+        <span class="price-amount">{% catPrice "mnemba-snorkeling" %}</span>
+        <span class="price-note">per persoon</span>
+      </div>
+      <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hallo%21%20Ik%20wil%20snorkelen%20bij%20Mnemba%20boeken" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Boek via WhatsApp</a>
+      <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-secondary btn-lg" style="margin-left:.5rem;">Controleer en boek</button>
+    </div>
+  </section>
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Overzicht</h2>
+        <p>Snorkel in het ongerepte water van het Mnemba-atol, het belangrijkste mariene reservaat van Zanzibar. Observeer groene zeeschildpadden, ontdek kleurrijke vissen boven gezonde riffen en geniet van fruit en water aan boord van een traditionele dhow.</p>
+      </section>
+      <section class="tour-section">
+        <h2>Wat kun je verwachten</h2>
+        <ul class="expect-list">
+      <li>Boottocht van 3 tot 6 uur naar het mariene reservaat van het Mnemba-atol</li>
+      <li>Twee snorkelplekken op levend koraalrif</li>
+      <li>Regelmatige ontmoetingen met zeeschildpadden (residente populatie)</li>
+      <li>Vers fruit, water en frisdrank aan boord</li>
+      <li>Snorkelmateriaal inbegrepen (masker, snorkel en reddingsvest)</li>
+      <li>Mariene parkbijdrage inbegrepen</li>
+        </ul>
+      </section>
+
+      <!-- Mnemba Atoll Snorkeling Pricing Tiers (from catalogue) -->
+      <section class="tour-section">
+        <h2>Prijzen per persoon — snorkelen bij het Mnemba-atol</h2>
+        <div class="pricing-tiers" style="display: grid; gap: 0.75rem;">
+          {% set tiers = "mnemba-snorkeling" | catTieredDisplay | split("•") %}
+          {% for tier in tiers %}
+            {% set tierClean = tier | trim %}
+            {% if tierClean %}
+            <div class="pricing-tier" style="background: #fdfaf5; border: 1px solid #f0e8dc; border-radius: 8px; padding: 1rem;">
+              <div style="font-weight: 600; color: #003853;">{{ tierClean }}</div>
+            </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <p class="table-note" style="margin-top: 1rem; font-size: 0.85rem; color: #4e5d66;">Prijzen uit de geverifieerde catalogus. Privéprijzen zijn inclusief boot, snorkelmateriaal, fruit/water, gids en de $25 mariene natuurbeschermingsbijdrage. Beste omstandigheden: juni–oktober en december–maart.</p>
+      </section>
+
+      <section class="tour-section">
+        <h2>Hoogtepunten van de tocht in beeld</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <img src="{{ 'underwater-fish-coral-reef-zanzibar.jpg' | cdnFile }}" alt="{{ 'underwater-fish-coral-reef-zanzibar.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Levende koraaltuinen</span>
+          </div>
+          <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <img src="{{ 'dolphins-swimming-near-boat-tour.jpg' | cdnFile }}" alt="{{ 'dolphins-swimming-near-boat-tour.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Groepen wilde dolfijnen</span>
+          </div>
+          <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <img src="{{ 'girl-snorkel-mask-beach-sand.jpg' | cdnFile }}" alt="{{ 'girl-snorkel-mask-beach-sand.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Ondiepe, kristalheldere riffen</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Duur en ontmoetingspunt</h2>
+        <p><strong>Duur:</strong> 3–6 uur (vertrek in de ochtend aanbevolen)</p>
+        <p><strong>Ontmoetingspunt:</strong> Matemwe, Nungwi of Kendwa — ophaling bij nabije hotels inbegrepen</p>
+      </section>
+      <section class="tour-section">
+        <h2>Belangrijke opmerkingen</h2>
+        <ul class="notes-list">
+      <li>Mariene natuurbeschermingsbijdrage: $25 voor volwassenen van buiten de EAC (inbegrepen in onze prijs)</li>
+      <li>Beste omstandigheden: juni–oktober en december–maart</li>
+      <li>Vermijd beloften van «gegarandeerde dolfijnen»: dat is onethisch en vaak illegaal</li>
+      <li>Weersafhankelijk; vertrekken kunnen bij ruwe zee worden uitgesteld</li>
+        </ul>
+      </section>
+      <section class="tour-section">
+        <h2>Wat is inbegrepen</h2>
+        <ul class="includes-list">
+      <li>Motorboot met bevoegde kapitein en bemanning</li>
+      <li>Snorkelmateriaal en veiligheidsreddingsvesten</li>
+      <li>Vers tropisch fruit en mineraalwater</li>
+      <li>Gecertificeerde mariene gids</li>
+      <li>Officiële Mnemba mariene natuurbeschermingsbijdrage ($25/volwassene inbegrepen)</li>
+        </ul>
+      </section>
+      <section class="tour-section">
+        <h2>Voor wie is deze tocht?</h2>
+        <p>De tocht is geschikt voor beginners, gezinnen en ervaren snorkelaars: de ondiepe riffen van het atol zijn eenvoudig, het materiaal is inbegrepen en er zijn reddingsvesten voor iedereen aan boord. Wil je groene zeeschildpadden rustig ontmoeten, dan is dit je plek: de dieren worden niet achtervolgd of lastiggevallen en boten observeren op respectvolle afstand. Fotografen profiteren van het heldere water en de twee snorkelplekken met levende koraaltuinen.</p>
+      </section>
+      <section class="tour-section">
+        <h2>Wat mee te nemen</h2>
+        <ul class="notes-list">
+      <li>Rifvriendelijke zonnebrandcrème en een hoed</li>
+      <li>Zwemkleding en een handdoek</li>
+      <li>Waterdichte hoes voor telefoon of camera</li>
+      <li>Een beetje contant geld voor drankjes of souvenirs aan boord</li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="info-card">
+        <h3>📍 Tourdetails</h3>
+        <ul>
+          <li><span class="label">Duur:</span><span class="value">3–6 uur (vertrek in de ochtend aanbevolen)</span></li>
+          <li><span class="label">Locatie:</span><span class="value">Matemwe / Nungwi / Kendwa → Mnemba-atol</span></li>
+          <li><span class="label">Categorie:</span><span class="value">{{ 'MAR' | attractionTypeLabel(lang) }}</span></li>
+        </ul>
+        <div class="booking-card">
+          <div class="price">{% catPrice tour_slug %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ persoon</span></div>
+          <h3>Klaar om te boeken?</h3>
+          <p style="opacity: 0.8; margin-bottom: 1.25rem;">Stuur ons je gewenste datum en groepsgrootte via WhatsApp. We bevestigen met een vaste prijs en alle kosten inbegrepen.</p>
+          <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hallo%20Spice%20%26%20Sail%2C%20ik%20wil%20{{ title | urlencode }} boeken" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+          <p class="note">✓ Mariene natuurbeschermingsbijdragen inbegrepen • 20% aanbetaling om boot en materiaal te reserveren • 100% weergarantie</p>
+        </div>
+      </div>
+    </aside>
+</div>
+</main>
+
+{% include "footer.njk" %}

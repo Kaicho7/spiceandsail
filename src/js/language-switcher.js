@@ -12,7 +12,8 @@ document.addEventListener('DOMContentLoaded', function() {
       'pl': '/pl/',
       'ar': '/ar/',
       'ru': '/ru/',
-      'es': '/es/'
+      'es': '/es/',
+      'nl': '/nl/'
     };
 
     const altAttr = langSelect.getAttribute('data-alt-' + selectedLang);
