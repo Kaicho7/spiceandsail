@@ -30,6 +30,22 @@ tours_all = tours_raw if isinstance(tours_raw, list) else tours_raw.get("tours",
 
 PARTNER = {"le-paradis-boutique-hotel-zanzibar", "mkeka-spice-lodge", "stone-town-view-hotel",
            "stonetown-view-hotel", "the-island-stonetown", "the-one-resort-zanzibar"}
+# Tier-1 indexable hotels (2026-12-12): non-partner properties with proven Google
+# Search Console demand (hotel-name queries) where transfer/excursion conversion is
+# the primary intent. They get index,follow + transfer/tour enrichment modules;
+# the remaining directory stays noindex,follow and hub cards link it via JS buttons.
+INDEXABLE_HOTELS = {
+    "spice-island-hotel-resort", "spice-palace-hotel", "azanzi-beach-hotel",
+    "oxygen-paje", "hakuna-matata-beach-lodge", "africa-house-hotel",
+    "fruit-spice-wellness-resort", "emerald-zanzibar-resort-spa",
+    "chapwani-private-island", "fundu-lagoon", "doubletree-by-hilton-stone-town",
+    "sunshine-marine-lodge", "house-of-spices", "jambo-guest-house",
+    "konokono-beach-resort", "tulia-zanzibar-unique-beach-resort",
+    "amaan-beach-bungalows", "kae-funk-zanzibar", "the-island-pongwe-lodge",
+    "fun-beach-resort", "hodi-hodi-zanzibar", "emerson-spice",
+    "arabian-nights-hotel", "zanzibar-queen-hotel", "emerson-on-hurumzi",
+}
+CATALOGUE_BY_SLUG = {s.get("slug"): s for s in catalogue.get("services", []) if s.get("slug")}
 PARTNER_TRANSFER_URLS = {
     "the-one-resort-zanzibar": "/transfers/hotel-the-one-resort/",
     "le-paradis-boutique-hotel-zanzibar": "/transfers/hotel-le-paradis-boutique/",
@@ -411,6 +427,91 @@ def nearby_tours(zone, limit=4):
     return "<ul>" + "".join(items) + "</ul>"
 
 
+def hotel_transfer_info(zone, island, name):
+    """(html, short_price) airport-transfer module for indexable hotel pages."""
+    z = (zone or "").lower()
+    n = (name or "").lower()
+    if island == "Pemba" or "pemba" in z:
+        html = (
+            '<p><strong>Getting to Pemba:</strong> Pemba is reached by a 20-minute '
+            'flight from Zanzibar (ZNZ) or by ferry to Wete/Chake Chake and Mkoani. '
+            'Tell us your arrival flight or ferry and we will confirm the onward '
+            'transfer and island excursions for your dates.</p>'
+        )
+        return html, "20-min flight from ZNZ"
+    offshore = any(k in n for k in ("chapwani", "bawe", "chumbe", "mnemba"))
+    if "stone town" in z or offshore:
+        svc_slug, route = "airport-transfer-znz-to-stone-town", "/transfers/airport-to-stone-town/"
+    elif "nungwi" in z or "kendwa" in z:
+        svc_slug, route = "airport-transfer-znz-to-nungwikendwa", "/transfers/airport-to-nungwi/"
+    elif "paje" in z or "jambiani" in z or "bwejuu" in z or "dongwe" in z:
+        svc_slug, route = "airport-transfer-znz-to-pajejambiani", "/transfers/airport-to-paje/"
+    elif "michamvi" in z or "pingwe" in z:
+        svc_slug, route = "airport-transfer-znz-to-kizimkazi", "/transfers/airport-to-michamvi/"
+    elif "kizimkazi" in z or "makunduchi" in z or "dimbani" in z:
+        svc_slug, route = "airport-transfer-znz-to-kizimkazi", "/transfers/#transfer-calculator"
+    elif "matemwe" in z or "kiwengwa" in z or "pongwe" in z or "uroa" in z or "kigomani" in z:
+        svc_slug, route = "airport-transfer-znz-to-matemwe", "/transfers/airport-to-matemwe/"
+    elif "fumba" in z or "mbweni" in z:
+        svc_slug, route = "airport-transfer-znz-to-fumba", "/transfers/#transfer-calculator"
+    else:
+        svc_slug, route = None, "/transfers/#transfer-calculator"
+    svc = CATALOGUE_BY_SLUG.get(svc_slug or "", {})
+    display = (svc.get("pricing") or {}).get("display", "")
+    duration = svc.get("duration", "")
+    short_price = display.split(" /")[0].strip() if display else ""
+    if not svc_slug:
+        html = (
+            '<p><strong>Airport transfer:</strong> private transfers from ZNZ Airport '
+            'are priced per vehicle — use the <a href="/transfers/#transfer-calculator">'
+            'transfer calculator</a> for your exact route, or message us your hotel '
+            'and dates for a fixed quote.</p>'
+        )
+        return html, ""
+    lead = "Private airport transfer to the pier, then boat crossing" if offshore else "Private airport transfer from ZNZ Airport"
+    html = (
+        f'<p><strong>{lead}:</strong> {esc(display)} per vehicle'
+        + (f' ({esc(duration)})' if duration else "")
+        + f'. <a href="{esc(route)}">See fixed transfer rates for this route</a>'
+        + ' or configure your dates in the <a href="/transfers/#transfer-calculator">transfer calculator</a>.</p>'
+    )
+    return html, short_price
+
+
+def hotel_nearby_tours_html(name, zone, limit=4):
+    stop = {"town", "zanzibar", "island", "the", "and"}
+    tokens = [t for t in re.findall(r"[a-z]+", (zone or "").lower()) if len(t) > 3 and t not in stop]
+    matches = []
+    for t in tours_all:
+        slug = t.get("seo_slug") or t.get("slug")
+        if slug not in tour_pages:
+            continue
+        location = (t.get("location") or "").lower()
+        if any(tok in location for tok in tokens):
+            matches.append(t)
+    if len(matches) < limit:
+        for pop in ("mnemba-snorkeling", "safari-blue", "spice-farm", "stone-town-walking-tour"):
+            cand = next((t for t in tours_all if (t.get("seo_slug") or t.get("slug")) == pop), None)
+            if cand is not None and pop in tour_pages and cand not in matches:
+                matches.append(cand)
+            if len(matches) >= limit:
+                break
+    if not matches:
+        return ""
+    items = []
+    for t in matches[:limit]:
+        slug = t.get("seo_slug") or t.get("slug")
+        items.append(
+            f'<li><a href="/tours/{esc(slug)}/">{esc(t.get("title") or t.get("name") or slug)}</a>'
+            f' — {esc(truncate(t.get("short_description") or t.get("description") or "", 120))}</li>'
+        )
+    return (
+        f'<h3 style="margin-top:1.5rem;">Tours and excursions from {esc(name)}</h3>'
+        f'<p style="margin:0.5rem 0 0.75rem;">Popular day trips and excursions departing from or near {esc(zone or "this area")}:</p>'
+        "<ul" + ">" + "".join(items) + "</ul>"
+    )
+
+
 def hotel_schema(name, slug, photo, research, h, from_rate, faq_items):
     star = parse_star((research or {}).get("starRating") or h.get("star_rating"))
     amenities = (research or {}).get("amenities", [])[:8]
@@ -567,6 +668,12 @@ for h in hotels_build:
         "contracted": "Contracted partner rate",
     }.get(rate_status, "Direct quote")
     is_partner = h.get("slug") in PARTNER or slug in PARTNER
+    is_indexable = is_partner or slug in INDEXABLE_HOTELS or h.get("slug") in INDEXABLE_HOTELS
+    _hz = h.get("zone") or public.get("area") or ""
+    transfer_info_html, transfer_short_price = (
+        hotel_transfer_info(_hz, h.get("island") or "", name) if is_indexable else ("", "")
+    )
+    nearby_tours_html = hotel_nearby_tours_html(name, _hz or "Zanzibar") if is_indexable else ""
     transfer_url = PARTNER_TRANSFER_URLS.get(slug) or PARTNER_TRANSFER_URLS.get(rate_slug) or "/transfers/#transfer-calculator"
     transfer_label = f"Book ZNZ Airport Transfer to {name}" if (slug in PARTNER_TRANSFER_URLS or rate_slug in PARTNER_TRANSFER_URLS) else "See airport transfer rates"
     partner_cross_sell = ""
@@ -600,6 +707,8 @@ for h in hotels_build:
         "transferUrl": esc(transfer_url),
         "transferLabel": esc(transfer_label),
         "partnerCrossSell": partner_cross_sell,
+        "transferInfoHtml": transfer_info_html,
+        "nearbyToursHtml": nearby_tours_html,
         "faqHtml": faq_html,
         "bookingButton": booking_button,
         "priceLine": price_line,
@@ -609,10 +718,17 @@ for h in hotels_build:
         "schemaJson": hotel_schema(name, slug, photo, research, h, from_rate, faq_items),
     }
     content = render(hotel_tpl, data)
-    robots = "index,follow" if is_partner else "noindex,follow"
+    robots = "index,follow" if is_indexable else "noindex,follow"
     zone_label = h.get("zone") or "Zanzibar"
     if is_partner and from_rate is not None:
         meta_desc = f"{name} in {zone_label}, Zanzibar — direct partner rates from ${from_rate}/night, airport transfer options, and fast WhatsApp booking."
+    elif is_indexable:
+        if transfer_short_price:
+            meta_desc = f"{name} in {zone_label}, Zanzibar — airport transfer {transfer_short_price} and nearby tours. WhatsApp booking with Spice & Sail."
+        else:
+            meta_desc = f"{name} in {zone_label}, Zanzibar — getting there, nearby tours and excursions. WhatsApp booking with Spice & Sail."
+        if len(meta_desc) > 158:
+            meta_desc = meta_desc[:158].rsplit(" ", 1)[0]
     else:
         meta_desc = truncate(lede_source)
     front = (

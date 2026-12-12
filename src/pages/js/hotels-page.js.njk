@@ -209,6 +209,14 @@ eleventyExcludeFromCollections: true
       });
     });
 
+    // Long-tail (noindex) hotel cards navigate via JS buttons, not crawlable links,
+    // so the hub does not pass equity to 168 thin directory pages. Indexable hotels
+    // keep real <a href> links in the cards above.
+    document.addEventListener('click', function (event) {
+      var cardLink = event.target.closest ? event.target.closest('[data-hotel-card-link]') : null;
+      if (cardLink) window.location.href = cardLink.getAttribute('data-hotel-card-link');
+    });
+
     if (loadMoreButton) loadMoreButton.addEventListener('click', loadNextBatch);
     filterHotels();
     updateLoadMore();

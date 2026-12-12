@@ -21,7 +21,11 @@
               <div>
                 {% set hotelDetailSlug = 'stone-town-view-hotel' if hotel.slug == 'stonetown-view-hotel' else hotel.slug %}
                 <h3 class="card-title" style="margin-top: 0; margin-bottom: 0.35rem; font-size: 1.15rem; color: #003853;">
+                  {% if hotel.slug in indexableHotelSlugs or hotelDetailSlug in indexableHotelSlugs %}
                   <a href="/hotels/{{ hotelDetailSlug }}/" style="color: inherit; text-decoration: none;">{{ hotel.name }}</a>
+                  {% else %}
+                  <button type="button" data-hotel-card-link="/hotels/{{ hotelDetailSlug }}/" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;">{{ hotel.name }}</button>
+                  {% endif %}
                 </h3>
                 <p class="card-meta" style="color: #64748b; font-size: 0.85rem; margin-bottom: 0.6rem;">
                   {{ hotel.zone }}{% if hotel.zone %}, {% endif %}{{ hotel.island }}{% if hotel.star_rating %} &bull; <strong>{{ hotel.star_rating }}</strong>{% endif %}
@@ -92,7 +96,11 @@
                   {% else %}
                     <span class="card-price" style="font-weight: 600; color: #0C1A24;">{% if hotel.price_range %}{{ hotel.price_range }}{% else %}{{"hotels_seasonal_rates" | t(lang) }}{% endif %}</span>
                   {% endif %}
+                  {% if hotel.slug in indexableHotelSlugs or hotelDetailSlug in indexableHotelSlugs %}
                   <a href="/hotels/{{ hotelDetailSlug }}/" style="color: #005F8A; font-weight: 600; text-decoration: underline;" title="View hotel rates and transfer pairing">Hotel Details &amp; Rates</a>
+                  {% else %}
+                  <button type="button" data-hotel-card-link="/hotels/{{ hotelDetailSlug }}/" style="background:none;border:0;padding:0;font:inherit;color:#005F8A;font-weight:600;text-decoration:underline;cursor:pointer;" title="View hotel rates and transfer pairing">Hotel Details &amp; Rates</button>
+                  {% endif %}
                 </div>
               </div>
             </div>

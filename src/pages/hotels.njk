@@ -156,15 +156,16 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
       <ul class="hotel-index-list">
         {% for hotel in hotels.hotels %}
         <li>
-          {% set detailSlug = hotelsToBuild | findBySlug(hotel.slug) %}
-          {% if detailSlug %}
-            <a href="/hotels/{{ hotel.slug }}/" data-hotel-index-link="{{ hotel.slug }}" class="hotel-index-link">
+          {% set lookupSlug = 'stone-town-view-hotel' if hotel.slug == 'stonetown-view-hotel' else hotel.slug %}
+          {% set detailSlug = hotelsToBuild | findBySlug(lookupSlug) %}
+          {% if detailSlug and detailSlug.indexable %}
+            <a href="/hotels/{{ detailSlug.slug }}/" data-hotel-index-link="{{ hotel.slug }}" class="hotel-index-link">
           {% else %}
-            <a href="#hotel-{{ hotel.slug }}" data-hotel-index-link="{{ hotel.slug }}" class="hotel-index-link">
+            <button type="button" data-hotel-index-link="{{ hotel.slug }}" class="hotel-index-link" style="background:none;border:0;border-bottom:1px solid #edf2f7;text-align:left;width:100%;font:inherit;cursor:pointer;">
           {% endif %}
             <strong>{{ hotel.name }}</strong>
             <span>{{ hotel.zone }}{% if hotel.category %} · {{ hotel.category }}{% endif %}{% if hotel.star_rating %} · {{ hotel.star_rating }}{% endif %}</span>
-          </a>
+          {% if detailSlug and detailSlug.indexable %}</a>{% else %}</button>{% endif %}
         </li>
         {% endfor %}
       </ul>

@@ -1171,8 +1171,21 @@ module.exports = function(eleventyConfig) {
   // ---- Permanent expansion: content-gated page datasets ----
   const PARTNER_PAGE_SLUGS = new Set([
     "le-paradis-boutique-hotel-zanzibar","mkeka-spice-lodge","stone-town-view-hotel",
-    "stonetown-view-hotel","the-island-stonetown","the-one-resort-zanzibar"
+    "stonetown-view-hotel","the-island-stonetown","the-one-resort-zanzibar",
+    // Tier-1 indexable hotels (2026-12-12): proven GSC hotel-name demand; transfer/
+    // excursion conversion is primary, room referral secondary. Keep in sync with
+    // INDEXABLE_HOTELS in scripts/generate-detail-pages.py.
+    "spice-island-hotel-resort","spice-palace-hotel","azanzi-beach-hotel",
+    "oxygen-paje","hakuna-matata-beach-lodge","africa-house-hotel",
+    "fruit-spice-wellness-resort","emerald-zanzibar-resort-spa",
+    "chapwani-private-island","fundu-lagoon","doubletree-by-hilton-stone-town",
+    "sunshine-marine-lodge","house-of-spices","jambo-guest-house",
+    "konokono-beach-resort","tulia-zanzibar-unique-beach-resort",
+    "amaan-beach-bungalows","kae-funk-zanzibar","the-island-pongwe-lodge",
+    "fun-beach-resort","hodi-hodi-zanzibar","emerson-spice",
+    "arabian-nights-hotel","zanzibar-queen-hotel","emerson-on-hurumzi"
   ]);
+  eleventyConfig.addGlobalData("indexableHotelSlugs", () => [...PARTNER_PAGE_SLUGS]);
   const SLUG_ALIAS = { "stonetown-view-hotel": "stone-town-view-hotel" };
   const wc = (s) => String(s||"").trim().split(/\s+/).filter(Boolean).length;
   const BOILERPLATE = /^Located in .+\. A popular .+ for visitors to Zanzibar\.$/i;
