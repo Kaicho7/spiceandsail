@@ -113,3 +113,7 @@
 # Retired Netlify function endpoints (GSC 404s) -> Cloudflare Pages API
 /.netlify/functions/quote /api/quote 301
 /.netlify/functions/reviews /api/reviews 301
+
+# Retired GSC slugs -> canonical rendered pages
+/spice-farm-cultural/ /tours/spice-farm/ 301
+/tours/zanzibar-essentials-3day/ /packages/zanzibar-essentials-3day/ 301
