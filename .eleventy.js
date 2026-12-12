@@ -114,7 +114,7 @@ module.exports = function(eleventyConfig) {
     stone_town: { en: "/areas/stone-town/" },
     nungwi_kendwa: { en: "/areas/nungwi/" },
     paje_jambiani: { en: "/areas/paje/" },
-    travel_guide: { en: "/travel-guide/" },
+    travel_guide: { en: "/travel-guide/", de: "/de/sansibar-reisefuhrer/", fr: "/fr/guide-voyage-zanzibar/", it: "/it/guida-zanzibar/", pl: "/pl/przewodnik-zanzibar/", es: "/es/guia-de-viaje-zanzibar/" },
     blog: { en: "/blog/" },
     cancellation: { en: "/cancellation/" },
     health_safety: { en: "/health-safety/", de: "/de/gesundheit-sicherheit/", it: "/it/salute-sicurezza/", fr: "/fr/sante-securite/", es: "/es/salud-seguridad/" },

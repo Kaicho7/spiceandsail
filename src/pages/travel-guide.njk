@@ -1,7 +1,12 @@
 ---
-title: "Ultimate Zanzibar Travel Guide"
+title: "Zanzibar Travel Guide: Areas, Tours & Costs"
 description: "The ultimate Zanzibar travel guide: best time to visit, prices, visas, beaches, transport, food and itineraries from local experts."
 permalink: "/travel-guide/index.html"
+alternate_de: "https://spiceandsail.com/de/sansibar-reisefuhrer/"
+alternate_fr: "https://spiceandsail.com/fr/guide-voyage-zanzibar/"
+alternate_it: "https://spiceandsail.com/it/guida-zanzibar/"
+alternate_pl: "https://spiceandsail.com/pl/przewodnik-zanzibar/"
+alternate_es: "https://spiceandsail.com/es/guia-de-viaje-zanzibar/"
 ---
 {% include "seo.njk" %}
 {% include "header.njk" %}
@@ -9,7 +14,7 @@ permalink: "/travel-guide/index.html"
 <main class="" id="main-content">
   <section class="hero">
     <div class="hero-content">
-      <h1>Ultimate Zanzibar Travel Guide</h1>
+      <h1>Zanzibar Travel Guide: Areas, Tours &amp; Costs</h1>
       <p class="hero-subtitle">Research-backed tips, prices, and itineraries based on what tourists actually search for — from budget to luxury, visa info to the best beaches.</p>
     </div>
   </section>
@@ -410,5 +415,9 @@ permalink: "/travel-guide/index.html"
     </div>
   </section>
 </main>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for faq in travelguide.faqs %}{"@type":"Question","name":{{ faq.question | json | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ faq.answer | json | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
 
 {% include "footer.njk" %}
