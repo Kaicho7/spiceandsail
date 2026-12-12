@@ -1,0 +1,61 @@
+---
+title: "Traslado ZNZ–Nungwi ($45) | Taxi privado"
+description: "Traslado privado del aeropuerto de Zanzíbar (ZNZ) a Nungwi y Kendwa desde $45. Seguimiento de vuelo en directo, recogida con cartel y 0 % de anticipo."
+permalink: "/es/traslados/aeropuerto-nungwi/index.html"
+lang: es
+alternate_en: "https://spiceandsail.com/transfers/airport-to-nungwi/"
+alternate_de: "https://spiceandsail.com/de/transfers/airport-to-nungwi/"
+alternate_it: "https://spiceandsail.com/it/trasferimenti/aeroporto-nungwi/"
+alternate_fr: "https://spiceandsail.com/fr/transferts/aeroport-nungwi/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <header class="page-header transfer-hero" style="color: #fff; padding: 4.5rem 1rem 3.5rem; text-align: center;">
+    <img src="{{ 'white-minivan-zanzibar-transfer-vehicle.jpg' | cdnFile }}" alt="{{ 'white-minivan-zanzibar-transfer-vehicle.jpg' | canonicalAlt }}" class="transfer-hero-image" loading="eager" fetchpriority="high">
+    <div class="container" style="max-width: 900px; margin: 0 auto;">
+      <span class="section-tag" style="background: rgba(232, 168, 23, 0.25); color: #fbd364; border: 1px solid #e8a817; padding: 4px 12px; border-radius: 4px; font-weight: 700; text-transform: uppercase; font-size: 0.8rem;">ZNZ ⇄ Nungwi y Kendwa</span>
+      <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); margin: 1rem 0 0.8rem; line-height: 1.2;">Traslado privado aeropuerto de Zanzíbar (ZNZ) → Nungwi</h1>
+      <p style="margin-top:0.4rem;font-size:0.95rem;"><a href="/es/traslados/" style="color:#fbd364;text-decoration:underline;">Ver todas nuestras tarifas de traslado en Zanzíbar →</a></p>
+      <p style="font-size: 1.15rem; color: #e2e8f0; max-width: 720px; margin: 0 auto 1.8rem; line-height: 1.6;">Tarifa publicada {% catPrice "airport-transfer-znz-to-nungwikendwa" %} por vehículo privado · 0 % de anticipo · Seguimiento de vuelo incluido · Trayecto directo con aire acondicionado hasta tu hotel en Nungwi o Kendwa (~66 km, aprox. 75–85 min).</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="airport-transfer-znz-to-nungwikendwa" class="btn btn-primary" style="font-size:1.05rem;padding:12px 24px;">Reservar · Pagar a la llegada</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hola%20Spice%20%26%20Sail%20!%20Quiero%20reservar%20un%20traslado%20del%20aeropuerto%20ZNZ%20a%20Nungwi." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="border: 2px solid #e8a817; color: #fff; background: rgba(0,0,0,0.3); font-size: 1rem; padding: 12px 20px;" data-sns-event="transfer_hero_whatsapp_click" data-sns-funnel="transfers">💬 Disponibilidad por WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding: 3.5rem 0;">
+    <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 1rem;">
+      <h2 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--dct-charcoal); margin-bottom: 1rem;">Qué incluye tu traslado a Nungwi y Kendwa</h2>
+      <ul style="color: var(--dct-text-muted); line-height: 1.8; padding-left: 1.2rem;">
+        <li><strong>Vehículo privado con aire acondicionado:</strong> sedán (1–3 pasajeros, $45) o monovolumen (4–6 pasajeros, $50), tarifa por vehículo, sin suplementos por equipaje ni vuelo nocturno.</li>
+        <li><strong>Recogida en la terminal:</strong> conductor con cartel con tu nombre a la salida de llegadas + 60 minutos de espera incluidos con seguimiento del vuelo.</li>
+        <li><strong>Pago a la llegada:</strong> 0 % de anticipo requerido. Paga en USD (billetes de 2013 en adelante), EUR, TZS o con enlace de tarjeta seguro DPO / Pesapal.</li>
+        <li><strong>Sillas infantiles gratuitas:</strong> disponibles bajo simple petición al confirmar por WhatsApp.</li>
+      </ul>
+      <p style="margin-top: 1.25rem;">¿Te alojas en el norte? Descubre también nuestra <a href="/es/tour/mnemba-snorkeling/" style="color:#005f8a;text-decoration:underline;">excursión de esnórquel a Mnemba</a> y nuestros <a href="/es/paquetes/" style="color:#005f8a;text-decoration:underline;">paquetes a medida</a>.</p>
+    </div>
+  </section>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Traslado privado aeropuerto de Zanzíbar (ZNZ) a Nungwi",
+  "provider": { "@type": "TravelAgency", "name": "Spice and Sail Zanzibar" },
+  "areaServed": ["Zanzibar", "Nungwi", "Kendwa"],
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": {{ 'airport-transfer-znz-to-nungwikendwa' | catMin }},
+    "highPrice": 50,
+    "priceCurrency": "USD",
+    "url": "https://spiceandsail.com/es/traslados/aeropuerto-nungwi/"
+  }
+}
+</script>
+
+{% include "reviews-list.njk" %}
+{% include "footer.njk" %}

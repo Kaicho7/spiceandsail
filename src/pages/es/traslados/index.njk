@@ -1,0 +1,272 @@
+---
+title: "Spice and Sail — Traslados al aeropuerto"
+description: "Traslados privados desde el aeropuerto de Zanzíbar (ZNZ) a Stone Town, Nungwi, Kendwa y Paje. Monovolúmenes con aire acondicionado, recogida en terminal, seguimiento de vuelo y tarifas fijas."
+permalink: "/es/traslados/index.html"
+lang: es
+alternate_en: "https://spiceandsail.com/transfers/"
+alternate_it: "https://spiceandsail.com/it/trasferimenti/"
+alternate_de: "https://spiceandsail.com/de/transfers/"
+alternate_fr: "https://spiceandsail.com/fr/transferts/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <header class="page-header" style="background: linear-gradient(135deg, rgba(12,26,36,0.95), rgba(0,56,83,0.92)), url('{{ 'zanzibar-airport-transfer-private-minivan-taxi.jpg' | cdnFile }}') center/cover; padding: 4.5rem 1.5rem; color: #fff; text-align: center;">
+    <div class="container" style="max-width: 900px; margin: 0 auto;">
+      <span style="display: inline-block; background: var(--dct-gold, #D4AF37); color: #0C1A24; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 0.35rem 1rem; border-radius: 50px; margin-bottom: 1rem;">Flota privada · Tarifas de catálogo</span>
+      <h1 style="font-size: 2.8rem; line-height: 1.15; margin-bottom: 1rem; color: #ffffff;">Traslados privados al aeropuerto y hoteles en Zanzíbar</h1>
+      <p style="font-size: 1.15rem; line-height: 1.6; color: #e0e8ec; margin-bottom: 2rem;">
+        Traslados privados con aire acondicionado puerta a puerta desde el aeropuerto internacional Abeid Amani Karume (ZNZ) y el puerto de Stone Town. Seguimiento de vuelos en directo y 60 minutos de espera incluidos, sin anticipo.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="#calculadora-traslados" class="btn btn-primary btn-lg" style="background: var(--dct-gold, #D4AF37); border-color: var(--dct-gold, #D4AF37); color: #0C1A24; font-weight: 700;">
+          🚐 Calculadora de tarifas
+        </a>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hola%20Spice%20%26%20Sail%2C%20quiero%20reservar%20un%20traslado%20privado%20desde%20el%20aeropuerto%20ZNZ." target="_blank" rel="noopener" class="btn btn-secondary btn-lg" style="color: #fff; border-color: rgba(255,255,255,0.4);">
+          💬 WhatsApp directo ({{ site.contact.whatsapp_display }})
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <aside style="background: #e6f4ea; border-bottom: 1px solid #b7e1cd; padding: 0.75rem 1rem; text-align: center; font-size: 0.9rem; color: #137333;">
+    <div class="container" style="max-width: 1100px; margin: 0 auto;">
+      🛡️ <strong>Recordatorio de entrada a Zanzíbar:</strong> todos los visitantes extranjeros deben disponer del seguro obligatorio ZIC ($44/adulto). <a href="/es/seguro-obligatorio-zanzibar/" style="color: #0d652d; font-weight: 700; text-decoration: underline;">Ver nuestra guía ZIC en español →</a>
+    </div>
+  </aside>
+
+  <section id="calculadora-traslados" class="section" style="padding: 3.5rem 1rem; background: #fff;">
+    <div class="container" style="max-width: 950px; margin: 0 auto;">
+      <div class="section-header reveal" style="text-align: center; margin-bottom: 2.5rem;">
+        <span class="section-tag" style="color: var(--dct-gold, #D4AF37); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem;">Calculadora en directo</span>
+        <h2 style="font-size: 2.2rem; color: #003853; margin-top: 0.4rem;">Calculadora de traslados en Zanzíbar</h2>
+        <p class="section-subtitle" style="color: #5c727f; max-width: 650px; margin: 0.5rem auto 0;">Elige tu ruta y número de pasajeros para ver la tarifa de nuestro catálogo verificado. Sin anticipo en los traslados.</p>
+      </div>
+
+      <div class="calc-card" style="background: #FBF9F5; border: 1.5px solid #e2e8ed; border-radius: 16px; padding: 2rem; box-shadow: 0 10px 30px rgba(12,26,36,0.06);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+          <div>
+            <label for="calc-pickup" style="display: block; font-weight: 700; font-size: 0.9rem; color: #0C1A24; margin-bottom: 0.5rem;">📍 Lugar de recogida</label>
+            <select id="calc-pickup" style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 0.95rem; color: #1e293b;">
+              <option value="Abeid Amani Karume International Airport (ZNZ)" selected>✈️ Aeropuerto ZNZ (todas las terminales)</option>
+              <option value="Stone Town Ferry Terminal">⛴️ Terminal de ferry de Stone Town</option>
+              <option value="Stone Town Hotel">🏨 Hotel en Stone Town</option>
+              <option value="Nungwi / Kendwa Beach">🏖️ Hoteles de Nungwi / Kendwa</option>
+              <option value="Paje / Jambiani Beach">🌊 Playa de Paje / Jambiani</option>
+              <option value="Matemwe / Kiwengwa Beach">🌴 Playa de Matemwe / Kiwengwa</option>
+            </select>
+          </div>
+          <div>
+            <label for="calc-dest" style="display: block; font-weight: 700; font-size: 0.9rem; color: #0C1A24; margin-bottom: 0.5rem;">🏁 Destino / zona</label>
+            <select id="calc-dest" style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 0.95rem; color: #1e293b;">
+              <option value="stone-town" data-slug="airport-transfer-znz-to-stone-town" data-zone="Stone Town">Hoteles en Stone Town — {% catPrice "airport-transfer-znz-to-stone-town" %}/vehículo</option>
+              <option value="paje-jambiani" data-slug="airport-transfer-znz-to-pajejambiani" data-zone="Paje / Jambiani">Paje y Jambiani — {% catPrice "airport-transfer-znz-to-pajejambiani" %}/vehículo</option>
+              <option value="matemwe" data-slug="airport-transfer-znz-to-matemwe" data-zone="Matemwe">Matemwe — {% catPrice "airport-transfer-znz-to-matemwe" %}/vehículo</option>
+              <option value="kiwengwa-pongwe" data-slug="airport-transfer-znz-to-matemwe" data-zone="Kiwengwa / Pongwe">Kiwengwa y Pongwe — {% catPrice "airport-transfer-znz-to-matemwe" %}/vehículo</option>
+              <option value="nungwi-kendwa" data-slug="airport-transfer-znz-to-nungwikendwa" data-zone="Nungwi / Kendwa" selected>Nungwi y Kendwa — {% catPrice "airport-transfer-znz-to-nungwikendwa" %}/vehículo</option>
+              <option value="michamvi" data-slug="airport-transfer-znz-to-kizimkazi" data-zone="Michamvi / The Rock">Michamvi y The Rock — {% catPrice "airport-transfer-znz-to-kizimkazi" %}/vehículo</option>
+              <option value="kizimkazi" data-slug="airport-transfer-znz-to-kizimkazi" data-zone="Kizimkazi">Costa sur de Kizimkazi — {% catPrice "airport-transfer-znz-to-kizimkazi" %}/vehículo</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+          <div>
+            <label for="calc-pax" style="display: block; font-weight: 700; font-size: 0.9rem; color: #0C1A24; margin-bottom: 0.5rem;">👥 Pasajeros</label>
+            <input type="number" id="calc-pax" min="1" max="50" step="1" value="2" inputmode="numeric" required style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 0.95rem; color: #1e293b;">
+            <small style="display:block;color:#4a3326;font-size:.78rem;margin-top:.4rem;">Sedán 1–3 pers., monovolumen 4–6 pers.; grupos grandes a medida.</small>
+          </div>
+          <div>
+            <label for="calc-date" style="display: block; font-weight: 700; font-size: 0.9rem; color: #0C1A24; margin-bottom: 0.5rem;">📅 Fecha del traslado</label>
+            <input type="date" id="calc-date" required style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 0.95rem; color: #1e293b;">
+          </div>
+          <div>
+            <label for="calc-flight" style="display: block; font-weight: 700; font-size: 0.9rem; color: #0C1A24; margin-bottom: 0.5rem;">✈️ N.º de vuelo (opcional)</label>
+            <input type="text" id="calc-flight" placeholder="ej. IB6021, QR1487" style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 0.95rem; color: #1e293b;">
+          </div>
+          <div>
+            <label for="calc-driver-lang" style="display: block; font-weight: 700; font-size: 0.9rem; color: #0C1A24; margin-bottom: 0.5rem;">🗣️ Idioma del conductor</label>
+            <select id="calc-driver-lang" style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 0.95rem; color: #1e293b;">
+              <option value="English" selected>Inglés y suajili (incluido)</option>
+              <option value="French">🇫🇷 Conductor en francés (bajo petición anticipada)</option>
+              <option value="Italian">🇮🇹 Conductor en italiano (bajo petición)</option>
+              <option value="German">🇩🇪 Conductor en alemán (bajo petición)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="background: #0C1A24; color: #fff; border-radius: 12px; padding: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
+          <div>
+            <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--dct-gold, #D4AF37); font-weight: 700; display: block; margin-bottom: 0.25rem;">Tarifa publicada</span>
+            <div style="display: flex; align-items: baseline; gap: 0.75rem;">
+              <span id="calc-fare-display" style="font-size: 2.5rem; font-weight: 800; color: #ffffff; line-height: 1;">{% catPrice "airport-transfer-znz-to-nungwikendwa" %}</span>
+              <span style="color: #94a3b8; font-size: 0.95rem;">(<span id="calc-curr-code">USD</span> por vehículo privado)</span>
+            </div>
+            <p id="calc-route-summary" style="margin: 0.5rem 0 0 0; font-size: 0.88rem; color: #cbd5e1;">Aeropuerto ZNZ → Nungwi / Kendwa • 2 pasajeros • {% catPrice "airport-transfer-znz-to-nungwikendwa" %} — confirmación final por nuestro equipo.</p>
+            <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #34d399;">
+              ✓ Tarifa verificada en catálogo — 0 % de anticipo en los traslados al aeropuerto.
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 100%; max-width: 320px;">
+            <a id="calc-whatsapp-btn" href="https://wa.me/{{ site.contact.whatsapp }}?text=Hola%20Spice%20%26%20Sail%2C%20quiero%20consultar%20la%20disponibilidad%20de%20un%20traslado." target="_blank" rel="noopener" class="btn btn-primary" style="background: #25D366; border-color: #25D366; color: #fff; font-weight: 700; padding: 0.85rem 1.25rem; font-size: 0.98rem; text-align: center; border-radius: 8px;">
+              Comprobar tarifa y disponibilidad
+            </a>
+            <button type="button" id="calc-concierge-btn" class="btn btn-secondary" style="background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 0.85rem; padding: 0.6rem; border-radius: 8px;">
+              🛎️ Abrir Island Concierge
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding: 3.5rem 1rem; background: #fdfaf5; border-top: 1px solid #f0e8dc;">
+    <div class="container">
+      <div class="section-header reveal" style="text-align: center; margin-bottom: 2.5rem;">
+        <span class="section-tag" style="color: var(--dct-gold, #D4AF37); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem;">Tarifas unificadas</span>
+        <h2 style="font-size: 2.2rem; color: #003853; margin-top: 0.5rem;">Todas nuestras rutas privadas en Zanzíbar</h2>
+      </div>
+      <div class="cards-grid transfer-grid">
+        {% for transfer in transfers %}
+        <article class="card transfer-card reveal" style="background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(12,26,36,0.06); display: flex; flex-direction: column;">
+          <div class="card-image" style="position: relative; height: 210px; overflow: hidden;">
+            {% set trImg = transfer.image or "white-nissan-elgrand-van-parked-gravel.jpg" %}
+            <img src="{{ trImg | cdnFile }}" alt="{{ trImg | canonicalAlt(transfer.title) }}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
+            <span class="card-badge" style="position: absolute; top: 1rem; left: 1rem; background: #003853; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 50px; text-transform: uppercase;">
+              {{ transfer.zone or 'Traslado directo' }}
+            </span>
+          </div>
+          <div class="card-content" style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column;">
+            <h3 class="card-title" style="font-size: 1.25rem; color: #0C1A24; margin-bottom: 0.35rem;">{{ transfer.title }}</h3>
+            <p class="card-meta" style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">{{ transfer.route }} &bull; {{ transfer.duration }}</p>
+            <div class="card-footer" style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #edf2f7; padding-top: 1rem; margin-top: auto;">
+              <div>
+                <span style="font-size: 0.75rem; color: #64748b; display: block;">Vehículo privado</span>
+                <span class="card-price" style="font-size: 1.4rem; font-weight: 800; color: #0C1A24;">{% catPrice transfer.slug %}</span>
+              </div>
+              <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hola%20Spice%20%26%20Sail%2C%20quiero%20reservar%20{{ transfer.title | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="background: #25D366; border-color: #25D366; color: #fff; font-weight: 700;">💬 WhatsApp</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div style="margin-top: 2rem; display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/es/traslados/aeropuerto-stone-town/" class="btn btn-outline btn-sm">ZNZ → Stone Town ($18–$35)</a>
+        <a href="/es/traslados/aeropuerto-paje/" class="btn btn-outline btn-sm">ZNZ → Paje y Jambiani ($45–$50)</a>
+        <a href="/es/traslados/aeropuerto-nungwi/" class="btn btn-outline btn-sm">ZNZ → Nungwi y Kendwa ($45–$50)</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const pickupEl = document.getElementById('calc-pickup');
+    const destEl = document.getElementById('calc-dest');
+    const paxEl = document.getElementById('calc-pax');
+    const dateEl = document.getElementById('calc-date');
+    const flightEl = document.getElementById('calc-flight');
+    const fareDisplayEl = document.getElementById('calc-fare-display');
+    const routeSummaryEl = document.getElementById('calc-route-summary');
+    const waBtn = document.getElementById('calc-whatsapp-btn');
+
+    let quoteRequestId = 0, lastQuoteKey = '', lastFareLabel = 'bajo petición', lastQuoteReasons = [], lastQuote = null;
+
+    function formatQuoteDisplay(quote) {
+      if (quote && quote.status === 'quoted' && quote.totalLow != null && quote.totalHigh != null && window.SpiceInternational) {
+        return window.SpiceInternational.formatRangeConverted(quote.totalLow, quote.totalHigh, window.SpiceInternational.getCurrency());
+      }
+      return quote && quote.totalDisplay ? quote.totalDisplay : 'bajo petición';
+    }
+
+    function localDateString(date) {
+      return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+    }
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+    if (dateEl) { dateEl.min = localDateString(new Date()); dateEl.value = localDateString(tomorrow); }
+
+    function currentRoute() {
+      const option = destEl && destEl.options[destEl.selectedIndex];
+      const pickup = pickupEl ? pickupEl.value : 'Aeropuerto ZNZ';
+      const destVal = destEl ? destEl.value : '';
+      let slug = option ? (option.getAttribute('data-slug') || '') : '';
+      const zone = option ? (option.getAttribute('data-zone') || 'Destino') : 'Destino';
+      const passengers = paxEl ? Math.max(1, Math.min(50, parseInt(paxEl.value, 10) || 1)) : 2;
+      const date = dateEl ? dateEl.value : '';
+      const flight = flightEl ? flightEl.value.trim().slice(0, 80) : '';
+      const driverLanguage = document.getElementById('calc-driver-lang');
+      const language = driverLanguage ? driverLanguage.value : 'English';
+      const isAirportOrFerry = pickup.includes('Airport') || pickup.includes('Ferry');
+      const isStoneTownHotel = pickup.includes('Stone Town Hotel');
+      if (isStoneTownHotel && destVal === 'nungwi-kendwa') slug = 'stone-town-to-nungwi';
+      return { pickup, slug, zone, passengers, date, flight, language, supported: Boolean(slug && (isAirportOrFerry || (isStoneTownHotel && destVal === 'nungwi-kendwa'))) };
+    }
+
+    function updateSummary(route, fareLabel, reasons, quote) {
+      if (fareDisplayEl) {
+        fareDisplayEl.textContent = fareLabel;
+        fareDisplayEl.removeAttribute('data-usd-min'); fareDisplayEl.removeAttribute('data-usd-max');
+        if (quote && quote.status === 'quoted' && quote.totalLow != null && quote.totalHigh != null) {
+          fareDisplayEl.setAttribute('data-usd-min', quote.totalLow); fareDisplayEl.setAttribute('data-usd-max', quote.totalHigh);
+        }
+      }
+      const currCodeEl = document.getElementById('calc-curr-code');
+      if (currCodeEl && window.SpiceInternational) currCodeEl.textContent = window.SpiceInternational.getCurrency();
+      if (routeSummaryEl) {
+        routeSummaryEl.textContent = route.pickup + ' → ' + route.zone + ' • ' + route.passengers + ' pasajeros • ' + (route.date || 'Fecha por confirmar') + ' • ' + fareLabel + ' — confirmación final por nuestro equipo.';
+      }
+      if (waBtn) {
+        const msg = 'Hola Spice &amp; Sail ! Solicitud de traslado privado:\n• Salida : ' + route.pickup + (route.flight ? ' (Vuelo: ' + route.flight + ')' : '') + '\n• Destino : ' + route.zone + '\n• Fecha : ' + (route.date || 'Por confirmar') + '\n• Pasajeros : ' + route.passengers + '\n• Tarifa indicativa : ' + fareLabel;
+        waBtn.href = 'https://wa.me/{{ site.contact.whatsapp }}?text=' + encodeURIComponent(msg);
+      }
+    }
+
+    function updateCalculator() {
+      if (!destEl || !paxEl) return;
+      const route = currentRoute();
+      const quoteKey = [route.slug, route.pickup, route.passengers, route.date].join('|');
+      if (!route.supported) {
+        quoteRequestId++; lastQuoteKey = quoteKey; lastQuote = null; lastFareLabel = 'bajo petición';
+        updateSummary(route, lastFareLabel, ['Ruta personalizada confirmada directamente por nuestro equipo.']);
+        return;
+      }
+      if (quoteKey === lastQuoteKey) {
+        if (lastQuote) { lastFareLabel = formatQuoteDisplay(lastQuote); updateSummary(route, lastFareLabel, lastQuoteReasons, lastQuote); }
+        return;
+      }
+      lastQuoteKey = quoteKey; const requestId = ++quoteRequestId; lastQuote = null; lastFareLabel = 'Calculando…';
+      updateSummary(route, lastFareLabel, []);
+      fetch('/api/quote', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ serviceSlug: route.slug, adults: route.passengers, children: 0, date: route.date || null })
+      }).then(function (r) { if (!r.ok) throw new Error('Quote failed'); return r.json(); }).then(function (quote) {
+        if (requestId !== quoteRequestId || !quote || !quote.status) return;
+        lastQuote = quote; lastFareLabel = formatQuoteDisplay(quote); lastQuoteReasons = Array.isArray(quote.reasons) ? quote.reasons : [];
+        updateSummary(route, lastFareLabel, lastQuoteReasons, lastQuote);
+      }).catch(function () {
+        if (requestId !== quoteRequestId) return;
+        lastQuote = null; lastFareLabel = 'bajo petición';
+        updateSummary(route, lastFareLabel, []);
+      });
+    }
+
+    const conciergeButton = document.getElementById('calc-concierge-btn');
+    if (conciergeButton) conciergeButton.addEventListener('click', function () { if (window.snsConcierge && window.snsConcierge.open) window.snsConcierge.open(); });
+    if (waBtn) {
+      waBtn.addEventListener('click', function (event) {
+        if (paxEl && !paxEl.reportValidity()) { event.preventDefault(); return; }
+        const route = currentRoute();
+        if (!route.supported || !window.snsConcierge || typeof window.snsConcierge.openBooking !== 'function') return;
+        event.preventDefault();
+        window.snsConcierge.openBooking({ serviceSlug: route.slug, date: route.date, guests: route.passengers, pickup: route.pickup + (route.flight ? ' — Vuelo: ' + route.flight : ''), notes: 'Destino: ' + route.zone });
+      });
+    }
+    [pickupEl, destEl, dateEl, document.getElementById('calc-driver-lang')].forEach(function (el) { if (el) el.addEventListener('change', updateCalculator); });
+    if (paxEl) paxEl.addEventListener('input', updateCalculator);
+    if (flightEl) flightEl.addEventListener('input', updateCalculator);
+    window.addEventListener('spice:currency-changed', updateCalculator);
+    updateCalculator();
+  });
+  </script>
+</main>
+
+{% include "footer.njk" %}

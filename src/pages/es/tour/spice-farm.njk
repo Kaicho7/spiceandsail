@@ -1,0 +1,159 @@
+---
+tour_slug: "spice-farm"
+title: "Tour a la granja de especias"
+description: "Tour guiado a una granja de especias en Zanzíbar: prueba clavo, nuez moscada, canela y cardamomo frescos y descubre la historia de la isla."
+permalink: "/es/tour/spice-farm/index.html"
+lang: es
+alternate_en: "https://spiceandsail.com/tours/spice-farm/"
+alternate_it: "https://spiceandsail.com/it/tour/spice-farm/"
+alternate_de: "https://spiceandsail.com/de/tour/spice-farm/"
+alternate_fr: "https://spiceandsail.com/fr/tour/spice-farm/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      {% set featured = page.inputPath | featuredImage %}
+{% set cdnSrc = page.inputPath | cdnImage %}
+<img src="{{ cdnSrc }}" alt="{{ featured.featuredAlt or page.title }}" class="tour-hero-image" loading="lazy">
+
+      <span class="card-badge badge-cultural">Tour cultural</span>
+      <h1>Tour a la granja de especias</h1>
+      <p class="tour-meta">3–4 horas · Kidichi / Kizimbani / interior de la isla</p>
+      <div class="tour-price-box">
+        <span class="price-label">Desde</span>
+        <span class="price-amount">{% catPrice "spice-farm" %}</span>
+        <span class="price-note">por persona</span>
+      </div>
+      <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hola%21%20Quiero%20reservar%20un%20tour%20a%20la%20granja%20de%20especias" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Reservar por WhatsApp</a>
+      <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-secondary btn-lg" style="margin-left:.5rem;">Comprobar y reservar</button>
+    </div>
+  </section>
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Resumen</h2>
+        <p>Viaja al interior frondoso de Zanzíbar a una granja de especias en funcionamiento. Tu guía explica la historia del comercio de especias —cómo Zanzíbar se convirtió en la «isla de las especias»— mientras pruebas nuez moscada, clavo, canela y cardamomo frescos directamente de la fuente.</p>
+      </section>
+      <section class="tour-section">
+        <h2>Qué esperar</h2>
+        <ul class="expect-list">
+      <li>Recorrido de 3 a 4 horas por la granja con un guía experto local</li>
+      <li>Cata práctica de más de 8 especias y frutas tropicales</li>
+      <li>Historia del comercio del clavo y las plantaciones coloniales de Sansíbar</li>
+      <li>Demostración tradicional de cata a mano</li>
+      <li>Almuerzo opcional con ingredientes locales</li>
+        </ul>
+      </section>
+
+      <section class="tour-section">
+        <h2>Un viaje sensorial por la granja de especias en imágenes</h2>
+        <p style="color: #5c727f; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
+          Estimula los cinco sentidos en un paseo por una plantación en funcionamiento en Kizimbani: toca, huele, raspa y prueba especias crudas directamente de los árboles y las vides.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-clove-buds-tree-harvest.jpg' | cdnFile }}" alt="{{ 'zanzibar-clove-buds-tree-harvest.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Clavo de Zanzíbar (karafuu)</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Botones florales aromáticos que cambian de verde a rojo carmesí en los altos claveros.</span>
+            </div>
+          </div>
+
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-spice-farm-tour-fresh-nutmeg-cloves.jpg' | cdnFile }}" alt="{{ 'zanzibar-spice-farm-tour-fresh-nutmeg-cloves.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Nuez moscada fresca y macis</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Abierta para revelar el arilo rojo y como encaje que envuelve la semilla interior de nuez moscada.</span>
+            </div>
+          </div>
+
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-cinnamon-bark-tree-harvest.jpg' | cdnFile }}" alt="{{ 'zanzibar-cinnamon-bark-tree-harvest.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Desprendimiento de corteza de canela</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">La corteza se raspa del tronco y se enrolla de forma natural en dulces ramas aromáticas.</span>
+            </div>
+          </div>
+
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-vanilla-vine-green-beans.jpg' | cdnFile }}" alt="{{ 'zanzibar-vanilla-vine-green-beans.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Vainas de vainilla</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Delicadas flores de orquídea polinizadas a mano para producir las codiciadas vainas verdes de vainilla.</span>
+            </div>
+          </div>
+
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'zanzibar-coconut-climber-butterfly-man.jpg' | cdnFile }}" alt="{{ 'zanzibar-coconut-climber-butterfly-man.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">El trepador «mariposa»</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Trepador acrobático de palmeras que canta canciones en suajili mientras cosecha cocos frescos (madafu).</span>
+            </div>
+          </div>
+
+          <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); background: #fff; border: 1px solid #e2e8ed;">
+            <img src="{{ 'people-leaf-crowns-tree-outdoor.jpg' | cdnFile }}" alt="{{ 'people-leaf-crowns-tree-outdoor.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <div style="padding: 0.75rem;">
+              <strong style="color: #003853; display: block; font-size: 0.95rem;">Ceremonia de coronas de hojas de palma</strong>
+              <span style="font-size: 0.8rem; color: #64748b;">Artesanos que trenzan a mano hojas de palma en coronas, cintas, anillos y cestas decorativas para los visitantes.</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 10px; padding: 1.25rem;">
+          <h3 style="color: #92400e; font-size: 1rem; margin-top: 0; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            🌰 Patrimonio histórico: por qué Zanzíbar se convirtió en la «isla de las especias»
+          </h3>
+          <p style="color: #78350f; font-size: 0.88rem; line-height: 1.6; margin: 0;">
+            En la década de 1830, el sultán Seyyid Said trasladó su corte real de Mascate a Stone Town, al reconocer que el clima ecuatorial húmedo y el fértil suelo volcánico de Zanzíbar ofrecían las condiciones ideales del mundo para el cultivo de especias. En pocas décadas, Zanzíbar llegó a suministrar más del 70 % del clavo mundial. Hoy, las cooperativas locales de cosecha conservan los métodos biológicos tradicionales sin pesticidas químicos y apoyan los medios de vida de las granjas locales.
+          </p>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Duración y punto de encuentro</h2>
+        <p><strong>Duración:</strong> 3–4 horas (medio día)</p>
+        <p><strong>Punto de encuentro:</strong> Kidichi, Kizimbani o interior de la isla (recogida en Stone Town disponible)</p>
+      </section>
+      <section class="tour-section">
+        <h2>Notas importantes</h2>
+        <ul class="notes-list">
+      <li>Presión para dar propinas: algunos guías llevan a los visitantes a tiendas de artesanía; nosotros trabajamos solo con proveedores transparentes</li>
+      <li>Lleva efectivo para el almuerzo opcional ($5–10)</li>
+      <li>Lleva mangas largas si tienes la piel sensible (contacto con especias)</li>
+        </ul>
+      </section>
+      <section class="tour-section">
+        <h2>Qué está incluido</h2>
+        <ul class="includes-list">
+      <li>Recorrido por la granja, cata de especias y frutas, guía autorizado</li>
+      <li>Almuerzo tradicional suajili opcional disponible in situ ($5–$10 en efectivo)</li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="info-card">
+        <h3>📍 Detalles de la excursión</h3>
+        <ul>
+          <li><span class="label">Duración:</span><span class="value">3–4 horas (medio día)</span></li>
+          <li><span class="label">Lugar:</span><span class="value">Kidichi / Kizimbani / interior de la isla</span></li>
+          <li><span class="label">Categoría:</span><span class="value">{{ 'CUL' | attractionTypeLabel(lang) }}</span></li>
+        </ul>
+        <div class="booking-card">
+          <div class="price">{% catPrice tour_slug %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ persona</span></div>
+          <h3>¿Listo para reservar?</h3>
+          <p style="opacity: 0.8; margin-bottom: 1.25rem;">Envíanos tu fecha deseada y el tamaño del grupo por WhatsApp. Confirmamos con precio fijo y todas las tasas incluidas.</p>
+          <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hola%20Spice%20%26%20Sail%2C%20quiero%20reservar%20{{ title | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+          <p class="note">✓ Rango de planificación verificado • Sin anticipo de reserva</p>
+        </div>
+      </div>
+    </aside>
+</div>
+</main>
+
+{% include "footer.njk" %}

@@ -1,0 +1,147 @@
+---
+title: "Esnórquel en el atolón de Mnemba"
+description: "Esnórquel en el atolón de Mnemba, Zanzíbar: descubre tortugas marinas, arrecifes de coral y delfines en una excursión guiada en barco."
+permalink: "/es/tour/mnemba-snorkeling/index.html"
+lang: es
+alternate_en: "https://spiceandsail.com/tours/mnemba-snorkeling/"
+alternate_it: "https://spiceandsail.com/it/tour/mnemba-snorkeling/"
+alternate_de: "https://spiceandsail.com/de/tour/mnemba-snorkeling/"
+alternate_fr: "https://spiceandsail.com/fr/tour/mnemba-snorkeling/"
+tour_slug: "mnemba-snorkeling"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      {% set featured = page.inputPath | featuredImage %}
+{% set cdnSrc = page.inputPath | cdnImage %}
+<img src="{{ cdnSrc }}" alt="{{ featured.featuredAlt or page.title }}" class="tour-hero-image" loading="lazy">
+
+      <span class="card-badge badge-marine">Excursión marina</span>
+      <h1>Esnórquel en el atolón de Mnemba / tour de delfines</h1>
+      <p class="tour-meta">3–6 horas · Matemwe / Nungwi / Kendwa → atolón de Mnemba</p>
+      <div class="tour-price-box">
+        <span class="price-label">Desde</span>
+        <span class="price-amount">{% catPrice "mnemba-snorkeling" %}</span>
+        <span class="price-note">por persona</span>
+      </div>
+      <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hola%21%20Quiero%20reservar%20esn%C3%B3rquel%20en%20Mnemba" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Reservar por WhatsApp</a>
+      <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-secondary btn-lg" style="margin-left:.5rem;">Comprobar y reservar</button>
+    </div>
+  </section>
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Resumen</h2>
+        <p>Haz esnórquel en las aguas vírgenes del atolón de Mnemba, la principal reserva marina de Zanzíbar. Observa tortugas marinas verdes, descubre peces de colores sobre arrecifes sanos y disfruta de fruta y agua a bordo de un dhow tradicional.</p>
+      </section>
+      <section class="tour-section">
+        <h2>Qué esperar</h2>
+        <ul class="expect-list">
+      <li>Excursión en barco de 3 a 6 horas a la reserva marina del atolón de Mnemba</li>
+      <li>Dos puntos de esnórquel en arrecifes vivos</li>
+      <li>Avistamientos frecuentes de tortugas marinas (población residente)</li>
+      <li>Fruta fresca, agua y refrescos a bordo</li>
+      <li>Equipo de esnórquel incluido (máscara, tubo y chaleco salvavidas)</li>
+      <li>Tasa del parque marino incluida</li>
+        </ul>
+      </section>
+
+      <!-- Mnemba Atoll Snorkeling Pricing Tiers (from catalogue) -->
+      <section class="tour-section">
+        <h2>Precios por persona — esnórquel en el atolón de Mnemba</h2>
+        <div class="pricing-tiers" style="display: grid; gap: 0.75rem;">
+          {% set tiers = "mnemba-snorkeling" | catTieredDisplay | split("•") %}
+          {% for tier in tiers %}
+            {% set tierClean = tier | trim %}
+            {% if tierClean %}
+            <div class="pricing-tier" style="background: #fdfaf5; border: 1px solid #f0e8dc; border-radius: 8px; padding: 1rem;">
+              <div style="font-weight: 600; color: #003853;">{{ tierClean }}</div>
+            </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <p class="table-note" style="margin-top: 1rem; font-size: 0.85rem; color: #4e5d66;">Precios de catálogo verificado. Los precios privados incluyen barco, equipo de esnórquel, fruta/agua, guía y la tasa de conservación marina de $25. Mejores condiciones: junio–octubre y diciembre–marzo.</p>
+      </section>
+
+      <section class="tour-section">
+        <h2>Lo más destacado de la excursión en imágenes</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <img src="{{ 'underwater-fish-coral-reef-zanzibar.jpg' | cdnFile }}" alt="{{ 'underwater-fish-coral-reef-zanzibar.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Jardines de coral vivos</span>
+          </div>
+          <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <img src="{{ 'dolphins-swimming-near-boat-tour.jpg' | cdnFile }}" alt="{{ 'dolphins-swimming-near-boat-tour.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Manadas de delfines salvajes</span>
+          </div>
+          <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <img src="{{ 'girl-snorkel-mask-beach-sand.jpg' | cdnFile }}" alt="{{ 'girl-snorkel-mask-beach-sand.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Arrecifes poco profundos y cristalinos</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Duración y punto de encuentro</h2>
+        <p><strong>Duración:</strong> 3–6 horas (se recomienda salida por la mañana)</p>
+        <p><strong>Punto de encuentro:</strong> Matemwe, Nungwi o Kendwa — recogida en hoteles cercanos incluida</p>
+      </section>
+      <section class="tour-section">
+        <h2>Notas importantes</h2>
+        <ul class="notes-list">
+      <li>Tasa de conservación marina: $25 para adultos no EAC (incluida en nuestro precio)</li>
+      <li>Mejores condiciones: junio–octubre y diciembre–marzo</li>
+      <li>Evita las promesas de «delfines garantizados»: son poco éticas y a menudo ilegales</li>
+      <li>Depende del tiempo; las salidas pueden posponerse con mar agitado</li>
+        </ul>
+      </section>
+      <section class="tour-section">
+        <h2>Qué está incluido</h2>
+        <ul class="includes-list">
+      <li>Barco a motor con capitán y tripulación autorizados</li>
+      <li>Equipo de esnórquel y chalecos salvavidas de seguridad</li>
+      <li>Fruta tropical fresca y agua mineral</li>
+      <li>Guía marino certificado</li>
+      <li>Tasa oficial de conservación marina de Mnemba ($25/adulto incluida)</li>
+        </ul>
+      </section>
+      <section class="tour-section">
+        <h2>¿Para quién es esta excursión?</h2>
+        <p>La excursión es apta para principiantes, familias y esnórquelers con experiencia: los arrecifes poco profundos del atolón son fáciles, el equipo está incluido y hay chalecos salvavidas para todos a bordo. Si quieres encontrarte con tortugas marinas verdes con calma, este es tu sitio: no se persigue ni se acosa a los animales, y los barcos los observan a una distancia respetuosa. Los fotógrafos se benefician de las aguas claras y de los dos puntos de esnórquel con jardines de coral vivos.</p>
+      </section>
+      <section class="tour-section">
+        <h2>Qué llevar</h2>
+        <ul class="notes-list">
+      <li>Protector solar seguro para arrecifes y un sombrero</li>
+      <li>Baño y una toalla</li>
+      <li>Funda impermeable para el móvil o la cámara</li>
+      <li>Un poco de efectivo para bebidas o recuerdos a bordo</li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="info-card">
+        <h3>📍 Detalles de la excursión</h3>
+        <ul>
+          <li><span class="label">Duración:</span><span class="value">3–6 horas (salida por la mañana recomendada)</span></li>
+          <li><span class="label">Lugar:</span><span class="value">Matemwe / Nungwi / Kendwa → atolón de Mnemba</span></li>
+          <li><span class="label">Categoría:</span><span class="value">{{ 'MAR' | attractionTypeLabel(lang) }}</span></li>
+        </ul>
+        <div class="booking-card">
+          <div class="price">{% catPrice tour_slug %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ persona</span></div>
+          <h3>¿Listo para reservar?</h3>
+          <p style="opacity: 0.8; margin-bottom: 1.25rem;">Envíanos tu fecha deseada y el tamaño del grupo por WhatsApp. Confirmamos con precio fijo y todas las tasas incluidas.</p>
+          <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hola%20Spice%20%26%20Sail%2C%20quiero%20reservar%20{{ title | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+          <p class="note">✓ Tasas de conservación marina incluidas • Anticipo del 20 % para asegurar barco y equipo • Garantía climática del 100 %</p>
+        </div>
+      </div>
+    </aside>
+</div>
+</main>
+
+{% include "footer.njk" %}
