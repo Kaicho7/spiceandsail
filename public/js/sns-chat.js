@@ -559,7 +559,7 @@
     '@media (prefers-reduced-motion:reduce){.sns3-typing i{animation:none}.sns3-log{scroll-behavior:auto}}',
     '@media (max-width:' + CFG.mobileBreakpoint + 'px){:root{--sns3-b:' + CFG.launcherBottomMobile + 'px}',
     '.sns3-panel{right:0;left:0;bottom:0;top:0;width:100%;max-width:100%;height:100%;height:100dvh;border-radius:0;border:0}',
-    '.sns3-launcher{right:14px}.sns3-launcher span{display:none}.sns3-launcher{padding:14px}.sns3-callout{right:14px}}'
+    '.sns3-launcher{right:12px}.sns3-launcher span{display:none}.sns3-launcher{padding:11px}.sns3-launcher svg{width:20px;height:20px}.sns3-callout{right:12px}}'
   ].join('\n');
 
   function build() {
