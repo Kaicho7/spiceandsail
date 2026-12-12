@@ -437,7 +437,7 @@ alternate_fr: "https://spiceandsail.com/fr/transferts/"
         const originalText = waBtn.textContent;
         waBtn.textContent = 'Island Concierge wird geöffnet…';
         if (typeof window.snsTrack === 'function') {
-          window.snsTrack('concierge_booking_opened', { service_slug: route.slug, funnel_stage: 'transfers', source: 'transfer_calculator_de' });
+          window.snsTrack('concierge_booking_opened', { service_slug: route.slug, funnel_stage: 'transfers', cta_source: 'transfer_calculator_de' });
         }
         Promise.resolve(window.snsConcierge.openBooking({
           serviceSlug: route.slug,

@@ -223,7 +223,7 @@ eleventyExcludeFromCollections: true
         waBtn.textContent = 'Opening Island Concierge…';
         waBtn.setAttribute('aria-busy', 'true');
         if (typeof window.snsTrack === 'function') {
-          window.snsTrack('concierge_booking_opened', { service_slug: route.slug, funnel_stage: 'transfers', source: 'transfer_calculator' });
+          window.snsTrack('concierge_booking_opened', { service_slug: route.slug, funnel_stage: 'transfers', cta_source: 'transfer_calculator' });
         }
         Promise.resolve(window.snsConcierge.openBooking(options)).then(function (opened) {
           if (!opened) {

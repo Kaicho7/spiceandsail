@@ -147,7 +147,7 @@
         button.textContent = 'Opening concierge…';
         Promise.resolve(window.snsConcierge.openBooking(bookingOpts))
           .then(function (opened) {
-            if (opened) track('concierge_booking_opened', { service_slug: serviceSlug, source: 'hero_cta' });
+            if (opened) track('concierge_booking_opened', { service_slug: serviceSlug, cta_source: 'hero_cta' });
           })
           .catch(function () {
             // The concierge shows its own safe error and fallback.
