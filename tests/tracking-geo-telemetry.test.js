@@ -159,6 +159,7 @@ test('client tracking JS parses cleanly and privacy page exposes consent control
   assert.ok(gaCfg.includes('/api/geo'), 'sns-ga4-config.js must query /api/geo');
   assert.ok(gaCfg.includes('/api/track'), 'sns-ga4-config.js must send first-party telemetry to /api/track');
   assert.ok(gaCfg.includes('pendingEvents'), 'sns-ga4-config.js must buffer pre-consent events');
+  assert.ok(!/dataLayer\.push\(\[/.test(gaCfg), 'sns-ga4-config.js must push Arguments via gtag/helper, not plain Arrays');
 
   const mainJs = fs.readFileSync(path.join(ROOT, 'public', 'js', 'main.js'), 'utf8');
   assert.ok(mainJs.includes('scroll_depth_90'), 'main.js must track scroll_depth_90');

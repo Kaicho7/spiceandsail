@@ -35,13 +35,21 @@ metaRobots: "noindex,nofollow"
         try {
           var params = new URLSearchParams(window.location.search);
           var ref = params.get('ref');
+          var savedMsg = null;
+          try {
+            savedMsg = window.sessionStorage.getItem('sns_last_wa_text');
+            if (savedMsg) window.sessionStorage.removeItem('sns_last_wa_text');
+          } catch (e2) {}
+          var waBtn = document.getElementById('wa-continue-btn');
           if (ref) {
             var refEl = document.getElementById('enquiry-ref');
             var refBox = document.getElementById('ref-box');
-            var waBtn = document.getElementById('wa-continue-btn');
             if (refEl) refEl.textContent = ref;
             if (refBox) refBox.style.display = 'block';
-            if (waBtn) waBtn.href = 'https://wa.me/{{ site.contact.whatsapp }}?text=' + encodeURIComponent('Hello Spice and Sail! Following up on my enquiry reference: ' + ref);
+          }
+          if (waBtn) {
+            var waText = savedMsg || (ref ? 'Hello Spice and Sail! Following up on my enquiry reference: ' + ref : '');
+            if (waText) waBtn.href = 'https://wa.me/{{ site.contact.whatsapp }}?text=' + encodeURIComponent(waText);
           }
         } catch (e) {}
       </script>

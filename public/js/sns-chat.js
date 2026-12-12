@@ -733,6 +733,10 @@
         body.appendChild(ul);
       }
       body.appendChild(h('div', { class: 'sns3-note', text: t('team_confirms') }));
+      body.appendChild(h('div', { class: 'sns3-actions' }, [
+        h('button', { class: 'sns3-btn sm', type: 'button', text: '📩 ' + t('send_enquiry'), onclick: function () { leadForm(); } }),
+        waButton()
+      ]));
       log.appendChild(h('div', { class: 'sns3-row bot' }, [h('div', { class: 'sns3-b', style: 'max-width:100%;width:100%;background:transparent;padding:0' }, [body])]));
       state.lastQuote = { slug: q.serviceSlug, display: q.status === 'quoted' ? q.totalDisplay : null }; save();
       scrollDown();
@@ -778,6 +782,10 @@
     body.appendChild(h('div', { class: 'sns3-ctrl' }, [h('div', { style: 'flex:1;min-width:140px' }, [date]),
       h('button', { class: 'sns3-btn sm ghost', type: 'button', text: t('recalc'), onclick: function () { state.dateISO = date.value || null; showQuote(slug, row); } })]));
     body.appendChild(h('div', { class: 'sns3-note', text: t('team_confirms') }));
+    body.appendChild(h('div', { class: 'sns3-actions' }, [
+      h('button', { class: 'sns3-btn sm', type: 'button', text: '📩 ' + t('send_enquiry'), onclick: function () { leadForm(); } }),
+      waButton()
+    ]));
     var row = h('div', { class: 'sns3-row bot' }, [h('div', { class: 'sns3-b', style: 'max-width:100%;width:100%;background:transparent;padding:0' }, [body])]);
     return row;
   }

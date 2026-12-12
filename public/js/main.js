@@ -215,6 +215,9 @@ document.addEventListener('DOMContentLoaded', function () {
           'Group size: ' + field('group_size'),
           'Message: ' + field('message')
         ].join('\n');
+        try {
+          window.sessionStorage.setItem('sns_last_wa_text', msg);
+        } catch (e) {}
         window.open('https://wa.me/255707939265?text=' + encodeURIComponent(msg), '_blank', 'noopener');
         window.location.href = '/thank-you/?ref=' + encodeURIComponent(res.data.reference || '');
       })

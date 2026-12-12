@@ -103,6 +103,10 @@
     window.__snsGa4Loaded = true;
     window.SNS_ANALYTICS_ID = measurementId;
     window.dataLayer = window.dataLayer || [];
+    // gtag.js only processes Arguments objects in dataLayer, not plain Arrays.
+    function pushGtagArgs() {
+      window.dataLayer.push(arguments);
+    }
     window.gtag = function () {
       window.dataLayer.push(arguments);
       if (arguments[0] === 'event' && typeof arguments[1] === 'string') {
@@ -110,15 +114,16 @@
       }
     };
 
-    window.dataLayer.push(['js', new Date()]);
-    window.dataLayer.push(['config', measurementId, {
+    pushGtagArgs('js', new Date());
+    pushGtagArgs('config', measurementId, {
       page_path: window.location.pathname,
       transport_type: 'beacon'
-    }]);
+    });
 
     if (pendingEvents.length) {
       for (var i = 0; i < pendingEvents.length; i++) {
-        window.dataLayer.push(['event', pendingEvents[i][0], pendingEvents[i][1]]);
+        // Pre-consent stub already recorded these in /api/track; forward only to GA4.
+        pushGtagArgs('event', pendingEvents[i][0], pendingEvents[i][1]);
       }
       pendingEvents.length = 0;
     }

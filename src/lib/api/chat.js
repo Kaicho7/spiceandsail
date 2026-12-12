@@ -473,7 +473,7 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
   }
 
   const hoursNote = (afterHours && turnCount === 1)
-    ? '\n\n*Note: Our human operations desk is offline right now — messages are answered the next business morning (' + businessHoursLabel + ').*'
+    ? '\n\n*After-hours priority queue:* Our Mbuzini desk opens at 06:00 EAT (' + businessHoursLabel + '). Send your dates and contact details here to get an instant SP enquiry reference and first-in-line confirmation, or message us on WhatsApp anytime.'
     : '';
 
   // ---- hotel stay rates (partner hotels, private quoting) ----
@@ -846,7 +846,7 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
 
   if (intent === 'hours') {
     return {
-      message: 'Our team is available **' + businessHoursLabel + '**. ' + (afterHours ? 'We\'re currently offline — messages will be answered the next business morning.' : 'We\'re online right now and reply ' + replyWindow + '.') + '\n\nYou can also reach us on WhatsApp: ' + BUSINESS_WHATSAPP_DISPLAY,
+      message: 'Our team is available **' + businessHoursLabel + '**. ' + (afterHours ? 'Our desk opens at 06:00 EAT — submit your enquiry right here for an instant SP reference and priority morning confirmation.' : 'We\'re online right now and reply ' + replyWindow + '.') + '\n\nYou can also reach us on WhatsApp: ' + BUSINESS_WHATSAPP_DISPLAY,
       quickReplies: ['Plan my trip', 'Get a quote'],
       requestContact: false,
     };
@@ -1075,7 +1075,7 @@ function buildSimpleSystemPrompt(profile, deterministicResult, lang) {
     'Reply concisely and helpfully in ' + targetLang + '. Use the DETERMINISTIC DATA and GUEST PROFILE provided — never invent prices, discounts, or availability. ' +
     'Every dollar figure must come from the data below. Never say a booking is confirmed, locked, or reserved. ' +
     'Say "pending team confirmation". Our team replies ' + replyWindow + '. ' +
-    (afterHours ? 'The team is offline now — mention messages are answered next business morning. ' : '') +
+    (afterHours ? 'Our desk opens at 06:00 EAT — encourage the guest to leave their details for an instant SP reference and priority confirmation. ' : '') +
     'Never compare with OTAs. Never claim to be a registered tour operator. ' +
     'For insurance ($44) and hotel tax ($4-$5): say "verify current amounts on the official portal". ' +
     '\n\nGUEST PROFILE:\n' + JSON.stringify({
