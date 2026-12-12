@@ -107,7 +107,9 @@
 /blog/zanzibar-airport-transfer-guide/   /blog/zanzibar-airport-transfer-cost-2026/  301
 /blog/zanzibar-malaria-health-guide-2025/  /blog/zanzibar-malaria-health-guide-2026/  301
 /blog/zanzibar-marine-park-fees-2025/   /blog/zanzibar-marine-fees-explained/  301
-/blog/zanzibar-packing-list-2025/   /blog/zanzibar-packing-guide/  301
+/blog/zanzibar-packing-list-2025/   /packing-guide/  301
+/blog/zanzibar-packing-guide/   /packing-guide/  301
+/blog/zanzibar-vs-mainland-safari-guide/   /blog/safari-from-zanzibar-guide/  301
 /blog/zanzibar-visa-guide-2025/   /blog/zanzibar-visa-guide-2026/  301
 
 # Retired Netlify function endpoints (GSC 404s) -> Cloudflare Pages API

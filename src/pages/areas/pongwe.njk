@@ -1,5 +1,5 @@
 ---
-title: "Pongwe Beach, Zanzibar: Quiet Cove Guide"
+title: "Pongwe Beach, Zanzibar: Lagoon & Stays"
 description: "Northeast coast -- secluded reef-protected lagoon, high-end boutique, walk-in snorkeling, very quiet. 45 min from airport."
 permalink: "/areas/pongwe/"
 areaDataKey: "Pongwe"
@@ -29,9 +29,9 @@ areaDataKey: "Pongwe"
         <h2>Pongwe Quick Stats</h2>
       </div>
       <div class="stats-grid" style="max-width: 800px; margin: 0 auto;">
-        <div class="stat-item reveal"><span class="stat-number">{{ hotels.hotels | filterByZone(title) | length }}</span><span class="stat-label">Partner Hotels</span></div>
-        <div class="stat-item reveal"><span class="stat-number">{{ attractions.attractions | filterByZone(title) | length }}</span><span class="stat-label">Attractions</span></div>
-        <div class="stat-item reveal"><span class="stat-number">{{ tours | filterByZone(title) | length }}</span><span class="stat-label">Recommended Tours</span></div>
+        <div class="stat-item reveal"><span class="stat-number">{{ hotels.hotels | filterByZone(areaDataKey) | length }}</span><span class="stat-label">Partner Hotels</span></div>
+        <div class="stat-item reveal"><span class="stat-number">{{ attractions.attractions | filterByZone(areaDataKey) | length }}</span><span class="stat-label">Attractions</span></div>
+        <div class="stat-item reveal"><span class="stat-number">{{ tours | filterByZone(areaDataKey) | length }}</span><span class="stat-label">Recommended Tours</span></div>
         <div class="stat-item reveal"><span class="stat-number">{{ areaData.climate.bestSwimMonths }}</span><span class="stat-label">Best Swim Months</span></div>
         <div class="stat-item reveal"><span class="stat-number">{{ areaData.transport.fromAirport.timeMin }}-{{ areaData.transport.fromAirport.timeMax }} min</span><span class="stat-label">From Airport</span></div>
         <div class="stat-item reveal"><span class="stat-number">{{ areaData.practical.atms.split(' ')[0] }} ATMs</span><span class="stat-label">In Area</span></div>
@@ -172,7 +172,7 @@ areaDataKey: "Pongwe"
         </div>
       </div>
       <div class="cards-grid hotel-grid">
-{% for hotel in hotels.hotels | filterByZone(title) %}
+{% for hotel in hotels.hotels | filterByZone(areaDataKey) %}
   <article class="card hotel-card reveal" data-tier="{{ hotel.tier }}" data-zone="{{ hotel.zone }}" data-island="{{ hotel.island }}">
     <div class="card-image" style="position:relative;">
       {% set hImg = hotel | hotelPhoto %}
@@ -206,7 +206,7 @@ areaDataKey: "Pongwe"
         <p class="section-subtitle">Local attractions, dive centers, and activity providers in Pongwe / Michamvi.</p>
       </div>
       <div class="cards-grid attraction-grid">
-{% for attraction in attractions.attractions | filterByZone(title) %}
+{% for attraction in attractions.attractions | filterByZone(areaDataKey) %}
   {% set detailSlug = attractionsToBuild | findBySlug(attraction.slug) %}
   <article class="card attraction-card reveal" data-type="{{ attraction.category }}">
     <div class="card-image" style="position:relative;">
@@ -239,7 +239,7 @@ areaDataKey: "Pongwe"
         <p class="section-subtitle">The best day tours and experiences starting from Pongwe / Michamvi.</p>
       </div>
       <div class="cards-grid tour-grid">
-{% for tour in tours | filterByZone(title) %}
+{% for tour in tours | filterByZone(areaDataKey) %}
   <article class="card tour-card reveal" data-category="{{ tour.category }}">
     <div class="card-image" style="position:relative;">
       <img src="{{ (__slugMap[tour.seo_slug] or __slugMap[tour.slug] or 'default-tour-hero.jpg') | cdnFile }}" alt="{{ tour.title }}" loading="lazy">

@@ -127,13 +127,12 @@ test('2026-12 trends audit: core tour pages target tour/Zanzibar queries cleanly
   }
 });
 
-test('2026-12 trends expansion: all 8 topical cluster guides built with BlogPosting schema & contributor', () => {
+test('2026-12 trends expansion: all 7 topical cluster guides built with BlogPosting schema & contributor', () => {
   const clusterSlugs = [
     'zanzibar-diving-snorkeling-guide',
     'zanzibar-vs-pemba-vs-mafia',
     'zanzibar-water-sports-kitesurfing',
     'zanzibar-deep-sea-fishing-guide',
-    'zanzibar-vs-mainland-safari-guide',
     'getting-around-zanzibar-transport',
     'stone-town-forodhani-swahili-food',
     'stone-town-vs-nungwi-and-turtles',
@@ -162,7 +161,7 @@ test('2026-12 Ahrefs audit: zero Schema.org type/prop regressions, zero dead lin
   const kitesurf = readDist('blog/zanzibar-water-sports-kitesurfing/index.html');
   assert.ok(!kitesurf.includes('/blog/best-time-to-visit-zanzibar-2026/'), 'broken blog link must be fixed');
 
-  const packing = readDist('blog/zanzibar-packing-guide/index.html');
+  const packing = readDist('packing-guide/index.html');
   assert.ok(!packing.includes('/blog/zanzibar-visa-guide-2025/'), 'redirected 2025 visa link must be gone');
 
   const transfers = readDist('transfers/index.html');

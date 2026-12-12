@@ -88,7 +88,9 @@ test('audit: retired blog slugs redirect to built canonical pages', () => {
     '/blog/zanzibar-airport-transfer-guide/': '/blog/zanzibar-airport-transfer-cost-2026/',
     '/blog/zanzibar-malaria-health-guide-2025/': '/blog/zanzibar-malaria-health-guide-2026/',
     '/blog/zanzibar-marine-park-fees-2025/': '/blog/zanzibar-marine-fees-explained/',
-    '/blog/zanzibar-packing-list-2025/': '/blog/zanzibar-packing-guide/',
+    '/blog/zanzibar-packing-list-2025/': '/packing-guide/',
+    '/blog/zanzibar-packing-guide/': '/packing-guide/',
+    '/blog/zanzibar-vs-mainland-safari-guide/': '/blog/safari-from-zanzibar-guide/',
     '/blog/zanzibar-visa-guide-2025/': '/blog/zanzibar-visa-guide-2026/',
   };
   const sitemap = read(built('sitemap.xml'));

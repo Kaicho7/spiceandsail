@@ -166,3 +166,17 @@ Rule: tick a task only after its Check command exits 0. Record the command outpu
 - [x] Bound LLM fallback cascade in `tryLLM` so later providers are not started after one full per-provider timeout has elapsed.
   - Check: `npm run build` exit 0; `npm test` 210/210.
 - Verification (2026-12-12): `npm run build` exit 0; `npm test` 210/210 pass (run independently before and after these fixes).
+
+## P11 — Untitled Folder / APPLE audit takeover (2026-12-12, OpenCode)
+- [x] Audit `APPLE/*.zip` against the source folders (hash-spot-checked 4 inner files: identical). No new content; duplicates only.
+- [x] Audit the 08:19 AI Studio action sheet (116 rows) + rewrites (109 rows) against current rendered site: rewrites substantively implemented by `0890fac` (0 remaining ellipsis/title-length/meta-length issues by quality criteria); P0 dive-location fixes and thin `hotel-the-one-resort` (272w -> ~1,552w) verified done.
+- [x] Fix root cause of empty area-page sections: 12 area templates called `filterByZone(title)` (strict every-token match on full page title returns no hotels/attractions). Switched all to `filterByZone(areaDataKey)`, matching `matemwe.njk`/`stone-town.njk`.
+  - Check: dist area pages link attractions/hotels/tours again (e.g. jambiani 5 attractions/24 hotels, nungwi 7/33); 61 of 62 low-inlink audit rows now have >=2 unique inlinks (the 62nd is the merged-away safari guide).
+- [x] Apply CSV area-title rewrites supported by site copy (Kendwa tide-free, Kiwengwa kiting, Michamvi peninsula, Pongwe lagoon, Paje/Nungwi/Chake Chake/Kizimkazi), shortened to keep rendered titles <=60 chars per project test. Wambaa "Eco-Lodges" skipped (unsupported in site copy).
+- [x] Merge packing cannibalisation: blog packing guide content folded into `/packing-guide/` (Golden Rule, Tech/Money/Power, traveler-type lists, dress-code do/avoid, buy-locally, ZIC document link); `/blog/zanzibar-packing-guide/` 301 -> `/packing-guide/`; `/blog/zanzibar-packing-list-2025/` retargeted to `/packing-guide/`; internal links updated.
+- [x] Merge safari cannibalisation: vs-mainland guide folded into `safari-from-zanzibar-guide` (Short Answer callout, Northern vs Southern circuit table, camps vs lodges, experiences, packing checklist; prices match concierge catalogue); `/blog/zanzibar-vs-mainland-safari-guide/` 301 -> `/blog/safari-from-zanzibar-guide/`; `/safaris/` + llms.txt links updated.
+  - Check: old URLs absent from dist + sitemap (213 URLs); `npm test` 210/210 after updating audit tests.
+- [ ] P2 thin content remainder: 5 English blog posts still <350 main-content words (ethical-dolphin 209w, rainy-season 230w, nungwi-vs-paje 234w, chumbe-vs-mnemba 241w, private-vs-shared 251w by main-content count) and 9 locale health/insurance/tour pages (187–279w). Locale pages not machine-expanded (unreviewed translations); English expansions need catalogue-sourced sections per post.
+- [ ] `/hotels/` DOM: still 289 KB with 193 crawlable links to noindex hotel pages (owner design decision: JS filter vs selective indexing — unchanged).
+- [ ] Pemba dive attractions (e.g. `pemba-island-divers`, `dive-360-pemba-ltd`) have no detail pages, so area cards link nowhere; Dive Point title/slug still say Pongwe while bases are Matemwe/Nungwi (needs operator verification before any slug/301 change).
+- Verification (2026-12-12): `npm run build` exit 0; `npm test` 210/210; dist checks above.
