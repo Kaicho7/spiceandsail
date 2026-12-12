@@ -13,7 +13,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g616018-d7105027",
       "description": "Baraka Natural Aquarium in Nungwi is a community-run turtle sanctuary where visitors can swim with and feed rescued sea turtles in natural coral lagoon pools. The project supports local conservation and education programs. Three experiences are offered: turtle swimming, feeding, and zoo visit, each at $10 per person. Open daily with guided tours available.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Baraka Natural Aquarium in Nungwi is a community turtle sanctuary where visitors can feed and swim with rescued sea turtles in a natural tidal lagoon."
     },
     {
       "id": "cheetahs-rock",
@@ -28,7 +29,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d6964175",
       "description": "Cheetah's Rock in Kama is Zanzibar's premier ethical wildlife sanctuary offering exclusive encounters with rescued cheetahs, zebras, lemurs, and other animals. Strictly limited daily capacity ensures animal welfare. Three tours: VIP Otter Experience ($150), Great Wildlife Tour ($180), Combined Tour ($300). Age 15+ required. Roundtrip transfers included from major zones.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Cheetah's Rock in Kama is an ethical wildlife sanctuary in Zanzibar offering pre-booked guided encounters with rescued cheetahs, zebras, and lemurs."
     },
     {
       "id": "forodhani-market-official",
@@ -43,7 +45,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d571874",
       "description": "Forodhani Gardens night market in Stone Town is Zanzibar's most famous street food destination, transforming the waterfront every evening into a vibrant culinary scene. Locals and visitors gather for grilled lobster, octopus, Zanzibar pizza (a crispy fried parcel with egg, onion, and cheese), sugarcane juice, urojo (Zanzibar mix), and tropical fruit skewers. The market opens around sunset and runs late into the night. A must-visit for food lovers wanting authentic Zanzibari flavors in a spectacular setting overlooking the Indian Ocean.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Forodhani Gardens night market in Stone Town is a waterfront street-food hub serving grilled seafood, Zanzibar pizza, and fresh sugarcane juice."
     },
     {
       "id": "fukuchani-ruins",
@@ -58,7 +61,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d571874",
       "description": "Fukuchani ruins on Zanzibar's northwest coast reveal the archaeological remains of a 16th-century Portuguese settlement and earlier Shirazi trading post dating back to the 12th century. Coral stone foundations, mosque remnants, and pottery fragments tell the story of Zanzibar's layered maritime history and Swahili coast trade networks. The site is accessible via a scenic beach walk from Kendwa or Nungwi, passing traditional fishing villages. A quiet, off-the-beaten-path historical excursion.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Explore the Fukuchani Ruins on the northwest coast, featuring coral-stone remains of a 16th-century Portuguese outpost and early Swahili settlement."
     },
     {
       "id": "house-of-wonders",
@@ -73,7 +77,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d317075",
       "description": "Beit-al-Ajaib (House of Wonders) is Stone Town's most iconic landmark — a grand ceremonial palace built in 1883 for Sultan Barghash bin Said. It was the first building in Zanzibar to have electricity and an elevator, hence its name. The massive coral stone structure with its distinctive verandas and clock tower dominates the waterfront. Currently undergoing UNESCO-supported restoration; the exterior courtyard and ground floor are accessible, offering glimpses of its former grandeur and Swahili-Omani architecture.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Beit-al-Ajaib (House of Wonders) in Stone Town is an 1883 ceremonial palace built as the first building in East Africa with electricity."
     },
     {
       "id": "jozani-chwaka-bay-nat-park",
@@ -88,7 +93,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d571872",
       "description": "Jozani Chwaka Bay National Park protects Zanzibar's last remaining indigenous forest and the endangered Zanzibar red colobus monkey (Procolobus kirkii), an endemic species found nowhere else on earth. Guided walks traverse mangrove boardwalks, coastal forest trails, and the Pete-Jozani mangrove corridor. Blue Sykes monkeys, lesser bushbabies, Ader's duiker, and over 50 bird species also inhabit the park. Entry fees directly fund conservation and community projects. Best visited early morning for wildlife activity.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Jozani Chwaka Bay National Park protects Zanzibar's last indigenous forest, mangrove boardwalk, and the endemic Zanzibar red colobus monkey."
     },
     {
       "id": "kuza-cave",
@@ -118,7 +124,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d571874",
       "description": "Mangapwani Slave Chambers on the northwest coast are hidden coral caves where enslaved people were illegally held after the 1873 abolition decree, awaiting clandestine transport to Arabia and Persia. The main chamber, a natural coral cave with a freshwater pool, and the adjacent artificial chamber carved into the cliff tell a somber but essential chapter of Zanzibar's history. Guided tours provide historical context on the East African slave trade, abolition efforts, and the site's archaeological significance. A reflective, educational experience.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Mangapwani Slave Chambers are historic coastal coral caves north of Stone Town where enslaved people were hidden after the 1873 abolition treaty."
     },
     {
       "id": "menai-bay-conservation",
@@ -133,7 +140,8 @@
       "directory_url": "https://www.tanzaniaparks.go.tz",
       "description": "Menai Bay Conservation Area encompasses the marine ecosystems off Fumba peninsula and the southwest coast, protecting coral reefs, seagrass beds, mangrove forests, and marine biodiversity. The area is famous for Safari Blue dhow excursions — traditional sailing trips to sandbanks and snorkeling sites — and responsible dolphin watching. Community-based management by local fishing villages ensures sustainable tourism and fishing practices. The $10 per adult marine fee (included in our Safari Blue price) funds ranger patrols, reef monitoring, and community development.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Menai Bay Conservation Area protects coral reefs, mangroves, sandbanks, and sea turtle nesting sites off Zanzibar's southwest coast near Fumba."
     },
     {
       "id": "mnarani-marine-turtle-pond",
@@ -148,7 +156,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g616018-d2208007",
       "description": "Mnarani Marine Turtle Pond in Nungwi is a natural lagoon connected to the ocean where endangered hawksbill and green sea turtles are protected, rehabilitated, and released. Visitors can observe turtles at different life stages from hatchlings to adults, learn about turtle biology and conservation challenges, and witness scheduled feeding sessions. The project, run by local conservationists, also conducts beach patrols to protect nesting sites. All visits support the project's rescue, rehabilitation, and community education programs.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Mnarani Marine Turtle Conservation Pond in Nungwi is a natural tidal coral lagoon protecting injured and juvenile green and hawksbill sea turtles."
     },
     {
       "id": "mrembo-spa-traditional-services",
@@ -163,7 +172,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d2251141",
       "description": "Mrembo Spa in Stone Town offers authentic Swahili wellness traditions using locally sourced ingredients — clove oil from Pemba, coconut from coastal groves, seaweed from Jambiani farms, and henna from Zanzibari gardens. Services include traditional Swahili massage with warm herbal oils, bridal henna artistry, coconut body scrubs, and bridal preparation ceremonies. Located in a restored historic building, the spa provides a cultural wellness journey connecting visitors to Zanzibar's centuries-old healing traditions.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Mrembo Spa in Stone Town offers traditional Swahili massages and body treatments crafted with Pemba clove oil, coconut, lemongrass, and local spices."
     },
     {
       "id": "nakupenda-sandbank",
@@ -178,7 +188,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d10123547",
       "description": "Nakupenda Sandbank is a pristine crescent of white coral sand that emerges from turquoise waters off Stone Town at low tide, accessible by a 20-minute boat ride. The sandbank offers crystal-clear shallow waters perfect for swimming, wading, and snorkeling over healthy coral patches. Day trips typically include a seafood barbecue lunch on the sand, fresh fruit, and snorkeling gear. Best visited at low tide when the sandbank is fully exposed. Combine with Prison Island visit for a perfect half-day excursion.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Nakupenda Sandbank is a white coral sandbar 20 minutes by boat from Stone Town, famous for shallow turquoise swimming, snorkeling, and seafood lunches."
     },
     {
       "id": "old-fort-cultural-desk",
@@ -193,7 +204,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d317076",
       "description": "Ngome Kongwe (Old Fort) is the oldest surviving building in Stone Town, built by Omani Arabs in the late 17th century on the foundations of a Portuguese chapel. The massive coral stone walls with castellated towers have served as a garrison, prison, and marketplace over three centuries. Today it houses a cultural center with artisan shops, an open-air amphitheater hosting taarab and ngoma performances, and the Zanzibar Cultural Arts Centre. Free entry; rooftop offers panoramic views of the harbor and Forodhani Gardens.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Ngome Kongwe (Old Fort) is Stone Town's oldest building, a late-17th-century Omani stone fortress now hosting cultural shows and craft stalls."
     },
     {
       "id": "palace-museum",
@@ -208,7 +220,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d477814",
       "description": "Beit al-Sahel (Palace Museum) served as the Sultan's official residence from the late 19th century until the 1964 revolution. The palace displays royal furniture, ceremonial regalia, portraits of sultans, historical photographs, and artifacts documenting Zanzibar's sultanate era and the 1964 revolution. The building showcases classic Omani-Arab architecture with carved teak doors, ornate plasterwork, marble floors, and European-influenced chandeliers. Guided tours provide context on the sultanate's political history and the 1964 revolution.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Beit al-Sahel (Palace Museum) on Stone Town's waterfront was the Sultan's royal residence until 1964 and displays historic Zanzibari artifacts."
     },
     {
       "id": "princess-salme-spice-garden",
@@ -223,7 +236,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d10207555",
       "description": "Princess Salme Spice Garden in Kidichi honors Princess Salme (Emily Ruete, 1844–1924), a Zanzibari princess who fled to Germany and wrote 'Memoirs of an Arabian Princess,' offering a rare insider's view of 19th-century sultanate court life. The garden cultivates cloves, nutmeg, cinnamon, vanilla, cardamom, and black pepper in traditional plantation layout. Guided tours include spice tasting, traditional hand-grinding demonstrations, and storytelling about Princess Salme's remarkable life between two worlds. Optional Swahili lunch available.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Princess Salme Spice Garden in Kidichi celebrates the legacy of Emily Ruete (1844–1924) with guided tastings of fresh cloves, vanilla, and cinnamon."
     },
     {
       "id": "prison-island-changuu",
@@ -238,7 +252,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d477813",
       "description": "Changuu (Prison Island) was purchased by the British in 1893 intending to build a prison for rebellious slaves, but became a quarantine station for yellow fever and other diseases. Today it's famous for its population of giant Aldabra tortoises (Aldabrachelys gigantea), some estimated at 150+ years old, brought from Seychelles in the 1920s. The island offers coral reef snorkeling, a small museum on quarantine history, and peacocks roaming freely. 20-minute boat ride from Stone Town. Combine with Nakupenda sandbank for a perfect half-day marine excursion.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Prison Island (Changuu), a 25-minute boat ride from Stone Town, is home to Aldabra giant tortoises, 1893 quarantine ruins, and clear reef snorkeling."
     },
     {
       "id": "seaweed-center-paje",
@@ -253,7 +268,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g670440-d3958988",
       "description": "The Seaweed Center in Paje is a women's cooperative empowering local women through sustainable seaweed farming and value-added cosmetic production. Visitors learn the complete cultivation cycle — from planting seedlings on rope lines in the intertidal zone to harvesting, drying, and processing into organic skincare products including soaps, lotions, and scrubs. The center provides fair wages, training, and economic independence for over 50 women. Visitors can purchase products directly, supporting the cooperative. Combine with kitesurfing or Kuza Cave visit.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "The Seaweed Center in Paje is a women-led cooperative where visitors tour coastal seaweed farms and see natural soaps and cosmetics made by hand."
     },
     {
       "id": "spice-farm-tour-kidichi",
@@ -268,7 +284,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d10207555",
       "description": "Kidichi and Kizimbani spice farms offer immersive guided tours of Zanzibar's legendary spice plantations — cloves, nutmeg, cinnamon, vanilla, cardamom, black pepper, turmeric, and ginger grown in traditional agroforestry systems. Expert guides explain cultivation, harvesting, and the historical spice trade that made Zanzibar the 'Spice Island' and a global trade hub. Tours include tasting fresh spices, traditional hand-grinding demonstrations using mortar and pestle, and optional Swahili lunch featuring spice-infused dishes. The spice trade shaped Zanzibar's history, architecture, and multicultural identity.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Visit Kidichi and Kizimbani spice farms for guided walks tasting fresh cloves, nutmeg, cinnamon, vanilla, cardamom, and tropical seasonal fruits."
     },
     {
       "id": "stone-town-food-market",
@@ -283,7 +300,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d571874",
       "description": "Darajani Market is Stone Town's bustling central marketplace where the rhythm of daily Zanzibari life unfolds. Early morning brings fishing boats unloading fresh catch — tuna, kingfish, octopus, lobster — while vendors display pyramids of tropical fruits (mangoes, jackfruit, passion fruit, rambutan), aromatic spices, fresh vegetables, and household goods. The sensory immersion — colors, aromas, Swahili bargaining, calls to prayer — offers an authentic glimpse into local life. Best visited early morning (7-9 AM) before tourist crowds.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Darajani Market is Stone Town's historic central bazaar, bustling daily with fresh tropical fruit stalls, whole spices, local seafood, and textiles."
     },
     {
       "id": "zanzibar-butterfly-park",
@@ -298,7 +316,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d1931326",
       "description": "Zanzibar Butterfly Centre near Jozani Forest is a community-based conservation project breeding native butterfly species for biodiversity protection and environmental education. The walk-through aviary showcases the complete lifecycle from egg to caterpillar to chrysalis to adult butterfly, with species like the African Monarch, Citrus Swallowtail, and Zanzibar's endemic butterflies. The project supports local farmers through butterfly farming income and funds conservation education in schools. A unique ecological experience complementing Jozani Forest visits.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Zanzibar Butterfly Centre near Jozani Forest is a community conservation sanctuary showcasing hundreds of native butterflies in a tropical garden."
     },
     {
       "id": "zanzibar-horse-riding-nungwi",
@@ -313,7 +332,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g616018-d7105021",
       "description": "Zanzibar Horse Club in Nungwi offers the unique experience of swimming with horses in the warm Indian Ocean — a bucket-list activity where horses and riders enter the water together at high tide, horses swimming alongside riders in crystal-clear turquoise water. Beach riding along Nungwi's pristine white sand at sunset is also available. Suitable for all riding levels; horses are well-trained and guides ensure safety. High-tide sessions for swimming; sunset beach rides daily. A truly unforgettable Zanzibar experience.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Zanzibar Horse Club in Nungwi offers guided beach rides and unforgettable bareback swimming with horses in the warm shallows of the Indian Ocean."
     },
     {
       "id": "ziff-festival-center",
@@ -328,7 +348,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d317076",
       "description": "Zanzibar International Film Festival (ZIFF) Center in Stone Town is the permanent home of East Africa's longest-running cultural festival, celebrating African cinema, music, and arts since 1997. Year-round, the center hosts film screenings, workshops, art exhibitions, and cultural events celebrating Swahili coast heritage and African diaspora creativity. The annual July festival attracts filmmakers, artists, and audiences from across Africa and beyond. The center's courtyard and screening rooms provide a vibrant cultural hub in the heart of Stone Town.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "The ZIFF Festival Center at Stone Town's Old Fort celebrates East African cinema, Swahili arts, and cultural screenings throughout the year."
     },
     {
       "id": "afro-divers-stone-town",
@@ -343,7 +364,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/afro-divers",
       "description": "Afro Divers in Stone Town is a PADI 5-Star dive center offering daily guided dives to Mnemba Atoll, Menai Bay, and local reefs. Services include PADI courses from Discover Scuba to Divemaster, nitrox, night dives, and underwater photography. Experienced local guides know every coral head and marine life hotspot. Small groups, quality equipment, and safety-first approach. Based in Stone Town with hotel pickup across the island.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Afro Divers in Stone Town is a PADI 5-Star dive center running daily dives to Mnemba Atoll, Menai Bay, and local reefs for beginners and certified divers."
     },
     {
       "id": "blue-bay-diving-center",
@@ -358,7 +380,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/blue-bay-divers",
       "description": "Blue Bay Diving Center at Bluebay Beach Resort in Kiwengwa offers PADI courses and guided dives to Mnemba Atoll and nearby reefs. Resort guests enjoy convenient beachfront access. Services include Discover Scuba, Open Water, Advanced, and specialty courses. Multilingual instructors, quality rental gear, and boat departures from the resort jetty. Ideal for resort guests wanting integrated dive packages.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Blue Bay Diving Center at Bluebay Beach Resort in Kiwengwa offers PADI dive courses and daily reef and Mnemba Atoll boat trips on the northeast coast."
     },
     {
       "id": "buccaneer-diving-jambiani",
@@ -373,7 +396,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/buccaneer-diving-jambiani",
       "description": "Buccaneer Diving in Jambiani is a PADI 5-Star IDC center on the southeast coast, specializing in Mnemba Atoll and local reef diving. Owners are experienced marine biologists offering marine ecology briefings with every dive. Services include PADI courses from Discover Scuba to Instructor, nitrox, sidemount, and underwater photography. Small groups, personalized service, and strong conservation ethos. Beachfront location with own dive boat.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Buccaneer Diving in Jambiani is a PADI 5-Star IDC center on Zanzibar's southeast coast offering PADI courses and guided dives on local coral reefs."
     },
     {
       "id": "dive-360-pemba-ltd",
@@ -403,7 +427,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g616017-d11894982",
       "description": "Dive 710 in Jambiani is a locally-run PADI dive center offering guided dives to Mnemba Atoll and southeast coast reefs. Focus on small groups, marine education, and conservation. Services include PADI courses from Open Water to Divemaster, night dives, and coral restoration programs. Affordable rates with personal attention from local instructors who grew up diving these reefs.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Dive 710 in Jambiani is a locally run PADI dive center offering small-group dives to southeast coast coral reefs, Mnemba Atoll, and certification courses."
     },
     {
       "id": "dive-point-pongwe",
@@ -416,9 +441,10 @@
       "zone": "Pongwe / Michamvi",
       "website": "https://www.divepointzanzibar.com",
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g1160352-d3527264",
-      "description": "Dive Point at The Z Hotel in Pongwe offers boutique diving services to Mnemba Atoll and east coast reefs. Small groups, luxury service, and hotel integration for guests. PADI courses, guided fun dives, and snorkeling trips. High-end equipment and personalized dive planning. Ideal for couples and honeymooners staying at nearby boutique resorts.",
+      "description": "Dive Point Zanzibar is an established PADI 5-Star dive operator with coastal dive centers in Matemwe (Sunshine Marine Lodge) and Nungwi, organizing daily coral reef, wall, and Mnemba Atoll boat dives for visitors staying across Zanzibar's east coast including Pongwe and Michamvi. Small dive groups, full PADI certifications, and convenient hotel pickup transfers are available.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Explore Dive Point Zanzibar (based at Sunshine Marine Lodge in Matemwe, with a Nungwi base) for small-group PADI dives opposite Mnemba Atoll."
     },
     {
       "id": "dive-time-zanzibar",
@@ -433,7 +459,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/dive-time",
       "description": "Dive Time Zanzibar in Nungwi is a PADI 5-Star center on the north coast offering daily boat trips to Mnemba Atoll, Tumbatu Island, and local reefs. Services include full PADI curriculum, specialty courses, and underwater photography. Multilingual team, modern equipment, and flexible scheduling. Popular with resort guests in Nungwi and Kendwa.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Dive Time Zanzibar in Nungwi is a PADI 5-Star dive center running daily boat trips to Mnemba Atoll, Tumbatu Island, and north coast coral reefs."
     },
     {
       "id": "east-africa-diving",
@@ -448,7 +475,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/east-africa-diving",
       "description": "East Africa Diving operates from multiple locations across Zanzibar and Pemba offering comprehensive diving services including PADI courses from beginner to professional levels, liveaboard expeditions to remote atolls, and custom dive expeditions tailored to group interests. The experienced team has deep knowledge of regional marine ecosystems, seasonal patterns, and optimal dive conditions. Corporate packages, group discounts, and flexible scheduling available for travelers with limited time. Hotel pickup island-wide included.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "East Africa Diving operates across Zanzibar and Pemba, offering full PADI certification courses and guided reef and wall dives for all experience levels."
     },
     {
       "id": "east-coast-reef-divers",
@@ -463,7 +491,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g616017-d7714578",
       "description": "East Coast Reef Divers in Jambiani specializes in southeast coast and Mnemba Atoll diving with a strong focus on marine biology education and citizen science. Every dive includes a marine ecology briefing, and guests participate in coral monitoring and fish identification programs. PADI courses from Open Water to Divemaster, guided fun dives, and specialty courses in fish ID and coral restoration. Small groups led by resident marine biologist instructors. Strong community engagement with local schools and conservation NGOs.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "East Coast Reef Divers in Jambiani offers small-group diving on southeast Zanzibar reefs and Mnemba Atoll with a strong focus on marine conservation."
     },
     {
       "id": "extreme-blue",
@@ -478,7 +507,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g616018-d8745585",
       "description": "Extreme Blue in Nungwi is a high-energy dive and watersports center offering PADI courses from Discover Scuba to Divemaster, plus kitesurfing, parasailing, jet skiing, and banana boat rides. Adventure-focused with modern equipment, certified instructors, and beachfront location with direct ocean access. Popular with younger travelers, groups, and adrenaline seekers wanting maximum activity variety in one location. Multilingual team, flexible scheduling, and resort partnerships across Nungwi and Kendwa.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Extreme Blue in Nungwi is an energetic dive and water sports center offering PADI courses from Discover Scuba to Divemaster plus kitesurfing trips."
     },
     {
       "id": "fun-divers-zanzibar-pemba",
@@ -523,7 +553,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g616017-d11894982",
       "description": "Jambiani Scuba Center is a locally-run PADI 5-Star dive center on the southeast coast offering affordable guided dives to Mnemba Atoll and southeast coast reefs with a focus on local employment and community development. PADI courses from Open Water to Divemaster, daily Mnemba Atoll trips, and reef conservation programs. Beachfront location with own dive boat, equipment rental, and classroom. Profits support local marine conservation initiatives and community projects.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Jambiani Scuba Center is a locally owned PADI 5-Star dive shop on the southeast coast offering reef dives, PADI courses, and Mnemba Atoll excursions."
     },
     {
       "id": "kizimkazi-dive-dolphin",
@@ -538,7 +569,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g1160351-d3326168",
       "description": "Kizimkazi Dive & Dolphin on Zanzibar's south coast uniquely combines PADI diving services with ethical dolphin watching tours following strict no-chase, no-feed, no-touch protocols. Early morning dolphin tours observe wild bottlenose dolphins in their natural habitat, followed by guided dives to Menai Bay reefs and coral gardens. PADI courses, marine biology briefings, and community-based conservation model supporting local fishers. Combine diving and dolphins for a full marine day.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Kizimkazi Dive & Dolphin on Zanzibar's south coast combines PADI reef diving with ethical, non-chasing morning dolphin watching in Menai Bay."
     },
     {
       "id": "mnemba-atoll-divers",
@@ -553,7 +585,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g1160352-d3527264",
       "description": "Mnemba Atoll Divers operates exclusively from Matemwe with dedicated focus on Mnemba Atoll marine reserve — Zanzibar's premier snorkeling and diving destination with protected coral reefs and resident sea turtle populations. Daily boat trips to multiple reef sites within the atoll, guided by local experts who know every coral head. PADI courses, guided fun dives, snorkeling trips, and marine conservation education. Small groups, experienced local guides, and conservation-focused operations supporting the marine reserve.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Mnemba Atoll Divers operates from Matemwe with dedicated boat trips for snorkeling and scuba diving inside Zanzibar's premier Mnemba marine reserve."
     },
     {
       "id": "nakupenda-dive-center",
@@ -568,7 +601,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d10123547",
       "description": "Nakupenda Dive Center operates from Stone Town with daily boat trips combining diving at Prison Island reefs, Nakupenda Sandbank snorkeling, and Mnemba Atoll excursions — a unique one-stop marine activity hub. PADI courses from Discover Scuba to Divemaster, guided dives, and flexible combo packages allowing visitors to experience multiple marine sites in one day. Convenient for Stone Town-based visitors wanting flexible marine activities without multiple operators.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Nakupenda Dive Center in Stone Town runs daily boat trips combining scuba diving at Prison Island reefs with Nakupenda Sandbank snorkeling."
     },
     {
       "id": "one-ocean-kendwa",
@@ -583,7 +617,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/one-ocean-kendwa",
       "description": "One Ocean Dive Centre at One Ocean Resort in Kendwa offers boutique diving services with direct access to Mnemba Atoll and north coast reefs. PADI courses from Discover Scuba to Divemaster, guided dives, and snorkeling trips. Luxury service, small groups, and resort integration for guests. High-end equipment and personalized dive planning.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "One Ocean in Kendwa offers boutique PADI diving and snorkeling trips with direct boat access to Mnemba Atoll, Tumbatu Island, and north coast reefs."
     },
     {
       "id": "one-ocean-dive-centre",
@@ -598,7 +633,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d1553541",
       "description": "One Ocean Dive Centre in Stone Town offers comprehensive diving services including daily Mnemba Atoll trips, full PADI curriculum from Discover Scuba to Divemaster, specialty courses in deep diving and underwater photography, and liveaboard expeditions to Pemba Channel. Multilingual team, modern equipment, hotel pickup island-wide, and flexible scheduling. Corporate packages, group discounts, and customized itineraries for dive clubs and organizations.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "One Ocean Dive Centre in Stone Town is an established PADI 5-Star operator offering daily Mnemba Atoll trips, reef dives, and full PADI training."
     },
     {
       "id": "paje-dive-center",
@@ -613,7 +649,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/paje-dive-centre",
       "description": "Paje Dive Center on the southeast coast uniquely combines world-class Mnemba Atoll diving with professional kitesurfing and windsurfing instruction — a rare dual-sport focus for adventure travelers wanting both underwater and above-water action. IKO-certified kitesurfing instructors, PADI dive courses, and guided Mnemba Atoll dives all from one beachfront location in Paje lagoon. Equipment rental for both sports, progression packages, and combo deals for multi-sport enthusiasts.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Paje Dive Center on the southeast coast combines guided dives on local coral reefs and Mnemba Atoll with IKO kitesurfing and windsurfing lessons."
     },
     {
       "id": "pemba-dive-center",
@@ -656,9 +693,10 @@
       "zone": "Bwejuu / Dongwe",
       "website": null,
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g635742-d1553539",
-      "description": "Rising Sun Dive Centre in Nungwi is a PADI 5-Star center offering daily boat trips to Mnemba Atoll, Tumbatu Island, and north coast reefs. Services include full PADI curriculum, specialty courses, night dives, and underwater photography. Multilingual team, modern equipment, and flexible scheduling. Popular with resort guests in Nungwi and Kendwa.",
+      "description": "Rising Sun Dive Centre on Bwejuu Beach (at Breezes Beach Club & Spa) is Zanzibar's pioneer East Coast PADI 5-Star dive center. Departing by traditional handcrafted dhow, divers explore pristine southeast coast reefs, dramatic walls, and coral gardens away from northern crowds. Offers full PADI & RAID training courses from beginner to Divemaster.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Rising Sun Dive Centre on Bwejuu Beach is Zanzibar's pioneer East Coast PADI 5-Star center, offering dhow dive trips along pristine southeast reefs."
     },
     {
       "id": "scuba-do-zanzibar",
@@ -673,7 +711,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g616018-d1553538",
       "description": "Scuba Do Zanzibar in Nungwi is a PADI 5-Star IDC center offering comprehensive professional training from Discover Scuba Diving to Instructor Development Course — one of few IDC centers in East Africa. Daily Mnemba Atoll trips, night dives, deep dives, wreck diving at the MV Dania, and full technical diving program. Modern facilities including classroom, pool, own dive boats, and equipment retail. Multilingual instructor team with decades of combined experience. Popular for professional dive training and career development.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Scuba Do Zanzibar in Nungwi is a PADI 5-Star IDC dive center offering daily boat dives to Mnemba Atoll plus beginner-to-pro PADI certifications."
     },
     {
       "id": "scubafish-zanzibar",
@@ -686,9 +725,10 @@
       "zone": "Matemwe / Kigomani",
       "website": "https://www.scubafishzanzibar.com/",
       "directory_url": "https://www.padi.com/dive-shop/tanzania/scubafish",
-      "description": "Scubafish Zanzibar operates from Nungwi and Kendwa offering PADI courses from Discover Scuba to Divemaster, daily guided Mnemba Atoll dives, snorkeling trips, and sunset dhow-dive combos. Small groups (max 4 divers per guide), experienced local guides, and flexible scheduling for resort guests. Focus on safety, marine life education, and relaxed pacing. Beachfront locations with resort partnerships across north coast. Equipment rental, nitrox, and underwater photography services available.",
+      "description": "Scubafish Zanzibar is a PADI 5-Star Dive Resort operating directly from Kena Beach Hotel in Matemwe (Kigomani) on Zanzibar's northeast coast, right opposite the Mnemba Atoll marine reserve. The team leads daily guided boat dives and snorkeling excursions to Mnemba's turquoise reefs, alongside PADI courses from Discover Scuba to Divemaster in small groups of at most four divers per guide, supported by high-grade rental equipment, nitrox fills, underwater photography, and resort transfers.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Scubafish Zanzibar in Matemwe is a PADI 5-Star dive center steps from Mnemba Atoll, running daily snorkeling and diving trips on northeast reefs."
     },
     {
       "id": "spanish-dancer-kendwa",
@@ -703,7 +743,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/spanish-dancer-divers",
       "description": "Spanish Dancer Divers in Kendwa is a PADI 5-Star IDC center offering premium diving services with a focus on personalized instruction. PADI courses from Discover Scuba to Instructor, specialty courses, and technical diving. Small groups, luxury service, and resort integration. Modern equipment, underwater photography, and video services. Popular for honeymooners and couples.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Spanish Dancer Divers in Kendwa is a PADI 5-Star IDC dive center offering small-group dives at Mnemba Atoll, Tumbatu, and north coast coral reefs."
     },
     {
       "id": "swahili-divers",
@@ -733,7 +774,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g488129-d1553541",
       "description": "Zanzibar Scuba in Stone Town is a PADI 5-Star center offering daily Mnemba Atoll trips, full PADI curriculum from Open Water to Divemaster, specialty courses in wreck, deep, and night diving, and liveaboard expeditions to Pemba Channel and Mafia Island. Multilingual team, modern equipment, hotel pickup island-wide, and flexible scheduling for travelers with limited time. Corporate packages, group discounts, and customized itineraries for dive clubs. Hotel partnerships across Zanzibar.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Zanzibar Scuba in Stone Town is a PADI 5-Star dive center running daily trips to Mnemba Atoll, Bawe reefs, and full Open Water to Divemaster courses."
     },
     {
       "id": "airborne-kite-centre",
@@ -748,7 +790,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g670440-d2325350",
       "description": "Airborne Kite Centre in Paje is an IKO-certified kitesurfing school offering lessons from beginner to advanced, foil boarding, and wing foiling. Certified instructors, latest Duotone and Cabrinha gear, and rescue boat. Paje's shallow lagoon and consistent cross-onshore winds make it a world-class learning destination. Lessons by the hour or multi-day packages. Equipment rental and storage available.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Airborne Kite Centre in Paje is an IKO-certified school offering kitesurfing, foil boarding, and wing-foiling lessons from beginner to advanced levels."
     },
     {
       "id": "aquaholics-kite-surf",
@@ -763,7 +806,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g670440-d2639356",
       "description": "Aquaholics Kite & Surf in Paje is an IKO-certified kitesurfing and windsurfing center offering comprehensive lessons from first flight to advanced freestyle, foil boarding, and wing foiling — a complete progression pathway. Latest Core and Duotone kites, Fanatic and Starboard windsurf boards, foil boards, and rescue boat. Paje's shallow lagoon provides ideal flat-water learning conditions with consistent cross-onshore winds. Multilingual IKO instructors, rescue boat, beachfront clubhouse with showers and lounge. Kitesurfing camps, progression packages, and equipment demo days.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Aquaholics Kite & Surf in Paje is an IKO-certified water sports center offering kitesurfing and windsurfing lessons, gear rental, and downwinders."
     },
     {
       "id": "fumba-water-sports",
@@ -778,7 +822,8 @@
       "directory_url": "https://fumbabeachlodge.com/safari-blue",
       "description": "Fumba Water Sports at Fumba Beach Lodge offers kitesurfing, windsurfing, SUP, kayaking, and sailing in the sheltered Menai Bay. Lessons for all levels, equipment rental, and guided excursions. Calm morning conditions ideal for beginners; afternoon thermal winds for advanced riders. Combine with Safari Blue dhow trip departing from Fumba beach.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Fumba Water Sports at Fumba Beach Lodge offers kitesurfing, windsurfing, SUP, kayaking, and sailing across the calm, reef-sheltered waters of Menai Bay."
     },
     {
       "id": "kite-centre-zanzibar",
@@ -793,7 +838,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g670440-d2252111",
       "description": "Kite Centre Zanzibar in Paje is an IKO-certified kitesurfing school with a focus on progressive learning and safety. Certified instructors, latest North and Duotone gear, foil boards, and rescue boat. Structured lesson programs from zero to hero. Beachfront location in Paje lagoon with consistent wind statistics. Equipment rental, storage, and repair services.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Kite Centre Zanzibar in Paje is an IKO-certified kitesurfing school offering progressive beginner-to-advanced lessons, modern gear, and lagoon coaching."
     },
     {
       "id": "zanzibar-pro-kiting",
@@ -808,7 +854,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g670440-d12860662",
       "description": "Zanzibar Pro Kiting in Paje offers advanced kitesurfing coaching for intermediate to expert riders, foil boarding mastery, and guided downwinders along the southeast coast — a training ground for competitive riders and aspiring professionals. Pro-level coaching with video analysis, customized progression plans, and latest high-performance gear from multiple brands for testing. Paje's consistent conditions make it a preferred training ground for competitive riders. Equipment demo, repair, and custom tuning services available.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Zanzibar Pro Kiting in Paje specializes in intermediate-to-expert kitesurfing coaching, hydrofoil lessons, and guided coastal downwinders."
     },
     {
       "id": "the-rock-restaurant",
@@ -823,7 +870,8 @@
       "directory_url": null,
       "description": "The Rock Restaurant on Michamvi Pingwe beach is an iconic restaurant perched on a coral rock outcrop in the Indian Ocean, accessible by foot at low tide across exposed reef flats, or by boat at high tide. Famous for fresh seafood — grilled lobster, calamari, prawns — caught daily by local fishermen, served with panoramic 360-degree ocean views. The thatched-roof structure blends with the coral rock. Reservations essential; low-tide walk-in access is a unique experience. Combine with Michamvi beach relaxation.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "The Rock Restaurant sits on an offshore coral outcrop in Michamvi Pingwe, serving fresh seafood reachable on foot at low tide or by boat at high tide."
     },
     {
       "id": "salaam-cave-turtle-aquarium",
@@ -842,7 +890,8 @@
       "photo_source_url": "https://salaamcavetours.com/storage/caves/cave-1782212260-VdxzMVZMvS.webp",
       "photo_alt": "Rescued sea turtles swimming in crystal-clear tidal water inside Salaam Cave Turtle Aquarium in Kizimkazi.",
       "source_dataset": "user_curated",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Salaam Cave in Kizimkazi is a natural coral limestone cavern with clear tidal pools where visitors can swim responsibly with rescued sea turtles."
     }
   ]
 }

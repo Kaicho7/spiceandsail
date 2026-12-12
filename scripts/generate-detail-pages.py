@@ -714,8 +714,8 @@ for a in attractions_build:
         "---\n"
         "layout: layouts/base.njk\n"
         f'permalink: "/attractions/{slug}/"\n'
-        f"title: {yaml_str('Kuza Cave, Zanzibar: Visit & Tour Prices | Spice and Sail' if slug == 'kuza-cave' else make_title(name, a.get('zone') or 'Zanzibar'))}\n"
-        f"description: {yaml_str('Plan a Kuza Cave visit in Jambiani. Kuza Cave and seaweed tour $25–$130 per person. Confirm admission and pickup on WhatsApp.' if slug == 'kuza-cave' else truncate(desc))}\n"
+        f"title: {yaml_str('Kuza Cave, Jambiani: Entry, Hours & Guide | Spice and Sail' if slug == 'kuza-cave' else make_title(name, a.get('zone') or 'Zanzibar'))}\n"
+        f"description: {yaml_str('Plan a Kuza Cave visit in Jambiani: entry fee, opening hours, cultural history, and swim tips. Add optional tours or private transport on WhatsApp.' if slug == 'kuza-cave' else (a.get('meta_description') or truncate(desc)))}\n"
         "lang: en\n"
         f'og_image: "{photo}"\n'
         f'preload_image: "{photo.replace("/images/", "", 1)}"\n'
