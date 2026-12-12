@@ -521,7 +521,7 @@ for h in hotels_all:
 
 attractions_build = [
     a for a in attractions_all
-    if a.get("slug") and a.get("name") and a.get("island") != "Pemba" and wc(a.get("description", "")) >= MIN
+    if a.get("slug") and a.get("name") and wc(a.get("description", "")) >= MIN
 ]
 
 PAGES_HOTELS.mkdir(parents=True, exist_ok=True)
@@ -642,7 +642,7 @@ ZONE_AREA_URLS = {
     "Paje": "/areas/paje/",
     "Jambiani": "/areas/jambiani/",
     "Kiwengwa": "/areas/kiwengwa/",
-    "Pongwe / Michamvi": "/areas/pongwe/",
+    "Matemwe / Nungwi": "/areas/matemwe/",
     "Bwejuu / Dongwe": "/areas/bwejuu/",
     "Michamvi / Pingwe": "/areas/michamvi/",
     "Kizimkazi / Dimbani": "/areas/kizimkazi/",

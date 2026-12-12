@@ -1228,7 +1228,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addGlobalData("attractionsToBuild", () => {
     const seen = new Set();
     return attrAll
-      .filter(a => a && a.slug && a.name && a.island !== "Pemba" && !ATTRACTION_SKIP.has(a.slug))
+      .filter(a => a && a.slug && a.name && !ATTRACTION_SKIP.has(a.slug))
       .filter(a => wc(a.description) >= MIN_WORDS && !BOILERPLATE.test(a.description.trim()))
       .map(a => Object.assign({}, a, { 
         cdnPhotoUrl: computeAttractionCdnPhotoUrl(a.name, a.category)

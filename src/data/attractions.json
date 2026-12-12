@@ -412,7 +412,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/dive-360-pemba-ltd",
       "description": "Dive 360 Pemba Ltd on Pemba Island offers exclusive diving in the Pemba Channel — world-class wall diving, drift dives, and pristine coral reefs with exceptional visibility. Services include PADI courses, technical diving, and guided dives to Misali Island and Fundu Gap. Remote location ensures uncrowded sites. Luxury beachfront accommodation packages available. Accessible by 20-minute flight from Zanzibar or overnight ferry.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Dive 360 Pemba Ltd offers Pemba Channel wall and drift diving, PADI and technical courses, and guided dives to Misali Island and Fundu Gap."
     },
     {
       "id": "dive-710",
@@ -433,12 +434,12 @@
     {
       "id": "dive-point-pongwe",
       "slug": "dive-point-pongwe",
-      "name": "Dive Point (Pongwe)",
-      "title": "Dive Point (Pongwe)",
+      "name": "Dive Point Zanzibar",
+      "title": "Dive Point Zanzibar",
       "type": "Dive Center",
       "category": "Dive Center",
       "island": "Unguja",
-      "zone": "Pongwe / Michamvi",
+      "zone": "Matemwe / Nungwi",
       "website": "https://www.divepointzanzibar.com",
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g1160352-d3527264",
       "description": "Dive Point Zanzibar is an established PADI 5-Star dive operator with coastal dive centers in Matemwe (Sunshine Marine Lodge) and Nungwi, organizing daily coral reef, wall, and Mnemba Atoll boat dives for visitors staying across Zanzibar's east coast including Pongwe and Michamvi. Small dive groups, full PADI certifications, and convenient hotel pickup transfers are available.",
@@ -523,7 +524,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/fun-divers-zanzibar",
       "description": "Fun Divers Zanzibar on Pemba Island offers exclusive diving in the pristine Pemba Channel with access to Misali Island marine reserve, vertical walls, drift dives, and untouched coral gardens teeming with pelagic life. PADI courses from Open Water to Divemaster, guided dives in small groups, and customized dive plans. Remote setting ensures exclusive, uncrowded dive sites. Combined dive and accommodation packages at beachfront eco-lodges with full board. 20-minute flight from Zanzibar.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Fun Divers Zanzibar on Pemba runs small-group PADI diving in the Pemba Channel, from Misali Island walls to drift dives and coral gardens."
     },
     {
       "id": "fundu-lagoon-710-dive",
@@ -538,7 +540,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/fundu-lagoon-710-dive-centre",
       "description": "Fundu Lagoon / 710 Dive on Pemba Island combines luxury eco-lodge accommodation with world-class diving in the Pemba Channel. Access to Misali Island, Fundu Gap, and vertical walls with pelagic encounters. PADI courses, guided dives, and marine biology programs. All-inclusive packages combining accommodation, diving, and meals. 20-minute flight from Zanzibar.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Fundu Lagoon / 710 Dive pairs Pemba eco-lodge stays with Pemba Channel diving at Misali Island, Fundu Gap, and vertical walls with pelagics."
     },
     {
       "id": "jambiani-scuba-center",
@@ -665,7 +668,8 @@
       "directory_url": "https://www.padi.com/dive-shop/tanzania/pemba-dive-center",
       "description": "Pemba Dive Center in Wete, Pemba Island offers world-class diving in the Pemba Channel — vertical walls, exhilarating drift dives, and pristine coral gardens with exceptional visibility. PADI courses, technical diving (trimix, rebreather), and guided dives to Misali Island marine reserve, Njao Gap, and Fundu Gap. Remote location ensures uncrowded, pristine sites with pelagic encounters. Accessible by 20-minute flight from Zanzibar or overnight ferry. Dive and stay packages at partner lodges.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Pemba Dive Center in Wete offers Pemba Channel wall and drift diving, PADI and technical courses, and trips to Misali Island and Fundu Gap."
     },
     {
       "id": "pemba-island-divers",
@@ -680,7 +684,8 @@
       "directory_url": "https://www.tripadvisor.com/Attraction_Review-g1160350-d4766861",
       "description": "Pemba Island Divers on Pemba Island offers exclusive diving in the Pemba Channel — vertical walls dropping to 300m, thrilling drift dives, and pristine coral reefs with exceptional visibility and pelagic encounters. PADI courses, guided dives to Misali Island, Fundu Gap, and Njao Gap, and customized multi-day expeditions. Small group philosophy with experienced local guides who know every wall and current. Luxury lodge packages with full board available. 20-minute flight from Zanzibar.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Pemba Island Divers runs small-group Pemba Channel diving — walls, drift dives, and pelagics — plus PADI courses and Misali Island trips."
     },
     {
       "id": "rising-sun-dive-centre",
@@ -759,7 +764,8 @@
       "directory_url": "https://www.tripadvisor.com/Hotel_Review-g482885-d1151610",
       "description": "Swahili Divers on Pemba Island is a locally-run PADI center offering authentic Pemba diving experiences with local guides who grew up diving these reefs and possess generational knowledge of sites, currents, and marine life patterns. PADI courses, guided dives to Misali Island, Pemba Channel walls, and Fundu Gap. Community-focused with fair employment, local captains, and support for village marine conservation committees. Simple, authentic dive operations in a pristine environment away from mass tourism.",
       "source_dataset": "zanzibar_source_directory.csv",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-24",
+      "meta_description": "Swahili Divers is a locally run Pemba PADI center offering guided Pemba Channel diving, Misali Island trips, and community-based conservation."
     },
     {
       "id": "zanzibar-scuba",
