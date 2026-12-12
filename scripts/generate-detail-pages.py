@@ -709,7 +709,7 @@ for a in attractions_build:
         "cdnPhotoUrl": photo,
         "schemaJson": attraction_schema(name, slug, photo, a, faq_items),
     }
-    content = render(attr_tpl, data)
+    content = "\n".join(line.rstrip() for line in render(attr_tpl, data).split("\n"))
     front = (
         "---\n"
         "layout: layouts/base.njk\n"
