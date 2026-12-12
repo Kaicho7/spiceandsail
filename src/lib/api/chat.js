@@ -12,7 +12,7 @@ const { getGlobalStore, createStore, setGlobalStore } = require('../concierge/st
 const { recommend } = require('../concierge/recommend');
 const { getQuote } = require('../concierge/pricing');
 const { checkReply } = require('../concierge/guardrail');
-const { tryLLM } = require('../concierge/llm');
+const { tryLLM, hasLLMConfigured } = require('../concierge/llm');
 const { catalogue, CONFIG, isWithinBusinessHours, getService, getBusinessHoursLabel } = require('../concierge/catalogue');
 const hotelContracts = require('../concierge/hotel-contracts');
 const knowledge = require('../concierge/knowledge');
@@ -51,10 +51,12 @@ function detectIntent(text, profile) {
     if (!/\b(book|reserve|confirm|whatsapp)\b/i.test(lower)) return 'hotel_mention';
   }
 
-  // Area / weather / ferry logistics take precedence over accidental town-name service matches
+  // Area / weather / ferry / dietary / trust logistics take precedence over accidental service quote jumps
   if (/\b(where should i stay|where to stay|which beach|which area|best beach|compare.*beach|stone town vs|nungwi vs|paje vs|tell me about (?:nungwi|kendwa|paje|jambiani|stone town|matemwe|kiwengwa|kizimkazi|michamvi|bwejuu|fumba|pemba))\b/i.test(lower) && !hasMoveWords) return 'area_guide';
   if (/\b(best time|weather|rain|rainy|season|seasons|tides?|low tide|high tide|climate|temperature|monsoon|when to visit|when should i go|stagione|wetter|meteo)\b/i.test(lower) && !/\b(price|cost|quote|how much|book)\b/i.test(lower)) return 'weather_seasons';
   if (/\b(ferry|azam|dar es salaam|kilimanjaro|jro|arusha|domestic flight|how do i get to zanzibar|arriving by boat|traghetto|fähre)\b/i.test(lower)) return 'ferry_flights';
+  if (/\b(vegetarian|vegan|halal|gluten.?free|dietary|allerg(?:y|ies)|no lunch|without lunch|picnic|bush lunch|what.*lunch|food.*safe|animals.*lunch)\b/i.test(lower) && !/\b(price|cost|how much|quote|book|reserve)\b/i.test(lower)) return 'dietary_lunch';
+  if (/\b(licen[cs]e|registration|brela|legit|registered company|real company|vehicle photos?|boat photos?|alphard|trustworthy|is it safe to pay)\b/i.test(lower) && !hasMoveWords) return 'trust_docs';
 
   // Specific service mentions take priority over generic price/book/family intents
   const matched = matchServices(text);
@@ -394,6 +396,17 @@ function extractEntities(text, profile) {
     }
   }
 
+  // dietary preferences & lunch option
+  if (/\b(vegetarian|veggie)\b/i.test(lower)) extracted.dietary = 'vegetarian';
+  else if (/\bvegan\b/i.test(lower)) extracted.dietary = 'vegan';
+  else if (/\bhalal\b/i.test(lower)) extracted.dietary = 'halal';
+  else if (/\bgluten.?free\b/i.test(lower)) extracted.dietary = 'gluten-free';
+  else if (/\b(no lunch|without lunch)\b/i.test(lower)) extracted.dietary = 'no lunch';
+
+  // tour mode (shared vs private)
+  if (/\bprivate\b/i.test(lower) && !/\bshared\b/i.test(lower)) extracted.tourMode = 'private';
+  else if (/\b(shared|join a group|group tour)\b/i.test(lower) && !/\bprivate\b/i.test(lower)) extracted.tourMode = 'shared';
+
   return extracted;
 }
 
@@ -409,6 +422,8 @@ function mergeProfile(incomingProfile, extracted) {
   if (extracted.children != null) merged.children = extracted.children;
   if (extracted.budgetBand) merged.budgetBand = extracted.budgetBand;
   if (extracted.pickupZone) merged.pickupZone = extracted.pickupZone;
+  if (extracted.dietary) merged.dietary = extracted.dietary;
+  if (extracted.tourMode) merged.tourMode = extracted.tourMode;
 
   if (extracted.interests) {
     merged.interests = (merged.interests || []).concat(extracted.interests);
@@ -453,6 +468,8 @@ function buildWhatsAppUrl(profile, serviceSlugs) {
     const zoneLbl = (catalogue.zones.find(function (z) { return z.slug === profile.pickupZone; }) || {}).name || profile.pickupZone;
     parts.push('Pickup: ' + zoneLbl + '.');
   }
+  if (profile.tourMode) parts.push('Option: ' + profile.tourMode + '.');
+  if (profile.dietary) parts.push('Dietary: ' + profile.dietary + '.');
   return 'https://wa.me/' + BUSINESS_WHATSAPP + '?text=' + encodeURIComponent(parts.join(' '));
 }
 
@@ -513,6 +530,8 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
   if (intent === 'weather_seasons') return knowledge.weatherSeasonsReply(text);
   if (intent === 'ferry_flights') return knowledge.ferryFlightsLogisticsReply();
   if (intent === 'fees_overview') return knowledge.feesOverviewReply();
+  if (intent === 'dietary_lunch') return knowledge.dietarySafarisReply(text);
+  if (intent === 'trust_docs') return knowledge.trustCredentialsReply();
   if (intent === 'area_guide') return knowledge.areaGuideReply(text);
 
   // ---- inclusions intent ----
@@ -665,9 +684,9 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
             : '(zero advance deposit — pay on arrival)';
         } else if (depositPercent === 20) {
           if (svc.type === 'experience') {
-            depositNotice = '(20% advance deposit via a DPO/Pesapal link sent on WhatsApp locks specialist guides & equipment)';
+            depositNotice = '(20% advance deposit via a secure DPO / Pesapal / AzamPay / ClickPesa payment link locks specialist guides & equipment)';
           } else if (svc.category === 'MAR') {
-            depositNotice = '(20% advance deposit via a DPO/Pesapal link sent on WhatsApp locks boat captain & fresh seafood lunch, backed by our 100% Weather Guarantee)';
+            depositNotice = '(20% advance deposit via a secure DPO / Pesapal / AzamPay / ClickPesa payment link locks boat captain & fresh seafood lunch, backed by our 100% Weather Guarantee)';
           } else if (svc.type === 'rental') {
             depositNotice = '(20% advance deposit holds your vehicle & prepares your temporary Zanzibar driving permit)';
           } else {
@@ -687,7 +706,8 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
 
         const waMsg = (svc.type === 'transfer'
           ? 'Jambo Spice & Sail! I would like to book a private transfer: ' + svc.name + (profile.dates ? ' on ' + profile.dates : '') + '.'
-          : 'Jambo Spice & Sail! I would like to check availability and book ' + svc.name + ' for ' + (profile.adults || 2) + (profile.children ? ' adults + ' + profile.children + ' children' : ' guests') + (profile.dates ? ' on ' + profile.dates : '') + '.') +
+          : 'Jambo Spice & Sail! I would like to check availability and book ' + svc.name + ' for ' + (profile.adults || 2) + (profile.children ? ' adults + ' + profile.children + ' children' : ' guests') + (profile.dates ? ' on ' + profile.dates : '') + (profile.tourMode ? ' (' + profile.tourMode + ')' : '') + '.') +
+          (profile.dietary ? ' Dietary: ' + profile.dietary + '.' : '') +
           (profile.name ? ' My name is ' + profile.name + '.' : '');
         const waUrl = 'https://wa.me/' + BUSINESS_WHATSAPP + '?text=' + encodeURIComponent(waMsg);
         const inc = (svc.includes || []).join(', ') || 'Licensed guide, gear & marine fees';
@@ -702,18 +722,30 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
           : '';
         const heading = svc.type === 'transfer' ? '**Airport Transfers — ' + svc.name + '**' : '**' + svc.name + '**';
 
+        const missingDetails = [];
+        if (!profile.dates) missingDetails.push('travel date');
+        if (svc.type !== 'transfer' && !profile.pickupZone) missingDetails.push('hotel / pickup area');
+        if ((svc.category === 'MAR' || svc.category === 'CUL') && !profile.tourMode) missingDetails.push('shared or private preference');
+        const intakePrompt = missingDetails.length > 0
+          ? '\n\nTo confirm final availability and generate your exact booking link, share your **' + missingDetails.join(', ') + '**.'
+          : '';
+
         return {
           message: heading + '\n\n' +
             '• **Planning Rate:** ' + svc.pricing.display + ' ' + unitLabel(svc) + (svc.pricing.tieredDisplay ? ' • ' + svc.pricing.tieredDisplay : '') + '\n' +
             calcLine +
             '• **Duration:** ' + svc.duration + '\n' +
-            '• **Includes:** ' + inc + '\n\n' +
-            (profile.children ? '• **Family:** ' + profile.children + ' child' + (profile.children > 1 ? 'ren' : '') + ' — child pricing is confirmed by our team.\n\n' : '') +
-            'Hold your date directly with our local operations team via WhatsApp ' + depositNotice + ':\n\n' +
+            '• **Includes:** ' + inc + '\n' +
+            (profile.dietary ? '• **Dietary Preference:** ' + profile.dietary + ' noted (no extra charge)\n' : '') +
+            '\n' +
+            (profile.children ? '• **Family:** ' + profile.children + ' child' + (profile.children > 1 ? 'ren' : '') + ' — child pricing is confirmed by our team (share ages if under 6).\n\n' : '') +
+            'Hold your date directly with our local operations team via WhatsApp ' + depositNotice + ':' +
+            intakePrompt + '\n\n' +
             '[💬 Chat on WhatsApp to Confirm & Reserve](' + waUrl + ')',
           quickReplies: quickReplies,
           requestContact: false,
           quote: quote,
+          depositConfig: { percent: depositPercent, amount: depositAmount },
           whatsapp_url: waUrl
         };
       }
@@ -982,6 +1014,9 @@ async function runConciergeTurn(opts) {
   } else if (existingDiscussed.length > 0) {
     mergedProfile.activeSlug = existingDiscussed[existingDiscussed.length - 1];
     mergedProfile.serviceSlugs = [mergedProfile.activeSlug];
+  } else if (serviceScopedIntent && typeof profile.pageSlug === 'string' && getService(profile.pageSlug)) {
+    mergedProfile.activeSlug = profile.pageSlug;
+    mergedProfile.serviceSlugs = [profile.pageSlug];
   } else {
     mergedProfile.serviceSlugs = [];
   }
@@ -1000,7 +1035,7 @@ async function runConciergeTurn(opts) {
 
   // 2. Try LLM enhancement (optional)
   let finalReply = deterministicResult;
-  const hasLLMKey = Boolean(process.env.GEMINI_API_KEY || (process.env.OPENAI_COMPAT_BASE_URL && process.env.OPENAI_COMPAT_API_KEY));
+  const hasLLMKey = hasLLMConfigured();
 
   if (hasLLMKey && intent !== 'hours') {
     try {
@@ -1040,6 +1075,7 @@ async function runConciergeTurn(opts) {
     quickReplies: finalReply.quickReplies || [],
     requestContact: false,
     quote: deterministicResult.quote || null,
+    depositConfig: deterministicResult.depositConfig || null,
     profile: mergedProfile,
     whatsapp_url: deterministicResult.whatsapp_url || null,
     intent: intent,

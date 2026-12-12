@@ -24,6 +24,7 @@
     chat: '/api/chat',
     quote: '/api/quote',
     lead: '/api/lead',
+    paymentLink: '/api/payment-link',
     whatsappFallback: '255707939265',
     storeKey: 'sns_chat_v3',
     maxHistory: 10,
@@ -58,6 +59,8 @@
       add_to_trip: '+ Add to trip', added_trip: 'In trip plan ✓', partner_hotels: 'Partner hotels',
       recalc: 'Update', team_confirms: 'A planning range, not a booking. Our team confirms availability, the final price and any deposit before you pay.',
       includes: 'Includes', send_enquiry: 'Send my enquiry', wa_btn: 'Continue on WhatsApp',
+      pay_btn: 'Payment link', pay_title: 'Booking deposit link', pay_loading: 'Preparing payment options…',
+      pay_zero: 'Zero advance deposit — pay driver on arrival.', pay_ref: 'Payment ref',
       lead_title: 'Send your enquiry', name: 'Your name', wa: 'WhatsApp number (with +country code)',
       email: 'Email (optional if WhatsApp given)', consent: 'Contact me about this request',
       consent_hint: 'Required to save your reference.', submit: 'Send request', sending: 'Sending…',
@@ -319,7 +322,8 @@
     nights: 3, rooms: 1, days: 3,
     dateISO: null, interests: [], pickupZone: null, pickupLabel: null, extraNotes: '', name: '',
     selected: [],       // service/hotel slugs the guest showed interest in
-    lastQuote: null,    // { slug, display }
+    pageSlug: null,     // detected service/hotel slug from current URL or DOM
+    lastQuote: null,    // { slug, display, depositPercent }
     leadRef: null,
     history: [],        // [{role, content}] sent to /chat
     transcript: [],     // [{who, text}] persisted for this tab session
@@ -399,6 +403,45 @@
     if (/^https:\/\/(?:inbound\.visitzanzibar\.go\.tz|visa\.immigration\.go\.tz)(?:\/|$)/.test(u)) return true;
     if (/^\/(?!\/)/.test(u)) return true;                 // same-site path
     try { return new URL(u, location.href).origin === location.origin; } catch (e) { return false; }
+  }
+  function isSafePaymentUrl(u) {
+    if (!u || /[\u0000-\u001f\u007f\\]|%5c/i.test(u)) return false;
+    try {
+      var parsed = new URL(u, location.href);
+      return parsed.protocol === 'https:';
+    } catch (e) { return false; }
+  }
+  function detectPageSlug() {
+    var el = document.querySelector('[data-service-slug],[data-sns-service]');
+    if (el) {
+      var attr = el.getAttribute('data-service-slug') || el.getAttribute('data-sns-service');
+      if (attr && /^[a-z0-9:-]{3,80}$/i.test(attr)) return attr;
+    }
+    var hotelEl = document.querySelector('[data-hotel-slug]');
+    if (hotelEl) {
+      var hSlug = hotelEl.getAttribute('data-hotel-slug');
+      if (hSlug) return 'hotel:' + (hSlug === 'stone-town-view-hotel' ? 'stonetown-view-hotel' : hSlug);
+    }
+    var p = (location.pathname || '').toLowerCase().replace(/\/+$/, '');
+    var m;
+    if ((m = /^\/(?:de|it|fr)\/tour\/([a-z0-9-]+)$/.exec(p)) || (m = /^\/tours\/([a-z0-9-]+)$/.exec(p))) return m[1];
+    if ((m = /^\/packages\/([a-z0-9-]+)$/.exec(p))) return m[1];
+    if ((m = /^\/hotels\/([a-z0-9-]+)$/.exec(p))) return 'hotel:' + (m[1] === 'stone-town-view-hotel' ? 'stonetown-view-hotel' : m[1]);
+    if (p === '/safaris/mikumi-day-trip') return 'mikumi-nyerere-day-safari';
+    if (p === '/safaris/serengeti-3day-flyin') return 'serengeti-3day-flyin';
+    if (p === '/safaris/saadani-national-park') return 'saadani-national-park-safari';
+    if (p === '/safaris/selous-nyerere') return 'selous-nyerere-fly-in-safari';
+    var trMap = {
+      '/transfers/airport-to-stone-town': 'airport-transfer-znz-to-stone-town',
+      '/transfers/airport-to-nungwi': 'airport-transfer-znz-to-nungwikendwa',
+      '/transfers/airport-to-paje': 'airport-transfer-znz-to-pajejambiani',
+      '/transfers/airport-to-jambiani': 'airport-transfer-znz-to-pajejambiani',
+      '/transfers/airport-to-bwejuu': 'airport-transfer-znz-to-pajejambiani',
+      '/transfers/airport-to-matemwe': 'airport-transfer-znz-to-matemwe',
+      '/transfers/airport-to-michamvi': 'airport-transfer-znz-to-kizimkazi',
+      '/transfers/stone-town-to-nungwi': 'stone-town-to-nungwi'
+    };
+    return trMap[p] || null;
   }
 
   /* Escaping markdown-lite renderer: **bold**, _italic_, [text](url), • bullets */
@@ -690,19 +733,71 @@
       if (!r.ok || !r.json) { botSays(t('err_net')); chips([{ label: 'WhatsApp', run: function () { handoff(); } }]); return; }
       var q = r.json, card = quoteCard(slug, svc, q);
       if (replaceRow && replaceRow.parentNode) replaceRow.parentNode.replaceChild(card, replaceRow); else log.appendChild(card);
-      state.lastQuote = { slug: slug, display: q.status === 'quoted' ? q.totalDisplay : null }; save();
+      state.lastQuote = { slug: slug, display: q.status === 'quoted' ? q.totalDisplay : null, depositPercent: (svc && svc.depositPercent) || 0 }; save();
       track('quote', { service: slug, status: q.status });
       scrollDown();
       var postChips = [
         { label: t('send_enquiry'), run: function () { leadForm(); } },
         { label: 'WhatsApp', run: function () { handoff(); } }
       ];
+      if (q.status === 'quoted' && svc && svc.depositPercent > 0) {
+        postChips.unshift({ label: '💳 ' + t('pay_btn'), run: function () { showPaymentOptions(slug); } });
+      }
       if (state.selected.length >= 2) {
         postChips.unshift({ label: '🧾 ' + t('bundle_quote') + ' (' + state.selected.length + ')', run: function () { showBundleQuote(); } });
       } else {
         postChips.push({ label: t('browse'), run: function () { userBubble(t('browse')); browse('all'); } });
       }
       chips(postChips);
+    });
+  }
+
+  function showPaymentOptions(slug) {
+    if (!slug || slug.indexOf('hotel:') === 0) { leadForm(); return; }
+    typing(true); clearChips();
+    post(CFG.paymentLink, {
+      serviceSlug: slug,
+      adults: state.guests.adults,
+      children: state.guests.children,
+      date: state.dateISO || null,
+      pickupZone: state.pickupZone || null
+    }, 12000).then(function (r) {
+      typing(false);
+      if (!r.ok || !r.json) {
+        botSays(t('err_net'));
+        chips([{ label: '💬 WhatsApp', run: function () { handoff(); } }]);
+        return;
+      }
+      var d = r.json;
+      var card = h('div', { class: 'sns3-card sns3-quote' });
+      card.appendChild(h('span', { class: 'sns3-tag', text: t('pay_title') }));
+      card.appendChild(h('h4', { text: d.serviceName || slug }));
+      if (d.depositPercent > 0) {
+        card.appendChild(h('div', { class: 'big', text: money(d.depositAmount) + ' USD (' + d.depositPercent + '%)' }));
+        card.appendChild(h('div', { class: 'meta', text: (d.message || '') + (d.bookingRef ? ' · ' + t('pay_ref') + ': ' + d.bookingRef : '') }));
+      } else {
+        card.appendChild(h('div', { class: 'meta', text: d.message || t('pay_zero') }));
+      }
+      var actions = h('div', { class: 'sns3-actions' });
+      (d.paymentLinks || []).forEach(function (lnk) {
+        if (!lnk || !isSafePaymentUrl(lnk.url)) return;
+        actions.appendChild(h('a', {
+          class: 'sns3-btn sm' + (lnk.manual ? ' wa' : ''),
+          href: lnk.url,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          text: (lnk.icon ? lnk.icon + ' ' : '') + (lnk.name || t('pay_btn')),
+          onclick: function () { track('payment_link', { provider: lnk.provider || 'unknown', service: slug }); }
+        }));
+      });
+      actions.appendChild(h('button', { class: 'sns3-btn sm ghost', type: 'button', text: '📩 ' + t('send_enquiry'), onclick: function () { leadForm(); } }));
+      card.appendChild(actions);
+      log.appendChild(h('div', { class: 'sns3-row bot' }, [h('div', { class: 'sns3-b', style: 'max-width:100%;width:100%;background:transparent;padding:0' }, [card])]));
+      scrollDown();
+      chips([
+        { label: '📩 ' + t('send_enquiry'), run: function () { leadForm(); } },
+        { label: '💬 WhatsApp', run: function () { handoff(); } }
+      ]);
     });
   }
 
@@ -782,17 +877,23 @@
     body.appendChild(h('div', { class: 'sns3-ctrl' }, [h('div', { style: 'flex:1;min-width:140px' }, [date]),
       h('button', { class: 'sns3-btn sm ghost', type: 'button', text: t('recalc'), onclick: function () { state.dateISO = date.value || null; showQuote(slug, row); } })]));
     body.appendChild(h('div', { class: 'sns3-note', text: t('team_confirms') }));
-    body.appendChild(h('div', { class: 'sns3-actions' }, [
+    var quoteActions = [
       h('button', { class: 'sns3-btn sm', type: 'button', text: '📩 ' + t('send_enquiry'), onclick: function () { leadForm(); } }),
       waButton()
-    ]));
+    ];
+    if (quoted && svc && svc.depositPercent > 0) {
+      quoteActions.splice(1, 0, h('button', { class: 'sns3-btn sm ghost', type: 'button', text: '💳 ' + t('pay_btn') + ' (' + svc.depositPercent + '%)', onclick: function () { showPaymentOptions(slug); } }));
+    }
+    body.appendChild(h('div', { class: 'sns3-actions' }, quoteActions));
     var row = h('div', { class: 'sns3-row bot' }, [h('div', { class: 'sns3-b', style: 'max-width:100%;width:100%;background:transparent;padding:0' }, [body])]);
     return row;
   }
 
   /* ----------------------------------------------------------------- handoff */
   function serviceNames() {
-    return state.selected.map(function (s) { return state.bySlug[s] ? state.bySlug[s].name : null; }).filter(Boolean);
+    var list = state.selected.slice();
+    if (!list.length && state.pageSlug && state.bySlug[state.pageSlug]) list = [state.pageSlug];
+    return list.map(function (s) { return state.bySlug[s] ? state.bySlug[s].name : null; }).filter(Boolean);
   }
   function waUrl() {
     var parts = [], names = serviceNames();
@@ -803,6 +904,7 @@
     if (state.pickupLabel) parts.push(t('wa_pickup') + ': ' + state.pickupLabel + '.');
     if (state.name) parts.push(t('wa_name') + ': ' + state.name + '.');
     if (state.lastQuote && state.lastQuote.display) parts.push('Range: ' + state.lastQuote.display + ' USD.');
+    else if (location && location.pathname && location.pathname !== '/') parts.push('Page: ' + location.pathname);
     return 'https://wa.me/' + state.whatsapp + '?text=' + encodeURIComponent(parts.join(' '));
   }
   function handoff() {
@@ -894,7 +996,13 @@
         if (r.ok && r.json && /^SP-\d{4}-\d+$/.test(r.json.reference || '')) {
           state.leadRef = r.json.reference; save(); track('lead', { ref: state.leadRef });
           row.remove();
-          var done = h('div', {}, [rich('**' + t('saved') + ' ' + state.leadRef + '.** ' + t('saved2') + (state.replyWindow ? ' ' + state.replyWindow : '') + '.'), h('div', { class: 'sns3-actions' }, [waButton()])]);
+          var doneActions = [waButton()];
+          var paySlug = (state.lastQuote && state.lastQuote.slug) || state.pageSlug;
+          var paySvc = paySlug ? state.bySlug[paySlug] : null;
+          if (paySvc && paySvc.depositPercent > 0) {
+            doneActions.unshift(h('button', { class: 'sns3-btn sm', type: 'button', text: '💳 ' + t('pay_btn') + ' (' + paySvc.depositPercent + '%)', onclick: function () { showPaymentOptions(paySlug); } }));
+          }
+          var done = h('div', {}, [rich('**' + t('saved') + ' ' + state.leadRef + '.** ' + t('saved2') + (state.replyWindow ? ' ' + state.replyWindow : '') + '.'), h('div', { class: 'sns3-actions' }, doneActions)]);
           bubble('bot', done, t('saved') + ' ' + state.leadRef);
           chips([{ label: t('browse'), run: function () { userBubble(t('browse')); browse('all'); } }]);
         } else if (r.status === 429) { err.textContent = t('err_limit'); err.hidden = false; }
@@ -1025,7 +1133,8 @@
       dateISO: state.dateISO || state.serverProfile.dateISO,
       pickupZone: state.pickupZone || state.serverProfile.pickupZone,
       interests: state.interests.length ? state.interests : state.serverProfile.interests,
-      name: state.name || state.serverProfile.name
+      name: state.name || state.serverProfile.name,
+      pageSlug: state.pageSlug || state.serverProfile.pageSlug || undefined
     });
     return post(CFG.chat, { message: text, profile: profile, history: state.history.slice(-CFG.maxHistory), session_id: state.session, lang: LANG }, 20000).then(function (r) {
       typing(false); state.busy = false; sendBtn.disabled = false;
@@ -1068,6 +1177,9 @@
 
       var items = [];
       (j.quickReplies || []).slice(0, 4).forEach(function (label) { items.push({ label: String(label), run: function () { quickReply(String(label)); } }); });
+      if (j.quote && j.quote.status === 'quoted' && j.depositConfig && j.depositConfig.percent > 0 && j.quote.serviceSlug) {
+        items.unshift({ label: '💳 ' + t('pay_btn'), run: function () { showPaymentOptions(j.quote.serviceSlug); } });
+      }
       if (j.quote || cardSlugs.length || j.intent === 'book' || j.intent === 'availability') {
         items.push({ label: '📩 ' + t('send_enquiry'), run: function () { leadForm(); } });
       }
@@ -1108,6 +1220,7 @@
   }
 
   function start() {
+    state.pageSlug = detectPageSlug();
     var prior = load();
     if (prior && prior.transcript && prior.transcript.length) {
       state.session = prior.session || state.session; state.serverProfile = prior.serverProfile || {};

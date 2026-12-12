@@ -236,6 +236,21 @@ async function notifyOpsWebhooks(summaryText) {
       });
     } catch (e) { /* best effort */ }
   }
+
+  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+    try {
+      await fetch('https://api.telegram.org/bot' + process.env.TELEGRAM_BOT_TOKEN.trim() + '/sendMessage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: process.env.TELEGRAM_CHAT_ID.trim(),
+          text: String(summaryText || '').slice(0, 3800),
+          disable_web_page_preview: true,
+        }),
+        signal: AbortSignal.timeout(4000),
+      });
+    } catch (e) { /* best effort */ }
+  }
 }
 
 function buildApprovalBrief(approval) {
@@ -243,10 +258,13 @@ function buildApprovalBrief(approval) {
   const lines = [
     '🛎️ *Approval Needed: ' + approval.approvalId + '*',
     'Guest: ' + (approval.guestName || 'Guest') + ' (+' + approval.guestDigits + ')',
+    'Reply link: https://wa.me/' + approval.guestDigits,
     'Intent: ' + approval.intent + (approval.activeSlug ? ' (' + approval.activeSlug + ')' : ''),
     'Party: ' + (prof.adults || 2) + ' adults' + (prof.children ? ', ' + prof.children + ' children' : ''),
     prof.dates ? 'Dates: ' + prof.dates : 'Dates: TBD',
     prof.pickupZone ? 'Pickup zone: ' + prof.pickupZone : null,
+    prof.tourMode ? 'Preference: ' + prof.tourMode : null,
+    prof.dietary ? 'Dietary: ' + prof.dietary : null,
     approval.quote && approval.quote.totalLow ? 'Catalogue quote: $' + approval.quote.totalLow + ' USD' : null,
     approval.depositConfig && approval.depositConfig.percent > 0
       ? 'Deposit rule: ' + approval.depositConfig.percent + '% ($' + Math.round((approval.quote ? approval.quote.totalLow : 0) * (approval.depositConfig.percent / 100)) + ' USD)'
@@ -521,7 +539,24 @@ async function handleGuestMessage(opts) {
   const formattedReply = formatForWhatsApp(turn.message, cfg.siteUrl);
 
   if (!needsApproval) {
-    await sendWhatsAppText(cfg, inbound.fromDigits, formattedReply, outboundLog);
+    // On first generic greeting / unstructured hello, send 3 quick-reply buttons for <15s self-service routing
+    if (turn.intent === 'general' && conv.history.length <= 2) {
+      const welcomeButtons = [
+        { id: 'Airport transfers', title: 'Airport Transfer' },
+        { id: 'Show all tours', title: 'Day & Sea Tours' },
+        { id: 'Tell me about mainland Tanzania safaris', title: 'Mainland Safari' },
+      ];
+      await sendWhatsAppButtons(cfg, inbound.fromDigits, formattedReply.slice(0, 1024), welcomeButtons, outboundLog);
+    } else {
+      await sendWhatsAppText(cfg, inbound.fromDigits, formattedReply, outboundLog);
+    }
+    if (turn.intent === 'quote' || turn.intent === 'availability') {
+      const slugInfo = (turn.profile && turn.profile.activeSlug) || 'general';
+      await notifyOpsWebhooks(
+        '💬 *WhatsApp Quote Inquiry*\nGuest: ' + (conv.contactName || 'Guest') + ' (+' + inbound.fromDigits + ')\n' +
+        'Service: ' + slugInfo + '\nReply: https://wa.me/' + inbound.fromDigits + '\nMsg: "' + inbound.text.slice(0, 180) + '"'
+      );
+    }
     return {
       ok: true,
       action: 'replied',

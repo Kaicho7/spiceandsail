@@ -87,10 +87,12 @@ async function callGemini(systemPrompt, userMessage, toolResults, history) {
   }
 }
 
-/** Call OpenAI-compatible endpoint (Groq, OpenRouter free models) */
-async function callOpenAICompat(systemPrompt, userMessage, toolResults, history) {
-  const baseUrl = process.env.OPENAI_COMPAT_BASE_URL;
-  const apiKey = process.env.OPENAI_COMPAT_API_KEY;
+/** Call OpenAI-compatible endpoint (Groq, Cerebras, OpenRouter, custom) */
+async function callOpenAICompat(systemPrompt, userMessage, toolResults, history, providerOpts) {
+  const opts = providerOpts || {};
+  const baseUrl = (opts.baseUrl || process.env.OPENAI_COMPAT_BASE_URL || '').replace(/\/+$/, '');
+  const apiKey = opts.apiKey || process.env.OPENAI_COMPAT_API_KEY;
+  const model = opts.model || process.env.OPENAI_COMPAT_MODEL || '';
   if (!baseUrl || !apiKey) return null;
 
   const messages = [
@@ -113,45 +115,128 @@ async function callOpenAICompat(systemPrompt, userMessage, toolResults, history)
 
   messages.push({ role: 'user', content: stripPII(userMessage) });
 
-  const controller = new AbortController();
-  const timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
+  const headers = Object.assign({
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + apiKey,
+  }, opts.extraHeaders || {});
 
+  async function requestCompletion(useJsonFormat) {
+    const payload = {
+      messages: messages,
+      temperature: 0.5,
+      max_tokens: 800,
+    };
+    if (model) payload.model = model;
+    if (useJsonFormat) payload.response_format = { type: 'json_object' };
+
+    const controller = new AbortController();
+    const timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
+    try {
+      const resp = await fetch(baseUrl + '/chat/completions', {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      return resp;
+    } catch (e) {
+      clearTimeout(timer);
+      return null;
+    }
+  }
+
+  let resp = await requestCompletion(true);
+  // Some free-tier models reject response_format=json_object with HTTP 400; retry plain text JSON prompt
+  if (resp && resp.status === 400) {
+    resp = await requestCompletion(false);
+  }
+  if (!resp || !resp.ok) return null;
   try {
-    const resp = await fetch(baseUrl + '/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + apiKey,
-      },
-      body: JSON.stringify({
-        messages: messages,
-        temperature: 0.7,
-        max_tokens: 800,
-        response_format: { type: 'json_object' },
-      }),
-      signal: controller.signal,
-    });
-    clearTimeout(timer);
-
-    if (!resp.ok) return null;
     const data = await resp.json();
     return data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || null;
   } catch (e) {
-    clearTimeout(timer);
     return null;
   }
 }
 
+function getCompatProviders() {
+  const providers = [];
+  if (process.env.GROQ_API_KEY) {
+    providers.push({
+      id: 'groq',
+      baseUrl: 'https://api.groq.com/openai/v1',
+      apiKey: process.env.GROQ_API_KEY,
+      model: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+    });
+  }
+  if (process.env.CEREBRAS_API_KEY) {
+    providers.push({
+      id: 'cerebras',
+      baseUrl: 'https://api.cerebras.ai/v1',
+      apiKey: process.env.CEREBRAS_API_KEY,
+      model: process.env.CEREBRAS_MODEL || 'llama-3.3-70b',
+    });
+  }
+  if (process.env.OPENROUTER_API_KEY) {
+    providers.push({
+      id: 'openrouter',
+      baseUrl: 'https://openrouter.ai/api/v1',
+      apiKey: process.env.OPENROUTER_API_KEY,
+      model: process.env.OPENROUTER_MODEL || 'meta-llama/llama-3.3-70b-instruct:free',
+      extraHeaders: {
+        'HTTP-Referer': 'https://spiceandsail.com',
+        'X-Title': 'Spice & Sail Concierge',
+      },
+    });
+  }
+  if (process.env.OPENAI_COMPAT_BASE_URL && process.env.OPENAI_COMPAT_API_KEY) {
+    providers.push({
+      id: 'openai_compat',
+      baseUrl: process.env.OPENAI_COMPAT_BASE_URL,
+      apiKey: process.env.OPENAI_COMPAT_API_KEY,
+      model: process.env.OPENAI_COMPAT_MODEL || '',
+    });
+  }
+  return providers;
+}
+
+function hasLLMConfigured() {
+  return Boolean(process.env.GEMINI_API_KEY || getCompatProviders().length > 0);
+}
+
 /**
- * Try LLM providers in order. Returns parsed JSON or null.
- * On any failure, returns null (caller falls back to deterministic).
+ * Try LLM providers in priority order. Returns parsed JSON or null.
+ * On any failure or quota exhaustion, falls through cleanly to deterministic engine.
  */
 async function tryLLM(systemPrompt, userMessage, toolResults, history) {
-  // Try Gemini first
-  let raw = await callGemini(systemPrompt, userMessage, toolResults, history);
-  if (!raw) {
-    // Try OpenAI-compatible as fallback
-    raw = await callOpenAICompat(systemPrompt, userMessage, toolResults, history);
+  const preferred = (process.env.LLM_PRIMARY_PROVIDER || 'gemini').trim().toLowerCase();
+  const compat = getCompatProviders();
+
+  // Order attempts: preferred provider first, then remaining providers
+  const attempts = [];
+  if (preferred === 'gemini') {
+    attempts.push(function () { return callGemini(systemPrompt, userMessage, toolResults, history); });
+    compat.forEach(function (p) {
+      attempts.push(function () { return callOpenAICompat(systemPrompt, userMessage, toolResults, history, p); });
+    });
+  } else {
+    const primaryCompat = compat.find(function (p) { return p.id === preferred; });
+    if (primaryCompat) {
+      attempts.push(function () { return callOpenAICompat(systemPrompt, userMessage, toolResults, history, primaryCompat); });
+    }
+    attempts.push(function () { return callGemini(systemPrompt, userMessage, toolResults, history); });
+    compat.forEach(function (p) {
+      if (!primaryCompat || p.id !== primaryCompat.id) {
+        attempts.push(function () { return callOpenAICompat(systemPrompt, userMessage, toolResults, history, p); });
+      }
+    });
+  }
+
+  let raw = null;
+  for (let i = 0; i < attempts.length; i++) {
+    raw = await attempts[i]();
+    if (raw) break;
   }
   if (!raw) return null;
 
@@ -185,4 +270,4 @@ async function tryLLM(systemPrompt, userMessage, toolResults, history) {
   }
 }
 
-module.exports = { tryLLM, stripPII, callGemini, callOpenAICompat };
+module.exports = { tryLLM, stripPII, callGemini, callOpenAICompat, hasLLMConfigured, getCompatProviders };

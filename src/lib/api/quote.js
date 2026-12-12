@@ -39,6 +39,7 @@ exports.handler = async function (event) {
         priceDisplay: onRequest ? null : p.display,
         onRequest: onRequest,
         basis: p.basis || null,
+        depositPercent: p.depositPercent || 0,
         tieredDisplay: p.tieredDisplay || null,
         includes: s.includes || [],
       };

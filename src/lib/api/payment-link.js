@@ -135,10 +135,41 @@ function buildPaymentLinks(quote, svc, depositConfig, adults, children, bookingR
     });
   }
   
-  // 4–5. Pesapal v3 & DPO require server-to-server token creation (SubmitOrderRequest / createToken);
-  // never expose secret API tokens in client-side query strings or link directly to POST API endpoints.
-  // Until server-side session creation is wired, fall back to WhatsApp payment instructions below.
-  
+  // 4. Optional hosted DPO / Pesapal / Custom merchant payment page URLs (no secret tokens)
+  if (process.env.PESAPAL_PAYMENT_URL) {
+    paymentLinks.push({
+      provider: 'pesapal',
+      name: 'Pesapal Card & Mobile Money',
+      description: 'Pay deposit securely via Visa, Mastercard, M-Pesa, Airtel Money, or Tigo Pesa',
+      icon: '💳',
+      primary: paymentLinks.length === 0,
+      generateUrl: async () => {
+        const base = process.env.PESAPAL_PAYMENT_URL.trim();
+        const sep = base.includes('?') ? '&' : '?';
+        const amt = depositAmount > 0 ? depositAmount : totalAmount;
+        return `${base}${sep}amount=${encodeURIComponent(amt)}&currency=USD&reference=${encodeURIComponent(bookingRef)}&description=${encodeURIComponent('Spice & Sail: ' + svc.name)}`;
+      },
+      supports: ['Visa', 'Mastercard', 'M-Pesa', 'Airtel Money', 'Tigo Pesa'],
+    });
+  }
+
+  if (process.env.DPO_PAYMENT_URL) {
+    paymentLinks.push({
+      provider: 'dpo',
+      name: 'DPO Group Card Checkout',
+      description: 'Pay deposit via Visa, Mastercard, American Express, or Mobile Money',
+      icon: '💳',
+      primary: paymentLinks.length === 0,
+      generateUrl: async () => {
+        const base = process.env.DPO_PAYMENT_URL.trim();
+        const sep = base.includes('?') ? '&' : '?';
+        const amt = depositAmount > 0 ? depositAmount : totalAmount;
+        return `${base}${sep}amount=${encodeURIComponent(amt)}&currency=USD&reference=${encodeURIComponent(bookingRef)}&description=${encodeURIComponent('Spice & Sail: ' + svc.name)}`;
+      },
+      supports: ['Visa', 'Mastercard', 'Amex', 'M-Pesa', 'Airtel Money'],
+    });
+  }
+
   // If no providers configured, return manual WhatsApp fallback
   if (paymentLinks.length === 0) {
     paymentLinks.push({
@@ -222,6 +253,25 @@ exports.handler = async function (event) {
 
   const depositConfig = getDepositConfig(svc);
   const depositAmount = depositConfig.percent > 0 ? Math.round(quote.totalLow * (depositConfig.percent / 100)) : 0;
+
+  if (depositConfig.percent === 0) {
+    const zeroRef = generateReference();
+    return {
+      statusCode: 200,
+      headers: headers,
+      body: JSON.stringify({
+        bookingRef: zeroRef,
+        depositAmount: 0,
+        depositPercent: 0,
+        totalAmount: quote.totalLow,
+        serviceName: svc.name,
+        zeroDeposit: true,
+        paymentLinks: [],
+        wasExisting: false,
+        message: 'Zero advance deposit — pay driver on arrival (USD, EUR, TZS cash or card)',
+      }),
+    };
+  }
   
   // Idempotency key
   const hash = await payloadHash(body);

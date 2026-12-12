@@ -7,11 +7,13 @@
 
 const travelguide = require('../../data/travelguide.json');
 const areasData = require('../../data/areas.json');
+const siteData = require('../../data/site.json');
 const { catalogue, getService, CONFIG } = require('./catalogue');
 
 const BUSINESS_WHATSAPP = (CONFIG && /^\d{8,15}$/.test(CONFIG.whatsappNumber || ''))
   ? CONFIG.whatsappNumber
   : '255707939265';
+const BUSINESS_WHATSAPP_DISPLAY = '+' + BUSINESS_WHATSAPP;
 
 function weatherSeasonsReply(text) {
   const lower = (text || '').toLowerCase();
@@ -177,6 +179,46 @@ function feesOverviewReply() {
   };
 }
 
+function dietarySafarisReply(text) {
+  const lower = (text || '').toLowerCase();
+  const isSafari = /\b(mikumi|selous|nyerere|saadani|serengeti|safari|park|picnic|animals|wildlife)\b/i.test(lower);
+  const waMsg = 'Jambo Spice & Sail! I have a dietary / lunch question' +
+    (isSafari ? ' for a mainland safari' : ' for a Zanzibar tour') + '.';
+  const waUrl = 'https://wa.me/' + BUSINESS_WHATSAPP + '?text=' + encodeURIComponent(waMsg);
+
+  return {
+    message: '**Meals, Picnic Safety & Dietary Options (Vegetarian / Vegan / Halal):**\n\n' +
+      '• **Mainland Safaris (Mikumi, Nyerere / Selous, Saadani, Serengeti):** A hot packed bush picnic lunch is served inside a **designated, ranger-patrolled picnic area** (shaded seating with safe clearance — wild animals do not approach dining tables). **Vegetarian, vegan, halal, and gluten-free meals** are arranged at no extra cost with 24 hours\' notice.\n' +
+      '• **Sea & Sandbank Tours (Safari Blue, Prison Island + Nakupenda):** Fresh grilled seafood BBQ and seasonal fruit buffet — we happily prepare **vegetarian, vegan, halal, or non-seafood plates** on request.\n' +
+      '• **Spice Farm & Cultural Tours:** Traditional Swahili spiced pilau and tropical fruit tastings are naturally adaptable for vegetarian and vegan guests.\n\n' +
+      'Tell me your **travel date, number of adults/children, and hotel area** and I\'ll calculate your exact quote (or message us on WhatsApp: ' + BUSINESS_WHATSAPP_DISPLAY + ').',
+    quickReplies: ['Mikumi or Nyerere fly-in day safari', 'Safari Blue', 'Prison Island + Nakupenda sandbank', '💬 Open WhatsApp'],
+    requestContact: false,
+    whatsapp_url: waUrl,
+  };
+}
+
+function trustCredentialsReply() {
+  const legal = (siteData && siteData.legal) || {};
+  const addr = (siteData && siteData.address) || {};
+  const company = legal.company || 'Phima East Africa Limited';
+  const regNo = legal.registration || 'Z0000093570';
+  const location = addr.display || 'Mbuzini, Mjini Magharibi, Zanzibar, Tanzania — Postcode 71208';
+  const waUrl = 'https://wa.me/' + BUSINESS_WHATSAPP + '?text=' + encodeURIComponent('Jambo Spice & Sail! Please share photos of your vehicles/boats and booking terms for my Zanzibar trip.');
+
+  return {
+    message: '**Spice & Sail Zanzibar — Company Credentials, Fleet & Guarantees:**\n\n' +
+      '• **Registered Local Operator:** Operated by **' + company + '** (Registration No. **' + regNo + '**), headquartered at **' + location + '**.\n' +
+      '• **Private Fleet:** Air-conditioned sedans (1–3 guests), **Toyota Alphard / Noah** minivans (4–6 guests), and HiAce / Coaster minibuses (7–20+ guests), with live flight tracking and 60 minutes free airport wait.\n' +
+      '• **Licensed Marine & Safari Partners:** Qualified local boat captains, TANAPA-compliant 4x4 safari vehicles, and English/multilingual guides.\n' +
+      '• **Transparent Deposit & Refunds:** **0% deposit** on airport transfers and land walking tours (pay on arrival); **20% deposit** on sea charters; **30% deposit** on fly-in safaris & packages. Protected by our [Cancellation Policy](/cancellation/) (free >24h for sea tours, >12h for land) and **100% Captain\'s Weather Guarantee**.\n\n' +
+      'Need live vehicle, boat, or Nakupenda setup photos sent right away? Tap [💬 Request Media Kit on WhatsApp](' + waUrl + ') or read more on [About Us](/about/).',
+    quickReplies: ['Payment methods', 'Cancellation policy', 'Get a quote', '💬 Open WhatsApp'],
+    requestContact: false,
+    whatsapp_url: waUrl,
+  };
+}
+
 module.exports = {
   weatherSeasonsReply,
   areaGuideReply,
@@ -186,4 +228,6 @@ module.exports = {
   rentalsReply,
   entryTravelInfoReply,
   feesOverviewReply,
+  dietarySafarisReply,
+  trustCredentialsReply,
 };

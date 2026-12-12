@@ -248,6 +248,32 @@ async function sendAlerts(lead, reference) {
     }
   }
 
+  // Telegram Bot instant group notification (free, reaches all drivers/guides/experts on mobile)
+  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+    try {
+      const tgBrief = '🔔 New Spice & Sail Lead: ' + reference + '\n' +
+        'Name: ' + lead.name + '\n' +
+        (lead.whatsapp ? 'WhatsApp: https://wa.me/' + String(lead.whatsapp).replace(/\D/g, '') + '\n' : '') +
+        (lead.date ? 'Date: ' + lead.date + '\n' : '') +
+        (lead.travellers ? 'Travellers: ' + lead.travellers + '\n' : '') +
+        (lead.services ? 'Services: ' + lead.services + '\n' : '') +
+        (lead.notes ? 'Notes: ' + lead.notes.slice(0, 350) : '');
+      const tgResp = await fetch('https://api.telegram.org/bot' + process.env.TELEGRAM_BOT_TOKEN.trim() + '/sendMessage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: process.env.TELEGRAM_CHAT_ID.trim(),
+          text: tgBrief,
+          disable_web_page_preview: true,
+        }),
+        signal: AbortSignal.timeout(5000),
+      });
+      results.push({ channel: 'telegram', status: tgResp.ok ? 'sent' : 'failed' });
+    } catch (e) {
+      results.push({ channel: 'telegram', status: 'error' });
+    }
+  }
+
   // Email alert via Resend if configured
   if (process.env.RESEND_API_KEY && process.env.ALERT_EMAIL) {
     try {
