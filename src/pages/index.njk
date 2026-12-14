@@ -26,12 +26,12 @@ alternate_nl: "https://spiceandsail.com/nl/"
         <a href="/tours/" class="btn btn-primary btn-lg">{{ "nav_all_tours" | t(lang) }}</a>
         <a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">{{ "btn_whatsapp_book" | t(lang) }}</a>
       </div>
-      <p class="reveal delay-4" style="margin:0 0 var(--space-4);"><a href="/travel-guide/">New to Zanzibar? Start with our travel guide →</a></p>
+      <p class="reveal delay-4" style="margin:0 0 var(--space-4);"><a href="/travel-guide/">New to Zanzibar? Start with our travel <span class="sns-nowrap">guide →</span></a></p>
       <div class="hero-trust reveal delay-5">
-        <div class="trust-item"><span class="trust-icon">📍</span>Mbuzini, Zanzibar Based</div>
-        <div class="trust-item"><span class="trust-icon">💎</span>Published Rates &amp; Marine Fees Included</div>
-        <div class="trust-item"><span class="trust-icon">🛡️</span>Zero-Deposit Private Transfers</div>
-        <div class="trust-item"><span class="trust-icon">💬</span>Human Confirmation on WhatsApp</div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>Mbuzini, Zanzibar Based</div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></span>Published Rates &amp; Marine Fees Included</div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Zero-Deposit Private Transfers</div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-4-1L3 21l1.9-5.5a8.9 8.9 0 0 1-1-4A8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></span>Human Confirmation on WhatsApp</div>
       </div>
     </div>
     <div class="hero-visual reveal">
@@ -152,7 +152,7 @@ alternate_nl: "https://spiceandsail.com/nl/"
       </div>
 
       <div class="trust-profile-links reveal" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem 1.25rem;margin-top:2rem;text-align:center;">
-        <p style="flex:1 1 100%;margin:0;color:#4e5d66;font-size:.95rem;">Check the company registration and our Google Maps listing before you book.</p>
+        <p style="flex:1 1 100%;margin:0;color:var(--muted);font-size:.95rem;">Check the company registration and our Google Maps listing before you book.</p>
         {% if site.social.google_maps %}
         <a href="{{ site.social.google_maps }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Verify us on Google Maps ↗</a>
         {% endif %}

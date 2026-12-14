@@ -505,8 +505,8 @@
     '.sns3-launcher:hover{background:var(--sns3-teal-d)}',
     '.sns3-launcher:focus-visible,.sns3 button:focus-visible,.sns3 input:focus-visible,.sns3 textarea:focus-visible,.sns3 a:focus-visible{outline:3px solid var(--sns3-gold);outline-offset:2px}',
     '.sns3-launcher svg{width:22px;height:22px;flex:none}',
-    '.sns3-callout{position:fixed;right:20px;bottom:calc(var(--sns3-b) + 64px);z-index:2147483000;max-width:260px;background:#fff;border:1px solid var(--sns3-line);border-radius:14px;padding:12px 34px 12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.15);font-size:14px;cursor:pointer}',
-    '.sns3-callout button{position:absolute;top:4px;right:4px;border:0;background:none;font-size:20px;line-height:1;width:32px;height:32px;cursor:pointer;color:#5b6f6b}',
+    '.sns3-callout{position:fixed;right:20px;bottom:calc(var(--sns3-b) + 64px);z-index:2147483000;max-width:260px;background:var(--sns3-bg);color:var(--sns3-ink);border:1px solid var(--sns3-line);border-radius:14px;padding:12px 34px 12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.15);font-size:14px;cursor:pointer}',
+    '.sns3-callout button{position:absolute;top:4px;right:4px;border:0;background:none;font-size:20px;line-height:1;width:32px;height:32px;cursor:pointer;color:#4d6560}',
     '.sns3-panel{position:fixed;right:20px;bottom:var(--sns3-b);z-index:2147483001;width:390px;max-width:calc(100vw - 24px);height:min(640px,calc(100vh - 40px));background:var(--sns3-bg);border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--sns3-line)}',
     '.sns3-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;background:linear-gradient(135deg,var(--sns3-teal),#00a38c);color:#fff}',
     '.sns3-avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:20px;flex:none}',
@@ -557,9 +557,12 @@
     '.sns3-typing i:nth-child(2){animation-delay:.15s}.sns3-typing i:nth-child(3){animation-delay:.3s}',
     '@keyframes sns3b{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-4px);opacity:1}}',
     '@media (prefers-reduced-motion:reduce){.sns3-typing i{animation:none}.sns3-log{scroll-behavior:auto}}',
-    '@media (max-width:' + CFG.mobileBreakpoint + 'px){:root{--sns3-b:' + CFG.launcherBottomMobile + 'px}',
+    '@media (prefers-color-scheme:dark){:root{--sns3-teal:#14725f;--sns3-teal-d:#0f5c4d;--sns3-ink:#eef2ef;--sns3-bg:#161c19;--sns3-soft:#1f2724;--sns3-line:#2e3a35}.sns3-log{background:#121715}.sns3-card,.sns3-foot,.sns3-chip,.sns3-step,.sns3 input[type=text],.sns3 input[type=tel],.sns3 input[type=email],.sns3 input[type=date]{background:#1b2320;color:var(--sns3-ink)}.sns3-step button{background:#242e2a;color:var(--sns3-ink)}.sns3-chip,.sns3-btn.ghost{background:#1b2320;color:#6cd8c0;border-color:#2e8b76}.sns3-chip:hover{background:#23322d}.sns3-tag{background:#1d352e;color:#7de3cb}.sns3-note,.sns3-card .meta,.sns3-callout button{color:#b6c2bd}.sns3-b a,.sns3-quote .big{color:#7de3cb}.sns3-err{color:#fca5a5}}',
+    '@media (max-width:' + CFG.mobileBreakpoint + 'px){:root{--sns3-b:76px}',
+    'body.sns-has-tour-sticky .sns3-launcher{bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}',
+    'body.sns-has-tour-sticky .sns3-callout{bottom:calc(182px + env(safe-area-inset-bottom,0px))!important}',
     '.sns3-panel{right:0;left:0;bottom:0;top:0;width:100%;max-width:100%;height:100%;height:100dvh;border-radius:0;border:0}',
-    '.sns3-launcher{right:12px}.sns3-launcher span{display:none}.sns3-launcher{padding:11px}.sns3-launcher svg{width:20px;height:20px}.sns3-callout{right:12px}}'
+    '.sns3-launcher{right:12px}.sns3-launcher span{display:none}.sns3-launcher{padding:11px}.sns3-launcher svg{width:20px;height:20px}.sns3-callout{right:12px;max-width:215px;font-size:12.5px;padding:9px 28px 9px 11px}}'
   ].join('\n');
 
   function build() {
@@ -595,6 +598,9 @@
 
     root = h('div', { class: 'sns3' }, [launcher, callout, panel]);
     document.body.appendChild(root);
+    if (document.querySelector('.tour-mobile-sticky-cta')) {
+      document.body.classList.add('sns-has-tour-sticky');
+    }
 
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open) closeChat(); });
   }

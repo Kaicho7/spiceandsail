@@ -2,7 +2,7 @@
 <html lang="{{ lang or 'en' }}"{% if lang == 'ar' %} dir="rtl"{% endif %}>
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 {% set computedTitle = title or (page.fileSlug | replace("-", " ") | capitalize) %}
 {% set hasBrand = computedTitle and (computedTitle.includes("Spice and Sail") or computedTitle.includes("Spice & Sail")) %}
 {% set pageTitle = computedTitle if hasBrand else (computedTitle + " | Spice and Sail") %}

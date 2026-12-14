@@ -51,7 +51,7 @@
           <div class="review-stars" aria-label="{{ r.rating }} out of 5 stars">
             {% set rr = r.rating %}
             {% for i in range(1, 6) %}
-              <span class="review-star {% if i <= rr %}filled{% endif %}">{% if i <= rr %}★{% else %}☆{% endif %}</span>
+              <span class="review-star {% if i <= rr %}filled{% endif %}" aria-hidden="true">{% if i <= rr %}★{% else %}☆{% endif %}</span>
             {% endfor %}
           </div>
         </div>
@@ -82,8 +82,8 @@
         💬 Post-Trip Feedback on WhatsApp
       </a>
     </div>
-    <p style="text-align:center;margin:0.75rem auto 0;max-width:60ch;font-size:0.82rem;color:#475569;">
-      Reviews displayed above were shared directly with Spice &amp; Sail by confirmed guests and are shown separately from external platforms. Travelled with us? Was everything as described and priced? Share an independent review on our <a href="{{ site.social.google_maps }}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#003853;">Google Business Profile</a>.
+    <p class="reviews-disclosure">
+      Reviews displayed above were shared directly with Spice &amp; Sail by confirmed guests and are shown separately from external platforms. Travelled with us? Was everything as described and priced? Share an independent review on our <a href="{{ site.social.google_maps }}" target="_blank" rel="noopener noreferrer">Google Business Profile</a>.
     </p>
     {% endif %}
   </div>
@@ -92,8 +92,8 @@
 
 <style>
 .reviews-section {
-  background: #FBF9F5;
-  border-top: 1px solid #f0e8dc;
+  background: var(--stone);
+  border-top: 1px solid var(--border);
   padding: 4rem 1rem;
 }
 .reviews-summary-bar {
@@ -104,30 +104,31 @@
   flex-wrap: wrap;
   margin-bottom: 2rem;
   padding: 1.25rem 1.5rem;
-  background: #fff;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(12,26,36,0.04);
+  box-shadow: var(--shadow-xs);
 }
 .summary-rating {
   font-size: 2.5rem;
   font-weight: 800;
-  color: #87611d;
+  color: var(--gold-text);
 }
 .summary-max {
   font-size: 1rem;
-  color: #475569;
+  color: var(--muted);
 }
 .summary-count {
   font-size: 1rem;
   font-weight: 600;
-  color: #0C1A24;
+  color: var(--wood);
 }
 .summary-divider {
-  color: #e2e8ed;
+  color: var(--muted);
 }
 .summary-trust {
   font-size: 0.85rem;
-  color: #64748b;
+  color: var(--muted);
 }
 .reviews-grid {
   display: grid;
@@ -135,11 +136,11 @@
   gap: 1.25rem;
 }
 .review-card {
-  background: #fff;
-  border: 1px solid #e2e8ed;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1.25rem;
-  box-shadow: 0 2px 6px rgba(12,26,36,0.03);
+  box-shadow: var(--shadow-xs);
 }
 .review-header {
   display: flex;
@@ -154,28 +155,29 @@
 }
 .review-author {
   font-weight: 700;
-  color: #0C1A24;
+  color: var(--wood);
   font-size: 0.95rem;
 }
 .review-location {
   font-size: 0.78rem;
-  color: #475569;
+  color: var(--muted);
 }
 .review-stars {
   display: flex;
   gap: 2px;
-  color: #D4AF37;
+  color: var(--gold-text);
   font-size: 1.1rem;
 }
 .review-star.filled {
-  color: #D4AF37;
+  color: var(--gold-text);
 }
 .review-star:not(.filled) {
-  color: #e2e8ed;
+  color: var(--muted);
+  opacity: 0.65;
 }
 .review-text {
   font-size: 0.9rem;
-  color: #475569;
+  color: var(--wood-soft);
   line-height: 1.6;
   margin-bottom: 0.75rem;
   font-style: italic;
@@ -185,11 +187,22 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--muted);
 }
 .reviews-cta {
   text-align: center;
   margin-top: 2rem;
+}
+.reviews-disclosure {
+  text-align: center;
+  margin: 0.75rem auto 0;
+  max-width: 60ch;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.reviews-disclosure a {
+  text-decoration: underline;
+  color: var(--ocean);
 }
 @media (max-width: 640px) {
   .reviews-summary-bar {

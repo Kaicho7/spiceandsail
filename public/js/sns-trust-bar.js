@@ -84,13 +84,15 @@
       });
     }
 
-    setTimeout(function () {
-      setVisibility(true);
-    }, 600);
+    function syncScrollVisibility() {
+      var scrolledPastHero = (window.scrollY || window.pageYOffset || 0) > 180;
+      setVisibility(scrolledPastHero);
+    }
 
-    window.addEventListener('resize', function () {
-      setVisibility(window.innerWidth <= 768 && !isDismissed());
-    }, { passive: true });
+    syncScrollVisibility();
+
+    window.addEventListener('scroll', syncScrollVisibility, { passive: true });
+    window.addEventListener('resize', syncScrollVisibility, { passive: true });
   }
 
   if (document.readyState === 'loading') {

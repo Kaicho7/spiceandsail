@@ -33,14 +33,14 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
   </header>
 
   <!-- Contracted hotels: book direct -->
-  <section class="section" style="padding: 2.5rem 1rem; background: #fff;">
-    <div class="container" style="max-width: 1240px; margin: 0 auto;">
-      <div class="section-header" style="text-align: center; margin-bottom: 1.75rem;">
+  <section class="section hotels-section">
+    <div class="container">
+      <div class="section-header reveal">
         <span class="section-tag">{{ 'hotels_book_direct' | t }}</span>
-        <h2 style="margin: 0.4rem 0;">{{ 'hotels_our_contracted' | t }}</h2>
-        <p class="section-subtitle" style="max-width: 760px; margin: 0 auto;">{{ 'hotels_contracted_desc' | t }}</p>
+        <h2>{{ 'hotels_our_contracted' | t }}</h2>
+        <p class="section-subtitle">{{ 'hotels_contracted_desc' | t }}</p>
       </div>
-      <div class="cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
+      <div class="cards-grid cards-grid--4">
         {% for hotel in featuredPartnerHotels %}
           <article class="card reveal" data-category="HTL">
             <div class="card-image">
@@ -75,40 +75,42 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
   </section>
 
   <!-- High-Intent Commercial Booking Callout Banner -->
-  <section style="background: #FBF9F5; border-bottom: 1px solid #e2e8ed; padding: 2rem 1rem;">
-    <div class="container" style="max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
-      <div style="max-width: 700px;">
-        <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--dct-gold-dark, #b89325); font-weight: 700; display: block; margin-bottom: 0.25rem;">{{ 'hotels_logistics_banner' | t }}</span>
-        <h2 style="font-size: 1.45rem; color: #003853; margin: 0 0 0.4rem 0;">{{ 'hotels_already_booked' | t }}</h2>
-        <p style="margin: 0; font-size: 0.92rem; color: #4e5d66; line-height: 1.5;">
+  <section class="hotels-logistics-banner">
+    <div class="container hotels-logistics-inner">
+      <div class="hotels-logistics-copy">
+        <span class="hotels-kicker">{{ 'hotels_logistics_banner' | t }}</span>
+        <h2>{{ 'hotels_already_booked' | t }}</h2>
+        <p>
           We provide private air-conditioned terminal pickups to all {{ hotels.hotels | length }} Zanzibar accommodations with meet-and-greet, flight delay tracking, and direct lobby pickups for Mnemba, Safari Blue, and {{ 'hotels_zone_stone_town' | t }} tours.
         </p>
       </div>
-      <div style="background: #003853; color: #fff; padding: 1rem 1.5rem; border-radius: 10px; text-align: center; min-width: 240px;">
-        <span style="font-size: 0.78rem; color: var(--dct-gold, #D4AF37); text-transform: uppercase; letter-spacing: 1px; display: block;">{{ 'hotels_standard_rates' | t }}</span>
-        <div style="font-size: 1.05rem; font-weight: 700; margin: 0.35rem 0;">{{ 'hotels_zone_stone_town' | t }} {% catPrice "airport-transfer-znz-to-stone-town" %} &bull; East Coast {% catPrice "airport-transfer-znz-to-pajejambiani" %} &bull; North Coast {% catPrice "airport-transfer-znz-to-nungwikendwa" %}</div>
-        <a href="/transfers/" style="color: #fff; text-decoration: underline; font-size: 0.82rem; font-weight: 600;">{{ 'hotels_calculator_link' | t }}</a>
+      <div class="hotels-logistics-card">
+        <span class="hotels-logistics-card-label">{{ 'hotels_standard_rates' | t }}</span>
+        <div class="hotels-logistics-card-rates">{{ 'hotels_zone_stone_town' | t }} {% catPrice "airport-transfer-znz-to-stone-town" %} &bull; East Coast {% catPrice "airport-transfer-znz-to-pajejambiani" %} &bull; North Coast {% catPrice "airport-transfer-znz-to-nungwikendwa" %}</div>
+        <a href="/transfers/" class="hotels-logistics-card-link">{{ 'hotels_calculator_link' | t }}</a>
       </div>
     </div>
   </section>
 
-  <!-- Filter & Search Controls -->
-  <section style="background: #fff; padding: 2rem 1rem 1rem; border-bottom: 1px solid #edf2f7; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
-    <div class="container" style="max-width: 1200px; margin: 0 auto;">
-      <!-- Search Input -->
-      <div style="margin-bottom: 1.25rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between;">
-        <div style="position: relative; flex: 1; min-width: 260px; max-width: 480px;">
-          <input type="text" id="hotel-search-input" aria-label="{{ 'hotels_search_label' | t }}" placeholder="{{ 'hotels_search_placeholder' | t }}" style="width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; color: #1e293b; background: #FBF9F5;">
-          <span aria-hidden="true" style="position: absolute; left: 0.85rem; top: 0.8rem; font-size: 1rem; opacity: 0.5;">🏨</span>
+  <!-- Filter & Search Controls (non-sticky so hotel cards keep full viewport height while scrolling) -->
+  <section class="hotels-filter-bar" id="hotels-filter-bar" aria-label="Filter hotels">
+    <div class="container">
+      <!-- Search Input & Count -->
+      <div class="hotels-filter-top">
+        <div class="hotels-search-wrap">
+          <input type="text" id="hotel-search-input" class="hotels-search-input" aria-label="{{ 'hotels_search_label' | t }}" placeholder="{{ 'hotels_search_placeholder' | t }}">
+          <span class="hotels-search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
         </div>
-        <div id="hotel-count-indicator" style="font-size: 0.88rem; font-weight: 600; color: #003853; background: #e8f1f5; padding: 0.5rem 1rem; border-radius: 50px;">
+        <div id="hotel-count-indicator" class="hotels-count-pill">
           {{ 'hotels_showing' | t }} 16 {{ 'hotels_of' | t }} {{ hotels.hotels | length }} {{ 'hotels_curated_properties' | t }}
         </div>
       </div>
 
       <!-- Zone Filter Tabs -->
-      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem; align-items: center;">
-        <span style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-right: 0.25rem;">{{ 'hotels_zone_filter' | t }}</span>
+      <div class="hotels-filter-row">
+        <span class="hotels-filter-label">{{ 'hotels_zone_filter' | t }}</span>
         <button class="filter-btn active" data-filter-type="zone" data-filter-val="all">{{ 'hotels_all_zones' | t }}</button>
         <button class="filter-btn" data-filter-type="zone" data-filter-val="nungwi">{{ 'hotels_zone_nungwi' | t }}</button>
         <button class="filter-btn" data-filter-type="zone" data-filter-val="stone town">{{ 'hotels_zone_stone_town' | t }}</button>
@@ -120,8 +122,8 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
       </div>
 
       <!-- Star Tier Filter Tabs -->
-      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-        <span style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-right: 0.25rem;">{{ 'hotels_tier_filter' | t }}</span>
+      <div class="hotels-filter-row">
+        <span class="hotels-filter-label">{{ 'hotels_tier_filter' | t }}</span>
         <button class="filter-btn active" data-filter-type="tier" data-filter-val="all">{{ 'hotels_all_tiers' | t }}</button>
         <button class="filter-btn" data-filter-type="tier" data-filter-val="luxury">{{ 'hotels_tier_luxury' | t }}</button>
         <button class="filter-btn" data-filter-type="tier" data-filter-val="upper-mid">{{ 'hotels_tier_upper_mid' | t }}</button>
@@ -132,30 +134,31 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
   </section>
 
   <!-- Unified Hotels Cards Grid -->
-  <section class="section" style="padding: 3rem 1rem; background: #FBF9F5;">
-    <div class="container" style="max-width: 1240px; margin: 0 auto;">
-      <div id="hotels-container" class="cards-grid hotel-grid" data-total-hotels="{{ hotels.hotels | length }}" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.75rem;">
+  <section class="section hotels-grid-section">
+    <div class="container">
+      <div id="hotels-container" class="cards-grid hotel-grid" data-total-hotels="{{ hotels.hotels | length }}">
         {% for hotel in hotels.hotels.slice(0, 16) %}
           {% set hotelIndex = loop.index0 %}
           {% include "hotel-card.njk" %}
         {% endfor %}
       </div>
   <script src="/js/hotels-page.js?v={{ assetVersion }}" defer></script>
-      <div id="hotels-load-more-wrap" style="display:flex;justify-content:center;padding:1.5rem 0 0;">
-        <button type="button" id="load-more-hotels" class="btn btn-primary" style="min-height:46px;padding:.7rem 1.4rem;">Load 24 more properties</button>
+      <div id="hotels-load-more-wrap" class="hotels-load-more-wrap">
+        <button type="button" id="load-more-hotels" class="btn btn-primary">Load 24 more properties</button>
+        <a href="#hotels-filter-bar" class="btn btn-secondary">Filter Zone / Tier ↑</a>
         <span id="hotels-load-status" class="visually-hidden" aria-live="polite"></span>
       </div>
-      <p id="no-hotels-msg" style="display: none; text-align: center; padding: 3rem 1rem; color: #64748b; font-size: 1.1rem;">
+      <p id="no-hotels-msg" class="hotels-no-match" style="display: none;">
         {{ 'hotels_no_match' | t }}
       </p>
     </div>
   </section>
 
   <!-- Lightweight, server-rendered index keeps every hotel discoverable without shipping 198 full card DOM trees. -->
-  <section aria-labelledby="all-properties-heading" style="padding: 1.5rem 1rem; background: #fff; border-bottom: 1px solid #edf2f7;">
-    <div class="container" style="max-width: 1240px; margin: 0 auto;">
-      <h2 id="all-properties-heading" style="margin: 0 0 .4rem; color: #003853; font-size: 1.35rem;">{{ 'hotels_browse_all' | t(lang, {count: hotels.hotels | length}) }}</h2>
-      <p style="margin: 0 0 1rem; color: #64748b; font-size: .9rem;">{{ 'hotels_listed_for_discovery' | t(lang) }}</p>
+  <section aria-labelledby="all-properties-heading" class="hotels-index-section">
+    <div class="container">
+      <h2 id="all-properties-heading" class="hotels-index-heading">{{ 'hotels_browse_all' | t(lang, {count: hotels.hotels | length}) }}</h2>
+      <p class="hotels-index-sub">{{ 'hotels_listed_for_discovery' | t(lang) }}</p>
       <ul class="hotel-index-list">
         {% for hotel in hotels.hotels %}
         <li>
@@ -164,7 +167,7 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
           {% if detailSlug and detailSlug.indexable %}
             <a href="/hotels/{{ detailSlug.slug }}/" data-hotel-index-link="{{ hotel.slug }}" class="hotel-index-link">
           {% else %}
-            <button type="button" data-hotel-index-link="{{ hotel.slug }}" class="hotel-index-link" style="background:none;border:0;border-bottom:1px solid #edf2f7;text-align:left;width:100%;font:inherit;cursor:pointer;">
+            <button type="button" data-hotel-index-link="{{ hotel.slug }}" class="hotel-index-link hotel-index-link--btn">
           {% endif %}
             <strong>{{ hotel.name }}</strong>
             <span>{{ hotel.zone }}{% if hotel.category %} · {{ hotel.category }}{% endif %}{% if hotel.star_rating %} · {{ hotel.star_rating }}{% endif %}</span>
@@ -177,29 +180,31 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
 
 
   <!-- Custom Stay + Tour Packages (direct deals) -->
-  <section class="section" style="padding: 4rem 1.5rem; background: #fff;">
-    <div class="container" style="max-width: 1240px; margin: 0 auto;">
-      <div style="text-align: center; margin-bottom: 2.5rem;">
-        <span style="color: var(--clay-text, #9a391c); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem;">{{ 'hotels_stay_tour_bundles' | t }}</span>
-        <h2 style="font-size: 2.2rem; margin-top: 0.5rem; color: #003853;">Custom Hotel Packages — Room, Ride &amp; Experience in One Booking</h2>
-        <p style="color: #4e5d66; max-width: 720px; margin: 0.5rem auto 0; font-size: 0.98rem;">
-          {{ 'hotels_why_it_works' | t }}
-        </p>
+  <section class="section hotels-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">{{ 'hotels_stay_tour_bundles' | t }}</span>
+        <h2>Custom Hotel Packages — Room, Ride &amp; Experience in One Booking</h2>
+        <p class="section-subtitle">{{ 'hotels_why_it_works' | t }}</p>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+      <div class="cards-grid">
         {% for pkg in cataloguePackages %}
-        <article class="card" style="background: #FBF9F5; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(12,26,36,0.06); display: flex; flex-direction: column;">
-          <h3 style="margin-top: 0; font-size: 1.15rem; color: #003853;">{{ pkg.name }}</h3>
-          <p class="card-price" style="font-weight: 700; color: #0C1A24; font-size: 1.25rem; margin: 0.35rem 0;">${{ pkg.perPerson.min }}–${{ pkg.perPerson.max }} <span style="font-size: 0.8rem; font-weight: 500; color: #64748b;">per person · {{ pkg.nights }} nights</span></p>
-          <ul style="list-style: none; padding: 0; margin: 0.75rem 0; font-size: 0.88rem; color: #4e5d66; line-height: 1.6;">
-            {% for inc in pkg.includes %}<li>✓ {{ inc }}</li>{% endfor %}
-          </ul>
-          <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 1rem;"><em>Why it works: {{ pkg.solves }}</em></p>
-          <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20want%20the%20{{ pkg.name | urlencode }}%20package%20for%20my%20dates." target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="margin-top: auto; text-align: center; font-size: 0.85rem; padding: 0.6rem; background: #25D366; border-color: #25D366; color: #fff; font-weight: 600;">💬 Reserve this package on WhatsApp</a>
+        <article class="card hotels-pkg-card">
+          <div class="card-content">
+            <h3 class="card-title">{{ pkg.name }}</h3>
+            <p class="card-price">${{ pkg.perPerson.min }}–${{ pkg.perPerson.max }} <span class="price-basis">per person · {{ pkg.nights }} nights</span></p>
+            <ul class="bundle-includes">
+              {% for inc in pkg.includes %}<li>{{ inc }}</li>{% endfor %}
+            </ul>
+            <p class="hotels-pkg-solves"><em>Why it works: {{ pkg.solves }}</em></p>
+            <div class="card-footer">
+              <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20want%20the%20{{ pkg.name | urlencode }}%20package%20for%20my%20dates." target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-full">💬 Reserve this package on WhatsApp</a>
+            </div>
+          </div>
         </article>
         {% endfor %}
       </div>
-      <p style="text-align: center; margin-top: 2rem; font-size: 0.85rem; color: #64748b;">{{ 'hotels_indicative_rates' | t }}</p>
+      <p class="hotels-indicative-note">{{ 'hotels_indicative_rates' | t }}</p>
     </div>
   </section>
 
@@ -211,43 +216,43 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
     {% endif %}
   {% endfor %}
   {% if seasonalHotels.length %}
-  <section class="section" style="padding: 3.5rem 1rem; background: #FBF9F5; border-top: 1px solid #f0e8dc;">
-    <div class="container" style="max-width: 1240px; margin: 0 auto;">
-      <div style="text-align: center; margin-bottom: 2.5rem;">
-        <span style="color: var(--clay-text, #9a391c); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem;">{{ 'hotels_seasonal_rates_title' | t }}</span>
-        <h2 style="font-size: 2.2rem; margin-top: 0.5rem; color: #003853;">{{ 'hotels_season_label' | t }}</h2>
-        <p style="color: #4e5d66; max-width: 760px; margin: 0.5rem auto 0; font-size: 0.98rem;">
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">{{ 'hotels_seasonal_rates_title' | t }}</span>
+        <h2>{{ 'hotels_season_label' | t }}</h2>
+        <p class="section-subtitle">
           Each partner hotel's own published rack rate and the rate you get through us, side by side — per room per night. No OTA markup, no surge surprises.
         </p>
       </div>
       {% for hotel in seasonalHotels %}
       {% set rates = hotelRates.bySlug[hotel.slug] %}
-      <div style="margin-bottom: 2.5rem;">
-      <h3 style="margin: 0 0 0.25rem; font-size: 1.3rem; color: #003853;">{{ hotel.name }}</h3>
-      <p style="margin: 0 0 1rem; font-size: 0.88rem; color: #4e5d66;">{{ rates.basis }}</p>
+      <div class="hotels-rate-sheet">
+      <h3 class="hotels-rate-sheet-title">{{ hotel.name }}</h3>
+      <p class="rate-basis">{{ rates.basis }}</p>
       {% if rates.seasons[0].rooms %}
-      <div style="overflow-x: auto; background: #fff; border-radius: 12px; border: 1px solid #e2e8ed; box-shadow: 0 4px 15px rgba(12,26,36,0.06);">
-        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 760px;">
+      <div class="table-wrapper hotels-rate-table-wrap">
+        <table class="rate-table hotels-rate-table">
           <thead>
-            <tr style="background: #003853; color: #fff;">
-              <th style="padding: 0.9rem 1rem; text-align: left;">Season</th>
+            <tr>
+              <th>Season</th>
               {% for room in rates.seasons[0].rooms %}
-              <th style="padding: 0.9rem 1rem; text-align: left;">{{ room.roomType }}</th>
+              <th>{{ room.roomType }}</th>
               {% endfor %}
             </tr>
           </thead>
           <tbody>
             {% for season in rates.seasons %}
-            <tr style="border-top: 1px solid #eef2f5; {% if season.id == rates.currentSeasonId %}background: #fffbeb;{% endif %}">
-              <td style="padding: 0.9rem 1rem;">
-                <div style="font-weight: 700; color: #003853;">{{ season.label }}{% if season.id == rates.currentSeasonId %} <span style="font-size: 0.7rem; background: #F59E0B; color: #fff; padding: 0.1rem 0.45rem; border-radius: 4px; vertical-align: middle;">CURRENT</span>{% endif %}</div>
-                <div style="font-size: 0.78rem; color: #64748b;">{{ season.dates }}</div>
+            <tr{% if season.id == rates.currentSeasonId %} class="hotels-season-current"{% endif %}>
+              <td>
+                <div class="hotels-season-name">{{ season.label }}{% if season.id == rates.currentSeasonId %} <span class="hotels-badge-current">CURRENT</span>{% endif %}</div>
+                <div class="hotels-season-dates">{{ season.dates }}</div>
               </td>
               {% for room in season.rooms %}
-              <td style="padding: 0.9rem 1rem;">
-                <div style="font-weight: 700; color: #0C1A24;">${{ room.ourHalfBoard }} <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Half Board</span></div>
-                <div style="font-size: 0.78rem; color: #64748b;">All Inclusive ${{ room.ourAllInclusive }}</div>
-                <div style="font-size: 0.75rem; color: #94a3b8; text-decoration: line-through;">rack ${{ room.rackHalfBoard }} / ${{ room.rackAllInclusive }}</div>
+              <td>
+                <div class="hotels-rate-ours">${{ room.ourHalfBoard }} <span>Half Board</span></div>
+                <div class="hotels-rate-ai">All Inclusive ${{ room.ourAllInclusive }}</div>
+                <div class="hotels-rate-rack">rack ${{ room.rackHalfBoard }} / ${{ room.rackAllInclusive }}</div>
               </td>
               {% endfor %}
             </tr>
@@ -255,7 +260,7 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
           </tbody>
         </table>
       </div>
-      <ul style="list-style: none; padding: 0; margin: 1.25rem auto 0; max-width: 900px; font-size: 0.85rem; color: #4e5d66; line-height: 1.7;">
+      <ul class="hotels-rate-notes">
         <li>✓ Minimum 2 nights (4 nights in Festive Season 21 Dec – 07 Jan)</li>
         <li>✓ Extra person: +$60 Half Board · All Inclusive +$75 (17+) / +$50 (ages 4–16), under 4 free</li>
         <li>✓ Single occupancy: −$15 Half Board · −$35 All Inclusive</li>
@@ -263,31 +268,31 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
       </ul>
       {% else %}
       {% set disc = (rates.discount * 100) | round %}
-      <div style="overflow-x: auto; background: #fff; border-radius: 12px; border: 1px solid #e2e8ed; box-shadow: 0 4px 15px rgba(12,26,36,0.06);">
-        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 760px;">
+      <div class="table-wrapper hotels-rate-table-wrap">
+        <table class="rate-table hotels-rate-table">
           <thead>
-            <tr style="background: #003853; color: #fff;">
-              <th style="padding: 0.9rem 1rem; text-align: left;">Season</th>
+            <tr>
+              <th>Season</th>
               {% for room in rates.rooms %}
-              <th style="padding: 0.9rem 1rem; text-align: left;">{{ room.roomType }}</th>
+              <th>{{ room.roomType }}</th>
               {% endfor %}
             </tr>
           </thead>
           <tbody>
             {% for season in rates.seasons %}
-            <tr style="border-top: 1px solid #eef2f5; {% if season.id == rates.currentSeasonId %}background: #fffbeb;{% endif %}">
-              <td style="padding: 0.9rem 1rem;">
-                <div style="font-weight: 700; color: #003853;">{{ season.label }}{% if season.id == rates.currentSeasonId %} <span style="font-size: 0.7rem; background: #F59E0B; color: #fff; padding: 0.1rem 0.45rem; border-radius: 4px; vertical-align: middle;">CURRENT</span>{% endif %}</div>
-                <div style="font-size: 0.78rem; color: #64748b;">{{ season.dates }}</div>
+            <tr{% if season.id == rates.currentSeasonId %} class="hotels-season-current"{% endif %}>
+              <td>
+                <div class="hotels-season-name">{{ season.label }}{% if season.id == rates.currentSeasonId %} <span class="hotels-badge-current">CURRENT</span>{% endif %}</div>
+                <div class="hotels-season-dates">{{ season.dates }}</div>
               </td>
               {% for room in rates.rooms %}
               {% if season[room.roomType] is defined %}
-              <td style="padding: 0.9rem 1rem;">
-                <div style="font-weight: 700; color: #0C1A24;">${{ (season[room.roomType] * (1 - rates.discount)) | round }} <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">our rate</span></div>
-                <div style="font-size: 0.75rem; color: #94a3b8; text-decoration: line-through;">rack ${{ season[room.roomType] }}</div>
+              <td>
+                <div class="hotels-rate-ours">${{ (season[room.roomType] * (1 - rates.discount)) | round }} <span>our rate</span></div>
+                <div class="hotels-rate-rack">rack ${{ season[room.roomType] }}</div>
               </td>
               {% else %}
-              <td style="padding: 0.9rem 1rem;">—</td>
+              <td>—</td>
               {% endif %}
               {% endfor %}
             </tr>
@@ -295,7 +300,7 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
           </tbody>
         </table>
       </div>
-      <p style="font-size: 0.8rem; color: #64748b; margin: 0.75rem 0 0;">Our rate is {{ disc }}% below the hotel's published rack rate. Breakfast included.</p>
+      <p class="hotels-rate-footnote">Our rate is {{ disc }}% below the hotel's published rack rate. Breakfast included.</p>
       {% endif %}
       </div>
       {% endfor %}
@@ -309,15 +314,15 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
     {% if hotel.partnerStay and hotel.gallery and hotel.gallery | length > 1 %}{% set _ = partnerWithGallery.push(hotel) %}{% endif %}
   {% endfor %}
   {% if partnerWithGallery | length > 0 %}
-  <section class="section" style="padding: 4rem 1.5rem; background: #FBF9F5;">
-    <div class="container" style="max-width: 1240px; margin: 0 auto;">
-      <div style="text-align: center; margin-bottom: 2.5rem;">
-        <span style="color: var(--clay-text, #9a391c); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem;">{{ 'hotels_real_photos' | t }}</span>
-        <h2 style="font-size: 2.2rem; margin-top: 0.5rem; color: #003853;">{{ 'hotels_inside_partner' | t }}</h2>
-        <p style="color: #4e5d66; max-width: 700px; margin: 0.5rem auto 0; font-size: 0.98rem;">Photographed at the property itself — owner-supplied for Malindi and Kokoni, and the hotels' own official galleries for The One Resort and Le Paradis. What you see is what you get.</p>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">{{ 'hotels_real_photos' | t }}</span>
+        <h2>{{ 'hotels_inside_partner' | t }}</h2>
+        <p class="section-subtitle">Photographed at the property itself — owner-supplied for Malindi and Kokoni, and the hotels' own official galleries for The One Resort and Le Paradis. What you see is what you get.</p>
       </div>
       {% for hotel in partnerWithGallery %}
-      <div style="margin-bottom: 3rem; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(12,26,36,0.07); border: 1px solid #eceff1;">
+      <div class="hotels-showcase-card">
         <div class="partner-gallery">
           <div class="partner-gallery-hero">
             <img src="/images/{{ hotel.gallery[0].src }}" alt="{{ hotel.gallery[0].alt }}"{% if hotel.gallery[0].sizes %} sizes="{{ hotel.gallery[0].sizes }}"{% endif %} loading="lazy">
@@ -334,44 +339,44 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
             {% endfor %}
           </div>
         </div>
-        <div style="padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-          <h3 style="margin: 0; font-size: 1.3rem; color: #003853;">{{ hotel.name }} <span style="font-size: 0.85rem; font-weight: 500; color: #64748b;">· {{ hotel.zone }}, {{ hotel.island }}</span></h3>
-          <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20saw%20the%20photos%20of%20{{ hotel.name | urlencode }}%20and%20would%20like%20a%20rate%20for%20my%20dates." target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="font-size: 0.85rem; padding: 0.6rem 1.1rem; background: #25D366; border-color: #25D366; color: #fff; font-weight: 600;">💬 Get my rate</a>
+        <div class="hotels-showcase-head">
+          <h3>{{ hotel.name }} <span>· {{ hotel.zone }}, {{ hotel.island }}</span></h3>
+          <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20saw%20the%20photos%20of%20{{ hotel.name | urlencode }}%20and%20would%20like%20a%20rate%20for%20my%20dates." target="_blank" rel="noopener" class="btn btn-primary btn-sm">💬 Get my rate</a>
         </div>
         {% set research = partnerPropertyResearch.properties[hotel.slug] %}
         {% if research %}
-        <div style="padding: 0 1.5rem 1.5rem; border-top: 1px solid #eef2f5; padding-top: 1.25rem; margin: 0 1.5rem; padding-left: 0; padding-right: 0;">
-          <p style="font-size: 0.9rem; color: #4e5d66; margin: 0 0 1rem; line-height: 1.6;">{{ research.description if research.description else hotel.description }}</p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div class="hotels-showcase-body">
+          <p class="hotels-showcase-desc">{{ research.description if research.description else hotel.description }}</p>
+          <div class="hotels-showcase-cols">
             {% if research.roomTypes %}
             <div>
-              <h4 style="margin: 0 0 0.5rem; font-size: 0.95rem; color: #003853;">Room types</h4>
-              <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.85rem; color: #4e5d66; line-height: 1.65;">
+              <h4>Room types</h4>
+              <ul>
                 {% for rt in research.roomTypes %}
-                <li>✓ <strong style="color: #0C1A24;">{{ rt.name }}</strong>{% if rt.type %} — {{ rt.type }}{% endif %}{% if rt.occupancy %} · sleeps {{ rt.occupancy }}{% endif %}{% if rt.bathroom %} · {{ rt.bathroom | lower }}{% endif %}{% if rt.features %} · {{ rt.features }}{% endif %}</li>
+                <li>✓ <strong>{{ rt.name }}</strong>{% if rt.type %} — {{ rt.type }}{% endif %}{% if rt.occupancy %} · sleeps {{ rt.occupancy }}{% endif %}{% if rt.bathroom %} · {{ rt.bathroom | lower }}{% endif %}{% if rt.features %} · {{ rt.features }}{% endif %}</li>
                 {% endfor %}
               </ul>
             </div>
             {% endif %}
             {% if research.amenities %}
             <div>
-              <h4 style="margin: 0 0 0.5rem; font-size: 0.95rem; color: #003853;">{{ 'hotels_facilities' | t }}</h4>
-              <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.85rem; color: #4e5d66; line-height: 1.65;">
+              <h4>{{ 'hotels_facilities' | t }}</h4>
+              <ul>
                 {% for a in research.amenities %}<li>✓ {{ a }}</li>{% endfor %}
               </ul>
             </div>
             {% endif %}
             {% if research.boards %}
             <div>
-              <h4 style="margin: 0 0 0.5rem; font-size: 0.95rem; color: #003853;">What your board includes</h4>
-              <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.85rem; color: #4e5d66; line-height: 1.65;">
-                <li>✓ <strong style="color: #0C1A24;">Half Board:</strong> {{ research.boards.halfBoard }}</li>
-                <li>✓ <strong style="color: #0C1A24;">All Inclusive:</strong> {{ research.boards.allInclusive }}</li>
+              <h4>What your board includes</h4>
+              <ul>
+                <li>✓ <strong>Half Board:</strong> {{ research.boards.halfBoard }}</li>
+                <li>✓ <strong>All Inclusive:</strong> {{ research.boards.allInclusive }}</li>
               </ul>
             </div>
             {% endif %}
           </div>
-          <p style="font-size: 0.8rem; color: #94a3b8; margin: 1rem 0 0;">{% if research.address %}<strong>Address:</strong> {{ research.address }}{% endif %}{% if research.airportDistance %} · {{ research.airportDistance }}{% endif %}</p>
+          <p class="hotels-showcase-address">{% if research.address %}<strong>Address:</strong> {{ research.address }}{% endif %}{% if research.airportDistance %} · {{ research.airportDistance }}{% endif %}</p>
         </div>
         {% endif %}
       </div>
@@ -461,48 +466,48 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
   </section>
 
   <!-- Best Beaches by Travel Style (Authentic Images) -->
-  <section class="section section-alt" style="padding: 4rem 1rem; background: #fff;">
-    <div class="container" style="max-width: 1200px; margin: 0 auto;">
-      <div class="section-header reveal" style="text-align: center; margin-bottom: 2.5rem;">
-        <span class="section-tag" style="color: var(--clay-text, #9a391c); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem;">{{ 'hotels_travel_styles' | t }}</span>
-        <h2 style="font-size: 2.2rem; color: #003853;">{{ 'hotels_find_beach' | t }}</h2>
-        <p class="section-subtitle" style="color: #5c727f; max-width: 700px; margin: 0.5rem auto 0;">{{ 'hotels_match_vacation' | t }}</p>
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">{{ 'hotels_travel_styles' | t }}</span>
+        <h2>{{ 'hotels_find_beach' | t }}</h2>
+        <p class="section-subtitle">{{ 'hotels_match_vacation' | t }}</p>
       </div>
-      <div class="area-quick-picks" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
-        <article class="quick-pick reveal" style="background: #FBF9F5; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8ed;">
-          <div class="quick-pick-image" style="height: 180px; overflow: hidden;">
-            <img src="{{ 'kendwa-beach-zanzibar-non-tidal-swimming-jetty.jpg' | cdnFile }}" alt="{{ 'kendwa-beach-zanzibar-non-tidal-swimming-jetty.jpg' | canonicalAlt }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+      <div class="area-quick-picks">
+        <article class="quick-pick reveal">
+          <div class="quick-pick-image">
+            <img src="{{ 'kendwa-beach-zanzibar-non-tidal-swimming-jetty.jpg' | cdnFile }}" alt="{{ 'kendwa-beach-zanzibar-non-tidal-swimming-jetty.jpg' | canonicalAlt }}" loading="lazy">
           </div>
-          <div class="quick-pick-content" style="padding: 1.25rem;">
-            <h3 style="font-size: 1.15rem; color: #003853; margin-bottom: 0.4rem;">{{ 'hotels_zone_nungwi' | t }} — Non-Tidal Swimming</h3>
-            <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.45; margin: 0;">Full-moon parties, watersports, scuba diving, and all-day swimming without tidal retreat. Best for couples and social travelers.</p>
-          </div>
-        </article>
-        <article class="quick-pick reveal" style="background: #FBF9F5; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8ed;">
-          <div class="quick-pick-image" style="height: 180px; overflow: hidden;">
-            <img src="{{ 'women-walking-beach-zanzibar-palm-trees.jpg' | cdnFile }}" alt="{{ 'women-walking-beach-zanzibar-palm-trees.jpg' | canonicalAlt }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-          </div>
-          <div class="quick-pick-content" style="padding: 1.25rem;">
-            <h3 style="font-size: 1.15rem; color: #003853; margin-bottom: 0.4rem;">{{ 'hotels_zone_paje' | t }} — Kitesurfing & Bohemian</h3>
-            <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.45; margin: 0;">World-class kitesurfing lagoon, Kuza Cave, seaweed farming, and laid-back beach cafes. Ideal for digital nomads and adventure seekers.</p>
+          <div class="quick-pick-content">
+            <h3>{{ 'hotels_zone_nungwi' | t }} — Non-Tidal Swimming</h3>
+            <p>Full-moon parties, watersports, scuba diving, and all-day swimming without tidal retreat. Best for couples and social travelers.</p>
           </div>
         </article>
-        <article class="quick-pick reveal" style="background: #FBF9F5; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8ed;">
-          <div class="quick-pick-image" style="height: 180px; overflow: hidden;">
-            <img src="{{ 'stone-town-ornate-carved-door-arch.jpg' | cdnFile }}" alt="{{ 'stone-town-ornate-carved-door-arch.jpg' | canonicalAlt }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+        <article class="quick-pick reveal">
+          <div class="quick-pick-image">
+            <img src="{{ 'women-walking-beach-zanzibar-palm-trees.jpg' | cdnFile }}" alt="{{ 'women-walking-beach-zanzibar-palm-trees.jpg' | canonicalAlt }}" loading="lazy">
           </div>
-          <div class="quick-pick-content" style="padding: 1.25rem;">
-            <h3 style="font-size: 1.15rem; color: #003853; margin-bottom: 0.4rem;">{{ 'hotels_zone_stone_town' | t }} — UNESCO Culture & Cuisine</h3>
-            <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.45; margin: 0;">Boutique hotels in restored Sultan-era palaces. Steps to Forodhani food market, museums, and spice trading alleys.</p>
+          <div class="quick-pick-content">
+            <h3>{{ 'hotels_zone_paje' | t }} — Kitesurfing &amp; Bohemian</h3>
+            <p>World-class kitesurfing lagoon, Kuza Cave, seaweed farming, and laid-back beach cafes. Ideal for digital nomads and adventure seekers.</p>
           </div>
         </article>
-        <article class="quick-pick reveal" style="background: #FBF9F5; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8ed;">
-          <div class="quick-pick-image" style="height: 180px; overflow: hidden;">
-            <img src="{{ 'zanzibar-rock-house-with-tourists.jpg' | cdnFile }}" alt="{{ 'zanzibar-rock-house-with-tourists.jpg' | canonicalAlt }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+        <article class="quick-pick reveal">
+          <div class="quick-pick-image">
+            <img src="{{ 'stone-town-ornate-carved-door-arch.jpg' | cdnFile }}" alt="{{ 'stone-town-ornate-carved-door-arch.jpg' | canonicalAlt }}" loading="lazy">
           </div>
-          <div class="quick-pick-content" style="padding: 1.25rem;">
-            <h3 style="font-size: 1.15rem; color: #003853; margin-bottom: 0.4rem;">{{ 'hotels_zone_michamvi' | t }} — Luxury & Seclusion</h3>
-            <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.45; margin: 0;">Private beach villas, calm coral lagoons, and sunset drinks at Kae Funk and The Rock Restaurant. Perfect for honeymooners.</p>
+          <div class="quick-pick-content">
+            <h3>{{ 'hotels_zone_stone_town' | t }} — UNESCO Culture &amp; Cuisine</h3>
+            <p>Boutique hotels in restored Sultan-era palaces. Steps to Forodhani food market, museums, and spice trading alleys.</p>
+          </div>
+        </article>
+        <article class="quick-pick reveal">
+          <div class="quick-pick-image">
+            <img src="{{ 'zanzibar-rock-house-with-tourists.jpg' | cdnFile }}" alt="{{ 'zanzibar-rock-house-with-tourists.jpg' | canonicalAlt }}" loading="lazy">
+          </div>
+          <div class="quick-pick-content">
+            <h3>{{ 'hotels_zone_michamvi' | t }} — Luxury &amp; Seclusion</h3>
+            <p>Private beach villas, calm coral lagoons, and sunset drinks at Kae Funk and The Rock Restaurant. Perfect for honeymooners.</p>
           </div>
         </article>
       </div>
