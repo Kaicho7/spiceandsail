@@ -31,14 +31,14 @@ permalink: /compare-tours/index.html
             {% for svc in conciergeCat.services %}
               {% if svc.type == "tour" %}
               <tr style="border-bottom:1px solid #e2e8ed;{% if loop.index % 2 == 0 %}background:#f8fafc;{% endif %}">
-                <td style="padding:0.75rem;font-weight:600;">{{ svc.name }}</td>
+                <td style="padding:0.75rem;font-weight:600;"><a href="/tours/{{ svc.slug }}/" style="color:inherit;text-decoration:underline;">{{ svc.name }}</a></td>
                 <td style="padding:0.75rem;">{{ svc.category }}</td>
                 <td style="padding:0.75rem;">{{ svc.duration }}</td>
                 <td style="padding:0.75rem;text-align:right;font-weight:700;">${{ svc.pricing.min }}–${{ svc.pricing.max }}</td>
                 <td style="padding:0.75rem;">{% if svc.pricing.depositPercent > 0 %}{{ svc.pricing.depositPercent }}%{% else %}0%{% endif %}</td>
                 <td style="padding:0.75rem;font-size:0.8rem;">{{ svc.importantNotes[0] if svc.importantNotes else 'Standard' }}</td>
                 <td style="padding:0.75rem;text-align:center;">
-                  <a href="/tours/{{ svc.slug }}/" class="btn btn-sm btn-primary">View</a>
+                  <a href="/tours/{{ svc.slug }}/" class="btn btn-sm btn-primary">View <span class="sr-only">{{ svc.name }}</span></a>
                 </td>
               </tr>
               {% endif %}

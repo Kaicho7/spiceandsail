@@ -107,6 +107,15 @@ def yaml_str(s):
 
 
 def make_title(name, zone):
+    short_zone = re.sub(r"\s*\([^)]*\)", "", str(zone or "")).split("/")[0].strip()
+    candidates = [f"{name} — {zone} | Spice & Sail"]
+    if short_zone and short_zone != zone:
+        candidates.append(f"{name} — {short_zone} | Spice & Sail")
+    candidates.append(f"{name} — Zanzibar | Spice & Sail")
+    candidates.append(f"{name} | Spice & Sail")
+    for candidate in candidates:
+        if 30 <= len(candidate) <= 60:
+            return candidate
     for candidate in (f"{name} — {zone} | Spice & Sail", f"{name} | Spice & Sail"):
         if len(candidate) <= 60:
             return candidate
@@ -811,6 +820,7 @@ for a in attractions_build:
     faq_html, faq_items = attraction_faq(name, a.get("zone", "Zanzibar"))
     data = {
         "attractionNameHtml": esc(name),
+        "attractionH1Html": esc(f"{name}, {re.sub(r'\\s*\\([^)]*\\)', '', str(a.get('zone') or 'Zanzibar')).split('/')[0].strip()}" if len(name) < 10 else name),
         "zoneHtml": esc(a.get("zone") or "Zanzibar"),
         "zoneUrl": esc(ZONE_AREA_URLS.get(a.get("zone") or "", "/areas/")),
         "islandHtml": esc(a.get("island") or "Zanzibar"),

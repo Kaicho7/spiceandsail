@@ -107,7 +107,7 @@ test('audit: localized homepages have imagery and the trusted reviews component'
     const html = read(built(lang + '/index.html'));
     assert.match(html, /<img\b/, lang + ' homepage must include a real image');
     assert.match(html, /id="reviews-section"/, lang + ' homepage must include reviews');
-    assert.match(html, /src="\/js\/live-reviews\.js"/, lang + ' homepage must load the review sync');
+    assert.match(html, /src="\/js\/live-reviews\.js(?:\?v=[^"]+)?"/, lang + ' homepage must load the review sync');
   }
 });
 

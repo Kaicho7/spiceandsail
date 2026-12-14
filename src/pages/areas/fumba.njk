@@ -181,13 +181,13 @@ areaDataKey: "Fumba"
     </div>
     <div class="card-content">
       {% set targetHotelSlug = "stone-town-view-hotel" if hotel.slug == "stonetown-view-hotel" else hotel.slug %}
-      <h3 class="card-title"><a href="/hotels/{{ targetHotelSlug }}/">{{ hotel.name }}</a></h3>
+      <h3 class="card-title">{% if hotel.slug in indexableHotelSlugs or targetHotelSlug in indexableHotelSlugs %}<a href="/hotels/{{ targetHotelSlug }}/">{{ hotel.name }}</a>{% else %}<button type="button" data-hotel-card-link="/hotels/{{ targetHotelSlug }}/" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;">{{ hotel.name }}</button>{% endif %}</h3>
       <p class="card-meta">{{ hotel.zone }}{% if hotel.zone %}, {% endif %}{{ hotel.island }} • {{ hotel.star_rating or "Ungraded" }}</p>
       {% if hotel.category %}<p class="card-description">{{ hotel.category }}</p>{% endif %}
       <div class="card-footer">
         <span class="card-price">{{ hotel.price_range or "Contact for rates" }}</span>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <a href="/hotels/{{ targetHotelSlug }}/" class="btn btn-primary btn-sm">View Hotel &amp; Rates</a>
+          {% if hotel.slug in indexableHotelSlugs or targetHotelSlug in indexableHotelSlugs %}<a href="/hotels/{{ targetHotelSlug }}/" class="btn btn-primary btn-sm">View Hotel &amp; Rates</a>{% else %}<button type="button" data-hotel-card-link="/hotels/{{ targetHotelSlug }}/" class="btn btn-primary btn-sm">View Hotel &amp; Rates</button>{% endif %}
           <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hi%20Spice%20and%20Sail%2C%20I%20would%20like%20to%20inquire%20about%20rates%20for%20{{ hotel.name | urlencode }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-sns-event="area_hotel_whatsapp" data-sns-funnel="hotels" data-sns-hotel="{{ hotel.name }}">WhatsApp</a>
         </div>
       </div>

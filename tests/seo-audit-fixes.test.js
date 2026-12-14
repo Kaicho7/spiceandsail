@@ -125,3 +125,78 @@ test('P1-12: hotel search input has an accessible name', () => {
   const c = fs.readFileSync(path.join(DIST, 'hotels', 'index.html'), 'utf8');
   assert.match(c, /id="hotel-search-input"[^>]*aria-label="[^"]+"/);
 });
+
+test('2026-12-13 Ahrefs audit: zero noindex internal links, localized link leaks, blog missing imgs, unversioned assets, or duplicate Le Paradis alts', () => {
+  const noindexUrls = new Set();
+  const htmlAlts = new Map();
+  for (const f of htmlFiles) {
+    if (path.basename(f) === '404.html') continue;
+    const rel = '/' + path.relative(DIST, path.dirname(f)).replace(/\\/g, '/');
+    const urlPath = rel === '/.' || rel === '/' ? '/' : rel + '/';
+    const c = fs.readFileSync(f, 'utf8');
+    if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(c)) {
+      noindexUrls.add(urlPath);
+    }
+    const m = new Map();
+    for (const am of c.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"/g)) {
+      m.set(am[1], am[2]);
+    }
+    if (m.size > 0) htmlAlts.set('https://spiceandsail.com' + urlPath, m);
+  }
+
+  const badNoindexLinks = [];
+  const badLocLeaks = [];
+  const badBlogs = [];
+  const unversioned = new Set();
+  const lpAlts = new Map();
+
+  for (const f of htmlFiles) {
+    if (path.basename(f) === '404.html') continue;
+    const rel = '/' + path.relative(DIST, path.dirname(f)).replace(/\\/g, '/');
+    const urlPath = rel === '/.' || rel === '/' ? '/' : rel + '/';
+    if (noindexUrls.has(urlPath)) continue;
+    const c = fs.readFileSync(f, 'utf8');
+
+    for (const m of c.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)/gi)) {
+      const targetPath = m[1];
+      if (noindexUrls.has(targetPath)) badNoindexLinks.push(`${urlPath} -> ${targetPath}`);
+    }
+
+    const seg = urlPath.split('/').filter(Boolean)[0];
+    if (['de', 'es', 'fr', 'it', 'nl', 'pl', 'ru', 'ar'].includes(seg)) {
+      for (const m of c.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)/gi)) {
+        const tgt = 'https://spiceandsail.com' + m[1];
+        const alts = htmlAlts.get(tgt);
+        if (alts && alts.has(seg) && alts.get(seg) !== tgt) {
+          badLocLeaks.push(`${urlPath} -> ${m[1]} (has ${alts.get(seg)})`);
+        }
+      }
+    }
+
+    if (urlPath.startsWith('/blog/') && urlPath !== '/blog/' && !/<img\b/i.test(c)) {
+      badBlogs.push(urlPath);
+    }
+
+    for (const m of c.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="(\/(?:js|css)\/[^"]+)"/gi)) {
+      if (!m[1].includes('/inline/') && !m[1].includes('?v=')) unversioned.add(m[1]);
+    }
+
+    for (const m of c.matchAll(/<img\b[^>]*>/gi)) {
+      if (!m[0].includes('le-paradis-boutique-hotel-zanzibar-')) continue;
+      const src = (m[0].match(/\bsrc="([^"]+)"/) || [])[1];
+      const alt = (m[0].match(/\balt="([^"]*)"/) || [])[1];
+      if (src && alt) {
+        if (!lpAlts.has(alt)) lpAlts.set(alt, new Set());
+        lpAlts.get(alt).add(src);
+      }
+    }
+  }
+
+  assert.deepEqual(badNoindexLinks, [], `Indexable pages linking to noindex: ${badNoindexLinks.slice(0, 5)}`);
+  assert.deepEqual(badLocLeaks, [], `Localized pages linking to EN equivalents: ${badLocLeaks.slice(0, 5)}`);
+  assert.deepEqual(badBlogs, [], `Blog posts missing <img>: ${badBlogs}`);
+  assert.deepEqual([...unversioned], [], `Unversioned JS/CSS assets found`);
+  for (const [alt, srcs] of lpAlts.entries()) {
+    assert.equal(srcs.size, 1, `Duplicate Le Paradis alt "${alt}" on ${[...srcs].join(', ')}`);
+  }
+});

@@ -3,10 +3,10 @@
 <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/eco-swahili.css?v={{ assetVersion }}">
-<script src="/js/i18n-currency.js" defer></script>
-<script src="/js/inline-actions.js" defer></script>
+<script src="/js/i18n-currency.js?v={{ assetVersion }}" defer></script>
+<script src="/js/inline-actions.js?v={{ assetVersion }}" defer></script>
 <script src="/js/main.js?v={{ assetVersion }}" defer></script>
-<script src="/js/language-switcher.js" defer></script>
+<script src="/js/language-switcher.js?v={{ assetVersion }}" defer></script>
 
 <script src="/js/eco-swahili.js?v={{ assetVersion }}" defer></script>
 <!-- Ahrefs Web Analytics -->
@@ -116,6 +116,7 @@
             <a href="{{ 'hotels' | navUrl(lang) }}" class="nav-link dropdown-toggle">{{ "nav_hotels_areas" | t(lang) }} <span class="dropdown-arrow" aria-hidden="true">⌄</span></a>
             <ul class="dropdown-menu">
               <li><a href="{{ 'hotels' | navUrl(lang) }}">{{ "nav_hotels" | t(lang) }}</a></li>
+              <li><a href="{{ 'best_hotels' | navUrl(lang) }}">{{ "nav_best_hotels" | t(lang) }}</a></li>
               <li><a href="{{ 'areas' | navUrl(lang) }}">{{ "nav_areas" | t(lang) }}</a></li>
               <li><a href="{{ 'stone_town' | navUrl(lang) }}">{{ "nav_stone_town" | t(lang) }}</a></li>
               <li><a href="{{ 'nungwi_kendwa' | navUrl(lang) }}">{{ "nav_nungwi_kendwa" | t(lang) }}</a></li>

@@ -199,7 +199,7 @@ test('redesign: hotel search and filters have a single progressive controller', 
   const page = read('src/pages/hotels.njk');
   const controller = read('src/pages/js/hotels-page.js.njk');
   assert.ok(!page.includes('<!-- Client-side Unified Filter & Search Script -->'));
-  assert.ok(page.includes('<script src="/js/hotels-page.js?v=20261129" defer></script>'));
+  assert.match(page, /<script src="\/js\/hotels-page\.js\?v=\{\{\s*assetVersion\s*\}\}" defer><\/script>/);
   assert.strictEqual(controller.split('function filterHotels()').length - 1, 1);
   assert.ok(controller.includes('function ensureAllCardsLoaded()'));
   assert.ok(controller.includes("fetch('/data/hotels-more.json'"));
