@@ -45,6 +45,7 @@
     "twitter": "",
     "facebook": "https://www.facebook.com/spiceandsailzanzibar",
     "tripadvisor": "",
-    "google_maps": "https://www.google.com/maps/place/Spice+%26+Sail+Zanzibar/data=!4m2!3m1!1s0x0:0xaa066bcd6a73b31b"
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJDaCuLADVXBgRG7Nzas1rBqo",
+    "google_review": "https://search.google.com/local/writereview?placeid=ChIJDaCuLADVXBgRG7Nzas1rBqo"
   }
 }
