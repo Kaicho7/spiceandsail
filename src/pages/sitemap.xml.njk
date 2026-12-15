@@ -56,7 +56,7 @@ eleventyExcludeFromCollections: true
 
 {%- for page in collections.all %}
 {%- if page.url and page.url | startsWith("/blog/") and not page.url.endsWith(".html") and page.url != "/blog/" %}
-<url><loc>{{ site.url }}{{ page.url }}</loc><lastmod>{{ page | blogDate }}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+<url><loc>{{ site.url }}{{ page.url }}</loc><lastmod>{{ page.data.dateModified or (page | blogDate) }}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
 {%- set altEn = page.data.alternate_en -%}
 {%- set altIt = page.data.alternate_it -%}
 {%- set altDe = page.data.alternate_de -%}

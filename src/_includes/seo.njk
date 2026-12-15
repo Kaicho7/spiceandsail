@@ -72,6 +72,12 @@
         "propertyID": "Zanzibar company registration",
         "value": "Z0000093570"
       },
+      "founder": {
+        "@type": "Person",
+        "name": "Philip Jumbe",
+        "jobTitle": "Founder & Zanzibar guide",
+        "url": "{{ SITE_URL | safe }}/about/"
+      },
       "email": "{{ site.contact.email }}",
       "foundingDate": "2021-01-15",
       "url": "{{ SITE_URL | safe }}",
@@ -102,7 +108,7 @@
         {
           "@type": "ContactPoint",
           "contactType": "WhatsApp",
-          "telephone": "{{ site.contact.whatsapp }}",
+          "telephone": "+{{ site.contact.whatsapp }}",
           "availableLanguage": ["English", "Swahili", "Italian", "German", "French", "Polish"]
         }
       ],
@@ -126,8 +132,8 @@
         "{{ site.social.trustpilot }}"{% endif %}
       ],
       "priceRange": "$$",
-      "currenciesAccepted": "USD, TZS",
-      "paymentAccepted": "Cash (USD, TZS), Mobile Money (M-Pesa, Airtel Money, Tigo Pesa), Card (via DPO/Pesapal payment link)",
+      "currenciesAccepted": "USD, EUR, TZS",
+      "paymentAccepted": "Cash (USD, EUR, TZS), Mobile Money (M-Pesa, Airtel Money, Tigo Pesa), Card (via DPO/Pesapal payment link)",
       "areaServed": [
         "Zanzibar",
         "Stone Town",
@@ -209,6 +215,20 @@
       "itinerary": {
         "@type": "ItemList",
         "itemListElement": [
+          {% set tour_content = tourContent[tour_slug] %}
+          {% if tour_content and tour_content.itinerary %}
+          {% for step in tour_content.itinerary %}
+          {
+            "@type": "ListItem",
+            "position": {{ loop.index }},
+            "item": {
+              "@type": "Place",
+              "name": {{ step.stop | json | safe }},
+              "description": {{ step.detail | json | safe }}
+            }
+          }{% if not loop.last %},{% endif %}
+          {% endfor %}
+          {% else %}
           {
             "@type": "ListItem",
             "position": 1,
@@ -218,6 +238,7 @@
               "description": {{ pageDesc | json | safe }}
             }
           }
+          {% endif %}
         ]
       }{% if tour_min != null and tour_max != null %},
       "offers": {

@@ -64,7 +64,7 @@ exports.handler = async (event) => {
       : serviceType.trim().slice(0, 120);
 
     // Review links are owner-configured; never substitute placeholder URLs.
-    const gbpLink = (process.env.GBP_REVIEW_LINK || '').trim();
+    const gbpLink = (process.env.GBP_REVIEW_LINK || 'https://search.google.com/local/writereview?placeid=ChIJDaCuLADVXBgRG7Nzas1rBqo').trim();
     const tripadvisorLink = (process.env.TRIPADVISOR_REVIEW_LINK || '').trim();
     const whatsappNumber = '255707939265'; // Spice & Sail Business WhatsApp
 

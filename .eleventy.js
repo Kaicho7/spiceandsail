@@ -382,6 +382,13 @@ module.exports = function(eleventyConfig) {
     return isNaN(dt.getTime()) ? new Date().toISOString().slice(0, 10) : dt.toISOString().slice(0, 10);
   });
 
+  eleventyConfig.addFilter("readableDate", (d) => {
+    if (!d) return "";
+    const date = new Date(d);
+    if (Number.isNaN(date.getTime())) return String(d);
+    return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  });
+
   // Strip HTML filter for schema
   eleventyConfig.addFilter("strip_html", (str) => {
     if (!str) return '';

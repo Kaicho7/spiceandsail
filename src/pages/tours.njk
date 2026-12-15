@@ -146,6 +146,27 @@ permalink: "/tours/index.html"
     ]
   }
   </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": "https://spiceandsail.com/tours/#itemlist",
+    "name": "Zanzibar tours and day trips",
+    "itemListOrder": "https://schema.org/ItemListOrderAscending",
+    "numberOfItems": {{ tours | length }},
+    "itemListElement": [
+      {% for tour in tours %}
+      {
+        "@type": "ListItem",
+        "position": {{ loop.index }},
+        "url": "https://spiceandsail.com{% if tour.category == 'PKG' %}/packages/{% else %}/tours/{% endif %}{{ tour.seo_slug or tour.slug }}/",
+        "name": {{ tour.title | json | safe }}
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+  </script>
 </main>
 
 {% include "footer.njk" %}

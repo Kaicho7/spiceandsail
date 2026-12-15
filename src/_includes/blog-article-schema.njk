@@ -8,9 +8,10 @@
   "image": "{{ site.url | replace('http://', 'https://') }}{{ og_image or (page.inputPath | rawImage) }}",
   "url": "{{ site.url | replace('http://', 'https://') }}{{ page.url }}",
   "author": {
-    "@type": "Organization",
-    "name": "Spice and Sail Zanzibar",
-    "url": "{{ site.url | replace('http://', 'https://') }}"
+    "@type": "Person",
+    "name": {{ (author_name or "Philip Jumbe") | json | safe }},
+    "jobTitle": {{ (author_role or "Founder & Zanzibar guide") | json | safe }},
+    "url": "{{ site.url | replace('http://', 'https://') }}/about/"
   },
   {% if contributor_name %}
   "contributor": {

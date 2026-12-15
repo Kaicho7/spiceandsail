@@ -1,5 +1,6 @@
 {# Static reviews component — renders from src/data/reviews.json at build time #}
 {% set serviceSlug = serviceSlug | default("") %}
+{% set googleReviewUrl = site.social.google_review or site.social.google_maps %}
 
 {# First pass: count and sum #}
 {% set reviewCount = 0 %}
@@ -17,8 +18,9 @@
   {% set avgRating = ratingSum / reviewCount %}
 {% endif %}
 
-<section class="reviews-section" id="reviews-section" data-service-slug="{{ serviceSlug }}" {% if reviewCount == 0 %}style="display:none"{% endif %}>
+<section class="reviews-section" id="reviews-section" data-service-slug="{{ serviceSlug }}" {% if reviewCount == 0 and not googleReviewUrl %}style="display:none"{% endif %}>
   <div class="container">
+    {% if reviewCount > 0 %}
     <div class="section-header reveal">
       <h2>{{ "reviews_title" | t(lang | default('en')) }}</h2>
       <p class="section-subtitle">{{ "reviews_subtitle" | t(lang | default('en')) }}</p>
@@ -72,18 +74,19 @@
         {% endif %}
       {% endfor %}
     </div>
+    {% endif %}
 
-    {% if reviewCount > 0 %}
+    {% if reviewCount > 0 or googleReviewUrl %}
     <div class="reviews-cta reveal">
-      {% if site.social and site.social.google_maps %}
-      <a href="{{ site.social.google_maps }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">★ Read &amp; Leave an Independent Google Review ↗</a>
+      {% if googleReviewUrl %}
+      <a href="{{ googleReviewUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">★ Read &amp; Leave an Independent Google Review ↗</a>
       {% endif %}
       <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Hi%20Spice%20%26%20Sail!%20Everything%20was%20as%20described%20and%20priced%20—%20I%27d%20like%20to%20share%20my%20trip%20feedback." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
         💬 Post-Trip Feedback on WhatsApp
       </a>
     </div>
     <p class="reviews-disclosure">
-      Reviews displayed above were shared directly with Spice &amp; Sail by confirmed guests and are shown separately from external platforms. Travelled with us? Was everything as described and priced? Share an independent review on our <a href="{{ site.social.google_maps }}" target="_blank" rel="noopener noreferrer">Google Business Profile</a>.
+      {% if reviewCount > 0 %}Reviews displayed above were shared directly with Spice &amp; Sail by confirmed guests and are shown separately from external platforms. {% endif %}Travelled with us? Was everything as described and priced? Share an independent review on our <a href="{{ googleReviewUrl }}" target="_blank" rel="noopener noreferrer">Google Business Profile</a>.
     </p>
     {% endif %}
   </div>
