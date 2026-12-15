@@ -588,7 +588,15 @@ module.exports = function(eleventyConfig) {
     "zanzibar-vs-mainland-safari-guide": "cheetah-serengeti-savanna-tanzania.jpg",
     "getting-around-zanzibar-transport": "white-minivan-parked-under-canopy.jpg",
     "stone-town-forodhani-swahili-food": "zanzibar-tea-vendor-stone-town.jpg",
-    "stone-town-vs-nungwi-and-turtles": "dhow-sail-nungwi-beach-zanzibar.jpg"
+    "stone-town-vs-nungwi-and-turtles": "dhow-sail-nungwi-beach-zanzibar.jpg",
+    "how-many-days-in-zanzibar": "aerial-island-pier-turquoise-water.jpg",
+    "is-zanzibar-safe-for-tourists": "women-walking-beach-zanzibar-village.jpg",
+    "tanzania-vs-kenya-safari": "elephant-savanna-landscape-tanzania.jpg",
+    "where-to-stay-in-zanzibar": "beach-front-hotel-palm-trees-people.jpg",
+    "sunset-dhow-cruise-guide": "sunset-dhow-cruise-zanzibar-stone-town.jpg",
+    "prison-island-vs-nakupenda": "prison-island-nakupenda-combo-tour-zanzibar.jpg",
+    "zanzibar-2-day-safari-guide": "giraffe-savanna-afrika-wildlife.jpg",
+    "zanzibar-currency-guide": "stone-town-market-stall-grains-fruits.jpg"
   };
 
   // Map area zone name → existing image filename (for /areas/ cards and zone pages)
