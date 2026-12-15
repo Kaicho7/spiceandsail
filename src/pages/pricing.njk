@@ -1,0 +1,137 @@
+---
+title: "Zanzibar Tour Prices 2026: USD Rates | Spice and Sail"
+description: "Published Spice and Sail prices in USD: private transfers per vehicle from $18, Stone Town walk $35–90, Safari Blue $85–150, Mikumi day safari $495–550. Marine fees included; tours secure with 20% deposit."
+permalink: "/pricing/"
+date: "2026-12-15"
+dateModified: "2026-12-15"
+author_name: "Philip Jumbe"
+author_role: "Founder & Zanzibar guide"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <header class="page-header">
+    <h1>Zanzibar Tour Prices &amp; Transfer Rates</h1>
+    <p class="page-meta">Short answer: private airport transfers are fixed per vehicle from $18 (Stone Town) to $45–$50 (Nungwi/Kendwa) with zero deposit — pay the driver on arrival. Tours are priced per person, marine/conservation fees included on sea tours; boat tours secure with a 20% deposit, balance on the day. Every rate below is the published Spice and Sail rate, confirmed in your WhatsApp quote.</p>
+  </header>
+
+  <section class="section" id="tour-prices">
+    <div class="container">
+      <h2>Tours &amp; day trips — published per-person rates (USD)</h2>
+      <div class="table-responsive" style="overflow-x:auto;">
+        <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+          <thead>
+            <tr><th>Tour</th><th>Duration</th><th>Published rate</th></tr>
+          </thead>
+          <tbody>
+          {% for tour in tours %}
+            {% if tour.category != 'SAF' and tour.category != 'PKG' %}
+            <tr>
+              <td><a href="/tours/{{ tour.seo_slug or tour.slug }}/">{{ tour.title }}</a></td>
+              <td>{{ tour.duration }}</td>
+              <td>{% catPrice tour.slug %} <span style="opacity:.75;">per person</span></td>
+            </tr>
+            {% endif %}
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p>Rates vary by group size, shared vs private boat, and whether hotel transfers are included — the range is the published catalogue range; your exact figure is confirmed on WhatsApp before you pay anything. Child rates and pickup supplements are shown on each tour page.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="safari-prices">
+    <div class="container">
+      <h2>Fly-in safaris from Zanzibar — published per-person rates (USD)</h2>
+      <div class="table-responsive" style="overflow-x:auto;">
+        <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+          <thead>
+            <tr><th>Safari</th><th>Duration</th><th>Published rate</th></tr>
+          </thead>
+          <tbody>
+          {% for tour in tours %}
+            {% if tour.category == 'SAF' %}
+            <tr>
+              <td><a href="/tours/{{ tour.seo_slug or tour.slug }}/">{{ tour.title }}</a></td>
+              <td>{{ tour.duration }}</td>
+              <td>{% catPrice tour.slug %} <span style="opacity:.75;">per person</span></td>
+            </tr>
+            {% endif %}
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p>Safari rates include return flights from Zanzibar (ZNZ), park/conservation fees, a certified guide and (day trips) lunch — see the <a href="/safaris/">safari comparison</a> for flight times and inclusions side by side.</p>
+    </div>
+  </section>
+
+  <section class="section" id="transfer-prices">
+    <div class="container">
+      <h2>Private airport transfers — fixed per-vehicle rates (USD)</h2>
+      <p>Transfers are priced <strong>per vehicle, not per person</strong>, with flight tracking, 60 minutes of airport waiting time, and meet-and-greet included. Sedan covers 1–3 guests; a van is quoted automatically for 4–6. Use the <a href="/transfers/">fare calculator</a> for your exact route and date.</p>
+      <div class="table-responsive" style="overflow-x:auto;">
+        <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+          <thead>
+            <tr><th>Route (from ZNZ Airport unless stated)</th><th>Published sedan rate</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/transfers/airport-to-stone-town/">ZNZ Airport → Stone Town hotels</a></td><td>{% catPrice "airport-transfer-znz-to-stone-town" %}</td></tr>
+            <tr><td><a href="/transfers/airport-to-paje/">ZNZ Airport → Paje / Jambiani</a></td><td>{% catPrice "airport-transfer-znz-to-pajejambiani" %}</td></tr>
+            <tr><td><a href="/transfers/airport-to-nungwi/">ZNZ Airport → Nungwi &amp; Kendwa</a></td><td>{% catPrice "airport-transfer-znz-to-nungwikendwa" %}</td></tr>
+            <tr><td><a href="/transfers/airport-to-matemwe/">ZNZ Airport → Matemwe / Kiwengwa corridor</a></td><td>{% catPrice "airport-transfer-znz-to-matemwe" %}</td></tr>
+            <tr><td><a href="/transfers/airport-to-kizimkazi/">ZNZ Airport → Kizimkazi / Michamvi (south-east)</a></td><td>{% catPrice "airport-transfer-znz-to-kizimkazi" %}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="pricing-faq">
+    <div class="container">
+      <h2>How payment works</h2>
+      <div class="faq-item">
+        <h3>Do I pay a deposit?</h3>
+        <p>Airport and hotel transfers: <strong>no deposit</strong> — reserve on WhatsApp, receive your driver details, and pay the driver on arrival. Boat tours and safaris: a <strong>20% deposit</strong> secures the boat, guide and lunch; the balance is due on the day. Weather cancellations are refunded or rescheduled free.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Which currencies do you accept?</h3>
+        <p>Rates are published in USD. For transfers we accept USD, EUR or Tanzanian shillings; bring newer-series US dollar bills (2013 or later). Card payment via a DPO or Pesapal link can be arranged before you travel — ask on WhatsApp.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Are fees included in tour prices?</h3>
+        <p>Yes — marine conservation fees on sea tours, national park entry on safaris, and listed entrance fees are included in the quoted price, so there is no cash collection on the beach or at the gate. Tipping guides and drivers is optional and never included.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I book at these prices?</h3>
+        <p>Pick a tour or route above, tap Book on WhatsApp, and send your date, hotel and group size. You’ll get a booking reference (SP-…) and a confirmed quote at the published rate — no card details are taken on the website.</p>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I pay a deposit for Zanzibar tours and transfers?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Private transfers need no deposit — pay the driver on arrival. Boat tours and safaris secure with a 20% deposit, balance on the day. Weather cancellations are refunded or rescheduled free." }
+      },
+      {
+        "@type": "Question",
+        "name": "How much is a private airport transfer in Zanzibar?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Fixed per vehicle: Stone Town from $18, Paje/Jambiani and Matemwe corridor $40-45, Nungwi/Kendwa $45-50 for a sedan (1-3 guests), quoted in the fare calculator." }
+      },
+      {
+        "@type": "Question",
+        "name": "Are marine and park fees included in Spice and Sail tour prices?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Marine conservation fees on sea tours and park entry fees on safaris are included in the published price. Tipping is optional." }
+      }
+    ]
+  }
+  </script>
+</main>
+
+{% include "footer.njk" %}
