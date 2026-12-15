@@ -1,0 +1,28 @@
+{% set tc = tourContent[tour_slug] %}
+{% if tc %}
+<section class="tour-section">
+  <h2>{{ tc.heading }}</h2>
+  {% for paragraph in tc.paragraphs %}
+  <p>{{ paragraph }}</p>
+  {% endfor %}
+  {% if tc.itinerary %}
+  <h3>How the day usually runs</h3>
+  <ol class="tour-itinerary" style="padding-left:1.25rem;line-height:1.8;">
+    {% for step in tc.itinerary %}
+    <li style="margin-bottom:0.6rem;"><strong>{{ step.stop }}</strong> — {{ step.detail }}</li>
+    {% endfor %}
+  </ol>
+  <p style="font-size:0.9rem;color:#64748b;">The order can change with the tide, weather and your pace. We confirm the final plan the evening before.</p>
+  {% endif %}
+  {% if tc.goodToKnow %}
+  <div class="card" style="padding:1.25rem;margin:1.5rem 0;border-left:4px solid #D4AF37;background:#fffdf7;">
+    <h3 style="margin-top:0;">Good to know</h3>
+    <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+      {% for item in tc.goodToKnow %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+{% endif %}

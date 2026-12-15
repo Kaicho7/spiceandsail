@@ -20,6 +20,7 @@ hotels_raw = json.loads((SRC / "data" / "hotels.json").read_text())
 hotels_all = hotels_raw if isinstance(hotels_raw, list) else hotels_raw.get("hotels", [])
 attractions_raw = json.loads((SRC / "data" / "attractions.json").read_text())
 attractions_all = attractions_raw if isinstance(attractions_raw, list) else attractions_raw.get("attractions", [])
+attraction_content = json.loads((SRC / "data" / "attractionContent.json").read_text())
 site = json.loads((SRC / "data" / "site.json").read_text())
 public_rates = json.loads((SRC / "data" / "hotelPublicRates.json").read_text())
 rates_data = json.loads((SRC / "data" / "hotelRates.json").read_text())
@@ -398,14 +399,58 @@ def hotel_faq(name, research, h, from_rate):
     return faq_block(items), items
 
 
-def attraction_faq(name, zone):
+FAMILY_ANSWERS = {
+    "Dive Center": "Yes, with the right course or guided dive. Beginners can start with a discover-scuba session or a shallow reef trip, while certified divers can join longer boat dives. Tell us ages and experience levels so the centre can match the group.",
+    "Water Sports": "Yes. Most operators offer beginner sessions and equipment in small sizes, but conditions matter more than age. We check the wind, tide and instructor ratio before confirming a family booking.",
+    "Restaurant": "Yes, though the setting matters more than the menu. Ask for a table away from the water edge with younger children, and confirm the tide access before you arrive.",
+    "Food & Dining": "Yes, though the setting matters more than the menu. Ask for a table away from the water edge with younger children, and confirm the tide access before you arrive.",
+    "Attraction": "Yes. The visit is short, the guides are used to families and the pace can be slowed. Confirm pushchair access and the walking distance before you book.",
+}
+GUIDE_ANSWERS = {
+    "Dive Center": "A licensed instructor is mandatory for courses and guided dives. For certified divers, a divemaster still adds local reef knowledge and handles the boat logistics.",
+    "Water Sports": "An instructor is strongly recommended for beginners and required for kite or board rentals at most centres. Independent experts can arrange equipment-only hire.",
+    "Restaurant": "No guide is needed for a meal, but a driver is useful if you are coming from another coast and the tide transfer is involved.",
+    "Food & Dining": "No guide is needed for a meal, but a driver is useful if you are coming from another coast and the tide transfer is involved.",
+    "Attraction": "A licensed local guide adds context and handles entry logistics, especially where the site's history is not well labelled. It is optional for short photo stops.",
+}
+
+
+def attraction_faq(name, zone, slug, a):
+    custom = attraction_content.get(slug) or {}
+    if custom.get("faqs"):
+        items = [(q, answer) for q, answer in custom["faqs"]]
+        return faq_block(items), items
+
+    desc = clean_text(a.get("description") or "")
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", desc) if len(s.strip()) > 40]
+    known_for = " ".join(sentences[:2]) if sentences else desc
+    category = a.get("category") or "Attraction"
+    island = a.get("island") or "Zanzibar"
+    family = FAMILY_ANSWERS.get(category, FAMILY_ANSWERS["Attraction"])
+    guide = GUIDE_ANSWERS.get(category, GUIDE_ANSWERS["Attraction"])
     items = [
-        (f"How do I get to {name}?", f"Most visitors reach {name} by private transfer or as part of a guided tour. Tell us where you are staying and we will confirm the route, travel time and timing."),
-        (f"Is {name} suitable for families?", "Families are welcome at most Zanzibar attractions. We confirm the specific activity, tide and sea conditions before you book."),
-        (f"Can I combine {name} with other tours?", "Yes. We can combine it with nearby tours, a Stone Town walk or a beach day. Send your dates and we will build the route."),
-        (f"Do I need a guide for {name}?", "A licensed local guide adds context and handles entry logistics. We can arrange one for your visit."),
+        (f"What is {name} known for?", known_for),
+        (f"Where is {name} and how do I get there?", f"{name} is in {zone}, {island}. Most visitors arrive by private transfer or as part of a guided tour. Send us your hotel area and we will confirm the route, driving time and whether pickup is included before you book."),
+        (f"Is {name} suitable for families?", f"{family} The visit is in {zone}, so we also check the tide, heat and transfer time for the ages in your group."),
+        (f"Do I need a guide for {name}?", f"{guide} For {name} specifically, we can arrange a licensed guide who knows {zone} and can fit the visit around your other plans."),
     ]
     return faq_block(items), items
+
+
+def attraction_local_content(slug, name, a):
+    custom = attraction_content.get(slug)
+    if not custom:
+        return ""
+    parts = [f'<section class="attraction-local-content"><h2>{esc(custom.get("heading") or ("Why visit " + name))}</h2>']
+    for paragraph in custom.get("paragraphs", []):
+        parts.append(f"<p>{esc(paragraph)}</p>")
+    if custom.get("goodToKnow"):
+        parts.append('<div class="card" style="padding:1.25rem;margin:1.5rem 0;border-left:4px solid #D4AF37;background:#fffdf7;"><h3 style="margin-top:0;">Good to know</h3><ul style="margin:0;padding-left:1.25rem;line-height:1.8;">')
+        for item in custom["goodToKnow"]:
+            parts.append(f"<li>{esc(item)}</li>")
+        parts.append("</ul></div>")
+    parts.append("</section>")
+    return "".join(parts)
 
 
 def nearby_tours(zone, limit=4):
@@ -817,7 +862,7 @@ for a in attractions_build:
     photo = attr_photo(name, a.get("category", "Attraction"))
     desc = a.get("description", "")
     wa_msg = urllib.parse.quote(f"Hi Spice & Sail! I would like to visit {name} in {a.get('zone', 'Zanzibar')}.")
-    faq_html, faq_items = attraction_faq(name, a.get("zone", "Zanzibar"))
+    faq_html, faq_items = attraction_faq(name, a.get("zone", "Zanzibar"), slug, a)
     data = {
         "attractionNameHtml": esc(name),
         "attractionH1Html": esc(f"{name}, {re.sub(r'\\s*\\([^)]*\\)', '', str(a.get('zone') or 'Zanzibar')).split('/')[0].strip()}" if len(name) < 10 else name),
@@ -827,6 +872,7 @@ for a in attractions_build:
         "categoryHtml": esc(a.get("category") or "Attraction"),
         "ledeHtml": esc(truncate(desc, 240)),
         "descriptionHtml": esc(desc),
+        "localContentHtml": attraction_local_content(slug, name, a),
         "nearbyTours": nearby_tours(a.get("zone", "Zanzibar")),
         "faqHtml": faq_html,
         "whatsapp": WHATSAPP,

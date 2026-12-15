@@ -1,0 +1,7 @@
+<div class="article-byline" style="display:flex;align-items:center;gap:0.85rem;margin:1.25rem 0 0;padding:0.85rem 1rem;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.28);border-radius:10px;max-width:640px;">
+  <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#D4AF37;color:#0C1A24;font-weight:800;font-size:0.9rem;flex:0 0 42px;">PJ</span>
+  <span style="font-size:0.9rem;line-height:1.5;color:#f2f6f8;">
+    <strong>By {{ author_name or "Philip Jumbe" }}</strong>{% if author_role %} · {{ author_role }}{% endif %}<br>
+    <span style="opacity:0.9;">Published <time datetime="{{ datePublished or (page.date | isoDate) }}">{{ (datePublished or (page.date | isoDate)) | readableDate }}</time>{% if dateModified and dateModified != datePublished %} · Updated <time datetime="{{ dateModified }}">{{ dateModified | readableDate }}</time>{% endif %}</span>
+  </span>
+</div>
