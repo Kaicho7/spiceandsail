@@ -1,0 +1,4 @@
+requestSource,requests,pct_of_total
+eyeball,111022,84.615
+earlyHintsCache,19542,14.894
+edgeWorkerFetch,645,0.492
