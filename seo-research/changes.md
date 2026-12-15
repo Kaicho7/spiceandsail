@@ -7,7 +7,7 @@ Branch `seo-research`; commits `51bae9a..db1b44e` (+ monetize commits listed sep
 | `.gitignore` | added `seo-research/.venv/`, kept owner's `seo/CREDENTIALS-ACCESS.md` entry | never commit venv / secrets |
 | `seo-research/scripts/pull_gsc.py` | new | read-only GSC pull (16 mo, queries/pages/countries/devices) |
 | `seo-research/scripts/pull_ga4.py` | new | read-only GA4 pull (landing, source/medium, events) |
-| `seo-research/scripts/pull_cloudflare.py` | new | read-only CF pull (daily traffic, paths, countries, bot share) |
+| `seo-research/scripts/pull_cloudflare.py` | new | read-only CF pull (daily traffic, paths, countries, request-source split: eyeball vs non-eyeball edge traffic — no real bot figure) |
 | `seo-research/scripts/analyze.py` | new | Phase-2 analysis → ranked keywords, page-2, low-CTR, cannibalization, clusters, gaps |
 | `seo-research/scripts/audit_site.py` | new | Phase-3 audit of built dist (titles, metas, H1, schema, links, orphans) |
 | `seo-research/scripts/serp_check.py` | new | SERP dominance check (blocked: Serper out of credits; fallback used) |

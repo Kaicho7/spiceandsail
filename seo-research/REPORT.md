@@ -24,7 +24,7 @@ All CSVs below exist, are non-empty, and were regenerated from the APIs on 2026-
 | CF daily traffic (30 d) | `data/cf_daily_traffic.csv` | 25 | |
 | CF top paths | `data/cf_top_paths.csv` | 200 | |
 | CF countries | `data/cf_countries.csv` | 113 | |
-| CF bot share | `data/cf_bot_share.csv` | 3 | levels: eyeball 84.6% / earlyHintsCache 14.9% / edgeWorkerFetch 0.5% |
+| CF request source (edge traffic) | `data/cf_request_source.csv` | 3 | `requestSource` classification: eyeball 84.6% / earlyHintsCache 14.9% / edgeWorkerFetch 0.5%. This is NOT a bot share — no real bot figure exists (see §1 errors) |
 | SERP dominance (Serper) | `data/serp_dominance.csv` | 8 | head terms, top-10 domains, OTA counts, SNS rank |
 
 ### Credentials & access (never printed/committed)
@@ -35,7 +35,7 @@ All CSVs below exist, are non-empty, and were regenerated from the APIs on 2026-
 
 ### Errors & assumptions logged
 1. **Serper SERP check** — first attempt failed (account out of credits, HTTP 400); fallback web-search sanity check done. **Resolved 2026-12-15** with a new API key supplied by the owner: `data/serp_dominance.csv` now contains real top-10 SERPs for 8 head terms. Key was loaded in-process from a temporary 600-mode file and deleted after the run (never logged/committed).
-2. **GSC totals differ by dimension** — page-level sums (55 clicks / 5,445 impressions) ≠ query-level sums (3 clicks / 2,525 impressions) ≠ country/device (24/4,169). Likely legacy `http://` + http/https splits and sampling; recorded, not a blocker.
+2. **GSC totals differ by dimension** — page-level sums (55 clicks / 5,445 impressions) ≠ query-level sums (3 clicks / 2,525 impressions) ≠ country/device (24/4,169). The GSC Search Analytics API does **not** return anonymized rows (empty-key rows), so “zero empty-key rows” is not evidence of anything; the gap simply means the query dimension omits these impressions/clicks. Concretely: **52 of 55 clicks have no query attached at the query level**, so `keywords_ranked.csv` rests on roughly 3 clicks of query data and is a weak *click* signal. **Page-level GSC data is the primary prioritization source** (larger sample; includes unattributed impressions/clicks).
 3. **Cloudflare adaptive groups** capped at 10k rows/query → paginated over six 5-day windows; first window (Nov 15–19) returned 0 rows (zone data starts ~Nov 20).
 4. **GA4 consent-gating** — GA4 only loads post-consent, so session volumes are low (~49 sessions on `/`).
 5. **Serper dominance** recorded from manual search; not exhaustive.
@@ -45,7 +45,7 @@ All CSVs below exist, are non-empty, and were regenerated from the APIs on 2026-
 ## 2. Phase 2 — keyword & demand analysis
 
 ### Volume reality check
-- GSC (Aug 2025 → Dec 2026): **~2.5k–5.4k impressions, ~3–55 clicks** depending on dimension. The site is young and under-indexed; rankings are dominated by positions 20+.
+- GSC (Aug 2025 → Dec 2026): **~2.5k–5.4k impressions, ~3–55 clicks** depending on dimension. The site is young and under-indexed; rankings are dominated by positions 20+. **Prioritization uses page-level GSC data** (55 clicks / 5,445 impressions); the query-dimension file (`keywords_ranked.csv`) has only ~3 clicks of query data and is used for *topic mapping only*, not click-based weighting.
 - Brand impressions (queries containing "spice and sail"): **0.8%** of total. Swahili-language queries: **2.6%**.
 - Countries: Tanzania first, then EU/US. Devices: mobile-first.
 
@@ -96,6 +96,7 @@ Gap analysis = clusters with impressions but no dedicated *ownable* page. After 
 > Assumption: "top 5 content gaps" interpreted as highest-value ownable topics not already covered by the existing 30+ blog pages (3/5/7-day itineraries, malaria, visa, transport, comparisons already exist).
 
 ### Ranked keyword deliverable — `data/keywords_ranked.csv`
+> Caveat: built from the GSC **query** dimension (733 queries, ~3 clicks in 16 months). Use for topic/cluster identification; use **page-level** GSC data for prioritization (see §1 errors #2).
 733 rows: keyword, cluster, impressions, clicks, position, CTR, target page, action. Sort by impressions descending.
 
 ---

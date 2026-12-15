@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only Cloudflare zone analytics pull (last 30 days): traffic, top paths,
-countries, bot share. Token loaded in-process from provider env file; never printed."""
+countries, request-source split (eyeball vs non-eyeball edge traffic — not a bot share).
+Token loaded in-process from provider env file; never printed."""
 import os, csv, re, sys
 from collections import defaultdict
 import requests
@@ -55,7 +56,7 @@ try:
 except Exception as e:
     print('WARN daily graphql failed:', e)
 
-# ---- 2. Adaptive groups: paths / countries / bot share ----
+# ---- 2. Adaptive groups: paths / countries / request-source (eyeball vs non-eyeball) ----
 # Paginate over 5-day windows (adaptive limit = 10k rows per query).
 def pull_adaptive(win_start, win_end):
     Q_AD = '''
@@ -101,10 +102,13 @@ dump('cf_top_paths.csv', ['path', 'requests_all', 'requests_eyeball'],
 dump('cf_countries.csv', ['country', 'requests_all', 'requests_eyeball'],
      [[c, countries[c], countries_eyeball.get(c, 0)] for c in sorted(countries, key=countries.get, reverse=True)])
 total = sum(sources.values())
-dump('cf_bot_share.csv', ['requestSource', 'requests', 'pct_of_total'],
+# requestSource is Cloudflare's edge classification, NOT a bot-detection score.
+# "eyeball" = human-browser requests; everything else = non-eyeball edge traffic
+# (early hints cache prefetch, Workers/edge calls). No real bot share exists.
+dump('cf_request_source.csv', ['requestSource', 'requests', 'pct_of_total'],
      [[s, sources[s], round(100 * sources[s] / total, 3) if total else 0]
       for s in sorted(sources, key=sources.get, reverse=True)])
 eyeball = sources.get('eyeball', 0)
-print(f'total requests {total}, eyeball {eyeball} ({100*eyeball/total:.1f}%), non-eyeball {100*(1-eyeball/total):.1f}%')
+print(f'total requests {total}, eyeball {eyeball} ({100*eyeball/total:.1f}%), non-eyeball edge traffic {100*(1-eyeball/total):.1f}%')
 
 print('Cloudflare pull done.')
