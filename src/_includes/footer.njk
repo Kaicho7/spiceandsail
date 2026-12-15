@@ -12,6 +12,7 @@
         {% if site.social.youtube %}<a href="{{ site.social.youtube }}" target="_blank" rel="noopener noreferrer">{{ "footer_youtube" | t(lang) }}</a>{% endif %}
         {% if site.social.facebook %}<a href="{{ site.social.facebook }}" target="_blank" rel="noopener noreferrer">{{ "footer_facebook" | t(lang) }}</a>{% endif %}
         {% if site.social.tripadvisor %}<a href="{{ site.social.tripadvisor }}" target="_blank" rel="noopener noreferrer">{{ "footer_tripadvisor" | t(lang) }}</a>{% endif %}
+        {% if site.social.trustpilot %}<a href="{{ site.social.trustpilot }}" target="_blank" rel="noopener noreferrer">Trustpilot</a>{% endif %}
       </div>
       {% endif %}
     </div>
@@ -54,6 +55,7 @@
     </div>
   </div>
   <div class="footer-bottom">
+    <p>Popular hotels: <a href="/hotels/spice-island-hotel-resort/">Spice Island Hotel &amp; Resort</a> · <a href="/hotels/spice-palace-hotel/">Spice Palace Hotel</a> · <a href="/hotels/azanzi-beach-hotel/">Azanzi Beach Hotel</a> · <a href="/hotels/house-of-spices/">House of Spices</a> · <a href="/hotels/oxygen-paje/">Oxygen Paje</a></p>
     {% if site.legal and site.legal.copyright %}<p class="footer-copyright">{{ site.legal.copyright }}</p>{% endif %}
     <p>{{ "footer_all_rights_reserved" | t(lang) }}</p>
     <nav aria-label="Legal">

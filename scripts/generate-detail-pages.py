@@ -57,6 +57,9 @@ PARTNER_TRANSFER_URLS = {
     "spice-island-hotel-resort": "/transfers/hotel-spice-island/",
     "spice-palace-hotel": "/transfers/hotel-spice-palace/",
     "azanzi-beach-hotel": "/transfers/hotel-azanzi-beach/",
+    "house-of-spices": "/transfers/hotel-house-of-spices/",
+    "oxygen-paje": "/transfers/hotel-oxygen-paje/",
+    "lux-marijani-zanzibar": "/transfers/hotel-lux-marijani/",
 }
 PARTNER_CROSS_LINKS = [
     ("The One Resort Zanzibar", "/hotels/the-one-resort-zanzibar/", "Makunduchi · From $136"),
