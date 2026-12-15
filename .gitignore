@@ -41,3 +41,9 @@ _archive/
 .firecrawl/
 
 .wrangler/
+
+# contains live secrets — never commit/push
+seo/CREDENTIALS-ACCESS.md
+
+# seo-research venv (local only)
+seo-research/.venv/

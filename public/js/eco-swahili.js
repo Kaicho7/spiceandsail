@@ -51,6 +51,18 @@
               service_slug: options.serviceSlug,
               guest_count: Number(options.guests)
             });
+            track('booking_click', {
+              event_category: 'Booking',
+              service_slug: options.serviceSlug,
+              guest_count: Number(options.guests),
+              lead_source: 'booking_form'
+            });
+            track('enquiry_submit', {
+              event_category: 'Lead',
+              service_slug: options.serviceSlug,
+              guest_count: Number(options.guests),
+              lead_source: 'booking_form'
+            });
           }
         }).catch(function () {
           // The concierge shows its own safe error and WhatsApp fallback.

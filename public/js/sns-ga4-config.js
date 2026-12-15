@@ -18,6 +18,8 @@
     concierge_start: true,
     concierge_booking_opened: true,
     lead_submitted: true,
+    enquiry_submit: true,
+    booking_click: true,
     review_submitted: true,
     fare_calculator_open: true,
     map_load: true,

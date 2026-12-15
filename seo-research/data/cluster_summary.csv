@@ -1,0 +1,20 @@
+cluster,queries,impressions,clicks,avg_position
+brand,1,21,0,17.5
+spice tour,9,32,0,55.6
+stone town,43,100,0,48.9
+dhow / sailing,9,11,0,33.1
+sunset cruise,2,2,0,29.5
+prison island,4,12,0,44.5
+jozani,1,1,0,43.0
+mbuzini,1,2,0,67.0
+transfers / airport,8,22,0,52.2
+hotels / stay,239,854,2,37.2
+safari,5,13,0,39.4
+snorkel / sandbank,8,11,0,71.7
+diving,11,20,1,40.5
+beaches,74,223,0,44.0
+ferry / travel,20,36,0,46.8
+culture / food,8,18,0,30.6
+honeymoon,3,7,0,74.2
+visa / logistics,20,457,0,59.3
+other,267,683,0,48.0

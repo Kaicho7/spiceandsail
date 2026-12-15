@@ -1,0 +1,17 @@
+query,cluster,impressions,position,ctr,expected_ctr,ratio
+zanzibar visa requirements,visa / logistics,346,9.141618497109826,0,0.001,0.0
+spice island hotel & resort,hotels / stay,76,11.43421052631579,0,0.001,0.0
+azanzi beach hotel,hotels / stay,64,15.984375,0,0.001,0.0
+spice island hotel and resort,hotels / stay,53,12.641509433962264,0,0.001,0.0
+spice palace hotel,hotels / stay,44,9.204545454545455,0,0.001,0.0
+spice palace hotel zanzibar,hotels / stay,40,10.15,0,0.001,0.0
+kuza cave,other,32,60.4375,0,0.001,0.0
+oxygen paje,beaches,31,10.774193548387096,0,0.001,0.0
+visa to zanzibar,visa / logistics,29,25.689655172413794,0,0.001,0.0
+sansibar malaria,other,27,66.96296296296296,0,0.001,0.0
+visa zanzibar,visa / logistics,27,31.333333333333332,0,0.001,0.0
+chapwani private island,beaches,23,35.391304347826086,0,0.001,0.0
+zanzibar horse club,other,22,9.409090909090908,0,0.001,0.0
+hakuna matata beach lodge bububu,hotels / stay,21,8.142857142857142,0,0.001,0.0
+spiceandsail.com,brand,21,17.476190476190474,0,0.001,0.0
+zanzibar visa,visa / logistics,20,41.05,0,0.001,0.0
