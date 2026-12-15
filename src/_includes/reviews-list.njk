@@ -18,8 +18,9 @@
   {% set avgRating = ratingSum / reviewCount %}
 {% endif %}
 
-<section class="reviews-section" id="reviews-section" data-service-slug="{{ serviceSlug }}" {% if reviewCount == 0 %}style="display:none"{% endif %}>
+<section class="reviews-section" id="reviews-section" data-service-slug="{{ serviceSlug }}" {% if reviewCount == 0 and not googleReviewUrl %}style="display:none"{% endif %}>
   <div class="container">
+    {% if reviewCount > 0 %}
     <div class="section-header reveal">
       <h2>{{ "reviews_title" | t(lang | default('en')) }}</h2>
       <p class="section-subtitle">{{ "reviews_subtitle" | t(lang | default('en')) }}</p>
@@ -73,8 +74,9 @@
         {% endif %}
       {% endfor %}
     </div>
+    {% endif %}
 
-    {% if reviewCount > 0 %}
+    {% if reviewCount > 0 or googleReviewUrl %}
     <div class="reviews-cta reveal">
       {% if googleReviewUrl %}
       <a href="{{ googleReviewUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">★ Read &amp; Leave an Independent Google Review ↗</a>
@@ -84,7 +86,7 @@
       </a>
     </div>
     <p class="reviews-disclosure">
-      Reviews displayed above were shared directly with Spice &amp; Sail by confirmed guests and are shown separately from external platforms. Travelled with us? Was everything as described and priced? Share an independent review on our <a href="{{ googleReviewUrl }}" target="_blank" rel="noopener noreferrer">Google Business Profile</a>.
+      {% if reviewCount > 0 %}Reviews displayed above were shared directly with Spice &amp; Sail by confirmed guests and are shown separately from external platforms. {% endif %}Travelled with us? Was everything as described and priced? Share an independent review on our <a href="{{ googleReviewUrl }}" target="_blank" rel="noopener noreferrer">Google Business Profile</a>.
     </p>
     {% endif %}
   </div>
