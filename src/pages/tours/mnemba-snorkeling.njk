@@ -74,7 +74,7 @@ alternate_nl: "https://spiceandsail.com/nl/tour/mnemba-snorkeling/"
       </section>
 
       <section class="tour-section">
-        <h2>Tour Highlights in Pictures</h2>
+        <h2>Real Mnemba Reef Photos &amp; Sightings Videos</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
           <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
             <img src="{{ 'underwater-fish-coral-reef-zanzibar.jpg' | cdnFile }}" alt="{{ 'underwater-fish-coral-reef-zanzibar.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
@@ -85,8 +85,22 @@ alternate_nl: "https://spiceandsail.com/nl/tour/mnemba-snorkeling/"
             <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Wild Dolphin Pods</span>
           </div>
           <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-            <img src="{{ 'girl-snorkel-mask-beach-sand.jpg' | cdnFile }}" alt="{{ 'girl-snorkel-mask-beach-sand.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
-            <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Crystal Shallow Reefs</span>
+            <img src="{{ 'mnemba-sandbank-shallow-water-boat-zanzibar.jpg' | cdnFile }}" alt="{{ 'mnemba-sandbank-shallow-water-boat-zanzibar.jpg' | canonicalAlt }}" style="width: 100%; height: 160px; object-fit: cover;" loading="lazy">
+            <span style="display: block; padding: 0.5rem; font-size: 0.8rem; color: #4e5d66; background: #fdfaf5; text-align: center;">Shallow Turquoise Sandbank Stop</span>
+          </div>
+        </div>
+        <div class="sns-video-grid">
+          <div class="sns-media-card">
+            <video controls muted playsinline preload="metadata" poster="{{ 'mnemba-dolphins-boat-video-poster.jpg' | cdnFile }}" aria-label="Wild dolphins surfacing beside a boat near Mnemba Atoll, Zanzibar">
+              <source src="/videos/mnemba-dolphins-boat-zanzibar.mp4" type="video/mp4">
+            </video>
+            <span class="sns-media-caption"><strong>Mnemba Boat Footage (0:28):</strong> Wild dolphins surfacing along the channel near Mnemba Atoll (observing from the boat, no chasing).</span>
+          </div>
+          <div class="sns-media-card">
+            <video controls muted playsinline preload="metadata" poster="{{ 'mnemba-reef-snorkeling-video-poster.jpg' | cdnFile }}" aria-label="Underwater snorkeling footage over Mnemba coral reef with sergeant-major damselfish">
+              <source src="/videos/mnemba-reef-snorkeling-zanzibar.mp4" type="video/mp4">
+            </video>
+            <span class="sns-media-caption"><strong>Underwater Reef Clip (0:52):</strong> Clear shallow coral reef snorkeling with schools of tropical sergeant-major fish at Mnemba.</span>
           </div>
         </div>
       </section>
@@ -188,6 +202,31 @@ alternate_nl: "https://spiceandsail.com/nl/tour/mnemba-snorkeling/"
     </aside>
   </div>
   {% include "tour-mobile-sticky.njk" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoObject",
+        "name": "Mnemba Atoll Wild Dolphins Sighting From Excursion Boat",
+        "description": "Wild dolphins surfacing beside a snorkeling boat near Mnemba Atoll marine conservation reserve in Zanzibar.",
+        "thumbnailUrl": "https://spiceandsail.com/images/mnemba-dolphins-boat-video-poster.jpg",
+        "contentUrl": "https://spiceandsail.com/videos/mnemba-dolphins-boat-zanzibar.mp4",
+        "uploadDate": "2026-12-05T22:45:34+03:00",
+        "duration": "PT28S"
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Mnemba Atoll Coral Reef Snorkeling Underwater Footage",
+        "description": "Underwater snorkeling over clear Zanzibar coral reefs with schools of sergeant-major reef fish near Mnemba Atoll.",
+        "thumbnailUrl": "https://spiceandsail.com/images/mnemba-reef-snorkeling-video-poster.jpg",
+        "contentUrl": "https://spiceandsail.com/videos/mnemba-reef-snorkeling-zanzibar.mp4",
+        "uploadDate": "2026-12-05T22:45:39+03:00",
+        "duration": "PT53S"
+      }
+    ]
+  }
+  </script>
 </main>
 
 {% include "footer.njk" %}

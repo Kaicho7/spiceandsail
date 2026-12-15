@@ -42,6 +42,7 @@ function buildWhatsAppBrief(lead) {
   if (lead.date) lines.push('Date: ' + lead.date);
   if (lead.travellers) lines.push('Travellers: ' + lead.travellers);
   if (lead.services) lines.push('Services: ' + lead.services);
+  if (lead.referral_code) lines.push('Partner Ref: ' + lead.referral_code);
   if (lead.notes) lines.push('Notes: ' + lead.notes);
   lines.push('Status: ' + lead.status);
   lines.push('Created: ' + lead.created_at);
@@ -110,6 +111,7 @@ exports.handler = async function (event) {
               date: l.date,
               travellers: l.travellers,
               services: l.services,
+              referral_code: l.referral_code || null,
               alert_status: l.alert_status,
               created_at: l.created_at,
               whatsapp_brief: buildWhatsAppBrief(l),

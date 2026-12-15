@@ -5,7 +5,9 @@
   function waUrl(message) {
     var number = document.body.getAttribute('data-whatsapp-number') || '';
     if (!/^\d{8,15}$/.test(number)) return '';
-    return 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
+    var attr = window.snsGetAttribution ? window.snsGetAttribution() : {};
+    var fullMessage = attr.referral_code && message.indexOf('[Ref:') === -1 ? (message + ' [Ref: ' + attr.referral_code + ']') : message;
+    return 'https://wa.me/' + number + '?text=' + encodeURIComponent(fullMessage);
   }
 
   function localToday() {

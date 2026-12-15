@@ -13,6 +13,7 @@ const ALLOWED_FIELDS = new Set([
   'name', 'whatsapp', 'email', 'date', 'travellers', 'notes',
   'services', 'nights', 'rooms', 'consent_contact', 'consent_marketing',
   'privacy_notice_version', 'session_id', 'honeypot', 'form_loaded_at',
+  'referral_code', 'utm_source', 'utm_medium', 'utm_campaign',
 ]);
 
 /** Validate E.164 phone number format */
@@ -91,6 +92,14 @@ function validateLead(body) {
   // Notes length
   if (body.notes && typeof body.notes === 'string' && body.notes.length > MAX_NOTES_LENGTH) {
     errors.push('Notes too long (max ' + MAX_NOTES_LENGTH + ' characters)');
+  }
+
+  for (const attrKey of ['referral_code', 'utm_source', 'utm_medium', 'utm_campaign']) {
+    if (body[attrKey] !== undefined && body[attrKey] !== null) {
+      if (typeof body[attrKey] !== 'string' || body[attrKey].length > 80) {
+        errors.push(attrKey + ' must be a string up to 80 characters');
+      }
+    }
   }
 
   // Consent contact must be true

@@ -913,6 +913,8 @@
     if (state.name) parts.push(t('wa_name') + ': ' + state.name + '.');
     if (state.lastQuote && state.lastQuote.display) parts.push('Range: ' + state.lastQuote.display + ' USD.');
     else if (location && location.pathname && location.pathname !== '/') parts.push('Page: ' + location.pathname);
+    var attr = window.snsGetAttribution ? window.snsGetAttribution() : {};
+    if (attr.referral_code) parts.push('[Ref: ' + attr.referral_code + ']');
     return 'https://wa.me/' + state.whatsapp + '?text=' + encodeURIComponent(parts.join(' '));
   }
   function handoff() {
@@ -1032,9 +1034,14 @@
   /* Field names match the server's allowlist exactly (snake_case, no extras). */
   function buildLead(name, phone, email, honeypot) {
     var bits = [];
+    var attr = window.snsGetAttribution ? window.snsGetAttribution() : {};
     var q = new URLSearchParams(location.search), utm = [];
-    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) utm.push(k.slice(4) + '=' + q.get(k).slice(0, 40)); });
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      var val = q.get(k) || attr[k];
+      if (val) utm.push(k.slice(4) + '=' + String(val).slice(0, 40));
+    });
     bits.push('Source: chat widget on ' + location.pathname);
+    if (attr.referral_code) bits.push('Partner Ref: ' + attr.referral_code);
     if (utm.length) bits.push('UTM: ' + utm.join(', '));
     if (document.referrer) { try { bits.push('Referrer: ' + new URL(document.referrer).hostname); } catch (e) {} }
     bits.push('Group: ' + guestsText());
@@ -1051,6 +1058,10 @@
       notes: bits.join(' | ').slice(0, 1900),
       session_id: state.session, form_loaded_at: String(state.formOpenedAt), honeypot: honeypot || ''
     };
+    if (attr.referral_code) body.referral_code = attr.referral_code;
+    if (attr.utm_source) body.utm_source = attr.utm_source;
+    if (attr.utm_medium) body.utm_medium = attr.utm_medium;
+    if (attr.utm_campaign) body.utm_campaign = attr.utm_campaign;
     if (hasHotel) { body.nights = state.nights; body.rooms = state.rooms; }
     if (phone) body.whatsapp = phone;
     if (email) body.email = email;

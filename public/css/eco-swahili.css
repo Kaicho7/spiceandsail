@@ -1632,6 +1632,162 @@ section[style*="color: #fff" i] h2,section[style*="color:#fff" i] h2,section[sty
   color: var(--muted);
   margin: 1rem 0 0;
 }
+.sns-surface-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  padding: 1.35rem;
+  color: var(--wood);
+  box-shadow: var(--shadow-sm);
+}
+.sns-surface-card h2,
+.sns-surface-card h3 {
+  color: var(--wood);
+}
+.sns-surface-card p,
+.sns-surface-card li {
+  color: var(--wood-soft);
+}
+.sns-arrival-form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  margin-top: 1.5rem;
+}
+.sns-arrival-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+.sns-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.sns-field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--wood);
+}
+.sns-field input,
+.sns-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--stone);
+  color: var(--wood);
+  font: inherit;
+  font-size: 0.94rem;
+}
+.sns-field input:focus,
+.sns-field select:focus {
+  outline: 2px solid var(--ocean);
+  outline-offset: 1px;
+}
+.sns-arrival-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  font-size: 0.86rem;
+  color: var(--wood-soft);
+  cursor: pointer;
+}
+.sns-arrival-consent input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.sns-arrival-actions {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.sns-status-note {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  background: var(--stone-deep);
+  border-left: 3px solid var(--palm);
+  color: var(--wood);
+  font-size: 0.88rem;
+}
+.sns-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.15rem;
+}
+.sns-media-card {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.sns-media-card video,
+.sns-media-card img {
+  display: block;
+  width: 100%;
+  background: #0d1b1e;
+}
+.sns-media-card video {
+  max-height: 300px;
+  object-fit: cover;
+}
+.sns-media-caption {
+  display: block;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--wood-soft);
+  background: var(--card);
+}
+.safari-section-muted {
+  background: var(--stone-deep);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.safari-table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+.safari-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+.safari-table thead tr {
+  background: var(--ocean);
+  color: #fff;
+}
+.safari-table th,
+.safari-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--wood-soft);
+}
+.safari-table th {
+  color: #fff;
+}
+.safari-table tbody tr:nth-child(even) {
+  background: var(--stone);
+}
+.safari-table td strong {
+  color: var(--wood);
+}
 
 /* ==========================================================================
    Dark Mode Support (Prevents muddy browser Force-Dark heuristic inversion)

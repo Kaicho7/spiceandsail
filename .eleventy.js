@@ -25,6 +25,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({"public/.well-known": ".well-known"});
   eleventyConfig.addPassthroughCopy({"public/fonts": "fonts"});
   eleventyConfig.addPassthroughCopy({"public/images": "images"});
+  eleventyConfig.addPassthroughCopy({"public/videos": "videos"});
   eleventyConfig.addPassthroughCopy({"public/favicon.ico": "favicon.ico"});
   eleventyConfig.addPassthroughCopy({"public/site.webmanifest": "site.webmanifest"});
   // Client-side review capture lives under src/js; copy it into the served js dir.

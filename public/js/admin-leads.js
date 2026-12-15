@@ -149,7 +149,7 @@
         }
         var card = h('article', { style: 'background:#fff;border:1px solid #e2e8ed;border-radius:12px;padding:1.25rem;box-shadow:var(--shadow-sm);' }, [
           h('div', { style: 'display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;' }, [
-            h('strong', { text: lead.reference + ' — ' + (lead.name || 'Guest'), style: 'font-size:1.05rem;color:#003853;' }),
+            h('strong', { text: lead.reference + ' — ' + (lead.name || 'Guest') + (lead.referral_code ? ' · Ref: ' + lead.referral_code : ''), style: 'font-size:1.05rem;color:#003853;' }),
             h('span', { text: (lead.status || 'unknown') + ' · ' + (lead.created_at ? lead.created_at.slice(0, 16).replace('T', ' ') : ''), style: 'font-size:0.82rem;color:#475569;font-weight:600;' }),
           ]),
           h('pre', { text: lead.whatsapp_brief || '', style: 'white-space:pre-wrap;font-family:inherit;font-size:0.9rem;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:0.75rem;margin:0 0 0.85rem;' }),

@@ -1,4 +1,62 @@
 document.documentElement.classList.add('js');
+(function () {
+  var ATTR_KEY = 'sns_attribution_v1';
+  function cleanAttr(val) {
+    return typeof val === 'string' ? val.trim().replace(/[^\w\-.:]/g, '').slice(0, 80) : '';
+  }
+  function loadStoredAttr() {
+    var data = {};
+    try {
+      var raw = window.sessionStorage.getItem(ATTR_KEY) || window.localStorage.getItem(ATTR_KEY);
+      if (raw) data = JSON.parse(raw) || {};
+    } catch (e) {}
+    return (data && typeof data === 'object') ? data : {};
+  }
+  function saveStoredAttr(data) {
+    try {
+      var json = JSON.stringify(data);
+      window.sessionStorage.setItem(ATTR_KEY, json);
+      window.localStorage.setItem(ATTR_KEY, json);
+    } catch (e) {}
+  }
+  try {
+    var sp = new URLSearchParams(window.location.search || '');
+    var stored = loadStoredAttr();
+    var changed = false;
+    var refParam = cleanAttr(sp.get('ref') || sp.get('partner') || '');
+    // Do not treat booking confirmation refs (?ref=SP-2026-...) as partner codes
+    if (refParam && !/^SP-\d{4}-/i.test(refParam)) {
+      stored.referral_code = refParam;
+      changed = true;
+    }
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      var v = cleanAttr(sp.get(k) || '');
+      if (v) { stored[k] = v; changed = true; }
+    });
+    if (changed) saveStoredAttr(stored);
+  } catch (e) {}
+  window.snsGetAttribution = function () {
+    var d = loadStoredAttr();
+    return {
+      referral_code: cleanAttr(d.referral_code || ''),
+      utm_source: cleanAttr(d.utm_source || ''),
+      utm_medium: cleanAttr(d.utm_medium || ''),
+      utm_campaign: cleanAttr(d.utm_campaign || '')
+    };
+  };
+  window.snsAppendRefToWaUrl = function (rawUrl) {
+    var attr = window.snsGetAttribution();
+    if (!attr.referral_code || !rawUrl) return rawUrl;
+    try {
+      var u = new URL(rawUrl, window.location.origin);
+      if (u.hostname !== 'wa.me' && u.hostname.indexOf('whatsapp.com') === -1) return rawUrl;
+      var txt = u.searchParams.get('text') || '';
+      if (txt.indexOf('[Ref:') !== -1 || txt.indexOf('Ref:') !== -1) return rawUrl;
+      u.searchParams.set('text', (txt ? txt + ' ' : '') + '[Ref: ' + attr.referral_code + ']');
+      return u.toString();
+    } catch (e) { return rawUrl; }
+  };
+})();
 document.addEventListener('DOMContentLoaded', function () {
   // Header scroll effect
   var header = document.getElementById('siteHeader');
@@ -166,6 +224,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       var consentChecked = f.elements['consent_contact'] ? f.elements['consent_contact'].checked : true;
+      var attr = window.snsGetAttribution ? window.snsGetAttribution() : {};
 
       var payload = {
         name: field('name'),
@@ -180,6 +239,10 @@ document.addEventListener('DOMContentLoaded', function () {
         ].filter(Boolean).join('\n') || undefined,
         consent_contact: consentChecked,
         session_id: 'contact-form-' + Date.now(),
+        referral_code: attr.referral_code || undefined,
+        utm_source: attr.utm_source || undefined,
+        utm_medium: attr.utm_medium || undefined,
+        utm_campaign: attr.utm_campaign || undefined,
         turnstile_token: field('cf-turnstile-response') || undefined
       };
 
@@ -207,6 +270,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var msg = [
           'Hello Spice and Sail!',
           'Reference: ' + (res.data.reference || ''),
+          attr.referral_code ? 'Partner Ref: ' + attr.referral_code : '',
           'Name: ' + field('name'),
           'Email: ' + field('email'),
           'WhatsApp: ' + field('phone'),
@@ -214,7 +278,7 @@ document.addEventListener('DOMContentLoaded', function () {
           'Interests: ' + field('interests'),
           'Group size: ' + field('group_size'),
           'Message: ' + field('message')
-        ].join('\n');
+        ].filter(Boolean).join('\n');
         try {
           window.sessionStorage.setItem('sns_last_wa_text', msg);
         } catch (e) {}
@@ -232,6 +296,108 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         box.textContent = 'Could not send your enquiry: ' + err.message + '. Please contact us directly on WhatsApp.';
       });
+    });
+  }
+
+  // Inline Airport Transfer Arrival Enquiry Form (/zanzibar-airport-transfer/)
+  var airportForm = document.getElementById('znz-airport-form');
+  if (airportForm) {
+    var dateInput = airportForm.querySelector('[name="arrival_date"]');
+    if (dateInput) {
+      var now = new Date();
+      dateInput.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+    airportForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!airportForm.reportValidity()) return;
+      var getVal = function(name) {
+        var el = airportForm.elements[name];
+        return el ? String(el.value || '').trim() : '';
+      };
+      var routeSel = airportForm.elements['route'];
+      var routeSlug = routeSel ? routeSel.value : 'airport-transfer-znz-to-stone-town';
+      var routeLabel = routeSel && routeSel.options[routeSel.selectedIndex] ? routeSel.options[routeSel.selectedIndex].text : routeSlug;
+      var arrDate = getVal('arrival_date');
+      var arrTime = getVal('arrival_time');
+      var flightNo = getVal('flight_number');
+      var hotelName = getVal('hotel_name');
+      var paxRaw = getVal('passengers') || '2';
+      var luggage = getVal('luggage') || '2 bags';
+      var guestName = getVal('guest_name');
+      var guestContact = getVal('guest_contact');
+      var consentEl = airportForm.elements['consent_contact'];
+      var attr = window.snsGetAttribution ? window.snsGetAttribution() : {};
+
+      var msgParts = [
+        'Jambo Spice & Sail! I want to reserve a Zanzibar Airport Transfer (ZNZ).',
+        'Route: ' + routeLabel,
+        arrDate ? 'Arrival date: ' + arrDate : '',
+        arrTime ? 'Arrival time: ' + arrTime : '',
+        flightNo ? 'Flight: ' + flightNo : '',
+        hotelName ? 'Hotel / Drop-off: ' + hotelName : '',
+        'Passengers: ' + paxRaw,
+        'Luggage: ' + luggage,
+        guestName ? 'Name: ' + guestName : '',
+        'Source: znz-airport-transfer' + (attr.utm_campaign ? ' (' + attr.utm_campaign + ')' : ''),
+        attr.referral_code ? '[Ref: ' + attr.referral_code + ']' : ''
+      ].filter(Boolean);
+
+      var openWhatsApp = function(ref) {
+        var lines = ref ? ['Reference: ' + ref].concat(msgParts) : msgParts;
+        var waHref = 'https://wa.me/255707939265?text=' + encodeURIComponent(lines.join('\n'));
+        trackEvent('whatsapp_click', { funnel_stage: 'transfers', event_label: 'znz_airport_form', page_location: window.location.pathname });
+        trackEvent('whatsapp_click_transfer', { funnel_stage: 'transfers', event_label: routeSlug, page_location: window.location.pathname });
+        window.open(waHref, '_blank', 'noopener');
+      };
+
+      var paxCount = Math.min(50, Math.max(1, parseInt(paxRaw, 10) || 2));
+      var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(guestContact);
+      var cleanedPhone = guestContact.replace(/[\s\-().]/g, '');
+      var isPhone = /^\+[1-9]\d{6,14}$/.test(cleanedPhone);
+
+      if (guestName.length >= 2 && (isEmail || isPhone) && (!consentEl || consentEl.checked)) {
+        var btn = airportForm.querySelector('button[type="submit"]');
+        var origBtn = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = 'Saving transfer request…'; }
+        var leadPayload = {
+          name: guestName,
+          whatsapp: isPhone ? cleanedPhone : undefined,
+          email: isEmail ? guestContact : undefined,
+          date: arrDate || undefined,
+          travellers: paxCount,
+          services: routeSlug,
+          notes: msgParts.slice(1).join(' | ').slice(0, 1900),
+          consent_contact: true,
+          session_id: 'airport-form-' + Date.now(),
+          referral_code: attr.referral_code || undefined,
+          utm_source: attr.utm_source || undefined,
+          utm_medium: attr.utm_medium || undefined,
+          utm_campaign: attr.utm_campaign || 'znz-airport-transfer'
+        };
+        fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(leadPayload)
+        })
+        .then(function(r) { return r.json().then(function(j) { return { ok: r.ok, data: j }; }); })
+        .then(function(res) {
+          if (btn) { btn.disabled = false; btn.textContent = origBtn; }
+          var ref = res.ok && res.data && res.data.reference ? res.data.reference : '';
+          var statusEl = document.getElementById('znz-airport-status');
+          if (statusEl) {
+            statusEl.hidden = false;
+            statusEl.textContent = ref ? ('Request logged (' + ref + ') — opening WhatsApp…') : 'Opening WhatsApp with your arrival details…';
+          }
+          if (ref) trackEvent('lead_submitted', { lead_source: 'znz_airport_form', reference: ref });
+          openWhatsApp(ref);
+        })
+        .catch(function() {
+          if (btn) { btn.disabled = false; btn.textContent = origBtn; }
+          openWhatsApp('');
+        });
+      } else {
+        openWhatsApp('');
+      }
     });
   }
 
@@ -322,6 +488,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!link) return;
     var href = link.getAttribute('href') || '';
     if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
+      if (window.snsAppendRefToWaUrl) {
+        var updatedHref = window.snsAppendRefToWaUrl(link.href || href);
+        if (updatedHref && updatedHref !== (link.href || href)) {
+          link.href = updatedHref;
+          href = updatedHref;
+        }
+      }
       var ctaContext = link.getAttribute('data-sns-hotel') || link.getAttribute('data-sns-tour') || link.getAttribute('title') || link.innerText.trim() || 'WhatsApp CTA';
       var waParams = {
         event_category: 'Engagement',

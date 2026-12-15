@@ -20,7 +20,7 @@
 - Any operation on remotes other than `origin` or branches other than `master`
 
 ### Verification protocol before auto-push:
-1. Run `rm -rf dist && npx eleventy` — must succeed with 0 errors
+1. Run `npm run build` — the **full** pipeline (generate-detail-pages → eleventy → extract-inline-assets → generate-local-responsive → add-responsive-images → normalize_img_alt → add-img-dimensions → minify-dist → check-images → validate-sitemap). Must exit 0. **Do not** substitute bare `npx eleventy` — two test gates (`img-dimensions`, CSS minification) only pass after these post-processing scripts run, so a bare eleventy build will produce false test failures.
 2. Run `npm test` — must show 0 new failures (pre-existing failures documented in test output are acceptable)
 3. Verify the fix in rendered HTML output (`dist/`)
 4. **Remember: `git push origin master` deploys to production automatically**
@@ -269,4 +269,19 @@ remain unmodified/unverified.
   credential values.
 - The GSC token example above must only report success/failure; never print any
   portion of an access token.
+
+### Status update — 2026-12-15 (read-only audit)
+- `audit/FULL-AUDIT-2026-12-14.md` is the latest full audit: build 459 pages /
+  exit 0, tests 219/219, live headers/redirects/robots/sitemap/hreflang/schema/
+  OG verified, GSC 54 clicks / 5,240 impressions (90 d). Older audit reports
+  (11-22 → 12-02) are archived in `audit/archive/`.
+- **Canonical hours** (source of truth `src/data/site.json`): Monday–Sunday
+  06:00–23:00 EAT. The "Mon–Sat 09:00–17:00" note in the 2026-12-03 record
+  above is superseded.
+- The Netlify-era job files in `~/Downloads` (`ANTIGRAVITY_JOB*.md`,
+  `agy_hotel_photos_job*.md`) are **superseded** — the site deploys on
+  Cloudflare Pages; do not execute them.
+- Verified working-tree changes from 2026-12-14 (dark-mode contrast, travel-guide
+  dorm pricing, hotels filter bar, Mnemba videos + posters) ship in the
+  2026-12-15 commit together with the audit and doc updates.
 

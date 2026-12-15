@@ -17,8 +17,9 @@ preload_image: "zanzibar-airport-transfer-private-minivan-taxi.jpg"
       <h1 style="font-size:2.8rem;line-height:1.15;margin-bottom:1rem;color:#ffffff;">Zanzibar Airport Transfer</h1>
       <p style="font-size:1.15rem;line-height:1.6;color:#e0e8ec;margin-bottom:2rem;">A private Zanzibar airport transfer from Abeid Amani Karume International Airport (ZNZ) costs <strong>$18 by sedan or $35 by van to Stone Town</strong>, per vehicle. Nungwi, Kendwa and Paje are $45 sedan / $50 van. Your driver tracks your flight, waits in arrivals with a nameboard, and there is no advance deposit. Send your flight time and hotel on WhatsApp for a confirmed rate.</p>
       <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-        <a href="#transfer-prices" class="btn btn-primary btn-lg" style="background:var(--dct-gold,#D4AF37);border-color:var(--dct-gold,#D4AF37);color:#0C1A24;font-weight:700;">See all transfer prices</a>
-        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%20need%20a%20Zanzibar%20airport%20transfer.%20My%20flight%20and%20hotel%20are%3A" target="_blank" rel="noopener" class="btn btn-secondary btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.4);">Get a confirmed rate on WhatsApp</a>
+        <a href="#airport-enquiry" class="btn btn-primary btn-lg" style="background:var(--dct-gold,#D4AF37);border-color:var(--dct-gold,#D4AF37);color:#0C1A24;font-weight:700;">Book ZNZ Arrival Pickup</a>
+        <button type="button" data-sns-booking-open data-service-slug="airport-transfer-znz-to-nungwikendwa" class="btn btn-secondary btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.45);">Open Quote Concierge</button>
+        <a href="#transfer-prices" class="btn btn-secondary btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.4);">See All Fixed Prices</a>
       </div>
     </div>
   </header>
@@ -55,6 +56,79 @@ preload_image: "zanzibar-airport-transfer-private-minivan-taxi.jpg"
         <li><a href="/transfers/ferry-to-hotel/">Stone Town ferry terminal to hotel transfer</a></li>
       </ul>
       <p>Planning tools: <a href="/transfers/">All Zanzibar transfers</a> · <a href="/self-drive/">Zanzibar car rental &amp; self-drive</a> · <a href="/budget-calculator/">Budget calculator</a> · <a href="/custom-itinerary/">Custom itinerary</a></p>
+
+      <div id="airport-enquiry" class="sns-arrival-form">
+        <h2 style="margin:0 0 0.35rem;font-size:1.35rem;">Reserve Your ZNZ Airport Transfer (0% Deposit)</h2>
+        <p style="margin:0 0 1.1rem;font-size:0.93rem;">Enter your flight and hotel details below to send a prefilled arrival request directly to our dispatch team on WhatsApp — pay the driver on arrival.</p>
+        <form id="znz-airport-form">
+          <div class="sns-arrival-grid">
+            <div class="sns-field">
+              <label for="znz-route">Destination Zone</label>
+              <select id="znz-route" name="route" required>
+                <option value="airport-transfer-znz-to-stone-town">Stone Town ($18 sedan / $35 van)</option>
+                <option value="airport-transfer-znz-to-fumba">Fumba ($30 sedan / $45 van)</option>
+                <option value="airport-transfer-znz-to-matemwe">Matemwe / Kiwengwa ($40 sedan / $50 van)</option>
+                <option value="airport-transfer-znz-to-nungwikendwa" selected>Nungwi / Kendwa ($45 sedan / $50 van)</option>
+                <option value="airport-transfer-znz-to-pajejambiani">Paje / Jambiani / Bwejuu ($45 sedan / $50 van)</option>
+                <option value="airport-transfer-znz-to-kizimkazi">Kizimkazi ($50 sedan / $50 van)</option>
+              </select>
+            </div>
+            <div class="sns-field">
+              <label for="znz-date">Arrival Date</label>
+              <input id="znz-date" name="arrival_date" type="date" required>
+            </div>
+            <div class="sns-field">
+              <label for="znz-time">Arrival Time (EAT)</label>
+              <input id="znz-time" name="arrival_time" type="time" placeholder="14:30">
+            </div>
+            <div class="sns-field">
+              <label for="znz-flight">Flight Number</label>
+              <input id="znz-flight" name="flight_number" type="text" maxlength="32" placeholder="e.g. QR 1487 or PW 712" required>
+            </div>
+            <div class="sns-field">
+              <label for="znz-hotel">Hotel / Drop-off Address</label>
+              <input id="znz-hotel" name="hotel_name" type="text" maxlength="120" placeholder="e.g. Riu Palace, Mvuvi, Villa name" required>
+            </div>
+            <div class="sns-field">
+              <label for="znz-pax">Passengers</label>
+              <select id="znz-pax" name="passengers">
+                <option value="1">1 guest (Sedan)</option>
+                <option value="2" selected>2 guests (Sedan)</option>
+                <option value="3">3 guests (Sedan)</option>
+                <option value="4">4 guests (Private Van)</option>
+                <option value="5">5 guests (Private Van)</option>
+                <option value="6">6 guests (Private Van)</option>
+                <option value="8">7–10 guests (HiAce Minibus)</option>
+              </select>
+            </div>
+            <div class="sns-field">
+              <label for="znz-luggage">Suitcases / Large Bags</label>
+              <select id="znz-luggage" name="luggage">
+                <option value="1–2 bags">1–2 standard bags</option>
+                <option value="3–4 bags" selected>3–4 bags (Van recommended if 3+ large)</option>
+                <option value="5–8 bags">5–8 bags / kite gear (Van / Minibus)</option>
+              </select>
+            </div>
+            <div class="sns-field">
+              <label for="znz-name">Your Name (optional for SP ref)</label>
+              <input id="znz-name" name="guest_name" type="text" maxlength="100" placeholder="Full name for arrivals nameboard">
+            </div>
+            <div class="sns-field">
+              <label for="znz-contact">WhatsApp (+...) or Email (optional)</label>
+              <input id="znz-contact" name="guest_contact" type="text" maxlength="120" placeholder="+44... or email@example.com">
+            </div>
+          </div>
+          <label class="sns-arrival-consent">
+            <input type="checkbox" name="consent_contact" checked>
+            <span>Confirm my transfer enquiry on WhatsApp (and log a planning reference if name &amp; contact are filled). See <a href="/privacy/">privacy notice</a>.</span>
+          </label>
+          <div class="sns-arrival-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Confirm Arrival Pickup on WhatsApp →</button>
+            <span style="font-size:0.84rem;color:var(--muted);">60 min free flight wait · Night arrivals covered · No card required</span>
+          </div>
+          <p id="znz-airport-status" class="sns-status-note" hidden role="status"></p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -72,8 +146,8 @@ preload_image: "zanzibar-airport-transfer-private-minivan-taxi.jpg"
       <p>Whether you need a hotel transfer in Zanzibar, a private airport transfer for your family, or airport transfers from Zanzibar's ferry terminal, the rate is fixed before you travel. Zanzibar airport transfers include flight tracking and a nameboard in arrivals; there is no queue at the taxi rank.</p>
       <p>Looking for Zanzibar taxis or a pre-booked taxi service? Compare taxi fares in Zanzibar before you fly: this is a fixed-rate private airport taxi, so there is no haggling at the arrivals hall and no meter dispute at the hotel. Your driver meets you inside the terminal with a nameboard.</p>
       <p style="margin-top:1.25rem;"><a href="/transfers/#transfer-calculator" class="btn btn-primary">Open Interactive Fare Calculator</a> <a href="/blog/zanzibar-airport-transfer-cost-2026/" class="btn btn-secondary">2026 Transfer Cost Guide</a></p>
-      <div style="margin-top:1.5rem;padding:1.25rem;background:#fff;border:1px solid #e2e8ed;border-radius:10px;">
-        <h3 style="margin:0 0 0.6rem;font-size:1.05rem;color:#003853;">Route &amp; Partner Hotel Transfer Guides</h3>
+      <div class="sns-surface-card" style="margin-top:1.5rem;">
+        <h3 style="margin:0 0 0.6rem;font-size:1.05rem;">Route &amp; Partner Hotel Transfer Guides</h3>
         <p style="margin:0;line-height:1.85;font-size:0.92rem;">
           <a href="/transfers/airport-to-stone-town/">ZNZ → Stone Town</a> &middot;
           <a href="/transfers/airport-to-nungwi/">ZNZ → Nungwi</a> &middot;

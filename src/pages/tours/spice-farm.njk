@@ -188,6 +188,23 @@ alternate_nl: "https://spiceandsail.com/nl/tour/spice-farm/"
 
       
       {% include "tour-faq.njk" %}
+      <section class="tour-section">
+        <h2>Spice Tour &amp; Market Quick Answers</h2>
+        <div class="tour-faq">
+          <details class="tour-faq-item">
+            <summary class="tour-faq-summary">Is the Zanzibar spice tour worth it?</summary>
+            <div class="tour-faq-answer">Yes, especially if it is your first visit to Zanzibar. On a 3–4 hour guided farm walk you taste fresh cloves, cinnamon bark, cardamom, green vanilla, nutmeg, and seasonal tropical fruits straight from the tree, learn Swahili farm uses, and watch the traditional palm-tree coconut climb.</div>
+          </details>
+          <details class="tour-faq-item">
+            <summary class="tour-faq-summary">How much does a Zanzibar spice tour cost?</summary>
+            <div class="tour-faq-answer">Published Spice &amp; Sail rates are {% catPrice "spice-farm" %} per person depending on group size and whether pickup is added, with zero advance deposit. Optional Swahili farm lunch is available on-site for $5–$10 cash.</div>
+          </details>
+          <details class="tour-faq-item">
+            <summary class="tour-faq-summary">Which spice farm and spice markets are best in Zanzibar?</summary>
+            <div class="tour-faq-answer">The established cooperative farms in the <strong>Kizimbani and Kidichi</strong> spice belt (20–30 minutes from Stone Town) offer the richest variety of mature trees without rushed gift-shop pressure. To buy sealed spices afterwards, visit <strong>Darajani Market</strong> in Stone Town or buy small packs directly from farm cooperatives.</div>
+          </details>
+        </div>
+      </section>
       {% include "tour-related.njk" %}
       {% include "tour-pickup-zones.njk" %}
     </div>
@@ -211,6 +228,17 @@ alternate_nl: "https://spiceandsail.com/nl/tour/spice-farm/"
     </aside>
   </div>
   {% include "tour-mobile-sticky.njk" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Is the Zanzibar spice tour worth it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, especially on a first visit. On a 3-4 hour farm walk you taste fresh cloves, cinnamon bark, cardamom, green vanilla, nutmeg, and seasonal tropical fruits straight from the trees, plus watch the traditional palm-tree coconut climb."}},
+      {"@type": "Question", "name": "How much does a Zanzibar spice tour cost?", "acceptedAnswer": {"@type": "Answer", "text": "Published Spice and Sail rates are $40-$75 per person depending on group size and pickup location, with zero advance deposit. Optional Swahili farm lunch costs $5-$10 cash."}},
+      {"@type": "Question", "name": "Which spice farm and spice markets are best in Zanzibar?", "acceptedAnswer": {"@type": "Answer", "text": "Cooperative plantations in the Kidichi and Kizimbani spice belt near Stone Town offer mature trees and transparent guides. For buying sealed spices afterwards, visit Darajani Market in Stone Town or buy direct from farm cooperatives."}}
+    ]
+  }
+  </script>
 </main>
 
 {% include "footer.njk" %}

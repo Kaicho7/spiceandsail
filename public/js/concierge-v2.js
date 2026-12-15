@@ -816,6 +816,8 @@
       if (locationVal) parts.push('Pickup Location: ' + locationVal + '.');
       if (guestName) parts.push('Name: ' + guestName + '.');
       if (state.lastQuoteDisplay) parts.push('Estimated catalogue range: ' + state.lastQuoteDisplay + ' USD.');
+      var attr = window.snsGetAttribution ? window.snsGetAttribution() : {};
+      if (attr.referral_code) parts.push('[Ref: ' + attr.referral_code + ']');
       var url = 'https://wa.me/255707939265?text=' + encodeURIComponent(parts.join(' '));
       window.open(url, '_blank', 'noopener,noreferrer');
     }
@@ -881,6 +883,9 @@
     if (state.selectedSlugs.length) bits.push('Service(s): ' + state.selectedSlugs.map(getServiceName).join(', '));
     if (state.selectedHotel) bits.push('Hotel: ' + getHotelName(state.selectedHotel));
 
+    var attr = window.snsGetAttribution ? window.snsGetAttribution() : {};
+    if (attr.referral_code) bits.push('Partner Ref: ' + attr.referral_code);
+
     return {
       name: name, email: email, whatsapp: whatsapp,
       consent_contact: consent, consent_marketing: false,
@@ -889,7 +894,8 @@
       travellers: (adults || 0) + (children || 0),
       pickup_zone: pickup, driver_lang: driverLang,
       notes: bits.join(' | '),
-      utm_source: null, utm_medium: null, utm_campaign: null,
+      referral_code: attr.referral_code || null,
+      utm_source: attr.utm_source || null, utm_medium: attr.utm_medium || null, utm_campaign: attr.utm_campaign || null,
       referrer: document.referrer || null,
       user_agent: navigator.userAgent
     };

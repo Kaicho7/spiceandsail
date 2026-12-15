@@ -105,6 +105,16 @@ function normalizeLeadBody(raw) {
     out.notes = out.notes.slice(0, 2000);
   }
 
+  for (const attrKey of ['referral_code', 'utm_source', 'utm_medium', 'utm_campaign']) {
+    if (out[attrKey] === null || out[attrKey] === '') {
+      delete out[attrKey];
+    } else if (typeof out[attrKey] === 'string') {
+      const cleaned = out[attrKey].trim().replace(/[^\w\-.:]/g, '').slice(0, 80);
+      if (cleaned) out[attrKey] = cleaned;
+      else delete out[attrKey];
+    }
+  }
+
   return out;
 }
 
@@ -231,6 +241,7 @@ async function sendAlerts(lead, reference) {
     (lead.date ? 'Date: ' + lead.date + '\n' : '') +
     (lead.travellers ? 'Travellers: ' + lead.travellers + '\n' : '') +
     (lead.services ? 'Services: ' + lead.services + '\n' : '') +
+    (lead.referral_code ? 'Partner Ref: ' + lead.referral_code + '\n' : '') +
     (lead.nights ? 'Hotel nights: ' + lead.nights + '\n' : '') +
     (lead.rooms ? 'Hotel rooms: ' + lead.rooms + '\n' : '');
 
@@ -257,6 +268,7 @@ async function sendAlerts(lead, reference) {
         (lead.date ? 'Date: ' + lead.date + '\n' : '') +
         (lead.travellers ? 'Travellers: ' + lead.travellers + '\n' : '') +
         (lead.services ? 'Services: ' + lead.services + '\n' : '') +
+        (lead.referral_code ? 'Partner Ref: ' + lead.referral_code + '\n' : '') +
         (lead.notes ? 'Notes: ' + lead.notes.slice(0, 350) : '');
       const tgResp = await fetch('https://api.telegram.org/bot' + process.env.TELEGRAM_BOT_TOKEN.trim() + '/sendMessage', {
         method: 'POST',
@@ -434,6 +446,10 @@ exports.handler = async function (event) {
     nights: body.nights ? Number(body.nights) : null,
     rooms: body.rooms ? Number(body.rooms) : null,
     notes: body.notes ? body.notes.slice(0, 2000) : null,
+    referral_code: body.referral_code || null,
+    utm_source: body.utm_source || null,
+    utm_medium: body.utm_medium || null,
+    utm_campaign: body.utm_campaign || null,
     consent_contact: true,
     consent_marketing: body.consent_marketing === true || body.consent_marketing === 'true',
     privacy_notice_version: body.privacy_notice_version || CONFIG.privacyNoticeVersion || '1.0',
