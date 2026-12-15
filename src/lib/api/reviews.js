@@ -304,7 +304,7 @@ exports.handler = async function (event) {
     const svc = catalogue.services.find(s => s.slug === serviceSlug);
     const template = getTemplate(language);
     
-    const gbpLink = (process.env.GBP_REVIEW_LINK || '').trim();
+    const gbpLink = (process.env.GBP_REVIEW_LINK || 'https://search.google.com/local/writereview?placeid=ChIJDaCuLADVXBgRG7Nzas1rBqo').trim();
     const taLink = (process.env.TRIPADVISOR_REVIEW_LINK || '').trim();
     
     const messageData = {
@@ -390,7 +390,7 @@ exports.handler = async function (event) {
     if (numericRating === 5) {
       redirectSuggestion = {
         message: 'Would you also share your experience on Google or TripAdvisor?',
-        gbpLink: (process.env.GBP_REVIEW_LINK || '').trim(),
+        gbpLink: (process.env.GBP_REVIEW_LINK || 'https://search.google.com/local/writereview?placeid=ChIJDaCuLADVXBgRG7Nzas1rBqo').trim(),
         taLink: (process.env.TRIPADVISOR_REVIEW_LINK || '').trim(),
       };
     }

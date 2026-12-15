@@ -171,7 +171,7 @@ exports.handler = async function (event) {
     const svc = catalogue.services?.find(s => s.slug === serviceSlug) || { name: serviceName || serviceSlug };
     const template = getTemplate(language);
     
-    const gbpLink = (process.env.GBP_REVIEW_LINK || '').trim();
+    const gbpLink = (process.env.GBP_REVIEW_LINK || 'https://search.google.com/local/writereview?placeid=ChIJDaCuLADVXBgRG7Nzas1rBqo').trim();
     const taLink = (process.env.TRIPADVISOR_REVIEW_LINK || '').trim();
     
     const messageData = {
@@ -244,7 +244,7 @@ exports.handler = async function (event) {
         const svc = catalogue.services?.find(s => s.slug === booking.serviceSlug) || { name: booking.serviceName };
         const template = getTemplate(booking.language || 'en');
         
-        const gbpLink = (process.env.GBP_REVIEW_LINK || '').trim();
+        const gbpLink = (process.env.GBP_REVIEW_LINK || 'https://search.google.com/local/writereview?placeid=ChIJDaCuLADVXBgRG7Nzas1rBqo').trim();
         const taLink = (process.env.TRIPADVISOR_REVIEW_LINK || '').trim();
         
         const messageData = {
