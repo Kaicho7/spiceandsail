@@ -2,17 +2,22 @@
 """Read-only SERP check via Serper for head terms (dominance by OTAs)."""
 import os, csv, json, re, requests
 
-# load SERPER key in-process
+# load SERPER key in-process (never printed, never committed)
 key = None
-envpath = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '..', '.env')
-with open(envpath) as f:
-    for line in f:
-        m = re.match(r'SERPER_API_KEY=(.+)', line.strip())
-        if m:
-            key = m.group(1).strip().strip('"').strip("'")
-            break
+keyfile = os.environ.get('SERPER_KEY_FILE')
+if keyfile and os.path.exists(keyfile):
+    with open(keyfile, encoding='utf-8') as f:
+        key = f.read().strip()
 if not key:
-    print('ERROR: SERPER_API_KEY not found in .env'); raise SystemExit(1)
+    envpath = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '..', '.env')
+    with open(envpath) as f:
+        for line in f:
+            m = re.match(r'SERPER_API_KEY=(.+)', line.strip())
+            if m:
+                key = m.group(1).strip().strip('"').strip("'")
+                break
+if not key:
+    print('ERROR: SERPER_API_KEY not found (.env or SERPER_KEY_FILE)'); raise SystemExit(1)
 
 QUERIES = [
     'zanzibar spice tour',

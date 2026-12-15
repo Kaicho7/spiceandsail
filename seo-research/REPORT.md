@@ -25,6 +25,7 @@ All CSVs below exist, are non-empty, and were regenerated from the APIs on 2026-
 | CF top paths | `data/cf_top_paths.csv` | 200 | |
 | CF countries | `data/cf_countries.csv` | 113 | |
 | CF bot share | `data/cf_bot_share.csv` | 3 | levels: eyeball 84.6% / earlyHintsCache 14.9% / edgeWorkerFetch 0.5% |
+| SERP dominance (Serper) | `data/serp_dominance.csv` | 8 | head terms, top-10 domains, OTA counts, SNS rank |
 
 ### Credentials & access (never printed/committed)
 - GSC: service-account key at `~/Downloads/steady-life-515917-r7-74d7bf342049.json` (webmasters.readonly) — property `sc-domain:spiceandsail.com`.
@@ -33,7 +34,7 @@ All CSVs below exist, are non-empty, and were regenerated from the APIs on 2026-
 - `.env` is gitignored (confirmed `git check-ignore .env` exit 0). `seo/CREDENTIALS-ACCESS.md` contains live secrets and is gitignored.
 
 ### Errors & assumptions logged
-1. **Serper SERP check failed** — API key present but account has *"Not enough credits"* (HTTP 400). Fallback: built-in web search used for OTA-dominance reality check (see §3.6). No credit purchase attempted.
+1. **Serper SERP check** — first attempt failed (account out of credits, HTTP 400); fallback web-search sanity check done. **Resolved 2026-12-15** with a new API key supplied by the owner: `data/serp_dominance.csv` now contains real top-10 SERPs for 8 head terms. Key was loaded in-process from a temporary 600-mode file and deleted after the run (never logged/committed).
 2. **GSC totals differ by dimension** — page-level sums (55 clicks / 5,445 impressions) ≠ query-level sums (3 clicks / 2,525 impressions) ≠ country/device (24/4,169). Likely legacy `http://` + http/https splits and sampling; recorded, not a blocker.
 3. **Cloudflare adaptive groups** capped at 10k rows/query → paginated over six 5-day windows; first window (Nov 15–19) returned 0 rows (zone data starts ~Nov 20).
 4. **GA4 consent-gating** — GA4 only loads post-consent, so session volumes are low (~49 sessions on `/`).
@@ -48,8 +49,8 @@ All CSVs below exist, are non-empty, and were regenerated from the APIs on 2026-
 - Brand impressions (queries containing "spice and sail"): **0.8%** of total. Swahili-language queries: **2.6%**.
 - Countries: Tanzania first, then EU/US. Devices: mobile-first.
 
-### Head-term SERP dominance (reality check)
-Checked via live web search: **zanzibar spice tour, stone town tour, sunset cruise, prison island** top-10 are dominated by affiliates/OTAs (Colors of Zanzibar, GetYourGuide, Viator, KKday, stone-town.org, zanzibarguides.com, tanzaniatourism.com, Civitatis, etc.). **spiceandsail.com appears in none of the top-10 results.** Conclusion: do not chase head terms; prioritize long-tail, local (Mbuzini) and commercial-intent queries where we have genuine, ownable pages.
+### Head-term SERP dominance (reality check — Serper API, `data/serp_dominance.csv`)
+Checked 8 head terms via the Serper API (top 10 results each): **zanzibar spice tour, stone town tour, sunset cruise, prison island, jozani forest, dhow cruise, airport transfer, safari blue**. OTA/affiliate domains appear in every SERP (Viator/TripAdvisor/GetYourGuide/Expedia: 2–4 of the top 10 links per query). **spiceandsail.com appears in none of the 8 top-10 results (`sns_rank=0`).** Conclusion: do not chase head terms; prioritize long-tail, local (Mbuzini) and commercial-intent queries where we have genuine, ownable pages.
 
 ### Page-2 opportunities (pos 8–20, impressions ≥ 20) — `data/page2_opportunities.csv`
 10 queries; the most actionable (non-hotel):
