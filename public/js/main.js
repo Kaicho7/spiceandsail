@@ -266,6 +266,13 @@ document.addEventListener('DOMContentLoaded', function () {
           reference: res.data.reference || '',
           transport_type: 'beacon'
         });
+        trackEvent('enquiry_submit', {
+          event_category: 'Lead',
+          event_label: field('interests') || 'general_inquiry',
+          lead_source: 'contact_form',
+          reference: res.data.reference || '',
+          transport_type: 'beacon'
+        });
 
         var msg = [
           'Hello Spice and Sail!',
@@ -388,7 +395,10 @@ document.addEventListener('DOMContentLoaded', function () {
             statusEl.hidden = false;
             statusEl.textContent = ref ? ('Request logged (' + ref + ') — opening WhatsApp…') : 'Opening WhatsApp with your arrival details…';
           }
-          if (ref) trackEvent('lead_submitted', { lead_source: 'znz_airport_form', reference: ref });
+          if (ref) {
+            trackEvent('lead_submitted', { lead_source: 'znz_airport_form', reference: ref });
+            trackEvent('enquiry_submit', { lead_source: 'znz_airport_form', reference: ref });
+          }
           openWhatsApp(ref);
         })
         .catch(function() {
@@ -480,6 +490,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (bookingBtn) {
       trackEvent('quote_started', {
         funnel_stage: inferFunnelStage(window.location.pathname),
+        page_location: window.location.pathname
+      });
+      trackEvent('booking_click', {
+        event_category: 'Booking',
+        funnel_stage: inferFunnelStage(window.location.pathname),
+        event_label: bookingBtn.getAttribute('data-service-slug') || (bookingBtn.innerText || '').trim().slice(0, 80),
         page_location: window.location.pathname
       });
     }
