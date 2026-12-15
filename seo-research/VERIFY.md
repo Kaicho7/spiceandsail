@@ -150,7 +150,7 @@ Master: local `master` still at `2e6c69e` (unchanged by us — `git branch -v` s
 |---|---|
 | 1 Secrets | **PASS** — none found (commands above) |
 | 2 Cloudflare 84.6% | **PASS** — measures `requestSource=eyeball` share (human browser), not bots |
-| 3 GSC gap | **PASS** — gap real; NOT explained by anonymized queries (0 anonymized rows); low-volume web impressions simply lack query rows |
+| 3 GSC gap | **PASS** — gap real; query-level data omits 52/55 clicks (GSC privacy aggregation; the API never returns anonymized rows, so “zero empty-key rows” is not evidence); page-level GSC is the primary prioritization source |
 | 4 GA4 tracking | **PASS** — all four paths wired; `lead_submitted`=0 explained by consent-gated, tiny tracked traffic (3 form_start, 0 completions), code sends it |
 | 5 New-page claims | **PASS with findings** — 3 claim-groups unsourced → owner_todo recommendations (not edited) |
 | 6 Build/tests | **PASS** — build 0, tests 219/219, exit 0 |
