@@ -29,6 +29,17 @@
   var pendingEvents = [];
   var MAX_PENDING = 50;
 
+  // Opt-out hook for staff/QA traffic: ?internal=1 or localStorage sns-internal=1.
+  // This keeps automated and internal sessions out of both GA4 and first-party stats.
+  // (The property-level IP filter is still configured in GA4 Admin > Data streams.)
+  function isInternalTraffic() {
+    try {
+      if (new URLSearchParams(window.location.search).get('internal') === '1') return true;
+      if (window.localStorage.getItem('sns-internal') === '1') return true;
+    } catch (e) {}
+    return false;
+  }
+
   function getScriptTag() {
     return document.querySelector('script[data-sns-ga4-config]');
   }
@@ -59,6 +70,7 @@
 
   function sendFirstPartyTrack(eventName, eventParams) {
     if (!eventName || !TRACK_EVENTS[eventName]) return;
+    if (isInternalTraffic()) return;
     if (typeof navigator !== 'undefined' && navigator.webdriver) return;
     var p = eventParams || {};
     var payload = JSON.stringify({
@@ -100,6 +112,11 @@
     if (window.__snsGa4Loaded) return;
     var measurementId = getMeasurementId();
     if (!measurementId) return;
+    if (isInternalTraffic()) {
+      window['ga-disable-' + measurementId] = true;
+      window.__snsGa4Internal = true;
+      return;
+    }
 
     window['ga-disable-' + measurementId] = false;
     window.__snsGa4Loaded = true;

@@ -28,10 +28,22 @@ on 15 Dec; the rest still need the owner.
 
 ## Tracking / console actions
 - [x] **GA4 key events DONE 15 Dec** via Admin API: `booking_click` and `enquiry_submit` created as `ONCE_PER_EVENT` key events (`lead_submitted`, `whatsapp_click`, `phone_click` etc. already existed — 15 key events total). Event calls verified live in `/js/sns-ga4-config.js` and `/js/main.js`.
-- [ ] **GA4 live test still manual**: accept consent, submit a test enquiry, confirm `lead_submitted` / `enquiry_submit` / `booking_click` appear in DebugView (steps below).
+- [x] **GA4 live test DONE 15 Dec** with a real headless browser: consent accepted, contact form submitted against a **stubbed** `/api/lead` (no real lead/email created), then a tour booking CTA clicked. GA4 collect hits captured for `lead_submitted`, `enquiry_submit` and `booking_click`; GA4 Realtime API confirmed each at count 1 (plus `form_start` / `contact_form_submit` 1). Test reference: `QA-GA4-*`.
+- [x] **First-party telemetry fixed**: `/api/track` now accepts `enquiry_submit` and `booking_click` (previously returned 400); regression test added.
+- [x] **Internal/QA traffic guard added**: append `?internal=1` (or set `localStorage.sns-internal=1`) to suppress GA4 and first-party tracking for staff/QA sessions. This is a client-side guard, not the property-level IP filter.
+- [ ] **GA4 property-level internal traffic filter** (optional, UI-only): GA4 Admin API does not expose data filters. In GA4: Admin → Data collection and modification → Data streams → select the web stream → Configure tag settings → Define internal traffic → add the office/home IP → then Admin → Data filters → set the internal-traffic filter to **Testing** first, **Active** once confirmed. (The server-side guard above already keeps automated QA out.)
 - [x] **Search Console sitemap resubmitted 15 Dec** after PR #3 merge + internal links: HTTP 204; sitemap now 293 URLs. IndexNow also submitted 293 URLs (HTTP 200).
-- [ ] **Search Console Request Indexing** for the 8 new pages (UI-only — Google has no API for this):
-  open `search.google.com/search-console/inspect?resource_id=sc-domain:spiceandsail.com`, paste each URL, click Request Indexing.
+- [ ] **Search Console Request Indexing** for the 8 new pages (UI-only — Google has no API for this; service-account URL Inspection is read-only and the Indexing API is disabled/restricted to JobPosting/BroadcastEvent):
+  open `search.google.com/search-console/inspect?resource_id=sc-domain:spiceandsail.com`, paste each URL, click Request Indexing:
+  - `https://spiceandsail.com/areas/mbuzini/`
+  - `https://spiceandsail.com/blog/where-to-stay-in-zanzibar/`
+  - `https://spiceandsail.com/blog/sunset-dhow-cruise-guide/`
+  - `https://spiceandsail.com/blog/prison-island-vs-nakupenda/`
+  - `https://spiceandsail.com/blog/zanzibar-2-day-safari-guide/` (already indexed 15 Dec 15:13 UTC)
+  - `https://spiceandsail.com/packages/stay-and-sail-le-paradis/`
+  - `https://spiceandsail.com/groups-corporate/`
+  - `https://spiceandsail.com/hotel-partners/`
+  Current status (15 Dec): 2-day safari = **Submitted and indexed**; sunset guide + Stay & Sail = **Discovered – currently not indexed**; the other 5 = **URL is unknown to Google**. Sitemap/internal links/IndexNow are all in place; Request Indexing is the remaining manual nudge.
 - [x] **Cloudflare**: deployed on merge (`4deeaf52` for `44a9447`, `c5ae12c2` for `134ae21`, `b8e193ab` for `ca2b2c4`), all success.
 - [ ] **GBP**: API access still needs approval on project `spice-sail-gbp` (number `98596286787`); complete the field checklist + publish posts from `/root/gbp-action-plan.md` in the GBP dashboard meanwhile.
 
@@ -47,9 +59,10 @@ on 15 Dec; the rest still need the owner.
 3. ~~"Mikumi most accessible big-game park"~~ — changed to "a popular fly-in big-game park".
 4. Visible `TODO_OWNER` placeholders removed from `/packages/stay-and-sail-le-paradis/`, `/groups-corporate/`, `/hotel-partners/`; pages now ask for a quote/details.
 
-## Live GA4 test for `lead_submitted` (after merge/deploy)
-- [ ] Open the site with analytics consent **granted** (accept the consent banner).
-- [ ] Submit the contact form (or the airport-arrival form on `/zanzibar-airport-transfer/`) with a real email/phone.
-- [ ] Open GA4 **DebugView** and confirm the `lead_submitted` event appears (with `lead_source`, `reference`) — plus `enquiry_submit`.
-- [ ] If DebugView shows nothing, check that the page actually loaded `/js/sns-ga4-config.js` and consent was granted *before* the form load; retest.
-- [ ] Also confirm `booking_click` fires in DebugView when clicking "Check price & book" on a tour page.
+## Live GA4 test — COMPLETED 15 Dec
+- [x] Open the site with analytics consent **granted** (accepted the banner in a headless Chromium session).
+- [x] Submit the contact form against a **stubbed** `/api/lead` response so no real lead or email was created.
+- [x] Captured GA4 collect requests for `lead_submitted`, `enquiry_submit`, `booking_click`; GA4 Realtime API showed each at 1 (plus `form_start` / `contact_form_submit`).
+- [x] Clicked a tour "Check price & book" CTA; `booking_click` fired with `event_label=safari-blue`.
+- [x] No console errors; GA4 loaded (`G-V7XLPED9L3`), consent persisted as `granted`.
+- [ ] Optional repeat after future analytics changes: use `?internal=1` to keep the test out of GA4 while still checking the browser console/network.

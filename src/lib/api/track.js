@@ -17,6 +17,8 @@ const ALLOWED_EVENTS = new Set([
   'concierge_start',
   'concierge_booking_opened',
   'lead_submitted',
+  'enquiry_submit',
+  'booking_click',
   'review_submitted',
   'fare_calculator_open',
   'map_load',

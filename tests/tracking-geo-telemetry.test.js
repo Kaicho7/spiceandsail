@@ -97,6 +97,15 @@ test('POST /api/track records aggregate cookieless counters and filters bots/inv
   const badEvent = await callEndpoint('track', 'POST', { event: 'arbitrary_xss_event' }, kv);
   assert.strictEqual(badEvent.status, 400);
 
+  // New GA4 conversion events must also be accepted by first-party telemetry.
+  const enquiryRes = await callEndpoint('track', 'POST', { event: 'enquiry_submit', funnel: 'tours', page: '/contact/' }, kv);
+  assert.strictEqual(enquiryRes.status, 204);
+  const bookingRes = await callEndpoint('track', 'POST', { event: 'booking_click', funnel: 'tours', page: '/tours/safari-blue/' }, kv);
+  assert.strictEqual(bookingRes.status, 204);
+  const withConversions = JSON.parse(kv.m.get(dayKey));
+  assert.strictEqual(withConversions.events.enquiry_submit, 1);
+  assert.strictEqual(withConversions.events.booking_click, 1);
+
   const badOrigin = await callEndpoint('track', 'POST', { event: 'whatsapp_click' }, kv, { origin: 'https://evil.example' });
   assert.strictEqual(badOrigin.status, 403);
 });
@@ -159,6 +168,8 @@ test('client tracking JS parses cleanly and privacy page exposes consent control
   assert.ok(gaCfg.includes('/api/geo'), 'sns-ga4-config.js must query /api/geo');
   assert.ok(gaCfg.includes('/api/track'), 'sns-ga4-config.js must send first-party telemetry to /api/track');
   assert.ok(gaCfg.includes('pendingEvents'), 'sns-ga4-config.js must buffer pre-consent events');
+  assert.ok(gaCfg.includes('isInternalTraffic'), 'sns-ga4-config.js must exclude internal/QA traffic');
+  assert.ok(gaCfg.includes('sns-internal'), 'sns-ga4-config.js must support the internal traffic opt-out');
   assert.ok(!/dataLayer\.push\(\[/.test(gaCfg), 'sns-ga4-config.js must push Arguments via gtag/helper, not plain Arrays');
 
   const mainJs = fs.readFileSync(path.join(ROOT, 'public', 'js', 'main.js'), 'utf8');
