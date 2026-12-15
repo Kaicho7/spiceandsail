@@ -51,6 +51,21 @@ on 15 Dec; the rest still need the owner.
 - [x] **WhatsApp chat review + bot playbook written 15 Dec**: `/root/spiceandsail-whatsapp-bot-playbook.md` — aggregated findings from 11 customer chats + ops group (first replies 5 min–11.3 h; two bookings lost while waiting; one complete prefilled booking never answered; tailor-made follow-up stalled 10 days). Old SEO videos confirmed already live (captions neutralised to honest guest footage); portrait guest photo flagged do-not-publish without consent.
 - [ ] **WhatsApp Business manual setup** (from the playbook, owner/staff in the WhatsApp app): instant acknowledgement away-message, quick-reply templates (complete first quote, child seats, Mikumi lunch/vegetarian, drone extras, visa help), daily unanswered-chat sweep, single booking log with day-before updates, 24h-proposal/48h-update cadence for tailor-made enquiries. Quotes must stay inside published ranges (e.g. Prison+Nakupenda shared $190 / private $240).
 
+## AI-search visibility (AEO) — baseline 15 Dec 2026
+
+Full audit: `/root/spiceandsail-ai-citation-audit.md`; measurement setup: `/root/spiceandsail-ai-measurement.md`.
+Baseline: Spice & Sail in Google top-10 for **0/50** buyer questions and **0/18** sampled Brave AI answers; GA4 already records `chatgpt.com / ai-assistant` 8 engaged sessions/90d. Run audits with VPN **off** (TZ IP) — the NL VPN exit caused Dutch Bing results and bot walls; Brave AI needs VPN on (geo-blocked in TZ), so Serper (gl=tz) is the monthly baseline.
+
+- [x] **AI crawlers verified unblocked**: robots.txt allows GPTBot/OAI-SearchBot/ChatGPT-User/PerplexityBot/Claude*/Google-Extended/etc.; GPTBot + PerplexityBot UAs return 200; no Cloudflare AI-blocking setting active. Do not enable Cloudflare “Block AI bots” without checking Google-Extended impact.
+- [x] **GSC 16-month export saved** 15 Dec (`/root/spiceandsail-gsc-export-2026-12-15/`); GSC API shows no AI Overview appearances yet for this property. Re-export monthly.
+- [x] **/pricing/, /vs/hello-zanzibar-tours/, /vs/taxi-trip-zanzibar/, /alternatives/ published** 15 Dec with catalogue-sourced prices; canonical one-sentence definition aligned on /about/ + /llms.txt.
+- [x] **Serper key replaced** with funded key (vault, mode 600); monthly re-run script saved (`seo-research/scripts/ai_citation_rerun.py`, baseline data in `seo-research/data/ai-citations-2026-12-15.csv`).
+- [ ] **Claim ChatGPT Business Hub** (chatgpt.com/business-hub) for Spice & Sail Zanzibar — owner login required.
+- [ ] **Bing Webmaster**: add spiceandsail.com (tell me your verification choice — DNS TXT or `msvalidate.01` meta — and I’ll add it), then check AI Performance + Opportunity Queries monthly.
+- [ ] **Microsoft Clarity**: create free project, send me the Project ID and I’ll install it consent-gated like GA4.
+- [ ] **GA4 “AI Assistants” channel group** (UI-only; Admin API has no channelGroups): Admin → Data collection and modification → Channel groups → rules for chatgpt.com / perplexity.ai / gemini / claude / copilot sources.
+- [ ] **Monthly pitch/rerun**: submit profiles to TourRadar + SafariBookings A–Z + TourHQ (same canonical sentence + /pricing/ rates); answer recurring r/zanzibar + FB-group threads as yourself; re-run the 50 questions + 10 logged-out ChatGPT/Perplexity spot-checks in a normal browser.
+
 ## Optional / future
 - [ ] CrUX/field CWV review (no field data available to me).
 - [ ] Email capture ESP + consent for the "Zanzibar planning guide" lead magnet (draft outline in MONETIZE.md §2).

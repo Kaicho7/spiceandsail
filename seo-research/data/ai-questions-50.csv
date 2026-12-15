@@ -1,0 +1,51 @@
+n,question,source_basis
+1,How much does a private airport transfer from Zanzibar Airport (ZNZ) to Nungwi cost?,buyer/gsc: zanzibar airport transfer pos77-86
+2,What's the best way to get from Zanzibar Airport to Stone Town?,buyer
+3,How much is a taxi from Zanzibar Airport to Paje?,buyer
+4,Do Zanzibar airport transfer drivers wait if my flight is delayed?,chat/buyer
+5,How do I get from the Zanzibar ferry terminal to my hotel with luggage?,buyer
+6,What does a private transfer from Stone Town to Kendwa cost for two people?,buyer
+7,Are Zanzibar airport taxis safe and reliable?,gsc: long-query taxi zanzibar airport
+8,Should I pre-book an airport transfer in Zanzibar?,buyer
+9,How long is the drive from Zanzibar Airport to Nungwi?,buyer
+10,"What's included in a private Zanzibar airport transfer — waiting time, meet and greet, flight tracking?",chat: transfer inclusions
+11,What is the best private tour to Prison Island and Nakupenda sandbank from Stone Town?,chat: Sean/Stefano/Ron
+12,How much does a private boat to Nakupenda sandbank cost for two people?,chat: +33 Nakupenda $190
+13,Safari Blue vs Mnemba snorkelling — which is better from Nungwi?,site-vs-guide intent
+14,What's included in a Safari Blue trip from Zanzibar?,buyer
+15,Is swimming with dolphins at Kizimkazi ethical?,gsc: is salaam cave ethical (ethics intent)
+16,How much is a half-day spice farm tour from Stone Town?,buyer
+17,Is a Stone Town walking tour with a local guide worth it?,gsc: stone town walking tour 18 impr
+18,What is the best sunset dhow cruise in Stone Town?,buyer
+19,How much does a private sunset dhow cost in Zanzibar?,buyer
+20,Is Jozani Forest worth visiting and how much does it cost?,buyer
+21,Can I do a Mikumi safari day trip from Zanzibar and how much does it cost?,chat: Radhika Mikumi
+22,How do you get to Mikumi National Park from Zanzibar in one day?,buyer
+23,Is a day safari from Zanzibar worth the money?,buyer
+24,What is the best 2-day safari from Zanzibar?,buyer/guide
+25,Prison Island or Nakupenda — which should I choose?,guide intent
+26,Where should I stay to visit Mnemba Island?,buyer
+27,How much does a private Mnemba snorkelling trip cost for two?,chat: +1 787 Mnemba $220-250
+28,Is Chumbe Island worth the price?,buyer
+29,What tours can I do from Paje?,buyer
+30,Best things to do in Zanzibar for couples on a first trip?,buyer
+31,Are private Zanzibar tours safe to book direct instead of through Viator?,buyer
+32,Do I need to pay a deposit for Zanzibar tours?,chat: 20% deposit on tours
+33,How much should I pay for a private spice farm tour — what are normal prices?,buyer
+34,Are Zanzibar tour operators legit if they ask for a 20% deposit?,chat: deposit trust
+35,What should be included in the price of a Zanzibar boat tour?,chat: inclusions/fees
+36,Can tour operators cater for vegetarians on a Mikumi safari lunch?,chat: Radhika
+37,Do Zanzibar airport transfers include child seats?,chat: Michal child seat+booster
+38,Can I add a drone photo or video session to a Nakupenda sandbank trip?,chat: +33 drone $50/$160
+39,How far in advance should I book Zanzibar tours?,buyer
+40,Is it cheaper to book Zanzibar tours direct or on GetYourGuide?,buyer
+41,Where is the best place to stay in Zanzibar for tours — Stone Town or Nungwi?,guide intent
+42,How many days do I need in Zanzibar to do tours and a safari?,buyer
+43,What is the best time of year for boat tours in Zanzibar?,buyer
+44,Do I need a visa for Zanzibar and what does it cost?,gsc: zanzibar visa requirements 346 impr pos9.1
+45,Is Zanzibar safe for tourists?,gsc: is zanzibar safe / malaria-risk queries
+46,What money should I bring to Zanzibar — dollars or shillings?,buyer/guide
+47,What is the best first-time itinerary for Zanzibar including a safari?,buyer
+48,Which Zanzibar tours are best for families with children?,chat: child seats/family
+49,Can I see elephants on a day trip from Zanzibar?,buyer
+50,What is the best way to see dolphins responsibly in Zanzibar?,buyer/ethics
