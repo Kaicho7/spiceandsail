@@ -2,14 +2,18 @@
 
 Everything below is a manual action I could NOT do safely (no authority, missing data, or external console).
 
+Status note (2026-12-15): PR #3 is merged (`44a9447`), the 8 new pages are live with internal links and
+author bylines, and follow-up commits `134ae21` / `ca2b2c4` are deployed. Items marked DONE were completed
+on 15 Dec; the rest still need the owner.
+
 ## Prices / commercial terms
-- [ ] **Stay & Sail (Le Paradis) package price** — confirm seasonal rates (room type × season × pax) to publish on `/packages/stay-and-sail-le-paradis/`. Currently `TODO_OWNER` in page.
-- [ ] **Group/corporate B2B desk rates** — confirm net-rate or commission policy for hotels/tour desks to publish on `/groups-corporate/`.
+- [ ] **Stay & Sail (Le Paradis) package price** — confirm seasonal rates (room type × season × pax) to publish on `/packages/stay-and-sail-le-paradis/`. Until then the page asks for a quote (visible `TODO_OWNER` placeholder removed).
+- [ ] **Group/corporate B2B desk rates** — confirm net-rate or commission policy for hotels/tour desks to publish on `/groups-corporate/` (visible placeholder removed; page asks for details).
 - [ ] **Hotel partner commission terms** — confirm commission %, payment schedule, sign-up process for `/hotel-partners/` and partner agreement one-pager.
 - [ ] **Seasonal pricing note** — decide wording for peak vs low season on tour pages (currently no seasonal messaging).
 
 ## Content / copy approval
-- [ ] Review the 5 new SEO pages + 3 monetize pages (factual, links only — no invented claims):
+- [x] ~~Review the 5 new SEO pages + 3 monetize pages~~ **Live and QA-passed 15 Dec** (HTTP 200, canonical, no `TODO_OWNER`, noindex-free, 4 blog posts have visible byline + BlogPosting schema):
   - `/areas/mbuzini/`
   - `/blog/where-to-stay-in-zanzibar/`
   - `/blog/sunset-dhow-cruise-guide/`
@@ -18,14 +22,18 @@ Everything below is a manual action I could NOT do safely (no authority, missing
   - `/packages/stay-and-sail-le-paradis/`
   - `/groups-corporate/`
   - `/hotel-partners/`
-- [ ] Confirm exact-vs-early phrasing of the visa-guide title/meta refresh (page exists; I recommend adding exact-query phrasing "Zanzibar visa requirements").
+- [ ] Owner final read-through of the above pages (optional editorial sign-off; factual fixes are in).
+- [x] ~~Confirm exact-vs-early phrasing of the visa-guide title/meta refresh~~ **Done earlier** (`c113344`), title `Zanzibar Visa Requirements 2026: $50 e-Visa, Arrival Visa`.
 - [ ] Homepage/package review snippet: approve rendering of 8 approved guest reviews (from `reviews.json`) + AggregateRating on homepage/packages.
 
 ## Tracking / console actions
-- [ ] **GA4**: mark `booking_click` and `enquiry_submit` as Key Events (Events → Modify → Mark as key event) and verify `lead_submitted` now registers (0 observed in 16 months).
-- [ ] **Search Console**: after merge to master, resubmit `https://spiceandsail.com/sitemap.xml` (new pages: 8 URLs) and request indexing for the 8 new pages.
-- [ ] **Cloudflare/Netlify**: no action needed other than normal deploy on merge.
-- [ ] **GBP** (no API on this machine): complete the field check-list in MONETIZE.md §4 and approve the 5 suggested posts.
+- [x] **GA4 key events DONE 15 Dec** via Admin API: `booking_click` and `enquiry_submit` created as `ONCE_PER_EVENT` key events (`lead_submitted`, `whatsapp_click`, `phone_click` etc. already existed — 15 key events total). Event calls verified live in `/js/sns-ga4-config.js` and `/js/main.js`.
+- [ ] **GA4 live test still manual**: accept consent, submit a test enquiry, confirm `lead_submitted` / `enquiry_submit` / `booking_click` appear in DebugView (steps below).
+- [x] **Search Console sitemap resubmitted 15 Dec** after PR #3 merge + internal links: HTTP 204; sitemap now 293 URLs. IndexNow also submitted 293 URLs (HTTP 200).
+- [ ] **Search Console Request Indexing** for the 8 new pages (UI-only — Google has no API for this):
+  open `search.google.com/search-console/inspect?resource_id=sc-domain:spiceandsail.com`, paste each URL, click Request Indexing.
+- [x] **Cloudflare**: deployed on merge (`4deeaf52` for `44a9447`, `c5ae12c2` for `134ae21`, `b8e193ab` for `ca2b2c4`), all success.
+- [ ] **GBP**: API access still needs approval on project `spice-sail-gbp` (number `98596286787`); complete the field checklist + publish posts from `/root/gbp-action-plan.md` in the GBP dashboard meanwhile.
 
 ## Optional / future
 - [ ] CrUX/field CWV review (no field data available to me).
@@ -33,17 +41,11 @@ Everything below is a manual action I could NOT do safely (no authority, missing
 - [ ] Decide on DPO/Pesapal online payment link automation (currently manual via WhatsApp).
 - [ ] Re-run Serper SERP checks once credits are topped up (script ready: `seo-research/scripts/serp_check.py`).
 
-## Unsourced claims in new pages (from VERIFY.md §5 — review & either approve or edit)
-The pages were intentionally NOT edited (wrap/delete nothing); these claims are listed here for your approval.
-
-1. **Mbuzini geographic character** — `src/pages/areas/mbuzini.njk` line 23 (and meta `description` line 3): "sits on the south-west coast … quieter, less touristy … fishing, farming". No repo source exists for the geography/character.
-2. **Area characterizations** — `src/pages/blog/where-to-stay-in-zanzibar.njk`:
-   - line 34: Jambiani "low tide pools"
-   - line 48: Nungwi "livelier … fishing-village character"; Kendwa "quieter with a long, wide beach"
-   - line 60: Kiwengwa "widest stretch of resort beach"; Matemwe "best base for snorkelling and diving days"; "both quieter at night than Nungwi"
-   - line 66: south coast "more remote and quieter, with empty beaches"
-   - plus `src/pages/packages/stay-and-sail-le-paradis.njk` line 24: Jambiani "long reef lagoon"
-3. **"Mikumi most accessible big-game park"** — `src/pages/blog/zanzibar-2-day-safari-guide.njk` line 42. Repo says "most popular island add-on"; "most accessible" is editorial.
+## Unsourced claims in new pages — RESOLVED in `40c06c0` (content fixes applied)
+1. ~~Mbuzini geographic character~~ — corrected to sourced facts: west side of Unguja in Mjini Magharibi, just north of Zanzibar City; removed unsourced "fishing, farming" claim. Verified live.
+2. ~~Area characterizations~~ — softened/rewritten in `where-to-stay-in-zanzibar.njk` and `stay-and-sail-le-paradis.njk` to remove unsourced superlatives (widest/best/livelier, reef lagoon, etc.).
+3. ~~"Mikumi most accessible big-game park"~~ — changed to "a popular fly-in big-game park".
+4. Visible `TODO_OWNER` placeholders removed from `/packages/stay-and-sail-le-paradis/`, `/groups-corporate/`, `/hotel-partners/`; pages now ask for a quote/details.
 
 ## Live GA4 test for `lead_submitted` (after merge/deploy)
 - [ ] Open the site with analytics consent **granted** (accept the consent banner).
