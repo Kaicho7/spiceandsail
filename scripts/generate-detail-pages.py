@@ -54,6 +54,9 @@ PARTNER_TRANSFER_URLS = {
     "the-island-stonetown": "/transfers/hotel-island-stone-town/",
     "stone-town-view-hotel": "/transfers/hotel-stone-town-view/",
     "stonetown-view-hotel": "/transfers/hotel-stone-town-view/",
+    "spice-island-hotel-resort": "/transfers/hotel-spice-island/",
+    "spice-palace-hotel": "/transfers/hotel-spice-palace/",
+    "azanzi-beach-hotel": "/transfers/hotel-azanzi-beach/",
 }
 PARTNER_CROSS_LINKS = [
     ("The One Resort Zanzibar", "/hotels/the-one-resort-zanzibar/", "Makunduchi · From $136"),
