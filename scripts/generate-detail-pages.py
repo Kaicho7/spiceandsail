@@ -46,6 +46,15 @@ INDEXABLE_HOTELS = {
     "fun-beach-resort", "hodi-hodi-zanzibar", "emerson-spice",
     "arabian-nights-hotel", "zanzibar-queen-hotel", "emerson-on-hurumzi",
 }
+# Tier-2 indexable hotels (2026-12-16): next GSC hotel-name demand tier
+# (>=10 impressions Sep 17-Dec 15 2026 while indexed pre-tiering; max was 12i).
+# Same enrichment + index,follow as Tier-1; remaining directory stays noindex.
+INDEXABLE_HOTELS |= {
+    "summer-dream-lodge", "mizingani-seafront-hotel", "breezes-beach-club-spa",
+    "sandies-baobab-beach-zanzibar", "maru-maru-hotel", "zanzibar-kite-paradise",
+    "your-zanzibar-place", "white-paradise-zanzibar-resort", "paje-by-night",
+    "ebb-flow", "clove-island-villas-apartments", "aya-beach-bungalows",
+}
 CATALOGUE_BY_SLUG = {s.get("slug"): s for s in catalogue.get("services", []) if s.get("slug")}
 PARTNER_TRANSFER_URLS = {
     "the-one-resort-zanzibar": "/transfers/hotel-the-one-resort/",

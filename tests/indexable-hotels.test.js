@@ -51,7 +51,23 @@ const TIER1 = [
   'zanzibar-queen-hotel',
   'emerson-on-hurumzi'
 ];
-const INDEXABLE = [...PARTNER, ...TIER1];
+// Tier-2 (added 2026-12-16): next GSC demand tier, >=10 impressions
+// 2026-09-17..12-15 for non-indexable hotels (see TASKS.md). Same rules.
+const TIER2 = [
+  'summer-dream-lodge',
+  'mizingani-seafront-hotel',
+  'breezes-beach-club-spa',
+  'sandies-baobab-beach-zanzibar',
+  'maru-maru-hotel',
+  'zanzibar-kite-paradise',
+  'your-zanzibar-place',
+  'white-paradise-zanzibar-resort',
+  'paje-by-night',
+  'ebb-flow',
+  'clove-island-villas-apartments',
+  'aya-beach-bungalows'
+];
+const INDEXABLE = [...PARTNER, ...TIER1, ...TIER2];
 
 test('only contracted + Tier-1 hotels are indexable and in the sitemap', () => {
   const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');

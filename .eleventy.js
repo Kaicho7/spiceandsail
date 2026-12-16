@@ -1200,7 +1200,13 @@ module.exports = function(eleventyConfig) {
     "konokono-beach-resort","tulia-zanzibar-unique-beach-resort",
     "amaan-beach-bungalows","kae-funk-zanzibar","the-island-pongwe-lodge",
     "fun-beach-resort","hodi-hodi-zanzibar","emerson-spice",
-    "arabian-nights-hotel","zanzibar-queen-hotel","emerson-on-hurumzi"
+    "arabian-nights-hotel","zanzibar-queen-hotel","emerson-on-hurumzi",
+    // Tier-2 indexable hotels (2026-12-16): next GSC demand tier (>=10 impressions
+    // Sep 17-Dec 15 2026). Keep in sync with INDEXABLE_HOTELS in the generator.
+    "summer-dream-lodge","mizingani-seafront-hotel","breezes-beach-club-spa",
+    "sandies-baobab-beach-zanzibar","maru-maru-hotel","zanzibar-kite-paradise",
+    "your-zanzibar-place","white-paradise-zanzibar-resort","paje-by-night",
+    "ebb-flow","clove-island-villas-apartments","aya-beach-bungalows"
   ]);
   eleventyConfig.addGlobalData("indexableHotelSlugs", () => [...PARTNER_PAGE_SLUGS]);
   const SLUG_ALIAS = { "stonetown-view-hotel": "stone-town-view-hotel" };
