@@ -93,6 +93,13 @@ Full playbook: `/root/spiceandsail-brand-identity-optimization.md` (repo copy `s
 - [ ] **Reddit queue**: open the 5 drafted r/zanzibar threads in `seo-research/reddit-serp-queue-2026-12-16.md`, verify each is still open (not archived/locked) + read subreddit rules, tailor the draft to the actual thread text, post max 2/day from your established account — no URLs in replies, disclosure clause included. Pitch-pack Reddit draft updated accordingly.
 - [ ] **Blitz watch**: /zanzibar-airport-transfer/ is the designated money page this cycle (head terms pos66–86 API-sampled). No new page; judge movement at the 13 Jan GSC cycle alongside listings/reviews going live.
 
+## AEO & SEO checklist 2027 audit (16 Dec 2026)
+
+- [x] **All 55 items audited against evidence**: tally Done 27 · Partial 16 · Pending owner 3 · Blocked 1 · Gap 3 · N/A 5. Full table: `/root/spiceandsail-aeo-seo-checklist-2027-audit.md` (repo `seo-research/aeo-seo-checklist-2027-audit.md`). New measurements: GA4 last28d chatgpt.com/ai-assistant **8 sessions / 8 engaged**; Brave 19 real answers — Spice&Sail mentions 0 (GetYourGuide 7), no-recommendation questions 3/19 (airport-taxi safety, Nakupenda-for-two cost, dolphin ethics — content exists, citation gap).
+- [x] **Monthly automation scheduled** (`aut_27d85694b001EvoNt23bzJE6hW`, 13th monthly 09:00 EAT, next 2027-01-13): GSC28 cycle + AEO rerun + GA4 AI sessions + proven-gap fixes only.
+- [ ] **Owner UI checks from audit gaps**: GSC Crawl Stats (which pages AI bots fetch — item 27, no log access via API), ChatGPT/Perplexity/Gemini/Claude logged-out spot-checks ×10 core questions (items 10–11, bot-walled headless), Cloudflare Search for Agents trial only if agent visits look blocked (item 32, optional).
+- [ ] **Log family/couple buyer questions** from WhatsApp going forward (persona split is thin: family 1/couple 1 of 50) — pair with existing chat-logging habit in the bot playbook.
+
 ## Optional / future
 - [ ] CrUX/field CWV review (no field data available to me).
 - [ ] Email capture ESP + consent for the "Zanzibar planning guide" lead magnet (draft outline in MONETIZE.md §2).
