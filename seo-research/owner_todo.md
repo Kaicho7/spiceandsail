@@ -78,7 +78,8 @@ Full playbook: `/root/spiceandsail-brand-identity-optimization.md` (repo copy `s
 - [ ] **Trustpilot**: open trustpilot.com/review/spiceandsail.com in your browser; claim/create at trustpilot.com/business if unclaimed/empty; invite only genuine past guests.
 - [ ] **Social consistency**: same name/bio/link/WhatsApp on FB/IG/YT/TikTok; resolve TikTok handle (@spiceandsailtours vs @spiceandsailzanzibar pattern — possible split account).
 - [ ] **Apple Maps** via Apple Business Connect (no listing found).
-- [ ] Skip blanket “198+ directory” blasts — evidenced ~12 surfaces only (see playbook §2).
+- [ ] Skip blanket “198+ directory” blasts — evidenced ~12 surfaces only (see playbook §2). (16 Dec: also evaluated getviralseo.com “backlink bot” — 700-directory auto-submit + auto guest-post pitching rejected for the same reason; journalist-request monitoring is the only salvageable piece, human-approved only.)
+- [ ] **Digital PR (safe version)**: forward any HARO/Featured/Journo Requests queries you receive (or sign up free and forward the daily emails) — drafts will be prepared same-day from the approved quote bank (`/root/spiceandsail-journalist-quote-bank.md`, repo `seo-research/journalist-quote-bank.md`) for your sign-off. Nothing is auto-sent in your name.
 - [x] **Tier-2 hotels indexed 16 Dec** (`e21f2c6`): 12 next GSC-demand hotel pages promoted with transfer-price + nearby-tours enrichment; sitemap 309. Watch GSC from 17 Dec; next tier only on evidence.
 
 ## Optional / future
