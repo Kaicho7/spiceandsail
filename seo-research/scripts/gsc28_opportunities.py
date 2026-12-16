@@ -114,6 +114,7 @@ def main():
     ap.add_argument('--raw', required=True, help='query-page-28d.json (GSC API rows)')
     ap.add_argument('--dist', default='dist')
     ap.add_argument('--out', required=True)
+    ap.add_argument('--ctr-out', default='', help='optional impression-no-click CSV (pos<=10, imp>=20, clicks=0)')
     args = ap.parse_args()
 
     rows = json.load(open(args.raw, encoding='utf-8'))
@@ -166,6 +167,28 @@ def main():
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(out)
+    if args.ctr_out:
+        leaks = []
+        for r in rows:
+            pos = r.get('position', r.get('avgPosition', 0))
+            if pos <= 10 and r.get('impressions', 0) >= 20 and r.get('clicks', 0) == 0:
+                page = r['keys'][1]
+                if page == VISA_OLD:
+                    page = VISA_NEW
+                leaks.append({
+                    'Keyword': r['keys'][0], 'Position': f'{pos:.1f}',
+                    'Impressions': r['impressions'], 'Clicks': 0,
+                    'Target Page URL': page,
+                    'Note': ('Impression-no-click leak: check SERP competition/AI Overview '
+                             'and title fit first; do not rewrite a ranking title on this '
+                             'signal alone (Connie impression-no-click / zero-click-check).'),
+                })
+        leaks.sort(key=lambda x: -x['Impressions'])
+        with open(args.ctr_out, 'w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=['Keyword', 'Position', 'Impressions', 'Clicks', 'Target Page URL', 'Note'])
+            w.writeheader()
+            w.writerows(leaks)
+        print(f'{len(leaks)} CTR-leak rows -> {args.ctr_out}')
     print(f'{len(out)} opportunity rows -> {args.out}')
     print(f'total impressions: {sum(r["Impressions"] for r in out)}')
     for r in out[:12]:

@@ -77,7 +77,11 @@ Reply to every review (thanks + one specific detail). First target:
 
 Reddit r/zanzibar “Tour Operators” thread and recurring Facebook
 travel-group questions are cited by Google/AI constantly. Answer as
-yourself with disclosure; link only where it genuinely helps:
+yourself with disclosure; link only where it genuinely helps. **Reddit
+exception (16 Dec, reddit-serp method): no URLs in Reddit replies** —
+plain brand name + disclosure survives moderation and lifts branded
+search; see the qualified queue + drafts in
+`seo-research/reddit-serp-queue-2026-12-16.md`:
 
 > Disclosure: I run Spice & Sail, a small locally owned operator in
 > Mbuzini (Phima East Africa Ltd). Happy to answer generally though —

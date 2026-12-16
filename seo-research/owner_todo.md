@@ -87,6 +87,12 @@ Full playbook: `/root/spiceandsail-brand-identity-optimization.md` (repo copy `s
 - [x] **Cycle #1 done 16 Dec 2026** (window 18 Nov–15 Dec): pos10–30 = 226 rows/839i, dominated by Tier-1 hotel-name queries. CSV (35 rows/476i): `/root/spiceandsail-gsc28-opportunities.csv` (repo `seo-research/data/gsc-28d-opportunities-2026-12-16.csv`); report `/root/spiceandsail-gsc28-cycle-2026-12-16.md`; rerun script `seo-research/scripts/gsc28_opportunities.py`. Implemented: indexable-hotel airport FAQs upgraded to catalogue drive-time+price (37 pages), Prison Island + Kuza Cave attraction FAQs, 2 visa FAQs on the 2026 guide. Checked-not-changed: Palace Museum, FR/PL insurance pages.
 - [ ] **Next cycle 13 Jan 2027** (window 17 Dec–13 Jan): rerun script, compare the 35 CSV keywords; promote Tier-3 hotels only if demand persists in the clean post-12-Dec window. Optional owner UI: Request Indexing for /blog/zanzibar-visa-guide-2026/ + /attractions/prison-island-changuu/ + /hotels/spice-island-hotel-resort/.
 
+## SEO-skills evaluation (16 Dec: MyClaw / Connie 60 / il.ly 38)
+
+- [x] **Evaluated, nothing bought or installed** — full verdicts in `/root/spiceandsail-seo-skills-evaluation.md`. MyClaw ($17/mo + credits + separate model billing) duplicates our Serper/GSC/scripts/git stack; Connie skills need paid data or funnel into their product; il.ly `npx skills add` is an unaudited third-party install (supply-chain surface) and mostly SaaS-specific. Methods adopted instead: impression-no-click scan (5 leak rows in cycle #1, no title rewrites on that signal alone), blitz discipline (one money page: /zanzibar-airport-transfer/), reddit-serp queue.
+- [ ] **Reddit queue**: open the 5 drafted r/zanzibar threads in `seo-research/reddit-serp-queue-2026-12-16.md`, verify each is still open (not archived/locked) + read subreddit rules, tailor the draft to the actual thread text, post max 2/day from your established account — no URLs in replies, disclosure clause included. Pitch-pack Reddit draft updated accordingly.
+- [ ] **Blitz watch**: /zanzibar-airport-transfer/ is the designated money page this cycle (head terms pos66–86 API-sampled). No new page; judge movement at the 13 Jan GSC cycle alongside listings/reviews going live.
+
 ## Optional / future
 - [ ] CrUX/field CWV review (no field data available to me).
 - [ ] Email capture ESP + consent for the "Zanzibar planning guide" lead magnet (draft outline in MONETIZE.md §2).
