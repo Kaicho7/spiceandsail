@@ -14,7 +14,8 @@
       ["How long do we need on Prison Island?", "Most visitors spend 1.5–2 hours on the island itself, plus the 20-minute boat ride each way. With snorkelling or a slow museum visit, allow 3 hours."],
       ["Can we feed or hold the tortoises?", "No. Feeding and handling are controlled by the rangers. You can stand close for photographs, but the tortoises should not be ridden or disturbed."],
       ["Is Prison Island suitable for children?", "Yes. The boat ride is short and the tortoises are a highlight for children. The paths are uneven, so young children need supervision."],
-      ["Should we combine it with Nakupenda?", "Yes, if you want a full marine day. The sandbank is best at low tide, so we sequence the two stops around the tide rather than a fixed schedule."]
+      ["Should we combine it with Nakupenda?", "Yes, if you want a full marine day. The sandbank is best at low tide, so we sequence the two stops around the tide rather than a fixed schedule."],
+      ["How do I get to Prison Island?", "By boat from Stone Town — about 20 minutes each way. Most visitors go as part of a boat trip that also stops at Nakupenda sandbank, and allow 2–3 hours in total including the island visit. Boats are sequenced around the tide, so confirm the departure time the day before."]
     ]
   },
   "nakupenda-sandbank": {
@@ -158,7 +159,8 @@
       ["Can we swim in Kuza Cave?", "Yes. The freshwater pool is the main attraction. Life jackets are available, and the guide will show you the safe entry points."],
       ["How long should we stay?", "1–2 hours for the cave and a swim. Add 1–2 hours for a cultural workshop."],
       ["Is it suitable for children?", "Yes, with supervision. The steps are steep and the water is deep in places, so young children need a hand."],
-      ["What is nearby?", "Jambiani beach, the seaweed farms and Paje are all close by. Kuza pairs well with a south-coast beach day."]
+      ["What is nearby?", "Jambiani beach, the seaweed farms and Paje are all close by. Kuza pairs well with a south-coast beach day."],
+      ["Can I combine Kuza Cave with a seaweed farm visit?", "Yes. The seaweed farms work the Jambiani shoreline a short drive from the cave, and the two pair naturally in one south-east coast trip: cave swim first, then the farm and beach. Tell us your dates and we will sequence them around the tide."]
     ]
   },
   "the-rock-restaurant": {

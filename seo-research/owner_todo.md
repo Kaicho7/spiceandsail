@@ -82,6 +82,11 @@ Full playbook: `/root/spiceandsail-brand-identity-optimization.md` (repo copy `s
 - [ ] **Digital PR (safe version)**: forward any HARO/Featured/Journo Requests queries you receive (or sign up free and forward the daily emails) — drafts will be prepared same-day from the approved quote bank (`/root/spiceandsail-journalist-quote-bank.md`, repo `seo-research/journalist-quote-bank.md`) for your sign-off. Nothing is auto-sent in your name.
 - [x] **Tier-2 hotels indexed 16 Dec** (`e21f2c6`): 12 next GSC-demand hotel pages promoted with transfer-price + nearby-tours enrichment; sitemap 309. Watch GSC from 17 Dec; next tier only on evidence.
 
+## GSC 28-day cycle (repeat every 28 days)
+
+- [x] **Cycle #1 done 16 Dec 2026** (window 18 Nov–15 Dec): pos10–30 = 226 rows/839i, dominated by Tier-1 hotel-name queries. CSV (35 rows/476i): `/root/spiceandsail-gsc28-opportunities.csv` (repo `seo-research/data/gsc-28d-opportunities-2026-12-16.csv`); report `/root/spiceandsail-gsc28-cycle-2026-12-16.md`; rerun script `seo-research/scripts/gsc28_opportunities.py`. Implemented: indexable-hotel airport FAQs upgraded to catalogue drive-time+price (37 pages), Prison Island + Kuza Cave attraction FAQs, 2 visa FAQs on the 2026 guide. Checked-not-changed: Palace Museum, FR/PL insurance pages.
+- [ ] **Next cycle 13 Jan 2027** (window 17 Dec–13 Jan): rerun script, compare the 35 CSV keywords; promote Tier-3 hotels only if demand persists in the clean post-12-Dec window. Optional owner UI: Request Indexing for /blog/zanzibar-visa-guide-2026/ + /attractions/prison-island-changuu/ + /hotels/spice-island-hotel-resort/.
+
 ## Optional / future
 - [ ] CrUX/field CWV review (no field data available to me).
 - [ ] Email capture ESP + consent for the "Zanzibar planning guide" lead magnet (draft outline in MONETIZE.md §2).

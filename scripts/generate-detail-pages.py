@@ -402,8 +402,26 @@ def faq_block(items):
     )
 
 
-def hotel_faq(name, research, h, from_rate):
-    airport = (research or {}).get("airportDistance") or f"{name} is in {h.get('zone', 'Zanzibar')}. Transfer time depends on the exact property; we confirm the route and timing before you book."
+def hotel_faq(name, research, h, from_rate, is_indexable=False):
+    airport = (research or {}).get("airportDistance")
+    if not airport and is_indexable:
+        # GSC 28-day cycle (16 Dec 2026): indexable hotel pages ranked pos 10-16
+        # for hotel-name queries while the airport FAQ stayed generic. Answer with
+        # the published catalogue zone drive time + per-vehicle price instead.
+        zone = h.get("zone", "Zanzibar")
+        svc_slug, _route, offshore = zone_transfer_route(zone, h.get("island") or "", name)
+        if svc_slug == "pemba":
+            airport = f"{name} is on Pemba. It is reached from Zanzibar by a 20-minute flight or by ferry to Wete/Chake Chake and Mkoani; tell us your arrival route and we will confirm the onward transfer for your dates."
+        elif svc_slug:
+            svc = CATALOGUE_BY_SLUG.get(svc_slug, {})
+            display = (svc.get("pricing") or {}).get("display", "")
+            duration = svc.get("duration", "")
+            timing = f"generally take about {duration}" if duration else "are priced per vehicle"
+            boat = ", then a boat crossing from the mainland pier" if offshore else ""
+            pricebit = f" ({display} per vehicle)" if display else ""
+            airport = f"{name} is in {zone}. Private transfers from ZNZ Airport {timing}{boat}{pricebit}; we track your flight, meet you on arrival and confirm the driver before you travel."
+    if not airport:
+        airport = f"{name} is in {h.get('zone', 'Zanzibar')}. Transfer time depends on the exact property; we confirm the route and timing before you book."
     board = (public_by_slug.get(h.get("_rate_slug"), {}) or {}).get("board") or h.get("board") or "the stated board basis"
     items = [
         (f"How far is {name} from Zanzibar Airport?", airport),
@@ -496,11 +514,35 @@ def nearby_tours(zone, limit=4):
     return "<ul>" + "".join(items) + "</ul>"
 
 
-def hotel_transfer_info(zone, island, name):
-    """(html, short_price) airport-transfer module for indexable hotel pages."""
+def zone_transfer_route(zone, island, name):
+    """(svc_slug, route, offshore) catalogue transfer mapping by zone."""
     z = (zone or "").lower()
     n = (name or "").lower()
     if island == "Pemba" or "pemba" in z:
+        return "pemba", None, False
+    offshore = any(k in n for k in ("chapwani", "bawe", "chumbe", "mnemba"))
+    if "stone town" in z or offshore:
+        return "airport-transfer-znz-to-stone-town", "/transfers/airport-to-stone-town/", offshore
+    elif "nungwi" in z or "kendwa" in z:
+        return "airport-transfer-znz-to-nungwikendwa", "/transfers/airport-to-nungwi/", offshore
+    elif "paje" in z or "jambiani" in z or "bwejuu" in z or "dongwe" in z:
+        return "airport-transfer-znz-to-pajejambiani", "/transfers/airport-to-paje/", offshore
+    elif "michamvi" in z or "pingwe" in z:
+        return "airport-transfer-znz-to-kizimkazi", "/transfers/airport-to-michamvi/", offshore
+    elif "kizimkazi" in z or "makunduchi" in z or "dimbani" in z:
+        return "airport-transfer-znz-to-kizimkazi", "/transfers/#transfer-calculator", offshore
+    elif "matemwe" in z or "kiwengwa" in z or "pongwe" in z or "uroa" in z or "kigomani" in z:
+        return "airport-transfer-znz-to-matemwe", "/transfers/airport-to-matemwe/", offshore
+    elif "fumba" in z or "mbweni" in z:
+        return "airport-transfer-znz-to-fumba", "/transfers/#transfer-calculator", offshore
+    else:
+        return None, "/transfers/#transfer-calculator", offshore
+
+
+def hotel_transfer_info(zone, island, name):
+    """(html, short_price) airport-transfer module for indexable hotel pages."""
+    svc_slug, route, offshore = zone_transfer_route(zone, island, name)
+    if svc_slug == "pemba":
         html = (
             '<p><strong>Getting to Pemba:</strong> Pemba is reached by a 20-minute '
             'flight from Zanzibar (ZNZ) or by ferry to Wete/Chake Chake and Mkoani. '
@@ -508,23 +550,6 @@ def hotel_transfer_info(zone, island, name):
             'transfer and island excursions for your dates.</p>'
         )
         return html, "20-min flight from ZNZ"
-    offshore = any(k in n for k in ("chapwani", "bawe", "chumbe", "mnemba"))
-    if "stone town" in z or offshore:
-        svc_slug, route = "airport-transfer-znz-to-stone-town", "/transfers/airport-to-stone-town/"
-    elif "nungwi" in z or "kendwa" in z:
-        svc_slug, route = "airport-transfer-znz-to-nungwikendwa", "/transfers/airport-to-nungwi/"
-    elif "paje" in z or "jambiani" in z or "bwejuu" in z or "dongwe" in z:
-        svc_slug, route = "airport-transfer-znz-to-pajejambiani", "/transfers/airport-to-paje/"
-    elif "michamvi" in z or "pingwe" in z:
-        svc_slug, route = "airport-transfer-znz-to-kizimkazi", "/transfers/airport-to-michamvi/"
-    elif "kizimkazi" in z or "makunduchi" in z or "dimbani" in z:
-        svc_slug, route = "airport-transfer-znz-to-kizimkazi", "/transfers/#transfer-calculator"
-    elif "matemwe" in z or "kiwengwa" in z or "pongwe" in z or "uroa" in z or "kigomani" in z:
-        svc_slug, route = "airport-transfer-znz-to-matemwe", "/transfers/airport-to-matemwe/"
-    elif "fumba" in z or "mbweni" in z:
-        svc_slug, route = "airport-transfer-znz-to-fumba", "/transfers/#transfer-calculator"
-    else:
-        svc_slug, route = None, "/transfers/#transfer-calculator"
     svc = CATALOGUE_BY_SLUG.get(svc_slug or "", {})
     display = (svc.get("pricing") or {}).get("display", "")
     duration = svc.get("duration", "")
@@ -759,7 +784,7 @@ for h in hotels_build:
             '<p style="margin:0;"><a href="/transfers/#transfer-calculator"><strong>Calculate Airport Transfer to Your Hotel →</strong></a></p>'
             '</div>'
         )
-    faq_html, faq_items = hotel_faq(name, research, h, from_rate)
+    faq_html, faq_items = hotel_faq(name, research, h, from_rate, is_indexable)
     data = {
         "hotelNameHtml": esc(name),
         "zoneHtml": esc(h.get("zone") or public.get("area") or "Zanzibar"),
