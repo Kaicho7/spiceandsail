@@ -223,6 +223,18 @@ New owner action (first, 2 minutes):
   is the likely source of the Places/KG `http` URL; re-run `brand_serp_check.py`
   after saving and verify the KG/Places URL updates over the following weeks.
 
+### Owner desktop screenshots — 16 Dec 2026 (TZ locale, 4 screenshots)
+
+Evidence transcribed in `seo-research/data/brand-serp-owner-screenshots-2026-12-16.md` (raw images not committed):
+- `spiceandsail`: spiceandsail.com #1 “Spice and Sail Zanzibar” with sitelinks (“Zanzibar Multi-Day Packages”, “About Spice and Sail Zanzibar”, “More results from spiceandsail.com”); Google suggests “Did you mean: spice and sail”.
+- Right-side Knowledge Panel appears on **TZ desktop** too: Spice & Sail Zanzibar, Mbuzini pin, phone 0672 450 934, “Open · Closes 11 pm”, Booking options “Spice & Sail Zanzibar · official website” with TSh prices, and **“Be the first to review”** (zero reviews confirmed).
+- `Spice & Sail Zanzibar` / `spice and Sail Zanzibar`: spiceandsail.com absent top 10; top results are GetYourGuide, Zanzibar Spice Co, TripAdvisor, Viator, Instagram `@spiceandsailzanzibar` (#4/#5) and other spice tours; same Knowledge Panel.
+- Ubersuggest ideas (no volumes): spice and sail zanzibar reviews, spice and sail zanzibar prices, spice farm zanzibar, issa spice farm zanzibar, kv spice farm zanzibar, kizimbani spice farm zanzibar, zanzibar spice co, village green spice farm zanzibar. Treat as unweighted ideas, not demand. PAA: “Is the Zanzibar spice tour worth it?”, “Which spice farm in Zanzibar is considered the best?”.
+- `spice & Sail`: broad query dominated by Instagram `@spiceandsailzanzibar` #1 and unrelated `sailsandspices.com`; Knowledge Panel still present.
+
 Remaining platform claims (§2) and genuine post-tour reviews remain the
 main off-site levers; exact-name visibility will not be fixed by on-site
-schema alone.
+schema alone. Priority owner actions from this evidence: (1) change the GBP
+website to `https://spiceandsail.com/`, (2) ask genuine past guests for Google
+reviews (zero reviews confirmed on desktop), (3) claim the external profiles
+in §2 so exact-name searches have more than one owned surface.

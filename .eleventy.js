@@ -194,15 +194,34 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("catServices", (value, type) =>
     (conciergeCatalogue.services || []).filter(s => !type || s.type === type)
   );
+  function catPriceBounds(svc) {
+    if (!svc || !svc.pricing) return null;
+    const p = svc.pricing;
+    const vehicles = Array.isArray(p.vehicles) ? p.vehicles : [];
+    const mins = vehicles.map(v => v && v.min).filter(v => typeof v === "number" && !Number.isNaN(v));
+    const maxes = vehicles.map(v => v && v.max).filter(v => typeof v === "number" && !Number.isNaN(v));
+    const min = mins.length ? Math.min(...mins) : p.min;
+    const max = maxes.length ? Math.max(...maxes) : p.max;
+    if (min == null || max == null) return null;
+    return { min, max };
+  }
   eleventyConfig.addFilter("catMin", (slug) => {
-    const svc = catService(slug);
-    if (!svc || !svc.pricing || svc.pricing.min == null) return null;
-    return svc.pricing.min;
+    const bounds = catPriceBounds(catService(slug));
+    return bounds ? bounds.min : null;
   });
   eleventyConfig.addFilter("catMax", (slug) => {
-    const svc = catService(slug);
-    if (!svc || !svc.pricing || svc.pricing.max == null) return null;
-    return svc.pricing.max;
+    const bounds = catPriceBounds(catService(slug));
+    return bounds ? bounds.max : null;
+  });
+  eleventyConfig.addFilter("catMinMany", (slugList) => {
+    const slugs = String(slugList || "").split(",").map(s => s.trim()).filter(Boolean);
+    const mins = slugs.map(slug => catPriceBounds(catService(slug))).filter(Boolean).map(b => b.min);
+    return mins.length ? Math.min(...mins) : null;
+  });
+  eleventyConfig.addFilter("catMaxMany", (slugList) => {
+    const slugs = String(slugList || "").split(",").map(s => s.trim()).filter(Boolean);
+    const maxes = slugs.map(slug => catPriceBounds(catService(slug))).filter(Boolean).map(b => b.max);
+    return maxes.length ? Math.max(...maxes) : null;
   });
 
   // Tiered price display - shows "From $X (shared) / From $Y (private)" with tooltip

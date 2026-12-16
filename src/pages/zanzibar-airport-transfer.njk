@@ -7,6 +7,7 @@ preload_image: "zanzibar-airport-transfer-private-minivan-taxi.jpg"
 ---
 {% include "seo.njk" %}
 {% include "header.njk" %}
+{% set airportSlugs = "airport-transfer-znz-to-stone-town,airport-transfer-znz-to-fumba,airport-transfer-znz-to-matemwe,airport-transfer-znz-to-nungwikendwa,airport-transfer-znz-to-pajejambiani,airport-transfer-znz-to-kizimkazi" %}
 
 <main class="" id="main-content">
   <header class="page-header" style="position:relative;isolation:isolate;overflow:hidden;background:#0C1A24;padding:4.5rem 1.5rem;color:#fff;text-align:center;">
@@ -15,7 +16,7 @@ preload_image: "zanzibar-airport-transfer-private-minivan-taxi.jpg"
     <div class="container" style="position:relative;z-index:1;max-width:900px;margin:0 auto;">
       <span style="display:inline-block;background:var(--dct-gold,#D4AF37);color:#0C1A24;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:1.5px;padding:0.35rem 1rem;border-radius:50px;margin-bottom:1rem;">Fixed Rates · Meet &amp; Greet · Flight Tracking</span>
       <h1 style="font-size:2.8rem;line-height:1.15;margin-bottom:1rem;color:#ffffff;">Zanzibar Airport Transfer (ZNZ) — Fixed Prices to Stone Town, Nungwi &amp; Paje</h1>
-      <p style="font-size:1.15rem;line-height:1.6;color:#e0e8ec;margin-bottom:2rem;">A private Zanzibar airport transfer from Abeid Amani Karume International Airport (ZNZ) costs <strong>$18 by sedan or $35 by van to Stone Town</strong>, per vehicle. Nungwi, Kendwa and Paje are $45 sedan / $50 van. Your driver tracks your flight, waits in arrivals with a nameboard, and there is no advance deposit. Send your flight time and hotel on WhatsApp for a confirmed rate.</p>
+      <p style="font-size:1.15rem;line-height:1.6;color:#e0e8ec;margin-bottom:2rem;">A private Zanzibar airport transfer from Abeid Amani Karume International Airport (ZNZ) runs to Stone Town from ${{ 'airport-transfer-znz-to-stone-town' | catMin }} per vehicle (${{ 'airport-transfer-znz-to-stone-town' | catMax }} for a van) and to Paje or Jambiani from ${{ 'airport-transfer-znz-to-pajejambiani' | catMin }} per vehicle. Nungwi and Kendwa start at ${{ 'airport-transfer-znz-to-nungwikendwa' | catMin }}. Your driver tracks your flight, waits in arrivals with a nameboard, and there is no advance deposit. Send your flight time and hotel on WhatsApp for a confirmed rate and pickup point.</p>
       <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
         <a href="#airport-enquiry" class="btn btn-primary btn-lg" style="background:var(--dct-gold,#D4AF37);border-color:var(--dct-gold,#D4AF37);color:#0C1A24;font-weight:700;">Book ZNZ Arrival Pickup</a>
         <button type="button" data-sns-booking-open data-service-slug="airport-transfer-znz-to-nungwikendwa" class="btn btn-secondary btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.45);">Open Quote Concierge</button>
@@ -27,50 +28,47 @@ preload_image: "zanzibar-airport-transfer-private-minivan-taxi.jpg"
   <section class="section" id="transfer-prices">
     <div class="container" style="max-width:1100px;margin:0 auto;">
       <h2>Zanzibar airport transfer prices by destination</h2>
-      <p>All rates are per vehicle, one way, from ZNZ airport. Sedans take up to 3 guests and luggage; vans take up to 6. Our team confirms the right vehicle for your group before you pay.</p>
+      <p>All rates below are per private vehicle, one way, from ZNZ airport — not per person. Sedans carry up to 3 guests and vans carry up to 6, with luggage included in the quoted vehicle. The six zones cover Unguja island; if you are unsure which zone your hotel falls in, send the property name on WhatsApp and we confirm the exact rate before you travel.</p>
       <div class="table-responsive" style="overflow-x:auto;">
-        <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.95rem;">
-          <thead><tr style="background:#003853;color:#fff;"><th style="padding:0.75rem;text-align:left;">Destination</th><th style="padding:0.75rem;text-align:right;">Sedan</th><th style="padding:0.75rem;text-align:right;">Van</th><th style="padding:0.75rem;text-align:left;">Typical drive</th></tr></thead>
+        <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.95rem;background:var(--card);border:1px solid var(--border);">
+          <thead><tr style="background:var(--wood);color:var(--stone);"><th style="padding:0.75rem;text-align:left;">Destination zone</th><th style="padding:0.75rem;text-align:left;">Typical drive</th><th style="padding:0.75rem;text-align:left;">Places covered</th><th style="padding:0.75rem;text-align:left;">Published rate (per vehicle)</th></tr></thead>
           <tbody>
-            <tr><td style="padding:0.75rem;">Stone Town</td><td style="padding:0.75rem;text-align:right;">$18</td><td style="padding:0.75rem;text-align:right;">$35</td><td style="padding:0.75rem;">10–20 min</td></tr>
-            <tr><td style="padding:0.75rem;">Fumba</td><td style="padding:0.75rem;text-align:right;">$30</td><td style="padding:0.75rem;text-align:right;">$45</td><td style="padding:0.75rem;">20–30 min</td></tr>
-            <tr><td style="padding:0.75rem;">Matemwe</td><td style="padding:0.75rem;text-align:right;">$40</td><td style="padding:0.75rem;text-align:right;">$50</td><td style="padding:0.75rem;">50–70 min</td></tr>
-            <tr><td style="padding:0.75rem;">Nungwi / Kendwa</td><td style="padding:0.75rem;text-align:right;">$45</td><td style="padding:0.75rem;text-align:right;">$50</td><td style="padding:0.75rem;">75–90 min</td></tr>
-            <tr><td style="padding:0.75rem;">Paje / Jambiani</td><td style="padding:0.75rem;text-align:right;">$45</td><td style="padding:0.75rem;text-align:right;">$50</td><td style="padding:0.75rem;">55–70 min</td></tr>
-            <tr><td style="padding:0.75rem;"><a href="/transfers/airport-to-kizimkazi/">Kizimkazi</a></td><td style="padding:0.75rem;text-align:right;">$50</td><td style="padding:0.75rem;text-align:right;">$50</td><td style="padding:0.75rem;">70–100 min</td></tr>
+            <tr><td style="padding:0.75rem;border-bottom:1px solid var(--border);"><a href="/transfers/airport-to-stone-town/"><strong>Stone Town</strong></a></td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">10–20 min</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Stone Town hotels, guesthouses and harbour-side stays</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">{% catPrice "airport-transfer-znz-to-stone-town" %}</td></tr>
+            <tr><td style="padding:0.75rem;border-bottom:1px solid var(--border);"><a href="/areas/fumba/"><strong>Fumba</strong></a></td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">25–35 min</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Fumba peninsula and Safari Blue departure area</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">{% catPrice "airport-transfer-znz-to-fumba" %}</td></tr>
+            <tr><td style="padding:0.75rem;border-bottom:1px solid var(--border);"><a href="/transfers/airport-to-matemwe/"><strong>Matemwe / Kiwengwa / Pongwe</strong></a></td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">50–70 min</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Matemwe, Uroa, Kiwengwa, Pongwe and the north-east coast</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">{% catPrice "airport-transfer-znz-to-matemwe" %}</td></tr>
+            <tr><td style="padding:0.75rem;border-bottom:1px solid var(--border);"><a href="/transfers/airport-to-nungwi/"><strong>Nungwi / Kendwa</strong></a></td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">70–90 min</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Nungwi, Kendwa and the northern tip of the island</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">{% catPrice "airport-transfer-znz-to-nungwikendwa" %}</td></tr>
+            <tr><td style="padding:0.75rem;border-bottom:1px solid var(--border);"><a href="/transfers/airport-to-paje/"><strong>Paje / Jambiani / Bwejuu</strong></a></td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">55–70 min</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Paje, Jambiani, Bwejuu, Dongwe and the south-east coast</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">{% catPrice "airport-transfer-znz-to-pajejambiani" %}</td></tr>
+            <tr><td style="padding:0.75rem;"><a href="/transfers/airport-to-kizimkazi/"><strong>Kizimkazi / Makunduchi / Michamvi</strong></a></td><td style="padding:0.75rem;">70–100 min</td><td style="padding:0.75rem;">Kizimkazi, Makunduchi, Michamvi and The Rock area</td><td style="padding:0.75rem;">{% catPrice "airport-transfer-znz-to-kizimkazi" %}</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1rem;">Prices are published per vehicle. Airport transfers carry a 0% deposit — pay the driver on arrival in USD, EUR or TZS. We do not collect card details on this site.</p>
-      <h3 style="margin-top:1.5rem;">Airport transfers from Zanzibar by destination</h3>
-      <p>Compare private airport transfer rates for each beach and town:</p>
+      <p style="margin-top:1rem;">Drive times are typical and traffic-dependent. Prices are per private vehicle with fuel and driver included; airport transfers carry a 0% deposit, so you pay the driver on arrival in USD, EUR or TZS cash, or request a secure DPO/Pesapal card link on WhatsApp. We do not collect card details on this website.</p>
+      <h3 style="margin-top:1.5rem;">Airport transfer guides by destination</h3>
+      <p>Compare route details, pickup notes and destination information for each beach and town:</p>
       <ul>
         <li><a href="/transfers/airport-to-stone-town/">Transfer Zanzibar Airport to Stone Town</a></li>
-        <li><a href="/transfers/airport-to-nungwi/">Transfer Zanzibar Airport to Nungwi</a></li>
-        <li><a href="/transfers/airport-to-kendwa/">Transfer Zanzibar Airport to Kendwa</a></li>
-        <li><a href="/transfers/airport-to-paje/">Transfer Zanzibar Airport to Paje &amp; Jambiani</a></li>
-        <li><a href="/transfers/airport-to-matemwe/">Transfer Zanzibar Airport to Matemwe</a></li>
-        <li><a href="/transfers/airport-to-kiwengwa/">Transfer Zanzibar Airport to Kiwengwa &amp; Pongwe</a></li>
-        <li><a href="/transfers/airport-to-bwejuu/">Transfer Zanzibar Airport to Bwejuu</a></li>
-        <li><a href="/transfers/airport-to-michamvi/">Transfer Zanzibar Airport to Michamvi</a></li>
+        <li><a href="/transfers/airport-to-nungwi/">Transfer Zanzibar Airport to Nungwi</a> · <a href="/transfers/airport-to-kendwa/">Kendwa</a></li>
+        <li><a href="/transfers/airport-to-paje/">Transfer Zanzibar Airport to Paje</a> · <a href="/transfers/airport-to-jambiani/">Jambiani</a> · <a href="/transfers/airport-to-bwejuu/">Bwejuu &amp; Dongwe</a></li>
+        <li><a href="/transfers/airport-to-matemwe/">Transfer Zanzibar Airport to Matemwe</a> · <a href="/transfers/airport-to-kiwengwa/">Kiwengwa &amp; Pongwe</a></li>
+        <li><a href="/transfers/airport-to-kizimkazi/">Transfer Zanzibar Airport to Kizimkazi &amp; Makunduchi</a> · <a href="/transfers/airport-to-michamvi/">Michamvi &amp; The Rock</a></li>
         <li><a href="/transfers/ferry-to-hotel/">Stone Town ferry terminal to hotel transfer</a></li>
       </ul>
-      <p>Planning tools: <a href="/transfers/">All Zanzibar transfers</a> · <a href="/self-drive/">Zanzibar car rental &amp; self-drive</a> · <a href="/budget-calculator/">Budget calculator</a> · <a href="/custom-itinerary/">Custom itinerary</a></p>
+      <p>Planning tools: <a href="/transfers/">All Zanzibar transfers</a> · <a href="/transfers/#transfer-calculator">Fare calculator</a> · <a href="/pricing/">Published price list</a> · <a href="/self-drive/">Zanzibar car rental &amp; self-drive</a> · <a href="/budget-calculator/">Budget calculator</a> · <a href="/custom-itinerary/">Custom itinerary</a></p>
 
       <div id="airport-enquiry" class="sns-arrival-form">
         <h2 style="margin:0 0 0.35rem;font-size:1.35rem;">Reserve Your ZNZ Airport Transfer (0% Deposit)</h2>
-        <p style="margin:0 0 1.1rem;font-size:0.93rem;">Enter your flight and hotel details below to send a prefilled arrival request directly to our dispatch team on WhatsApp — pay the driver on arrival.</p>
+        <p style="margin:0 0 1.1rem;font-size:0.93rem;">Enter your flight and hotel details below to send a prefilled arrival request directly to our dispatch team on WhatsApp — pay the driver on arrival. You can also send the same details directly to {{ site.contact.whatsapp_display }} if you prefer.</p>
         <form id="znz-airport-form">
           <div class="sns-arrival-grid">
             <div class="sns-field">
               <label for="znz-route">Destination Zone</label>
               <select id="znz-route" name="route" required>
-                <option value="airport-transfer-znz-to-stone-town">Stone Town ($18 sedan / $35 van)</option>
-                <option value="airport-transfer-znz-to-fumba">Fumba ($30 sedan / $45 van)</option>
-                <option value="airport-transfer-znz-to-matemwe">Matemwe / Kiwengwa ($40 sedan / $50 van)</option>
-                <option value="airport-transfer-znz-to-nungwikendwa" selected>Nungwi / Kendwa ($45 sedan / $50 van)</option>
-                <option value="airport-transfer-znz-to-pajejambiani">Paje / Jambiani / Bwejuu ($45 sedan / $50 van)</option>
-                <option value="airport-transfer-znz-to-kizimkazi">Kizimkazi ($50 sedan / $50 van)</option>
+                <option value="airport-transfer-znz-to-stone-town">Stone Town ({% catPrice "airport-transfer-znz-to-stone-town" %})</option>
+                <option value="airport-transfer-znz-to-fumba">Fumba ({% catPrice "airport-transfer-znz-to-fumba" %})</option>
+                <option value="airport-transfer-znz-to-matemwe">Matemwe / Kiwengwa / Pongwe ({% catPrice "airport-transfer-znz-to-matemwe" %})</option>
+                <option value="airport-transfer-znz-to-nungwikendwa" selected>Nungwi / Kendwa ({% catPrice "airport-transfer-znz-to-nungwikendwa" %})</option>
+                <option value="airport-transfer-znz-to-pajejambiani">Paje / Jambiani / Bwejuu ({% catPrice "airport-transfer-znz-to-pajejambiani" %})</option>
+                <option value="airport-transfer-znz-to-kizimkazi">Kizimkazi / Makunduchi / Michamvi ({% catPrice "airport-transfer-znz-to-kizimkazi" %})</option>
               </select>
             </div>
             <div class="sns-field">
@@ -124,7 +122,7 @@ preload_image: "zanzibar-airport-transfer-private-minivan-taxi.jpg"
           </label>
           <div class="sns-arrival-actions">
             <button type="submit" class="btn btn-primary btn-lg">Confirm Arrival Pickup on WhatsApp →</button>
-            <span style="font-size:0.84rem;color:var(--muted);">60 min free flight wait · Night arrivals covered · No card required</span>
+            <span style="font-size:0.84rem;color:var(--muted);">60 min free flight wait · Overnight arrivals confirmed by our desk · No card required</span>
           </div>
           <p id="znz-airport-status" class="sns-status-note" hidden role="status"></p>
         </form>
@@ -136,15 +134,15 @@ preload_image: "zanzibar-airport-transfer-private-minivan-taxi.jpg"
     <div class="container" style="max-width:1100px;margin:0 auto;">
       <h2>What your Zanzibar airport transfer includes</h2>
       <ul>
-        <li>Meet and greet in the arrivals hall with a Spice and Sail nameboard</li>
+        <li>Meet and greet in the arrivals hall with a Spice &amp; Sail nameboard</li>
         <li>Real-time flight tracking — the driver adjusts for delays</li>
         <li>60 minutes of complimentary waiting time after landing</li>
-        <li>Air-conditioned private sedan or minivan, fuel and bottled water</li>
-        <li>Luggage help and a direct door-to-drop-off route to your hotel</li>
+        <li>Air-conditioned private sedan or minivan, with fuel and driver included</li>
+        <li>Bottled mineral water and luggage help</li>
+        <li>No night surcharge for pickups within standard dispatch hours (04:00–22:00 EAT)</li>
       </ul>
-      <p>Pickup is also available from Stone Town Ferry Terminal. Tell us your flight number or ferry time and we will confirm the pickup point.</p>
-      <p>Whether you need a hotel transfer in Zanzibar, a private airport transfer for your family, or airport transfers from Zanzibar's ferry terminal, the rate is fixed before you travel. Zanzibar airport transfers include flight tracking and a nameboard in arrivals; there is no queue at the taxi rank.</p>
-      <p>Looking for Zanzibar taxis or a pre-booked taxi service? Compare taxi fares in Zanzibar before you fly: this is a fixed-rate private airport taxi, so there is no haggling at the arrivals hall and no meter dispute at the hotel. Your driver meets you inside the terminal with a nameboard.</p>
+      <p>Pickup is also available from Stone Town Ferry Terminal. Tell us your flight number or ferry time and we will confirm the pickup point. Whether you need a hotel transfer in Zanzibar, a private airport transfer for your family, or airport transfers from Zanzibar's ferry terminal, the rate is fixed before you travel.</p>
+      <p>Looking for Zanzibar taxis or a pre-booked taxi service? This is a fixed-rate private airport transfer, so there is no haggling at the arrivals hall and no meter dispute at the hotel. Your driver meets you inside the terminal with a nameboard, then drives directly to your hotel.</p>
       <p style="margin-top:1.25rem;"><a href="/transfers/#transfer-calculator" class="btn btn-primary">Open Interactive Fare Calculator</a> <a href="/blog/zanzibar-airport-transfer-cost-2026/" class="btn btn-secondary">2026 Transfer Cost Guide</a></p>
       <div class="sns-surface-card" style="margin-top:1.5rem;">
         <h3 style="margin:0 0 0.6rem;font-size:1.05rem;">Route &amp; Partner Hotel Transfer Guides</h3>
@@ -169,17 +167,137 @@ preload_image: "zanzibar-airport-transfer-private-minivan-taxi.jpg"
     </div>
   </section>
 
+  <section class="section" id="how-it-works">
+    <div class="container" style="max-width:1100px;margin:0 auto;">
+      <h2>How your Zanzibar airport pickup works</h2>
+      <p>From booking to hotel drop-off, here is exactly what happens when you arrive at Abeid Amani Karume International Airport (ZNZ).</p>
+      <ol style="display:grid;gap:1rem;line-height:1.7;">
+        <li><strong>Send your arrival details before you fly.</strong> Use the <a href="#airport-enquiry">arrival form above</a> or message {{ site.contact.whatsapp_display }} on WhatsApp with your flight number, arrival date and time, hotel name or address, number of guests (including children's ages), luggage and whether you need a return transfer. Our team confirms the vehicle, published rate and pickup point before you travel. There is no advance deposit.</li>
+        <li><strong>We track your flight.</strong> Your driver follows your flight number in real time. If the flight is delayed, the pickup moves to the actual landing time automatically, at no extra charge.</li>
+        <li><strong>Meet your driver in the arrivals hall.</strong> After immigration and baggage reclaim, walk into the arrivals hall and look for your name on a Spice &amp; Sail nameboard. The driver helps with your luggage and takes you to your air-conditioned vehicle. If you cannot see your driver, message us on WhatsApp — your flight number and name are already on file.</li>
+        <li><strong>Relax through the free waiting window.</strong> We include 60 minutes of complimentary waiting time from actual landing for baggage and immigration. If queues are longer than expected, message the booking chat before the 60 minutes are up so our desk can coordinate with your driver.</li>
+        <li><strong>Pay on arrival.</strong> Once you are at your hotel, pay the driver in USD (2013 or newer notes), EUR or TZS cash. If you prefer to pay by card, ask on WhatsApp before arrival for a secure DPO or Pesapal payment link. No card details are collected on this website.</li>
+      </ol>
+      <p style="margin-top:1.25rem;">Arriving by ferry instead? We also meet guests at the <a href="/transfers/ferry-to-hotel/">Stone Town Ferry Terminal</a> and drive them to their hotel.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="vehicles">
+    <div class="container" style="max-width:1100px;margin:0 auto;">
+      <h2>Vehicles, luggage, child seats and larger groups</h2>
+      <p>Choose the vehicle by group size, not by luggage alone. Our team checks your passenger and suitcase numbers before confirming the booking.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;margin:1.5rem 0;">
+        <div class="card" style="padding:1.5rem;background:var(--card);border:1px solid var(--border);">
+          <h3 style="margin-top:0;">Sedan — 1–3 guests</h3>
+          <p style="color:var(--muted);line-height:1.65;">Air-conditioned private sedan with room for up to 3 standard suitcases. Ideal for solo travellers, couples and small families.</p>
+        </div>
+        <div class="card" style="padding:1.5rem;background:var(--card);border:1px solid var(--border);">
+          <h3 style="margin-top:0;">Van — 4–6 guests</h3>
+          <p style="color:var(--muted);line-height:1.65;">Air-conditioned private minivan with room for up to 6 suitcases. Recommended for families and groups of four to six.</p>
+        </div>
+        <div class="card" style="padding:1.5rem;background:var(--card);border:1px solid var(--border);">
+          <h3 style="margin-top:0;">Larger groups — 7+ guests</h3>
+          <p style="color:var(--muted);line-height:1.65;">Select the 7–10 guest HiAce minibus option in the arrival form. For larger parties or multiple vehicles, message WhatsApp for a combined quote.</p>
+        </div>
+      </div>
+      <ul style="line-height:1.8;">
+        <li><strong>Luggage:</strong> Sedans take up to 3 standard suitcases; vans fit up to 6 suitcases. Tell us if you are travelling with oversized bags so we allocate the right vehicle.</li>
+        <li><strong>Kitesurfing and dive gear:</strong> Roof racks for kitesurfing bags and dive cases are available free when noted at booking.</li>
+        <li><strong>Child seats:</strong> Complimentary infant and booster seats are available on advance request. Share each child's age and weight in your WhatsApp message or booking form so we fit the correct seat.</li>
+        <li><strong>Accessibility or mobility needs:</strong> Message us before booking so we can advise on the most suitable vehicle rather than promise equipment we have not confirmed.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="night-arrivals">
+    <div class="container" style="max-width:1100px;margin:0 auto;">
+      <h2>Flight delays, waiting time and night arrivals</h2>
+      <p>Zanzibar flights often land late at night or after long connections. Here is how we handle timing so you are not left guessing at the airport.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1.25rem;">
+        <div class="card" style="padding:1.5rem;background:var(--card);border:1px solid var(--border);">
+          <h3 style="margin-top:0;">Delayed flights and 60 minutes free waiting</h3>
+          <p style="color:var(--muted);line-height:1.7;">Send your flight number when booking. We monitor the flight in real time, shift the pickup if it lands late, and include 60 minutes of free waiting from actual landing. If your airline cancels or diverts your flight, notify us on WhatsApp before the scheduled arrival time for a complimentary reschedule or cancellation.</p>
+        </div>
+        <div class="card" style="padding:1.5rem;background:var(--card);border:1px solid var(--border);">
+          <h3 style="margin-top:0;">Late-night and early-morning landings</h3>
+          <p style="color:var(--muted);line-height:1.7;">Standard airport dispatch runs 04:00–22:00 EAT with no night surcharge. If your flight lands outside those hours, send the flight details and overnight pickup is confirmed by our Mbuzini desk in writing before you travel — do not rely on an unconfirmed late-night arrival. Our WhatsApp office hours are 06:00–23:00 EAT daily; messages sent outside those hours are answered when the desk opens.</p>
+        </div>
+        <div class="card" style="padding:1.5rem;background:var(--card);border:1px solid var(--border);">
+          <h3 style="margin-top:0;">Long immigration or baggage queues</h3>
+          <p style="color:var(--muted);line-height:1.7;">The free waiting window starts at actual landing, not at the scheduled arrival time. If immigration or baggage takes longer than expected, message the booking chat before the 60 minutes end so we can coordinate with your driver.</p>
+        </div>
+      </div>
+      <p style="margin-top:1.25rem;">Read the full <a href="/cancellation/">cancellation and refund policy</a> and our <a href="/blog/zanzibar-visa-guide-2026/">Zanzibar visa guide</a> before you fly.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="payment">
+    <div class="container" style="max-width:1100px;margin:0 auto;">
+      <h2>Payment, deposit and cancellation</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;">
+        <div class="card" style="padding:1.5rem;background:var(--card);border:1px solid var(--border);">
+          <h3 style="margin-top:0;">0% advance deposit</h3>
+          <p style="color:var(--muted);line-height:1.7;">Reserve your airport transfer with your flight and hotel details and pay nothing in advance. Pay the driver on arrival in USD (2013 or newer notes), EUR or TZS cash.</p>
+        </div>
+        <div class="card" style="padding:1.5rem;background:var(--card);border:1px solid var(--border);">
+          <h3 style="margin-top:0;">Card payment link on request</h3>
+          <p style="color:var(--muted);line-height:1.7;">If you prefer to pay by card, ask on WhatsApp for a secure DPO or Pesapal payment link. We never collect card details through this website.</p>
+        </div>
+        <div class="card" style="padding:1.5rem;background:var(--card);border:1px solid var(--border);">
+          <h3 style="margin-top:0;">Free cancellation up to 24 hours</h3>
+          <p style="color:var(--muted);line-height:1.7;">Cancel or reschedule a private airport transfer free of charge up to 24 hours before pickup. Full terms, including flight cancellations and refunds, are on our <a href="/cancellation/">cancellation page</a>.</p>
+        </div>
+      </div>
+      <p style="margin-top:1.25rem;">Your published rate includes the vehicle, fuel, driver, flight tracking, 60 minutes of free waiting after landing, bottled water and luggage assistance. There is no night surcharge for pickups within standard dispatch hours (04:00–22:00 EAT).</p>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container" style="max-width:1100px;margin:0 auto;">
-      <h2>Frequently asked questions</h2>
-      <details class="faq-item"><summary>How much is a Zanzibar airport transfer?</summary><p>A private transfer from ZNZ costs $18 by sedan or $35 by van to Stone Town, $40–$50 to Matemwe, and $45 sedan / $50 van to Nungwi, Kendwa, Paje or Jambiani. All rates are per vehicle, not per person.</p></details>
-      <details class="faq-item"><summary>Do I need to pay a deposit?</summary><p>No. Airport transfers have a 0% deposit. Pay your driver on arrival. We never collect card details on the website.</p></details>
-      <details class="faq-item"><summary>What if my flight is delayed?</summary><p>We track your flight in real time and include 60 minutes of complimentary waiting time. Send your flight number on WhatsApp so the team can follow it.</p></details>
-      <details class="faq-item"><summary>Is this a Zanzibar taxi service?</summary><p>Yes — it is a private airport taxi with a fixed price confirmed in advance. Unlike an ordinary taxi, your driver tracks the flight and waits in arrivals with a nameboard. Rates are per vehicle, not per person.</p></details>
-      <details class="faq-item"><summary>How do I get from Zanzibar airport to my hotel?</summary><p>Book a private transfer before you fly. Your driver meets you in arrivals with a nameboard and drives directly to your hotel — no taxi queue, no haggling. Rates start at $18 per sedan to Stone Town; send your hotel name on WhatsApp for a fixed quote.</p></details>
-      <details class="faq-item"><summary>How much is a taxi from Zanzibar airport to Stone Town?</summary><p><a href="/transfers/airport-to-stone-town/">$18 by sedan or $35 by van</a>, per vehicle. For Nungwi, Kendwa, Paje or Jambiani the rate is $45 sedan / $50 van per vehicle.</p></details>
-      <details class="faq-item"><summary>How do I get from Zanzibar airport to Nungwi or Paje?</summary><p>A private Zanzibar airport transfer is $45 by sedan or $50 by van to <a href="/transfers/airport-to-nungwi/">Nungwi / Kendwa</a> or <a href="/transfers/airport-to-paje/">Paje / Jambiani</a>, per vehicle. The driver tracks your flight and waits 60 minutes at no charge.</p></details>
-      <details class="faq-item"><summary>How do I book a Zanzibar airport transfer?</summary><p>Send your flight number, arrival time, hotel name and group size to {{ site.contact.whatsapp_display }} on WhatsApp. The team confirms the vehicle, rate and pickup point before you travel.</p></details>
+      <h2>Pre-booked transfer vs airport taxi vs shared shuttle</h2>
+      <div class="table-responsive" style="overflow-x:auto;">
+        <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.93rem;background:var(--card);border:1px solid var(--border);">
+          <thead><tr style="background:var(--wood);color:var(--stone);"><th style="padding:0.75rem;text-align:left;">Factor</th><th style="padding:0.75rem;text-align:left;">Spice &amp; Sail private transfer</th><th style="padding:0.75rem;text-align:left;">Walk-up airport taxi</th><th style="padding:0.75rem;text-align:left;">Shared hotel shuttle</th></tr></thead>
+          <tbody>
+            <tr><td style="padding:0.75rem;border-bottom:1px solid var(--border);"><strong>Price agreed before landing</strong></td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Yes — published per-vehicle rate confirmed in writing</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">No — fare negotiated on arrival</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Usually per person; terms depend on the provider</td></tr>
+            <tr><td style="padding:0.75rem;border-bottom:1px solid var(--border);"><strong>Vehicle</strong></td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Private sedan or van for your party</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Taxi from the rank; vehicle type varies</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Shared with other guests</td></tr>
+            <tr><td style="padding:0.75rem;border-bottom:1px solid var(--border);"><strong>Route</strong></td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Direct to your hotel</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Direct if agreed with the driver</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Usually multiple hotel stops</td></tr>
+            <tr><td style="padding:0.75rem;border-bottom:1px solid var(--border);"><strong>Flight delay</strong></td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Flight tracked; 60 minutes free waiting from landing</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Not tracked; waiting terms agreed with the driver</td><td style="padding:0.75rem;border-bottom:1px solid var(--border);">Often fixed departure times; check with your hotel</td></tr>
+            <tr><td style="padding:0.75rem;"><strong>Payment</strong></td><td style="padding:0.75rem;">0% deposit; cash on arrival or card link on request</td><td style="padding:0.75rem;">Usually cash on arrival</td><td style="padding:0.75rem;">Varies by provider</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1rem;">Because our rates are charged per vehicle, the cost per person falls when a couple or small group travels together. For a like-for-like price comparison with a Zanzibar taxi company, see our route-by-route <a href="/vs/taxi-trip-zanzibar/">Spice &amp; Sail vs Taxi Trip Zanzibar</a> page using their checked public rates.</p>
+      <p>Staying in a partner hotel or beach villa? Our drivers deliver directly to hotels across the island, including <a href="/transfers/hotel-the-one-resort/">The One Resort</a>, <a href="/transfers/hotel-le-paradis-boutique/">Le Paradis Boutique</a>, <a href="/transfers/hotel-mkeka-spice-lodge/">Mkeka Spice Lodge</a> and <a href="/transfers/hotel-island-stone-town/">The Island Stonetown</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container" style="max-width:1100px;margin:0 auto;">
+      <h2>Who you are booking with</h2>
+      <p>Spice &amp; Sail Zanzibar is a locally owned tour and transfer operator based in Mbuzini, Zanzibar, Tanzania, operated by Phima East Africa Limited (Reg. No. Z0000093570). The same local team arranges your private airport transfer, island tours, mainland safaris and multi-day packages, so you are not handing your arrival details to an anonymous third-party reseller. See our full <a href="/pricing/">published pricing</a>, learn more <a href="/about/">about Spice &amp; Sail Zanzibar</a>, or ask us on WhatsApp at {{ site.contact.whatsapp_display }}.</p>
+      <p style="margin-top:1rem;">After you check in, you can add a <a href="/tours/stone-town-walking-tour/">Stone Town walking tour</a>, a <a href="/tours/spice-farm/">spice farm tour</a>, a <a href="/tours/safari-blue/">Safari Blue</a> day or a full <a href="/packages/zanzibar-essentials-3day/">3-Day Zanzibar Essentials package</a>. Browse <a href="/tours/">all Zanzibar tours</a> or send us your dates for a <a href="/custom-itinerary/">custom itinerary</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container" style="max-width:1100px;margin:0 auto;">
+      <h2>Zanzibar airport transfer FAQs</h2>
+      <div style="display:grid;gap:1rem;">
+        <details class="faq-item"><summary>How much is a Zanzibar airport transfer from ZNZ?</summary><p>Published rates from Abeid Amani Karume International Airport (ZNZ) are: Stone Town {% catPrice "airport-transfer-znz-to-stone-town" %}; Fumba {% catPrice "airport-transfer-znz-to-fumba" %}; Matemwe / Kiwengwa / Pongwe {% catPrice "airport-transfer-znz-to-matemwe" %}; Nungwi / Kendwa {% catPrice "airport-transfer-znz-to-nungwikendwa" %}; Paje / Jambiani / Bwejuu {% catPrice "airport-transfer-znz-to-pajejambiani" %}; Kizimkazi / Makunduchi / Michamvi {% catPrice "airport-transfer-znz-to-kizimkazi" %}. All rates are per private vehicle, not per person.</p></details>
+        <details class="faq-item"><summary>Do I need to pay a deposit?</summary><p>No. Airport transfers have a 0% advance deposit. Pay your driver on arrival in USD (2013 or newer notes), EUR or TZS cash, or ask us for a secure DPO or Pesapal card link on WhatsApp. We never collect card details on this website.</p></details>
+        <details class="faq-item"><summary>What if my flight is delayed?</summary><p>We track your flight in real time and include 60 minutes of complimentary waiting time from actual landing, so a delayed arrival does not add a fee. Send your flight number on WhatsApp when booking. If your airline cancels or diverts your flight, notify us before the scheduled arrival time for a complimentary reschedule or cancellation.</p></details>
+        <details class="faq-item"><summary>Where do I meet my driver at Zanzibar airport?</summary><p>After you clear immigration and collect your bags, walk into the arrivals hall and look for your name on a Spice &amp; Sail nameboard. Your driver helps with luggage and takes you to your air-conditioned vehicle. The exact terminal and pickup point are confirmed with your booking; if you cannot see your driver, message our WhatsApp number.</p></details>
+        <details class="faq-item"><summary>Do you provide child seats?</summary><p>Yes. Complimentary infant and booster seats are available on advance request. Share each child's age and weight in your WhatsApp message or booking form so we bring the correct seat.</p></details>
+        <details class="faq-item"><summary>How much luggage fits in the vehicle?</summary><p>Sedans carry 1–3 guests and up to 3 standard suitcases. Vans carry 4–6 guests and up to 6 suitcases. Roof racks for kitesurfing bags and dive cases are available free when noted at booking. For groups over 10 guests or unusual gear, message WhatsApp for a vehicle combination and quote.</p></details>
+        <details class="faq-item"><summary>What happens if my flight lands late at night?</summary><p>Standard airport dispatch runs 04:00–22:00 EAT with no night surcharge. If your flight lands outside those hours, send the details and overnight pickup is confirmed by our Mbuzini desk in writing before you travel. Our WhatsApp office hours are 06:00–23:00 EAT daily. See more in the <a href="/cancellation/">cancellation and refund policy</a>.</p></details>
+        <details class="faq-item"><summary>What payment methods do you accept for airport transfers?</summary><p>Pay the driver on arrival in USD (2013 or newer notes), EUR or TZS cash, or request a secure DPO or Pesapal card payment link on WhatsApp before arrival. Airport transfers require no advance deposit and we never collect card details on this website.</p></details>
+        <details class="faq-item"><summary>Is this a Zanzibar taxi service?</summary><p>Yes — it is a pre-booked private airport taxi with a fixed price confirmed in advance and charged per vehicle, not per person. Unlike a walk-up taxi from the airport rank, your driver tracks your flight, waits in arrivals with a nameboard and drives you directly to your hotel.</p></details>
+        <details class="faq-item"><summary>How do I get from Zanzibar airport to my hotel?</summary><p>Book a private transfer before you fly. Send your flight number, arrival time, hotel name and group size on WhatsApp or through the arrival form above. Your driver meets you in arrivals with a nameboard and drives directly to your hotel; there is no taxi queue and no haggling. Rates start with a sedan to Stone Town at {% catPrice "airport-transfer-znz-to-stone-town" %} per vehicle.</p></details>
+        <details class="faq-item"><summary>How much is a transfer from Zanzibar airport to Nungwi or Paje?</summary><p>Nungwi and Kendwa are {% catPrice "airport-transfer-znz-to-nungwikendwa" %} per vehicle, typically 70–90 minutes. Paje, Jambiani and Bwejuu are {% catPrice "airport-transfer-znz-to-pajejambiani" %} per vehicle, typically 55–70 minutes. Both include flight tracking and 60 minutes of free waiting after landing.</p></details>
+        <details class="faq-item"><summary>Can I book a return transfer to Zanzibar airport?</summary><p>Yes. Send both your arrival and departure flight details when booking. The team confirms the return rate on WhatsApp and schedules your hotel pickup with enough time for check-in. Return transfers are quoted for your exact dates and vehicle.</p></details>
+        <details class="faq-item"><summary>How do I book a Zanzibar airport transfer?</summary><p>Use the <a href="#airport-enquiry">arrival form</a> on this page or message {{ site.contact.whatsapp_display }} on WhatsApp with your flight number, arrival date and time, hotel name or address, passengers, luggage and children's ages. The team confirms the vehicle, rate and pickup point before you travel. No deposit is needed.</p></details>
+      </div>
     </div>
   </section>
 
@@ -192,13 +310,17 @@ preload_image: "zanzibar-airport-transfer-private-minivan-taxi.jpg"
         "@id": "https://spiceandsail.com/zanzibar-airport-transfer/#service",
         "name": "Zanzibar Airport Transfer",
         "serviceType": "Airport transfer",
-        "provider": {"@type": "TravelAgency", "name": "Spice and Sail", "url": "https://spiceandsail.com"},
+        "provider": {
+          "@type": "TravelAgency",
+          "@id": "https://spiceandsail.com/#organization",
+          "name": "Spice and Sail Zanzibar"
+        },
         "areaServed": "Zanzibar, Tanzania",
         "offers": {
           "@type": "AggregateOffer",
           "priceCurrency": "USD",
-          "lowPrice": 18,
-          "highPrice": 50,
+          "lowPrice": {{ airportSlugs | catMinMany }},
+          "highPrice": {{ airportSlugs | catMaxMany }},
           "offerCount": "6",
           "url": "https://spiceandsail.com/zanzibar-airport-transfer/"
         }
@@ -207,10 +329,19 @@ preload_image: "zanzibar-airport-transfer-private-minivan-taxi.jpg"
         "@type": "FAQPage",
         "@id": "https://spiceandsail.com/zanzibar-airport-transfer/#faq",
         "mainEntity": [
-          {"@type":"Question","name":"How much is a Zanzibar airport transfer?","acceptedAnswer":{"@type":"Answer","text":"A private transfer from ZNZ costs $18 by sedan or $35 by van to Stone Town, $40-$50 to Matemwe, and $45 sedan / $50 van to Nungwi, Kendwa, Paje or Jambiani. All rates are per vehicle, not per person."}},
-          {"@type":"Question","name":"Do I need to pay a deposit?","acceptedAnswer":{"@type":"Answer","text":"No. Airport transfers have a 0% deposit. Pay the driver on arrival. We never collect card details on the website."}},
-          {"@type":"Question","name":"What if my flight is delayed?","acceptedAnswer":{"@type":"Answer","text":"We track your flight in real time and include 60 minutes of complimentary waiting time. Send your flight number on WhatsApp so the team can follow it."}},
-          {"@type":"Question","name":"Is this a Zanzibar taxi service?","acceptedAnswer":{"@type":"Answer","text":"Yes - it is a private airport taxi with a fixed price confirmed in advance. Your driver tracks the flight and waits in arrivals with a nameboard. Rates are per vehicle, not per person."}},{"@type":"Question","name":"How do I get from Zanzibar airport to my hotel?","acceptedAnswer":{"@type":"Answer","text":"Book a private transfer before you fly. Your driver meets you in arrivals with a nameboard and drives directly to your hotel - no taxi queue, no haggling. Rates start at $18 per sedan to Stone Town; send your hotel name on WhatsApp for a fixed quote."}},{"@type":"Question","name":"How much is a taxi from Zanzibar airport to Stone Town?","acceptedAnswer":{"@type":"Answer","text":"$18 by sedan or $35 by van, per vehicle. For Nungwi, Kendwa, Paje or Jambiani the rate is $45 sedan / $50 van per vehicle."}},{"@type":"Question","name":"How do I get from Zanzibar airport to Nungwi or Paje?","acceptedAnswer":{"@type":"Answer","text":"A private Zanzibar airport transfer is $45 by sedan or $50 by van to Nungwi / Kendwa or Paje / Jambiani, per vehicle. The driver tracks your flight and waits 60 minutes at no charge."}},{"@type":"Question","name":"How do I book a Zanzibar airport transfer?","acceptedAnswer":{"@type":"Answer","text":"Send your flight number, arrival time, hotel name and group size to +255 707 939 265 on WhatsApp. The team confirms the vehicle, rate and pickup point before you travel."}}
+          {"@type":"Question","name":"How much is a Zanzibar airport transfer from ZNZ?","acceptedAnswer":{"@type":"Answer","text":"Published rates from Abeid Amani Karume International Airport (ZNZ) are: Stone Town {% catPrice "airport-transfer-znz-to-stone-town" %}; Fumba {% catPrice "airport-transfer-znz-to-fumba" %}; Matemwe / Kiwengwa / Pongwe {% catPrice "airport-transfer-znz-to-matemwe" %}; Nungwi / Kendwa {% catPrice "airport-transfer-znz-to-nungwikendwa" %}; Paje / Jambiani / Bwejuu {% catPrice "airport-transfer-znz-to-pajejambiani" %}; Kizimkazi / Makunduchi / Michamvi {% catPrice "airport-transfer-znz-to-kizimkazi" %}. All rates are per private vehicle, not per person."}},
+          {"@type":"Question","name":"Do I need to pay a deposit?","acceptedAnswer":{"@type":"Answer","text":"No. Airport transfers have a 0% advance deposit. Pay your driver on arrival in USD (2013 or newer notes), EUR or TZS cash, or ask us for a secure DPO or Pesapal card link on WhatsApp. We never collect card details on this website."}},
+          {"@type":"Question","name":"What if my flight is delayed?","acceptedAnswer":{"@type":"Answer","text":"We track your flight in real time and include 60 minutes of complimentary waiting time from actual landing, so a delayed arrival does not add a fee. Send your flight number on WhatsApp when booking. If your airline cancels or diverts your flight, notify us before the scheduled arrival time for a complimentary reschedule or cancellation."}},
+          {"@type":"Question","name":"Where do I meet my driver at Zanzibar airport?","acceptedAnswer":{"@type":"Answer","text":"After you clear immigration and collect your bags, walk into the arrivals hall and look for your name on a Spice & Sail nameboard. Your driver helps with luggage and takes you to your air-conditioned vehicle. The exact terminal and pickup point are confirmed with your booking; if you cannot see your driver, message our WhatsApp number."}},
+          {"@type":"Question","name":"Do you provide child seats?","acceptedAnswer":{"@type":"Answer","text":"Yes. Complimentary infant and booster seats are available on advance request. Share each child's age and weight in your WhatsApp message or booking form so we bring the correct seat."}},
+          {"@type":"Question","name":"How much luggage fits in the vehicle?","acceptedAnswer":{"@type":"Answer","text":"Sedans carry 1-3 guests and up to 3 standard suitcases. Vans carry 4-6 guests and up to 6 suitcases. Roof racks for kitesurfing bags and dive cases are available free when noted at booking. For groups over 10 guests or unusual gear, message WhatsApp for a vehicle combination and quote."}},
+          {"@type":"Question","name":"What happens if my flight lands late at night?","acceptedAnswer":{"@type":"Answer","text":"Standard airport dispatch runs 04:00-22:00 EAT with no night surcharge. If your flight lands outside those hours, send the details and overnight pickup is confirmed by our Mbuzini desk in writing before you travel. Our WhatsApp office hours are 06:00-23:00 EAT daily. See more in the cancellation and refund policy."}},
+          {"@type":"Question","name":"What payment methods do you accept for airport transfers?","acceptedAnswer":{"@type":"Answer","text":"Pay the driver on arrival in USD (2013 or newer notes), EUR or TZS cash, or request a secure DPO or Pesapal card payment link on WhatsApp before arrival. Airport transfers require no advance deposit and we never collect card details on this website."}},
+          {"@type":"Question","name":"Is this a Zanzibar taxi service?","acceptedAnswer":{"@type":"Answer","text":"Yes - it is a pre-booked private airport taxi with a fixed price confirmed in advance and charged per vehicle, not per person. Unlike a walk-up taxi from the airport rank, your driver tracks your flight, waits in arrivals with a nameboard and drives you directly to your hotel."}},
+          {"@type":"Question","name":"How do I get from Zanzibar airport to my hotel?","acceptedAnswer":{"@type":"Answer","text":"Book a private transfer before you fly. Send your flight number, arrival time, hotel name and group size on WhatsApp or through the arrival form above. Your driver meets you in arrivals with a nameboard and drives directly to your hotel; there is no taxi queue and no haggling. Rates start with a sedan to Stone Town at {% catPrice "airport-transfer-znz-to-stone-town" %} per vehicle."}},
+          {"@type":"Question","name":"How much is a transfer from Zanzibar airport to Nungwi or Paje?","acceptedAnswer":{"@type":"Answer","text":"Nungwi and Kendwa are {% catPrice "airport-transfer-znz-to-nungwikendwa" %} per vehicle, typically 70-90 minutes. Paje, Jambiani and Bwejuu are {% catPrice "airport-transfer-znz-to-pajejambiani" %} per vehicle, typically 55-70 minutes. Both include flight tracking and 60 minutes of free waiting after landing."}},
+          {"@type":"Question","name":"Can I book a return transfer to Zanzibar airport?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send both your arrival and departure flight details when booking. The team confirms the return rate on WhatsApp and schedules your hotel pickup with enough time for check-in. Return transfers are quoted for your exact dates and vehicle."}},
+          {"@type":"Question","name":"How do I book a Zanzibar airport transfer?","acceptedAnswer":{"@type":"Answer","text":"Use the arrival form on this page or message +255 707 939 265 on WhatsApp with your flight number, arrival date and time, hotel name or address, passengers, luggage and children's ages. The team confirms the vehicle, rate and pickup point before you travel. No deposit is needed."}}
         ]
       }
     ]

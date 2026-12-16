@@ -71,6 +71,20 @@ Actions:
    present) — keep the brand-preserving ≤60-char title clamp; do not copy
    their keyword-stuffed “No Taxi Rank Chaos” title style.
 
+**Implemented 16 Dec 2026**: `/zanzibar-airport-transfer/` rebuilt to 2,843
+main-content words (target 2,500–3,000), with a six-zone route→price table
+(sedan/van via `catPrice`), destination-route links, arrival/terminal steps,
+flight-delay and 60-minute wait rule, luggage/child-seat limits, payment
+methods, night-arrival rules, honest pre-booked-vs-taxi-vs-shuttle table,
+booking checklist and 13 FAQs (visible + FAQPage schema). All page prices and
+Service `AggregateOffer` bounds now derive from the catalogue
+(`lowPrice` 18, `highPrice` 50; `catMin`/`catMax` fixed to span vehicle
+prices). The blog cost guide's Matemwe row now uses the Matemwe slug, the
+Kizimkazi/Michamvi row uses the Kizimkazi slug with 70–100 min, passenger/
+luggage wording matches sedan 1–3 / van 4–6, unsourced dollar claims were
+removed, and it now carries 6 contextual links to the money page. Title 56
+chars with brand; meta description 138 chars; 219/219 tests pass.
+
 ### P1 — Attraction pages: title specificity + depth on two proven queries
 
 Evidence: Kuza Cave queries drive 32 impressions at pos 60.4 (plus 4 at 60.8
