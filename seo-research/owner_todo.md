@@ -6,6 +6,18 @@ Status note (2026-12-15): PR #3 is merged (`44a9447`), the 8 new pages are live 
 author bylines, and follow-up commits `134ae21` / `ca2b2c4` are deployed. Items marked DONE were completed
 on 15 Dec; the rest still need the owner.
 
+## SEO roadmap 26-item audit (16 Dec 2026)
+
+- [x] **All 26 roadmap steps audited against live evidence**: tally Done 18 · Partial 5 · Pending owner 2 · Blocked by data history 1. Full table: `/root/spiceandsail-seo-roadmap-audit-2026-12-16.md` (repo `seo-research/seo-roadmap-audit-2026-12-16.md`).
+- [x] **Technical crawl clean**: 473 HTML pages, 310 indexable, 0 broken internal links (Kizimkazi page added), 0 duplicate titles/descriptions, one H1 per page, 0 images without alt, 1,091 JSON-LD blocks valid.
+- [x] **Titles**: 310/310 indexable pages brand-carrying and ≤60 chars (brand-preserving clamp).
+- [x] **CLS fixed**: removed `content-visibility:auto` on sections and hotel cards — homepage and `/hotels/` went from CLS 1.002 to 0.002 live. LCP remains network-bound (~3.3s live on TZ mobile).
+- [x] **Kizimkazi route page live**: `/transfers/airport-to-kizimkazi/`, $50 per vehicle, 70–100 min, fixing 2 broken links; sitemap 310 submitted with 0 errors.
+- [x] **Money tracking confirmed**: `whatsapp_conversion_click`, `lead_submitted`, `transfer_quote_calculated` already key events. 90d: WhatsApp 373 clicks/59 users; conversion clicks 14/8; quotes 13/6. Homepage drives 8 conversions + 7 quotes; `/transfers` 3 + 3.
+- [ ] **Bing Webmaster Tools**: verify the domain and send the `msvalidate.01` code — the only roadmap item still half-done. `seo.njk` already renders the tag when `site.verification.bing` is set.
+- [ ] **Revenue values**: send booking values or a monthly booking export if you want true revenue-per-page in GA4; current proxy is WhatsApp conversions/quotes.
+- [ ] **Content decay waits for history**: GSC property starts 17 Nov 2026, so prior-90-day data is 0 rows. The 13 Jan automation starts the comparison series.
+
 ## Prices / commercial terms
 - [ ] **Stay & Sail (Le Paradis) package price** — confirm seasonal rates (room type × season × pax) to publish on `/packages/stay-and-sail-le-paradis/`. Until then the page asks for a quote (visible `TODO_OWNER` placeholder removed).
 - [ ] **Group/corporate B2B desk rates** — confirm net-rate or commission policy for hotels/tour desks to publish on `/groups-corporate/` (visible placeholder removed; page asks for details).
