@@ -67,6 +67,20 @@ Baseline: Spice & Sail in Google top-10 for **0/50** buyer questions and **0/18*
 - [ ] **Monthly pitch/rerun**: submit profiles to TourRadar + SafariBookings A–Z + TourHQ (same canonical sentence + /pricing/ rates); answer recurring r/zanzibar + FB-group threads as yourself; re-run the 50 questions + 10 logged-out ChatGPT/Perplexity spot-checks in a normal browser. Paste-ready copy, review-request template and community drafts: `/root/spiceandsail-listing-pitch-pack.md` (repo copy `seo-research/listing-pitch-pack.md`).
 - [x] **Entity fix shipped 16 Dec** (`7c043f4`): Serper still showed the site absent even for bare “Spice and Sail Zanzibar”. Fixed by answering “What is Spice and Sail Zanzibar?” as first homepage FAQ, retitling /about/ to that question with a 4-question brand FAQ + FAQPage schema, adding a sitewide footer “About Spice & Sail Zanzibar” link (the page was previously linked from almost nowhere), and a “best Zanzibar tour operators” passage + FAQ on /alternatives/. All /vs/ + /alternatives/ URLs indexed (GSC PASS 16 Dec) — no manual Request Indexing needed.
 
+## Brand & identity everywhere (added 16 Dec 2026)
+
+Full playbook: `/root/spiceandsail-brand-identity-optimization.md` (repo copy `seo-research/brand-identity-optimization.md`) — canonical identity sheet to paste identically on every platform. Evidence 16 Dec: GBP exists but sparse + zero reviews; **no TripAdvisor listing found**; **no Bing Places/Webmaster**; Trustpilot profile unverified (site links it; zero indexed results — check/claim in your browser); ChatGPT Business Hub unclaimed. No platform credentials exist in the vault, so claims are owner-login steps (~15 min each with the paste copy):
+
+- [ ] **ChatGPT Business Hub**: create/claim “Spice & Sail Zanzibar” from your hub link — description, logo, Mbuzini address, WhatsApp/hours, links to /pricing/ + /about/.
+- [ ] **GBP dashboard fields**: categories (Tour operator primary; Airport shuttle, Boat tour agency, Travel agency), phone/WhatsApp, hours, per-service listings with prices, real photos, attributes only if true (see `gbp-action-plan.md`). Then post-tour review asks (pitch-pack template).
+- [ ] **Bing Places + Webmaster**: bingplaces.com claim/import from Google then correct to canonical sheet; add site in Bing Webmaster (send the `msvalidate.01` code and it will be shipped).
+- [ ] **TripAdvisor**: create the listing (none exists) — send us the live URL to wire into footer/schema sameAs.
+- [ ] **Trustpilot**: open trustpilot.com/review/spiceandsail.com in your browser; claim/create at trustpilot.com/business if unclaimed/empty; invite only genuine past guests.
+- [ ] **Social consistency**: same name/bio/link/WhatsApp on FB/IG/YT/TikTok; resolve TikTok handle (@spiceandsailtours vs @spiceandsailzanzibar pattern — possible split account).
+- [ ] **Apple Maps** via Apple Business Connect (no listing found).
+- [ ] Skip blanket “198+ directory” blasts — evidenced ~12 surfaces only (see playbook §2).
+- [x] **Tier-2 hotels indexed 16 Dec** (`e21f2c6`): 12 next GSC-demand hotel pages promoted with transfer-price + nearby-tours enrichment; sitemap 309. Watch GSC from 17 Dec; next tier only on evidence.
+
 ## Optional / future
 - [ ] CrUX/field CWV review (no field data available to me).
 - [ ] Email capture ESP + consent for the "Zanzibar planning guide" lead magnet (draft outline in MONETIZE.md §2).
