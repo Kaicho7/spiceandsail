@@ -10,6 +10,8 @@ Method (Semrush keyword-mapping guide, applied):
 4. Optimize in priority order; fix mismatches/cannibalization before creating new pages.
 5. Re-run each 28-day cycle; full mapping review quarterly (next: 13 Mar 2027).
 
+AI prompts: the 50-question AEO baseline is mapped one-prompt-to-one-page in `seo-research/ai-prompt-map.md` (Semrush keyword-mapping method applied to AI search).
+
 Rules: hotel-name queries map to the property page Google already serves (Tier-3 noindex properties stay routed to `/hotels/` by policy). Money clusters override the ranking URL when Google serves a weaker or cannibalizing page. Old 2025/guide URLs are shown separately as `redirect`.
 
 ## Cluster overview
