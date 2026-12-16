@@ -839,6 +839,13 @@ for h in hotels_build:
     )
     (PAGES_HOTELS / f"{slug}.njk").write_text(front + content)
 
+ATTRACTION_TITLE_OVERRIDES = {
+    "kuza-cave": "Kuza Cave, Jambiani: Entry, Hours & Guide | Spice and Sail",
+    "prison-island-changuu": "Prison Island Zanzibar: Tortoises & Tours | Spice & Sail",
+    "jozani-chwaka-bay-nat-park": "Jozani Forest Zanzibar: Red Colobus & Tours | Spice & Sail",
+    "the-rock-restaurant": "The Rock Restaurant Zanzibar: Menu & Views | Spice & Sail",
+}
+
 # Verified tour prices for attractions that have a catalogue-backed day tour.
 # All other attractions get an empty block and keep the generic "ask for a quote" copy.
 ATTRACTION_PRICED_TOURS = {
@@ -926,7 +933,7 @@ for a in attractions_build:
         "---\n"
         "layout: layouts/base.njk\n"
         f'permalink: "/attractions/{slug}/"\n'
-        f"title: {yaml_str('Kuza Cave, Jambiani: Entry, Hours & Guide | Spice and Sail' if slug == 'kuza-cave' else make_title(name, a.get('zone') or 'Zanzibar'))}\n"
+        f"title: {yaml_str(ATTRACTION_TITLE_OVERRIDES.get(slug) or make_title(name, a.get('zone') or 'Zanzibar'))}\n"
         f"description: {yaml_str('Plan a Kuza Cave visit in Jambiani: entry fee, opening hours, cultural history, and swim tips. Add optional tours or private transport on WhatsApp.' if slug == 'kuza-cave' else (a.get('meta_description') or truncate(desc)))}\n"
         "lang: en\n"
         f'og_image: "{photo}"\n'

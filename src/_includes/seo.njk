@@ -62,10 +62,10 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["TravelAgency", "LocalBusiness"],
+      "@type": ["TravelAgency", "LocalBusiness", "Organization"],
       "@id": "{{ SITE_URL | safe }}/#organization",
       "name": "Spice & Sail Zanzibar",
-      "alternateName": ["Spice and Sail", "Spice & Sail"],
+      "alternateName": ["Spice and Sail Zanzibar", "Spiceandsail", "Spiceandsail Zanzibar", "Spice & Sail", "Spice and Sail"],
       "legalName": "Phima East Africa Limited",
       "identifier": {
         "@type": "PropertyValue",
@@ -153,6 +153,15 @@
       ],
       "hasMap": "{{ site.social.google_maps }}",
       "knowsLanguage": ["en", "sw", "it", "de", "fr", "pl", "ar", "ru"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ SITE_URL | safe }}/#website",
+      "url": "{{ SITE_URL | safe }}/",
+      "name": "Spice & Sail Zanzibar",
+      "alternateName": ["Spice and Sail Zanzibar", "Spiceandsail"],
+      "publisher": { "@id": "{{ SITE_URL | safe }}/#organization" },
+      "inLanguage": "en"
     }{% if tour_slug %}{% set tour_review_count = 0 %}{% set tour_rating_sum = 0 %}{% for r in (reviews | default(data.reviews) | default([])) %}{% if r.approved == true and r.service == tour_slug %}{% set tour_review_count = tour_review_count + 1 %}{% set tour_rating_sum = tour_rating_sum + r.rating %}{% endif %}{% endfor %}{% set tour_avg_rating = 0 %}{% if tour_review_count > 0 %}{% set tour_avg_rating = tour_rating_sum / tour_review_count %}{% endif %}{% set tour_min = tour_slug | catMin %}{% set tour_max = tour_slug | catMax %}{% set cleanTourTitle = (tour_name or computedTitle) | cleanTourName %}{% set priceValidUntil = "2027-12-31" %}{% set tourService = (conciergeCat.services | default([]) | findBySlug(tour_slug)) %}{% set isTransferSlug = (tourService and tourService.type == 'transfer') or page.url.startsWith('/transfers/') %}{% if (not isTransferSlug) and (tour_review_count >= 1 or (tour_min != null and tour_max != null)) %},
     {
       "@type": "Product",
@@ -203,6 +212,7 @@
       "name": {{ pageTitle | seoTitle | json | safe }},
       "description": {{ pageDesc | seoDesc | json | safe }},
       "inLanguage": "{{ lang or 'en' }}",
+      "isPartOf": { "@id": "{{ SITE_URL | safe }}/#website" },
       "dateModified": "{{ page.inputPath | fileMtime }}"
     },
     {

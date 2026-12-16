@@ -174,3 +174,55 @@ directories per pitch pack. **We then:** verify each profile publicly,
 add URLs to site.json/schema, resubmit sitemap, and track monthly via
 the Serper brand audit + GA4 `chatgpt.com / ai-assistant` + Bing AI
 Performance (once Webmaster is added).
+
+## 5. Brand-SERP re-audit 16 Dec 2026 (evening) — KG exists; site absent on exact-name variants
+
+Method: Serper Google (`gl=tz` primary, `gl=us` comparative, 20 results
+per query) via the new reproducible monitor
+`seo-research/scripts/brand_serp_check.py`; baseline summary
+`seo-research/data/brand-serp-2026-12-16.csv`. Places endpoint checked the
+public GBP website URL.
+
+| Query | gl=tz | gl=us |
+|---|---|---|
+| `spiceandsail` | site owns #1–#4 (`/about/`, `/`, `/contact/`, `/packages/`) | site absent top 20 (top result unrelated) |
+| `spice & sail zanzibar` | site absent top 20 | site absent top 20; Knowledge Graph panel present, website `http://spiceandsail.com/` |
+| `spice and sail zanzibar` | site absent top 20 | site absent top 20; same KG panel, website `http://spiceandsail.com/` |
+| `spice & sail` | #4 homepage | #2 `/packages/` |
+| `spice and sail` | absent top 20 (generic Zanzibar spice-route page #1) | #1 homepage (+ #6 Instagram `@spiceandsailzanzibar`) |
+
+Serper Places for “Spice & Sail Zanzibar” (gl=tz): single listing
+“Spice & Sail Zanzibar · Mbuzini, Zanzibar”, website
+**http://spiceandsail.com/**, rating/reviews `None` (zero reviews).
+
+Interpretation: Google already has an entity node (visible as the KG on
+gl=us), but (a) the listing/KG website is the non-canonical `http` URL,
+(b) the spelled-out phrase “Spice and Sail Zanzibar” was absent from the
+homepage visible copy (0 occurrences before this commit), and (c) the
+graph had no `WebSite` node.
+
+Shipped on-site in this cycle:
+- **Organization schema**: `@type` now `["TravelAgency","LocalBusiness","Organization"]`;
+  `alternateName` = `["Spice and Sail Zanzibar","Spiceandsail","Spiceandsail Zanzibar","Spice & Sail","Spice and Sail"]`.
+- **New `WebSite` node** sitewide (`#website`, `url`, name, `alternateName`
+  incl. “Spice and Sail Zanzibar”/“Spiceandsail”, `publisher` → `#organization`);
+  tour `WebPage` nodes now carry `isPartOf: #website`.
+- **Homepage copy/meta**: meta description (154 chars) includes both
+  “Spice and Sail Zanzibar” and “Spice & Sail Zanzibar”; “Why Book Direct”
+  subtitle visibly names “Spice and Sail Zanzibar (Spice & Sail)”.
+- **Footer copyright** sitewide: “© 2026 Spice and Sail Zanzibar
+  (spiceandsail.com) — Operated by Phima East Africa Limited …”.
+- Brand SERP monitor + baseline CSV committed
+  (`seo-research/scripts/brand_serp_check.py`,
+  `seo-research/data/brand-serp-2026-12-16.csv`); run monthly alongside the
+  28-day GSC cycle and compare against the baseline.
+
+New owner action (first, 2 minutes):
+- [ ] **GBP website field**: change `http://spiceandsail.com/` to
+  `https://spiceandsail.com/` in the Google Business Profile dashboard. It
+  is the likely source of the Places/KG `http` URL; re-run `brand_serp_check.py`
+  after saving and verify the KG/Places URL updates over the following weeks.
+
+Remaining platform claims (§2) and genuine post-tour reviews remain the
+main off-site levers; exact-name visibility will not be fixed by on-site
+schema alone.
