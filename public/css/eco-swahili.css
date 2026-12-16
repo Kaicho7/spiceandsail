@@ -100,7 +100,8 @@ button,input,select,textarea{max-width:100%}
 .container{width:100%;max-width:var(--max-width);margin:0 auto;padding-inline:clamp(1rem,3vw,2rem)}
 .content{padding:0 0 clamp(2rem,4vw,3.5rem)}
 .section{padding-block:clamp(2.75rem,5vw,4.75rem)}
-main>.section{content-visibility:auto;contain-intrinsic-size:auto 800px}
+/* content-visibility removed (16 Dec 2026): 800px intrinsic estimate vs real
+   section heights caused late expansions and CLS 1.0 on the homepage. */
 .section-alt{background:var(--card);border-block:1px solid var(--border)}
 .section-gradient{background:linear-gradient(180deg,var(--stone) 0%,var(--stone-deep) 52%,var(--stone) 100%)}
 .section-dark{background:var(--wood);color:var(--stone)}
@@ -501,7 +502,8 @@ main:not(.home) .hero-subtitle{max-width:64ch;margin:0 auto;color:#efe5d6;font-s
 .gallery-lightbox-close{position:absolute;top:1rem;right:1.5rem;color:#fff;font-size:2rem;cursor:pointer;background:none;border:none;line-height:1}
 
 /* Directory & Map Utilities */
-.hotel-card{content-visibility:auto;contain-intrinsic-size:auto 430px}
+/* .hotel-card content-visibility removed (16 Dec 2026): intrinsic 430px vs
+   real card heights caused CLS 1.0 on /hotels/. */
 #hotels-load-more-wrap[hidden]{display:none!important}
 #hotels-load-more{min-width:220px}
 .sns-map-click-to-load{min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-3);padding:var(--space-6) var(--space-4);background:linear-gradient(135deg,rgba(213,226,204,.55),rgba(205,228,225,.55));color:var(--wood);text-align:center;border:1px solid var(--border);border-radius:var(--border-radius-lg)}
