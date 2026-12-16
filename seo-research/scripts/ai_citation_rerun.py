@@ -64,21 +64,31 @@ stamp = __import__('datetime').date.today().isoformat()
 jsonl = os.path.join(args.out, f'serper-{stamp}.jsonl')
 dom = collections.Counter()
 spice_q = 0
+mention_q = 0
 with open(jsonl, 'w', encoding='utf-8') as out:
     for n, q in questions:
         payload = json.dumps({'q': q, 'gl': 'tz', 'hl': 'en', 'num': 10}).encode()
         req = urllib.request.Request('https://google.serper.dev/search', data=payload,
                                      headers={'X-API-KEY': key, 'Content-Type': 'application/json'})
         d = json.loads(urllib.request.urlopen(req, timeout=40).read().decode())
-        org = [{'pos': o.get('position'), 'title': o.get('title', '')[:110], 'link': o.get('link', '')}
+        # Ghost-citation tracking (16 Dec 2026): record CITED (our URL in the
+        # result set / source list) separately from MENTIONED (brand named in
+        # a result title/snippet). Engines can cite a page without naming the
+        # brand; the rerun must count both, not just top-10 presence.
+        org = [{'pos': o.get('position'), 'title': o.get('title', '')[:110],
+                'snippet': o.get('snippet', '')[:220], 'link': o.get('link', '')}
                for o in d.get('organic', [])[:10]]
         for o in org:
             dom[host(o['link'])] += 1
         hit = [o for o in org if 'spiceandsail' in o['link']]
         if hit:
             spice_q += 1
+        if any('spice' in (o['title'] + ' ' + o['snippet']).lower() and
+               'sail' in (o['title'] + ' ' + o['snippet']).lower() for o in org):
+            mention_q += 1
         out.write(json.dumps({'n': n, 'q': q, 'organic': org}, ensure_ascii=False) + '\n')
-print(f'spiceandsail.com in top10: {spice_q}/{len(questions)} (baseline 15 Dec 2026: 0/50)')
+print(f'spiceandsail.com CITED (top10 URL): {spice_q}/{len(questions)} (baseline 15 Dec 2026: 0/50)')
+print(f'brand MENTIONED in any top10 title/snippet: {mention_q}/{len(questions)} (baseline 15 Dec 2026: not measured)')
 print('top domains:', dom.most_common(10))
 
 if args.baseline and os.path.exists(args.baseline):

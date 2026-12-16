@@ -368,9 +368,21 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("seoTitle", (str, max = 70) => {
     const s = String(str || '').replace(/\s+/g, ' ').trim();
     if (escapedLength(s) <= max) return s;
-    // Drop the trailing brand suffix before clamping so the descriptive part survives.
+    // Keep the brand suffix even when clamping (brand-in-title is what gets a
+    // cited page NAMED by AI engines instead of ghost-cited; audit 16 Dec 2026):
+    // clamp the descriptive part to leave room for the brand suffix.
     const brandRe = /\s*[|—–-]\s*Spice (?:and|&) Sail(?: Zanzibar)?\s*$/i;
+    const m = s.match(brandRe);
     const base = s.replace(brandRe, '').trim();
+    if (m) {
+      const suffix = ' | ' + m[0].replace(/^[\s|—–-]+/, '').trim();
+      // Cap brand-carrying titles at 60 chars (indexable-title test gate),
+      // including titles that are under the 70-char hard limit but over 60.
+      const room = Math.min(max, 60) - escapedLength(suffix);
+      if (room >= 20 && escapedLength(s) > Math.min(max, 60)) {
+        return seoClamp(base, room).replace(/…$/, '') + suffix;
+      }
+    }
     if (escapedLength(base) <= max) return base;
     return seoClamp(base, max);
   });
