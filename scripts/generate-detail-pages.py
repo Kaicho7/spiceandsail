@@ -480,6 +480,14 @@ def attraction_local_content(slug, name, a):
     # Trusted, repo-controlled HTML paragraphs (inline links/tables) for hand-edited attractions.
     for paragraph_html in custom.get("paragraphsHtml", []):
         parts.append(f"<p>{paragraph_html}</p>")
+    # Optional named sub-sections (H3 + trusted HTML paragraphs) for brand-adjacent farm queries.
+    for section in custom.get("sections", []):
+        if section.get("heading"):
+            parts.append(f"<h3>{esc(section['heading'])}</h3>")
+        for paragraph in section.get("paragraphs", []):
+            parts.append(f"<p>{esc(paragraph)}</p>")
+        for paragraph_html in section.get("paragraphsHtml", []):
+            parts.append(f"<p>{paragraph_html}</p>")
     if custom.get("goodToKnow"):
         parts.append('<div class="card" style="padding:1.25rem;margin:1.5rem 0;border-left:4px solid #D4AF37;background:#fffdf7;"><h3 style="margin-top:0;">Good to know</h3><ul style="margin:0;padding-left:1.25rem;line-height:1.8;">')
         for item in custom["goodToKnow"]:

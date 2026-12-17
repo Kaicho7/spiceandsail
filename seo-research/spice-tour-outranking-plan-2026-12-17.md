@@ -217,6 +217,33 @@ modifiers, not volumes.
    (no keyword stuffing); add guide images with descriptive alts from the
    existing canonical catalogue.
 
+### P1 execution status (17 Dec 2026, second sprint)
+
+- [x] Internal link sweep: added `Zanzibar spice tour guide` and `spice farm tour from $40`
+  links to `zanzibar-in-rainy-season`, `private-vs-shared-tours-zanzibar`,
+  `best-time-to-visit-zanzibar-2026`, 3/5/7-day itineraries, and the Nungwi, Paje,
+  Kendwa, Jambiani, Kiwengwa and Matemwe area pages. Fixed the itinerary 3-day
+  claim that farm lunch was included (it is optional $5–$10 cash).
+- [x] German/French parity: `/de/tour/spice-farm/` and `/fr/tour/spice-farm/`
+  now mirror the English page with the 2026 price table, at-a-glance box,
+  farm comparison, seasonality, inclusions, 10-question visible FAQ and matching
+  FAQPage schema, plus canonical gallery images and links to `/de/transfers/`
+  and `/fr/transferts/`. No localized links point at missing localized combo pages.
+- [x] Combo page enrichment: `/tours/stone-town-spice-prison-combo/` now has a
+  price-by-group-size/day-plan table, child rate $30, 20% deposit disclosure,
+  clarified what entry fees are/are not included (fixed contradictions in
+  "Entry fees to all sites included" and "Zero booking deposit"), a canonical
+  spice image, and an added price FAQ in `tourContent.json` (visible + schema).
+- [x] Named-farm section: `/attractions/spice-farm-tour-kidichi/` now has a
+  "Kidichi spice farm and Kizimbani spice farm: what is the difference?" section
+  and a matching FAQ, added via `attractionContent.json` + generator support.
+- [x] Image/IP polish: added canonical gallery images to FR and a captioned
+  canonical spice image/figure to the combo page, using existing catalogue assets.
+- [ ] Not started (blocked): dedicated cooking-class page (no confirmed operator/rate).
+- [ ] Owner UI action: Request Indexing for `/tours/spice-farm/`,
+  `/blog/zanzibar-spice-tour-guide/`, `/attractions/spice-farm-tour-kidichi/`,
+  `/attractions/princess-salme-spice-garden/` — Search Console UI only.
+
 ## 6. P2 — 60–90 days
 
 - **Content refresh cadence:** quarterly price/season refresh with

@@ -257,7 +257,20 @@
       [
         "Can we buy spices at Kidichi Spice Farm?",
         "Yes. The farms sell fresh cloves, nutmeg, cinnamon, vanilla, pepper and infused oils. Bring cash in small notes and treat purchases as optional."
+      ],
+      [
+        "Is Kizimbani spice farm the same as Kidichi spice farm?",
+        "They sit in the same spice belt 20–30 minutes north-west of Stone Town and offer similar farm walks. Kizimbani is best known for its agricultural training and research station and surrounding smallholdings, while Kidichi is a historic spice-growing area that is also home to the Princess Salme Spice Garden. Our standard spice farm tour visits a working farm in the Kidichi–Kizimbani belt; we confirm the exact farm on WhatsApp before your visit."
       ]
+    ],
+    "sections": [
+      {
+        "heading": "Kidichi spice farm and Kizimbani spice farm: what is the difference?",
+        "paragraphsHtml": [
+          "Kidichi and Kizimbani sit next to each other in the same spice belt, 20–30 minutes north-west of <a href=\"/areas/stone-town/\">Stone Town</a>, and most visitors use the two names almost interchangeably. Kizimbani is best known for the government agricultural training and research station and the smallholder farms around it, while Kidichi is the historic spice-growing area that also holds the <a href=\"/attractions/princess-salme-spice-garden/\">Princess Salme Spice Garden</a>. Both offer the same core visit: a guided walk among clove, nutmeg, cinnamon, vanilla and black pepper, fresh tastings, and a coconut-climbing or grinding demonstration.",
+          "Which farm Spice &amp; Sail visits depends on the season and farmer availability. Our published <a href=\"/tours/spice-farm/\">Zanzibar spice farm tour</a> runs from <strong>$40 per person</strong> for the walking tour and <strong>$75 per person</strong> for two guests with private transfer; we confirm the exact farm, pickup-zone supplement and total on WhatsApp before you book. We do not run separate fixed products for Jozani Spice Farm, Jambo Spice Farm, Siso Spice Farm or Zanzibar Spice Co. — if one of those is important to you, ask us before booking."
+        ]
+      }
     ]
   },
   "kuza-cave": {
