@@ -105,7 +105,7 @@ permalink: "/transfers/airport-to-kizimkazi/index.html"
         Kizimkazi is the departure point for Zanzibar's best-known dolphin-watching trips. If you want to go straight from the airport to the boat, tell us your arrival time and we will check whether a morning departure is realistic — dolphin trips leave early, and sightings are never guaranteed because this is wild wildlife, not a show.
       </p>
       <p style="color: var(--dct-text-muted); line-height: 1.7; margin-bottom: 1.5rem;">
-        Our <a href="/tours/kizimkazi-dolphin-tour/">ethical Kizimkazi dolphin tour</a> uses operators who do not feed or chase the dolphins. It is priced separately from the transfer, from $60 per person, and the marine guide, snorkel gear and life vests are included in that tour rate.
+        Our <a href="/tours/kizimkazi-dolphin-tour/">ethical Kizimkazi dolphin tour</a> uses operators who do not feed or chase the dolphins. It is priced separately from the transfer, from the published catalogue rate per person, and the marine guide, snorkel gear and life vests are included in that tour rate.
       </p>
       <div style="display:flex;gap:1rem;flex-wrap:wrap;">
         <a href="/tours/kizimkazi-dolphin-tour/" class="btn btn-secondary">See the dolphin tour →</a>
@@ -162,36 +162,41 @@ permalink: "/transfers/airport-to-kizimkazi/index.html"
         "areaServed": ["Kizimkazi", "Makunduchi", "Mchangani", "Zanzibar"],
         "offers": {
           "@type": "Offer",
-          "price": "50",
+          "price": "{{ 'airport-transfer-znz-to-kizimkazi' | catMin }}",
           "priceCurrency": "USD",
           "description": "Per private vehicle (sedan 1–3 guests or van 4–6 guests), fuel and driver included."
         }
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much is a transfer from Zanzibar Airport to Kizimkazi?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The published rate is $50 per vehicle: sedan for 1–3 guests or van for 4–6 guests. It is not a per-person price, and there is no night surcharge." }
-          },
-          {
-            "@type": "Question",
-            "name": "How long does the drive from ZNZ to Kizimkazi take?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Plan for 70–100 minutes depending on your exact hotel and traffic. Makunduchi is usually a little quicker; Mchangani and the far south coast can take longer." }
-          },
-          {
-            "@type": "Question",
-            "name": "Is the Kizimkazi airport transfer private?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The vehicle is reserved for your party only, with no shared-shuttle stops." }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens if my flight is delayed?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Send your flight number when you book. We track the arrival, move your pickup time automatically, and include waiting time for delayed flights at no extra charge." }
-          }
-        ]
-      },
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is a transfer from Zanzibar Airport to Kizimkazi?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The published rate is $50 sedan / $50 van per vehicle: sedan for 1–3 guests or van for 4–6 guests. It is not a per-person price, and there is no night surcharge." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does the drive take?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Plan for 70–100 minutes from ZNZ to Kizimkazi, depending on your exact hotel and traffic. Makunduchi is usually a little quicker; Mchangani and the far south coast can take longer." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the transfer private or shared?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is private. The vehicle is reserved for your party only — we do not stop to collect other passengers or add a shared-shuttle surcharge." }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my flight is delayed?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Send us your flight number when you book. We track the arrival and move your pickup time automatically; waiting time for a delayed flight is included at no extra charge." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I pay and where do I meet the driver?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No deposit is needed for transfers; we confirm the rate on WhatsApp and you settle with the driver on arrival. The driver waits inside the terminal exit with a name board. If you cannot find them, call or WhatsApp the office number on your confirmation." }
+        }
+      ]
+    },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [

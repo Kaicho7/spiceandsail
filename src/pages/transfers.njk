@@ -21,7 +21,7 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
       <h1 style="font-size: 2.8rem; line-height: 1.15; margin-bottom: 1rem; color: #ffffff;">Zanzibar Transfers &amp; Private Taxi Service</h1>
       <p style="margin-top:0.5rem;"><a href="/zanzibar-airport-transfer/" style="color:#ffd9a0;text-decoration:underline;">See fixed Zanzibar airport transfer prices by destination →</a></p>
       <p style="font-size: 1.15rem; line-height: 1.6; color: #e0e8ec; margin-bottom: 2rem;">
-        Private, air-conditioned door-to-door transfers from Abeid Amani Karume International Airport (ZNZ) and Stone Town Ferry Terminal. Zero tout pressure, live flight delay tracking, and 60 minutes free waiting time.
+        Private, air-conditioned door-to-door transfers from Abeid Amani Karume International Airport (ZNZ) and Stone Town Ferry Terminal. Zero tout pressure, live flight delay tracking, and complimentary waiting time included.
       </p>
       <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
         <a href="#transfer-calculator" class="btn btn-primary btn-lg" style="background: var(--dct-gold, #D4AF37); border-color: var(--dct-gold, #D4AF37); color: #0C1A24; font-weight: 700;">
@@ -52,7 +52,7 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
           </div>
         </div>
       <div style="background: #fff; padding: 0.6rem 1.1rem; border-radius: 8px; border: 1px solid #cbdde6; font-size: 0.85rem; font-weight: 600; color: #0d6b5c;">
-        ✓ Up to 6 Pax + Luggage Included &bull; Free Flight Delay Tracking
+        ✓ Up to 6 Pax + Luggage Included &bull; Complimentary Waiting Time & Flight Tracking
       </div>
     </div>
   </section>
@@ -72,7 +72,7 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
           "provider": { "@id": "{{ SITE_URL | safe }}/#organization" },
           "areaServed": ["Zanzibar", "Stone Town"],
           "availableChannel": { "@type": "ServiceChannel", "serviceUrl": "{{ SITE_URL | safe }}/transfers/", "servicePhone": "{{ site.contact.phone_display }}" },
-          "offers": { "@type": "Offer", "price": "18", "priceCurrency": "USD", "description": "Sedan 1-3 passengers" }
+          "offers": { "@type": "Offer", "price": "{{ 'airport-transfer-znz-to-stone-town' | catMin }}", "priceCurrency": "USD", "description": "Private vehicle (sedan 1–3 guests / van 4–6 guests), from price" }
         },
         {
           "@type": "Service",
@@ -81,7 +81,7 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
           "provider": { "@id": "{{ SITE_URL | safe }}/#organization" },
           "areaServed": ["Zanzibar", "Nungwi", "Kendwa"],
           "availableChannel": { "@type": "ServiceChannel", "serviceUrl": "{{ SITE_URL | safe }}/transfers/", "servicePhone": "{{ site.contact.phone_display }}" },
-          "offers": { "@type": "Offer", "price": "45", "priceCurrency": "USD", "description": "Sedan 1-3 passengers" }
+          "offers": { "@type": "Offer", "price": "{{ 'airport-transfer-znz-to-nungwikendwa' | catMin }}", "priceCurrency": "USD", "description": "Private vehicle (sedan 1–3 guests / van 4–6 guests), from price" }
         },
         {
           "@type": "Service",
@@ -90,7 +90,7 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
           "provider": { "@id": "{{ SITE_URL | safe }}/#organization" },
           "areaServed": ["Zanzibar", "Paje", "Jambiani"],
           "availableChannel": { "@type": "ServiceChannel", "serviceUrl": "{{ SITE_URL | safe }}/transfers/", "servicePhone": "{{ site.contact.phone_display }}" },
-          "offers": { "@type": "Offer", "price": "45", "priceCurrency": "USD", "description": "Sedan 1-3 passengers" }
+          "offers": { "@type": "Offer", "price": "{{ 'airport-transfer-znz-to-pajejambiani' | catMin }}", "priceCurrency": "USD", "description": "Private vehicle (sedan 1–3 guests / van 4–6 guests), from price" }
         },
         {
           "@type": "Service",
@@ -99,7 +99,7 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
           "provider": { "@id": "{{ SITE_URL | safe }}/#organization" },
           "areaServed": ["Zanzibar", "Matemwe", "Kiwengwa", "Pongwe"],
           "availableChannel": { "@type": "ServiceChannel", "serviceUrl": "{{ SITE_URL | safe }}/transfers/", "servicePhone": "{{ site.contact.phone_display }}" },
-          "offers": { "@type": "Offer", "price": "40", "priceCurrency": "USD", "description": "Sedan 1-3 passengers" }
+          "offers": { "@type": "Offer", "price": "{{ 'airport-transfer-znz-to-matemwe' | catMin }}", "priceCurrency": "USD", "description": "Private vehicle (sedan 1–3 guests / van 4–6 guests), from price" }
         },
         {
           "@type": "Service",
@@ -108,7 +108,7 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
           "provider": { "@id": "{{ SITE_URL | safe }}/#organization" },
           "areaServed": ["Zanzibar", "Kizimkazi", "Michamvi"],
           "availableChannel": { "@type": "ServiceChannel", "serviceUrl": "{{ SITE_URL | safe }}/transfers/", "servicePhone": "{{ site.contact.phone_display }}" },
-          "offers": { "@type": "Offer", "price": "50", "priceCurrency": "USD", "description": "Sedan 1-3 passengers" }
+          "offers": { "@type": "Offer", "price": "{{ 'airport-transfer-znz-to-kizimkazi' | catMin }}", "priceCurrency": "USD", "description": "Private vehicle (sedan 1–3 guests / van 4–6 guests), from price" }
         }
       ]
     }
@@ -123,42 +123,42 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
         {
           "@type": "Question",
           "name": "How much does a Zanzibar airport transfer cost?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Private airport transfers from ZNZ Airport start at $18 for Stone Town (sedan 1-3 guests), $40-45 for east/north coast (Matemwe, Kiwengwa, Paje, Jambiani), and $45-50 for Nungwi/Kendwa. All prices are per private vehicle, not per person. Vans for 4-6 guests are $35-50." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Published private transfer rates are per vehicle (not per person). Examples from our catalogue: Stone Town $18 sedan / $35 van, Matemwe/Kiwengwa $40 sedan / $50 van, Paje/Jambiani $45 sedan / $50 van, Nungwi/Kendwa $45 sedan / $50 van, and Kizimkazi/Michamvi $50 sedan / $50 van. Our team confirms the final quote before booking." }
         },
         {
           "@type": "Question",
           "name": "Is there a deposit required for airport transfers?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Spice & Sail offers zero advance deposit on all airport transfers. You reserve your private minivan with flight tracking and 60 minutes free waiting time, then pay your driver directly upon hotel arrival in USD, EUR, or TZS (cash or card)." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Airport and land transfers carry no advance deposit (0%). Reserve your private transfer and pay the driver on arrival. Our team confirms the current payment options on WhatsApp before you travel." }
         },
         {
           "@type": "Question",
           "name": "What is included in the transfer price?",
-          "acceptedAnswer": { "@type": "Answer", "text": "All transfers include: meet & greet in arrivals hall with nameboard, live flight delay tracking, 60 minutes complimentary waiting time, chilled bottled mineral water, air-conditioned private vehicle (sedan or van), fuel, and driver. No night surcharge." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Published transfers include a private air-conditioned vehicle, meet and greet, flight tracking, waiting time, bottled water, and luggage help. The rate is per vehicle for the selected route." }
         },
         {
           "@type": "Question",
           "name": "How long does the transfer take from ZNZ Airport?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Stone Town: 10-20 minutes. Matemwe/Kiwengwa/Pongwe: 50-70 minutes. Paje/Jambiani: 55-70 minutes. Nungwi/Kendwa: 75-90 minutes (traffic-dependent). Kizimkazi/Michamvi: 70-100 minutes." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Typical drive times depend on traffic: Stone Town 10–20 minutes, Matemwe 50–70 minutes, Paje/Jambiani 55–70 minutes, Nungwi/Kendwa 70–90 minutes, and Kizimkazi 70–100 minutes." }
         },
         {
           "@type": "Question",
           "name": "Can I book a transfer for a large group?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. We provide Toyota HiAce commuter vans (up to 10 guests) and Toyota Coaster mini-coaches (up to 25 guests) for large groups, weddings, and corporate events. Enter your exact group size in the calculator for an automatic vehicle recommendation." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. A private sedan covers 1–3 guests and a van covers 4–6 guests. For larger groups, message us on WhatsApp with your party size and luggage and our team will confirm a suitable vehicle and rate before booking." }
         },
         {
           "@type": "Question",
           "name": "What if my flight is delayed?",
-          "acceptedAnswer": { "@type": "Answer", "text": "We track your flight in real-time and provide 60 minutes complimentary waiting time. Your driver will be there when you land, no matter the delay. No extra charges for flight delays within the waiting window." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Share your flight number when booking. We track your arrival and include waiting time, so the driver adjusts to flight delays at no extra charge." }
         },
         {
           "@type": "Question",
           "name": "Do you offer multilingual drivers?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Standard drivers speak English and Swahili. Dedicated Italian, German, French, or Polish-speaking Zanzibari drivers and guides are available upon advance request for an additional fee." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Standard drivers speak English and Swahili. Dedicated Italian, German, French, or Polish-speaking drivers/guides may be available on advance request for an additional fee." }
         },
         {
           "@type": "Question",
           "name": "How do I book a transfer?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use the fare calculator above to see the published rate, then click 'Check price & availability' to open WhatsApp with your details pre-filled. Our team confirms availability and the final quote within business hours (Every day, 06:00–23:00 EAT). Zero deposit required." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the fare calculator to see the published rate, then click Check price & availability to open WhatsApp with your details pre-filled. Our team confirms availability and the final quote during business hours (06:00–23:00 EAT, every day). No deposit is required for airport transfers." }
         }
       ]
     }
@@ -309,20 +309,20 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
             <span style="position: absolute; top: 1rem; left: 1rem; background: #D4AF37; color: #0C1A24; font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 50px; text-transform: uppercase;">Family &amp; Groups (6–10 Pax)</span>
           </div>
           <div style="padding: 1.5rem;">
-            <h3 style="font-size: 1.2rem; color: #003853; margin-bottom: 0.5rem;">Toyota HiAce Commuter Van</h3>
+            <h3 style="font-size: 1.2rem; color: #003853; margin-bottom: 0.5rem;">Private Group Van</h3>
             <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.5; margin-bottom: 1rem;">High-roof long-wheelbase commuter configured for tourism comfort. Maximum legal tourism capacity of 10 passengers with rear luggage bay for dive gear and suitcases.</p>
             <div style="font-size: 0.82rem; font-weight: 600; color: #0d6b5c;">✓ Max 10 Pax &bull; High ceiling &bull; Multi-zone overhead AC</div>
           </div>
         </div>
 
-        <!-- Coaster Mini-Bus -->
+        <!-- Group Coach -->
         <div class="card reveal" style="background: #FBF9F5; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8ed; box-shadow: 0 4px 15px rgba(12,26,36,0.05);">
           <div style="height: 220px; overflow: hidden; position: relative;">
             <img src="{{ 'toyota-coaster-minibus-zanzibar.jpg' | cdnFile }}" alt="{{ 'toyota-coaster-minibus-zanzibar.jpg' | canonicalAlt }}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
             <span style="position: absolute; top: 1rem; left: 1rem; background: #991b1b; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 50px; text-transform: uppercase;">Private Hire Bus (11–25 Pax)</span>
           </div>
           <div style="padding: 1.5rem;">
-            <h3 style="font-size: 1.2rem; color: #003853; margin-bottom: 0.5rem;">Toyota Coaster Mini-Coach</h3>
+            <h3 style="font-size: 1.2rem; color: #003853; margin-bottom: 0.5rem;">Group Coach / Event Transport</h3>
             <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.5; margin-bottom: 1rem;">Spacious charter bus for wedding parties, conference groups, and large family delegations. Regulated for 22 to 25 passengers with separate boot luggage compartment and PA system.</p>
             <div style="font-size: 0.82rem; font-weight: 600; color: #0d6b5c;">✓ Max 25 Pax &bull; Coach air-con &bull; PA tour guide system</div>
           </div>
@@ -336,7 +336,7 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
           </div>
           <div style="padding: 1.5rem;">
             <h3 style="font-size: 1.2rem; color: #003853; margin-bottom: 0.5rem;">Airport Meet &amp; Greet Service</h3>
-            <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.5; margin-bottom: 1rem;">Your dedicated driver meets you inside Terminal 2 or Terminal 3 with a customized name sign. Real-time flight tracking with 60 minutes free wait time and zero tout hassle.</p>
+            <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.5; margin-bottom: 1rem;">Your dedicated driver meets you inside Terminal 2 or Terminal 3 with a customized name sign. Real-time flight tracking with complimentary waiting time and no tout hassle.</p>
             <div style="font-size: 0.82rem; font-weight: 600; color: #0d6b5c;">✓ Zero tout pressure &bull; Flight radar tracking &bull; Baggage help</div>
           </div>
         </div>
@@ -497,7 +497,7 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
           <div style="font-size: 1.5rem; margin-bottom: 0.75rem;">🏨</div>
           <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.5rem;">Tiered Hotel Infrastructure Levy (ZRA)</h3>
           <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.5;">
-            The Zanzibar Revenue Authority (ZRA) levies a statutory accommodation fee per guest/night collected directly at check-in/out: <strong>$5.00</strong> (4–5 star), <strong>$4.00</strong> (2–3 star), <strong>$2.00</strong> (1 star/guesthouses), and <strong>$10.00</strong> for designated small-island and underwater suites.
+            Hotels collect the statutory Zanzibar infrastructure levy per person, per night at check-in/out. Current published rates: <strong>$5</strong> (5★), <strong>$4</strong> (4★), <strong>$3</strong> (3★), <strong>$2</strong> (2★), <strong>$1</strong> (1★), and <strong>$10</strong> for designated underwater hotel rooms. Confirm the applicable category with your hotel before travel.
           </p>
           <div style="margin-top: 0.75rem; font-size: 0.82rem; color: #94a3b8;">
             ✓ Official statutory municipal tax paid to hotel reception.
@@ -508,7 +508,7 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
           <div style="font-size: 1.5rem; margin-bottom: 0.75rem;">🚗</div>
           <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.5rem;">Arrival Meet & Greet Guarantee</h3>
           <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.5;">
-            Your assigned private driver waits in the terminal arrivals hall holding an official Spice & Sail nameboard. 60 minutes complimentary delay waiting time included with real-time flight tracking.
+            Your assigned private driver waits in the terminal arrivals hall holding an official Spice & Sail nameboard. Complimentary waiting time is included with real-time flight tracking.
           </p>
           <div style="margin-top: 0.75rem; font-size: 0.82rem; color: #34d399;">
             ✓ Direct WhatsApp coordinate with operations manager.
@@ -521,6 +521,26 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/"
   <!-- Script for Transfer Calculator: every range comes from the server /quote endpoint.
        No fares are computed in the browser. -->
   <script src="/js/transfer-calculator.js?v={{ assetVersion }}" defer></script>
+
+  <!-- Visible Transfer FAQ (matches FAQPage schema) -->
+  <section class="section" style="padding: 3rem 1rem; background: #f8fafc;">
+    <div class="container" style="max-width: 950px; margin: 0 auto;">
+      <div class="section-header" style="text-align:center; margin-bottom: 2rem;">
+        <span class="section-tag" style="color: var(--dct-gold, #D4AF37); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem;">Transfer FAQ</span>
+        <h2 style="font-size: 2rem; color: #003853; margin-top: 0.4rem;">Zanzibar Airport Transfer Questions</h2>
+      </div>
+      <div style="display: grid; gap: 1rem;">
+        <details style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem 1.25rem;"><summary style="font-weight:700; color:#0C1A24; cursor:pointer;">How much does a Zanzibar airport transfer cost?</summary><p style="color:#5c727f; line-height:1.7; margin:.75rem 0 0;">Published private transfer rates are per vehicle (not per person). Examples from our catalogue: Stone Town $18 sedan / $35 van, Matemwe/Kiwengwa $40 sedan / $50 van, Paje/Jambiani $45 sedan / $50 van, Nungwi/Kendwa $45 sedan / $50 van, and Kizimkazi/Michamvi $50 sedan / $50 van. Our team confirms the final quote before booking.</p></details>
+        <details style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem 1.25rem;"><summary style="font-weight:700; color:#0C1A24; cursor:pointer;">Is there a deposit required for airport transfers?</summary><p style="color:#5c727f; line-height:1.7; margin:.75rem 0 0;">No. Airport and land transfers carry no advance deposit (0%). Reserve your private transfer and pay the driver on arrival. Our team confirms the current payment options on WhatsApp before you travel.</p></details>
+        <details style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem 1.25rem;"><summary style="font-weight:700; color:#0C1A24; cursor:pointer;">What is included in the transfer price?</summary><p style="color:#5c727f; line-height:1.7; margin:.75rem 0 0;">Published transfers include a private air-conditioned vehicle, meet and greet, flight tracking, waiting time, bottled water, and luggage help. The rate is per vehicle for the selected route.</p></details>
+        <details style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem 1.25rem;"><summary style="font-weight:700; color:#0C1A24; cursor:pointer;">How long does the transfer take from ZNZ Airport?</summary><p style="color:#5c727f; line-height:1.7; margin:.75rem 0 0;">Typical drive times depend on traffic: Stone Town 10–20 minutes, Matemwe 50–70 minutes, Paje/Jambiani 55–70 minutes, Nungwi/Kendwa 70–90 minutes, and Kizimkazi 70–100 minutes.</p></details>
+        <details style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem 1.25rem;"><summary style="font-weight:700; color:#0C1A24; cursor:pointer;">Can I book a transfer for a large group?</summary><p style="color:#5c727f; line-height:1.7; margin:.75rem 0 0;">Yes. A private sedan covers 1–3 guests and a van covers 4–6 guests. For larger groups, message us on WhatsApp with your party size and luggage and our team will confirm a suitable vehicle and rate before booking.</p></details>
+        <details style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem 1.25rem;"><summary style="font-weight:700; color:#0C1A24; cursor:pointer;">What if my flight is delayed?</summary><p style="color:#5c727f; line-height:1.7; margin:.75rem 0 0;">Share your flight number when booking. We track your arrival and include waiting time, so the driver adjusts to flight delays at no extra charge.</p></details>
+        <details style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem 1.25rem;"><summary style="font-weight:700; color:#0C1A24; cursor:pointer;">Do you offer multilingual drivers?</summary><p style="color:#5c727f; line-height:1.7; margin:.75rem 0 0;">Standard drivers speak English and Swahili. Dedicated Italian, German, French, or Polish-speaking drivers/guides may be available on advance request for an additional fee.</p></details>
+        <details style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem 1.25rem;"><summary style="font-weight:700; color:#0C1A24; cursor:pointer;">How do I book a transfer?</summary><p style="color:#5c727f; line-height:1.7; margin:.75rem 0 0;">Use the fare calculator to see the published rate, then click Check price &amp; availability to open WhatsApp with your details pre-filled. Our team confirms availability and the final quote during business hours (06:00–23:00 EAT, every day). No deposit is required for airport transfers.</p></details>
+      </div>
+    </div>
+  </section>
 </main>
 
 {% include "footer.njk" %}
