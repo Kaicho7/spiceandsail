@@ -136,10 +136,12 @@ modifiers, not volumes.
   price/child/deposit, best time, what you taste and pairings.
 - **New price & entrance-fee section + 5-row table** sourced from
   `concierge-catalogue.json`: $40 walking (no transfer), $75 private (2 guests,
-  transfer), $25 child 6–14, under-6 free, optional lunch $5–$10 cash, combo
-  $75–$165 (20% deposit). Explains that our rate includes farm visit, guide and
-  tasting — no separate gate fee — and compares honest market ranges ($5–$15
-  entry/walking to $60–$100+ private with transfer, observed Dec 2026).
+  transfer; zone pickup supplements Stone Town +$20/vehicle and north/east/south
+  +$40–$55 round trip, Kizimbani none), $25 child 6–14, under-6 free, optional
+  lunch $5–$10 cash, combo $75–$165 (20% deposit). Explains that our rate
+  includes farm visit, guide and tasting — no separate gate fee — and compares
+  honest market ranges ($5–$15 entry/walking to $60–$100+ private with transfer,
+  observed Dec 2026).
 - **Spice glossary table** (cloves, nutmeg & mace, cinnamon, black pepper,
   vanilla, cardamom, ginger & turmeric, lemongrass) with Swahili names and
   harvest/season notes.
