@@ -177,9 +177,10 @@ modifiers, not volumes.
   Farm Tour`, H1 aligned, custom content with links to the tour, the guide and
   Princess Salme; replaces generic/inaccurate "Explore Kidichi / Kizimbani
   area guide → `/areas/stone-town/`" with direct tour + guide links.
-- `/attractions/princess-salme-spice-garden/`: title/H1 polished to
-  `Princess Salme Spice Garden, Kidichi`, custom internal links to Kidichi,
-  the spice tour and the guide.
+- `/attractions/princess-salme-spice-garden/`: title polished to
+  `Princess Salme Spice Garden, Kidichi: Guide | Spice & Sail` (H1
+  `Princess Salme Spice Garden`), custom internal links to Kidichi, the spice
+  tour and the guide.
 - Add contextual link to the new guide from `/tours/stone-town-spice-prison-combo/`
   and the Stone Town walking guide page.
 
@@ -262,12 +263,41 @@ schema without genuine reviews; no aggressive redirects of localized URLs.
 - `src/pages/blog/zanzibar-spice-tour-guide.njk` (new) — comprehensive guide.
 - `.eleventy.js` — blog hero mapping for new guide.
 - `src/pages/attractions/spice-farm-tour-kidichi.njk`,
-  `src/pages/attractions/princess-salme-spice-garden.njk` (generated via
-  `scripts/generate-detail-pages.py`, source data updated).
-- `src/data/attractionContent.json`, `src/data/attractions.json` — Kidichi/Princess Salme titles/descriptions/FAQs/links.
-- `scripts/generate-detail-pages.py`, `scripts/templates/attraction-detail.html` — title overrides, zone link logic, trusted HTML paragraphs.
+  `src/pages/attractions/princess-salme-spice-garden.njk` (regenerated at
+  build time via `scripts/generate-detail-pages.py`).
+- `src/data/attractionContent.json` — Kidichi/Princess Salme custom content,
+  links and FAQs (existing `attractions.json` descriptions retained).
+- `scripts/generate-detail-pages.py`, `scripts/templates/attraction-detail.html` — display-name/title overrides, Kidichi/Kizimbani zone link replacement, trusted HTML paragraphs.
+- `src/_includes/tour-faq.njk` — park/conservation fee wording aligned with combo quote transparency.
+- `src/pages/tours/stone-town-spice-prison-combo.njk`,
+  `src/pages/blog/stone-town-walking-tour-guide.njk`,
+  `src/pages/blog/how-many-days-in-zanzibar.njk`,
+  `src/pages/areas/stone-town.njk` — contextual links to the guide/tour.
+- `src/pages/llms.txt.njk`, `src/pages/llms-full.txt.njk` — new guide indexed for LLM crawlers.
 - `seo-research/keyword-map.md` (regenerated; CSV unchanged),
   `seo-research/scripts/build_keyword_map.py` (informational spice → guide rule),
   `seo-research/data/serp_dominance.csv` (18 spice SERP rows, US) — spice
   targets/evidence recorded.
 - `seo-research/spice-tour-outranking-plan-2026-12-17.md` — this plan.
+
+## 9. Deployment and reindexing (17 Dec 2026)
+
+- Commit `f0c7979` pushed to `master`; Cloudflare Pages deployment went live
+  and was verified with cache-busted requests:
+  - `/tours/spice-farm/` → 200, title 51 chars, meta description 144 chars,
+    H1 `Zanzibar Spice Farm Tour`, one FAQPage, visible "Is the Zanzibar spice
+    tour worth it?" FAQ present, links to the guide.
+  - `/blog/zanzibar-spice-tour-guide/` → 200, title 58 chars, meta description
+    144 chars, H1 `Zanzibar Spice Tour Guide: Farms, Prices & What to Expect`,
+    one FAQPage + one BlogPosting, no missing internal links.
+  - `/attractions/spice-farm-tour-kidichi/` → 200, title 54 chars, H1
+    `Kidichi Spice Farm Tour`; `/attractions/princess-salme-spice-garden/` →
+    200, title 58 chars.
+- Build/test gate: `npm run build` (311 sitemap URLs) and `npm test` (219/219
+  passing); JSON-LD parse check across `dist/**/*.html` found 0 invalid blocks,
+  0 duplicate FAQPages and 0 visible/schema FAQ mismatches on tour pages.
+- Search Console sitemap resubmitted via API: HTTP 204; sitemap status shows
+  311 submitted URLs, 0 errors, 0 warnings, last downloaded 17 Dec 03:14 UTC.
+- IndexNow submitted 311 URLs (HTTP 200).
+- Remaining UI-only step: Search Console **Request Indexing** for the tour page
+  and new guide (tracked in `seo-research/owner_todo.md`).
