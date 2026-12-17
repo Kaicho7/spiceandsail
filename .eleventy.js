@@ -236,7 +236,8 @@ module.exports = function(eleventyConfig) {
     if (!svc) return "";
     const p = svc.pricing || {};
     const v = p[field];
-    return v == null ? "" : String(v);
+    if (v == null) return "";
+    return typeof v === "number" ? v.toLocaleString("en-US") : String(v);
   });
 
   eleventyConfig.addFilter("catPriceTiered", (slug) => {
