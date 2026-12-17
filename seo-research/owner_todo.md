@@ -152,3 +152,8 @@ Full playbook: `/root/spiceandsail-brand-identity-optimization.md` (repo copy `s
 - DE/FR transfer pages (nungwi/paje/stone-town): duration/vehicle/2013 claim cleanup; DE FAQ cards converted to details+schema parity.
 - Experiences hub: Mikumi card timing corrected (45–55 min flights, 8–10 h, 4 h game drive, 30% deposit note); added Cheetah's Rock and Private Catamaran catalogue cards.
 - Still pending: full spice-farm-style expansion for remaining 16 tour pages, DE/FR remaining transfer parity depth, fourty-activities/cultural-experiences audit, blog/internal-link sweep, final live-curl/indexing checks. Blocked: cooking-class (no confirmed operator/rate), ferry product rate basis confirmation.
+
+## 2026-12-17 follow-up (IT transfer + FAQ parity cleanup)
+- Normalized IT transfer pages (`/it/trasferimenti/aeroporto-nungwi/`, `aeroporto-paje/`, `aeroporto-stone-town/`): catalogue durations (70–90 / 55–70 / 10–20 min), removed km/Alphard/HiAce/2013/DPO-Pesapal/flight-number-example claims, converted FAQs to `<details>` and rebuilt FAQPage JSON-LD to match visible text.
+- Fixed dist-wide FAQ/visible parity on `alternatives`, `areas/stone-town`, `compare-tours`, `pricing`, `tours`, `vs/hello-zanzibar-tours`, `vs/taxi-trip-zanzibar` (visible `<details>` aligned with FAQPage schema; removed stale 2013/DPO-Pesapal/cash-series copy from pricing).
+- Reindex candidates after deploy: the 10 pages above plus the 3 IT transfer pages.
