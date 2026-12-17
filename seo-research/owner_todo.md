@@ -142,3 +142,13 @@ Full playbook: `/root/spiceandsail-brand-identity-optimization.md` (repo copy `s
 - [x] Clicked a tour "Check price & book" CTA; `booking_click` fired with `event_label=safari-blue`.
 - [x] No console errors; GA4 loaded (`G-V7XLPED9L3`), consent persisted as `granted`.
 - [ ] Optional repeat after future analytics changes: use `?internal=1` to keep the test out of GA4 while still checking the browser console/network.
+
+## 2026-12-17 follow-up (this session, pushed)
+- Pushed `6c4956b`, `c17a17b`, `b7f2807`, and follow-up transfer cleanup commits on `seo-followup` -> `origin/master` (build+tests green each batch).
+- Packages/safaris/self-drive/hotel transfers: catalogue-backed price/deposit/FAQ parity fixes applied (see commits).
+- Transfers hub + airport route pages: hardcoded service prices/levy/FAQ parity cleaned; nungwi/jambiani/kizimkazi/stone-town plus other airport routes normalized to catalogue durations/capacity and visible↔FAQ schema parity.
+- `zanzibar-airport-transfer.njk`: removed unverifiable 2013/DPO-Pesapal/Mbuzini-desk/HiAce hard claims; kept required booking form IDs/fields; FAQ schema parity fixed.
+- `ferry-to-hotel.njk`: softened non-catalogue rate claims to published route-rate confirmation; removed 2013/Alphard/HiAce; FAQ converted to details with schema parity.
+- DE/FR transfer pages (nungwi/paje/stone-town): duration/vehicle/2013 claim cleanup; DE FAQ cards converted to details+schema parity.
+- Experiences hub: Mikumi card timing corrected (45–55 min flights, 8–10 h, 4 h game drive, 30% deposit note); added Cheetah's Rock and Private Catamaran catalogue cards.
+- Still pending: full spice-farm-style expansion for remaining 16 tour pages, DE/FR remaining transfer parity depth, fourty-activities/cultural-experiences audit, blog/internal-link sweep, final live-curl/indexing checks. Blocked: cooking-class (no confirmed operator/rate), ferry product rate basis confirmation.
