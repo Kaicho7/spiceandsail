@@ -283,26 +283,39 @@
       "@id": "{{ SITE_URL | safe }}{{ page.url }}#faq",
       "inLanguage": "{{ lang or 'en' }}",
       "mainEntity": [
+        {% set tcFaqs = tourContent[tour_slug] %}
+        {% if tcFaqs and tcFaqs.faqs %}{% for qa in tcFaqs.faqs %}
         {
           "@type": "Question",
-          "name": "What is included in the {{ cleanTourTitle }} price?",
-          "acceptedAnswer": { "@type": "Answer", "text": {% if tourService and tourService.includes %}{{ ("Included: " + (tourService.includes | join(", ")) + ". Our team confirms exact inclusions and the final quote before booking.") | json | safe }}{% else %}{{ ("This experience includes the listed activities and all mandatory guide and conservation fees where applicable. Our team confirms exact inclusions and the final quote before booking: " + pageDesc) | json | safe }}{% endif %} }
+          "name": {{ qa[0] | json | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ qa[1] | json | safe }} }
+        },
+        {% endfor %}{% endif %}
+        {
+          "@type": "Question",
+          "name": "How do I book and when do I pay?",
+          "acceptedAnswer": { "@type": "Answer", "text": {{ ("Booking is fast and flexible via WhatsApp (" + site.contact.whatsapp_display + "). For private airport and hotel transfers, zero advance deposit is required — you pay your driver upon arrival. For maritime excursions (Safari Blue, Mnemba, Prison Island), a 20% advance deposit via secure DPO/Pesapal link is required to lock in boat captain, fuel, and seafood lunch, with the remaining 80% payable on tour day. Fly-in mainland safaris require a 30% advance deposit to lock domestic flight seats and TANAPA park permits.") | json | safe }} }
         },
         {
           "@type": "Question",
-          "name": "Can I customize the {{ cleanTourTitle }} duration or itinerary?",
-          "acceptedAnswer": { "@type": "Answer", "text": {{ ("Published duration: " + (tourService.duration or "varies by date") + ". Ask our team about alternative departure times or added stops; availability and any extra cost are confirmed before booking.") | json | safe }} }
+          "name": "Are park, marine, and conservation fees included?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Where an official park, marine-reserve, museum or conservation fee applies to your tour, it is included in your published rate or listed in your quote before booking. On the Stone Town + Spice Farm + Prison Island combo, museum entries and Prison Island fees are confirmed separately in your quote. Ask us if anything is unclear." }
         },
         {
           "@type": "Question",
-          "name": "What is the deposit policy for {{ cleanTourTitle }}?",
-          "acceptedAnswer": { "@type": "Answer", "text": "{% set depositPct = tour_slug | catDepositPercent %}{% if depositPct > 0 %}{{ depositPct }}% deposit secures your booking (boat captain, fuel, fresh seafood for marine tours; flights & park permits for safaris). Balance due before departure.{% else %}Zero advance deposit — pay on arrival (transfers) or on the day (land tours).{% endif %}" }
+          "name": "What is your cancellation and weather policy?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Free cancellation up to 24 hours before your tour with no charge. Within 24 hours, a modest vehicle mobilization fee ($20) applies for private transfers and land tours. For maritime excursions, cancellations within 24 hours forfeit the 20% deposit due to pre-booked captains and fresh seafood. Under our Captain's Weather Guarantee, if the Zanzibar Maritime Authority advises against safe sailing, you receive a 100% full refund or free priority reschedule. Fly-in safari cancellations follow domestic airline and TANAPA permit rules (85% refund 7+ days before, 50% refund 3–6 days before, non-refundable under 72 hours)." }
+        }{% if not (tcFaqs and tcFaqs.faqs) %},
+        {
+          "@type": "Question",
+          "name": "Is hotel pickup and drop-off included?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Private, air-conditioned vehicle transfers can be bundled door-to-door from any resort in Zanzibar — including Stone Town, Nungwi, Kendwa, Paje, Jambiani, Kiwengwa, and Matemwe. Your assigned driver coordinates directly with you on WhatsApp." }
         },
         {
           "@type": "Question",
-          "name": "What if the weather is bad on my tour date?",
-          "acceptedAnswer": { "@type": "Answer", "text": "100% Captain's Weather Guarantee for all marine excursions: if Zanzibar Maritime Authority advisories prevent safe sailing, you receive an immediate 100% refund or priority reschedule at no extra cost." }
-        }
+          "name": "Do you offer multilingual drivers and tour guides?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes! All standard tours and transfers are conducted in fluent English and Swahili. For an additional fee, we offer certified multilingual Zanzibari tour guides and drivers fluent in Italian, German, French, and Polish upon advance request. Please indicate your preferred language when requesting your quote." }
+        }{% endif %}
       ]
     }{% endif %}
   ]

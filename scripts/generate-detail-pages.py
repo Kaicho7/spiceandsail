@@ -477,6 +477,9 @@ def attraction_local_content(slug, name, a):
     parts = [f'<section class="attraction-local-content"><h2>{esc(custom.get("heading") or ("Why visit " + name))}</h2>']
     for paragraph in custom.get("paragraphs", []):
         parts.append(f"<p>{esc(paragraph)}</p>")
+    # Trusted, repo-controlled HTML paragraphs (inline links/tables) for hand-edited attractions.
+    for paragraph_html in custom.get("paragraphsHtml", []):
+        parts.append(f"<p>{paragraph_html}</p>")
     if custom.get("goodToKnow"):
         parts.append('<div class="card" style="padding:1.25rem;margin:1.5rem 0;border-left:4px solid #D4AF37;background:#fffdf7;"><h3 style="margin-top:0;">Good to know</h3><ul style="margin:0;padding-left:1.25rem;line-height:1.8;">')
         for item in custom["goodToKnow"]:
@@ -844,6 +847,21 @@ ATTRACTION_TITLE_OVERRIDES = {
     "prison-island-changuu": "Prison Island Zanzibar: Tortoises & Tours | Spice & Sail",
     "jozani-chwaka-bay-nat-park": "Jozani Forest Zanzibar: Red Colobus & Tours | Spice & Sail",
     "the-rock-restaurant": "The Rock Restaurant Zanzibar: Menu & Views | Spice & Sail",
+    "spice-farm-tour-kidichi": "Kidichi Spice Farm Tour: Prices & Guide | Spice & Sail",
+    "princess-salme-spice-garden": "Princess Salme Spice Garden, Kidichi: Guide | Spice & Sail",
+}
+
+# Keyword-aligned H1/display names for hand-picked attraction pages.
+ATTRACTION_DISPLAY_NAMES = {
+    "spice-farm-tour-kidichi": "Kidichi Spice Farm Tour",
+}
+
+# Replace the generic zone-guide link where a dedicated hub is a better match.
+ATTRACTION_ZONE_LINKS = {
+    "Kidichi / Kizimbani": (
+        '<a href="/tours/spice-farm/">Zanzibar spice farm tour (from $40)</a> &middot; '
+        '<a href="/blog/zanzibar-spice-tour-guide/">Spice tour guide: farms &amp; prices</a>'
+    ),
 }
 
 # Verified tour prices for attractions that have a catalogue-backed day tour.
@@ -905,16 +923,21 @@ def attraction_quick_answer(slug, name):
 print(f"Generating {len(attractions_build)} attraction pages in src/pages/attractions/...")
 for a in attractions_build:
     slug = a["slug"]
-    name = a["name"]
-    photo = attr_photo(name, a.get("category", "Attraction"))
+    raw_name = a["name"]
+    name = ATTRACTION_DISPLAY_NAMES.get(slug) or raw_name
+    photo = attr_photo(raw_name, a.get("category", "Attraction"))
     desc = a.get("description", "")
+    zone_name = a.get("zone") or "Zanzibar"
+    zone_url = ZONE_AREA_URLS.get(zone_name, "/areas/")
+    zone_link_html = ATTRACTION_ZONE_LINKS.get(zone_name) or f'<a href="{esc(zone_url)}">Explore {esc(zone_name)} area guide</a>'
     wa_msg = urllib.parse.quote(f"Hi Spice & Sail! I would like to visit {name} in {a.get('zone', 'Zanzibar')}.")
     faq_html, faq_items = attraction_faq(name, a.get("zone", "Zanzibar"), slug, a)
     data = {
         "attractionNameHtml": esc(name),
         "attractionH1Html": esc(f"{name}, {re.sub(r'\\s*\\([^)]*\\)', '', str(a.get('zone') or 'Zanzibar')).split('/')[0].strip()}" if len(name) < 10 else name),
-        "zoneHtml": esc(a.get("zone") or "Zanzibar"),
-        "zoneUrl": esc(ZONE_AREA_URLS.get(a.get("zone") or "", "/areas/")),
+        "zoneHtml": esc(zone_name),
+        "zoneUrl": esc(zone_url),
+        "zoneLinkHtml": zone_link_html,
         "islandHtml": esc(a.get("island") or "Zanzibar"),
         "categoryHtml": esc(a.get("category") or "Attraction"),
         "ledeHtml": esc(truncate(desc, 240)),

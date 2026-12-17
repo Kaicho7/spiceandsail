@@ -613,6 +613,7 @@ module.exports = function(eleventyConfig) {
     "private-vs-shared-tours-zanzibar": "dhow-sailboat-turquoise-ocean-zanzibar.jpg",
     "zanzibar-in-rainy-season": "jozani-forest-walking-path-green-arches.jpg",
     "zanzibar-diving-snorkeling-guide": "divers-on-boat-zanzibar-ocean.jpg",
+    "zanzibar-spice-tour-guide": "zanzibar-spice-farm-tour-fresh-nutmeg-cloves.jpg",
     "zanzibar-vs-pemba-vs-mafia": "pemba-misali-island-reef.jpg",
     "zanzibar-water-sports-kitesurfing": "airborne-kitesurfing-hero.jpg",
     "zanzibar-deep-sea-fishing-guide": "fisherman-boat-turquoise-sea-zanzibar.jpg",

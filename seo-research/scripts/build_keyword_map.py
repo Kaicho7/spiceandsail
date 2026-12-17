@@ -79,6 +79,11 @@ RULES = [
     ('kuza cave tour', '/tours/kuza-cave-seaweed/', r'kuza.*seaweed|seaweed.*farm'),
     ('kuza cave', '/attractions/kuza-cave/', r'kuza'),
     ('prison island', '/attractions/prison-island-changuu/', r'prison island|changuu'),
+    # Informational spice queries target the long-form guide; price/booking
+    # queries and all remaining spice queries target the money page.
+    ('spice tours', '/blog/zanzibar-spice-tour-guide/',
+     r'spice.*(guide|worth it|season|history|glossary|cooking class|where|location|best spice|kizimbani|kidichi|jozani|jambo|siso)|'
+     r'(best spice|kizimbani|kidichi|jozani|jambo|siso).*spice'),
     ('spice tours', '/tours/spice-farm/', r'spice (tour|farm|plantation)'),
     ('sunset dhow cruise', '/tours/sunset-dhow-cruise/',
      r'(dhow|sunset).*cruise|cruise.*(dhow|sunset)'),
@@ -360,8 +365,17 @@ def main():
         md.append(f"| {r['keyword']} | {r['impressions']} | {r['position']:.1f} | "
                   f"`{r['target_url']}` | {r['action']} |")
     md.append('')
-    md.append('## Applied in this cycle (16 Dec 2026)')
+    md.append('## Applied in this cycle (16–17 Dec 2026)')
     md.append('')
+    md.append('- **Spice tour outranking sprint (17 Dec):** `/tours/spice-farm/` expanded with '
+              'price/entrance-fee table, spice glossary, named-farm comparison and worth-it '
+              'section; new `/blog/zanzibar-spice-tour-guide/` (farms, prices, seasons, FAQs); '
+              'duplicate FAQPage removed and visible/schema parity enforced; Kidichi and '
+              'Princess Salme attraction pages retitled and linked. Full plan and SERP/autocomplete '
+              'evidence: `seo-research/spice-tour-outranking-plan-2026-12-17.md`.')
+    md.append('- **Spice mapping rule:** informational spice queries now target '
+              '`/blog/zanzibar-spice-tour-guide/`; price/booking/product queries stay on '
+              '`/tours/spice-farm/`.')
     md.append('- **Malaria cannibalization resolved:** `/health-safety/` retitled to the broad '
               'health/ZIC hub and its malaria section reduced to a summary + link; '
               '`/blog/zanzibar-malaria-health-guide-2026/` is the single English malaria target.')

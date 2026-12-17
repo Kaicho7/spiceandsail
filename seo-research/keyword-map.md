@@ -133,8 +133,10 @@ Rules: hotel-name queries map to the property page Google already serves (Tier-3
 | zanzibar sea safaris | 8 | 56.0 | `/tours/saadani-national-park-safari/` | low visibility — content depth + internal links; review next cycle |
 | zic zanzibar | 8 | 68.0 | `/blog/zanzibar-mandatory-insurance/` | low visibility — content depth + internal links; review next cycle |
 
-## Applied in this cycle (16 Dec 2026)
+## Applied in this cycle (16–17 Dec 2026)
 
+- **Spice tour outranking sprint (17 Dec):** `/tours/spice-farm/` expanded with price/entrance-fee table, spice glossary, named-farm comparison and worth-it section; new `/blog/zanzibar-spice-tour-guide/` (farms, prices, seasons, FAQs); duplicate FAQPage removed and visible/schema parity enforced; Kidichi and Princess Salme attraction pages retitled and linked. Full plan and SERP/autocomplete evidence: `seo-research/spice-tour-outranking-plan-2026-12-17.md`.
+- **Spice mapping rule:** informational spice queries now target `/blog/zanzibar-spice-tour-guide/`; price/booking/product queries stay on `/tours/spice-farm/`.
 - **Malaria cannibalization resolved:** `/health-safety/` retitled to the broad health/ZIC hub and its malaria section reduced to a summary + link; `/blog/zanzibar-malaria-health-guide-2026/` is the single English malaria target.
 - **German malaria cluster:** `/de/gesundheit-sicherheit/` given a visible FAQ block + `FAQPage` schema and linked from the English hub language line.
 - **Self-drive delivery-area gap:** `/self-drive/` gained a delivery-areas section and FAQ covering Kendwa, Pwani Mchangani, Nungwi, Paje, Jambiani, Matemwe, Kiwengwa and Stone Town.
