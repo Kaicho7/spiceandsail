@@ -301,5 +301,10 @@ schema without genuine reviews; no aggressive redirects of localized URLs.
 - Search Console sitemap resubmitted via API: HTTP 204; sitemap status shows
   311 submitted URLs, 0 errors, 0 warnings, last downloaded 17 Dec 03:14 UTC.
 - IndexNow submitted 311 URLs (HTTP 200).
+- Follow-up `d886161` aligned pickup-supplement wording on the tour page, guide,
+  Kidichi page and FAQs with `concierge-catalogue.json` (Stone Town +$20/vehicle;
+  north/east/south +$40–$55 round trip; Kizimbani none; confirmed in quote).
+  Rebuilt (`npm test` 219/219), verified live, and resubmitted to Search Console
+  (HTTP 204) and IndexNow (311 URLs, HTTP 200).
 - Remaining UI-only step: Search Console **Request Indexing** for the tour page
   and new guide (tracked in `seo-research/owner_todo.md`).
