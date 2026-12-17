@@ -16,8 +16,8 @@ lang: "en"
       <p class="tour-meta">4 Days / 3 Nights • Maalum Cenote, Kuza Cave, Uzi Island &amp; Salaam Cave</p>
       <div class="tour-price-box">
         <span class="price-label">From</span>
-        <span class="price-amount">$320–$420</span>
-        <span class="price-note">per person • Private guide &amp; transfers included</span>
+        <span class="price-amount">{% catPrice "zanzibar-hidden-gems-sacred-caves" %}</span>
+        <span class="price-note">per person • {{ "zanzibar-hidden-gems-sacred-caves" | catInfo("depositPercent") }}% deposit (${{ "zanzibar-hidden-gems-sacred-caves" | catInfo("depositAmount") }}) to confirm</span>
       </div>
       <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
         <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg">Check availability &amp; book</button>
@@ -33,6 +33,20 @@ lang: "en"
       <section class="tour-section">
         <h2>Overview</h2>
         <p>Step completely off the crowded tourist loop on a 4-day curated exploration of south-coast Zanzibar: reserved swim slots at Maalum Natural Cenote, traditional Swahili drumming at Kuza Cave, a 4x4 low-tide crossing along the submerged "Moses Road" causeway to untouched Uzi Island, and rescued sea turtles at Kizimkazi's Salaam Cave.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">Hidden Gems &amp; Sacred Caves at a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> 4 days / 3 nights.</li>
+            <li><strong>Price:</strong> {% catPrice "zanzibar-hidden-gems-sacred-caves" %} per person; {{ "zanzibar-hidden-gems-sacred-caves" | catInfo("depositPercent") }}% deposit (${{ "zanzibar-hidden-gems-sacred-caves" | catInfo("depositAmount") }} on the $320 rate).</li>
+            <li><strong>Included:</strong> private vehicle and Swahili guide throughout, Maalum timed swim slot, Kuza Cave workshop, Uzi Island 4x4 causeway &amp; lunch, Salaam Cave turtle sanctuary entry, and roundtrip airport or ferry transfers.</li>
+            <li><strong>Not included:</strong> hotels — pair with Mkeka Spice Lodge, Le Paradis Boutique Hotel or The One Resort Zanzibar.</li>
+            <li><strong>Best for:</strong> repeat visitors or travelers who want the south coast's quieter caves, islands and villages.</li>
+            <li><strong>Tide note:</strong> the Uzi Island crossing follows the daily low-tide tables; Maalum swim slots are pre-reserved.</li>
+          </ul>
+        </div>
       </section>
 
       <section class="tour-section">
@@ -85,7 +99,7 @@ lang: "en"
           <li>Private vehicle and dedicated Swahili guide throughout</li>
           <li>Maalum Cave private timed swim slot &amp; Kuza Cave cultural workshop</li>
           <li>Uzi Island 4x4 low-tide mangrove causeway expedition &amp; Swahili lunch</li>
-          <li>Salaam Cave Kizimkazi turtle sanctuary admission &amp; conservation fees</li>
+          <li>Salaam Cave Kizimkazi turtle sanctuary admission &amp; marine fees</li>
           <li>Roundtrip airport or ferry port private transfers</li>
         </ul>
       </section>
@@ -98,18 +112,19 @@ lang: "en"
           <li>Reef-safe swimwear recommended (avoid sunscreens inside Maalum Cenote)</li>
         </ul>
       </section>
+      {% include "tour-local-content.njk" %}
       {% include "tour-reviews.njk" %}
       {% include "tour-faq.njk" %}
     </div>
 
     <aside class="tour-sidebar">
       <div class="booking-card">
-        <div class="price">$320–$420 <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ person</span></div>
+        <div class="price">{% catPrice "zanzibar-hidden-gems-sacred-caves" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ person</span></div>
         <h3>Ready to Book?</h3>
         <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send your dates and group size. We align Maalum Cenote timed passes and Uzi Island low-tide crossing windows for you.</p>
         <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Check availability</button>
         <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%20would%20like%20to%20book%20Zanzibar%20Hidden%20Gems%20%26%20Sacred%20Caves%20(4%20Days)." target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
-        <p class="note">✓ Verified published rate • All cave &amp; sanctuary entries included</p>
+        <p class="note">✓ Verified published rate • All cave &amp; sanctuary entries included • {{ "zanzibar-hidden-gems-sacred-caves" | catInfo("depositPercent") }}% deposit</p>
       </div>
     </aside>
   </div>

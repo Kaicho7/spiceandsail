@@ -20,8 +20,8 @@ lang: "en"
 </p>
       <div class="tour-price-box">
         <span class="price-label">From</span>
-        <span class="price-amount">$185–$260</span>
-        <span class="price-note">per person (2+ travelers) • 30% deposit to secure booking, payable on arrival</span>
+        <span class="price-amount">{% catPrice "zanzibar-essentials-3day" %}</span>
+        <span class="price-note">per person (2+ travelers) • {{ "zanzibar-essentials-3day" | catInfo("depositPercent") }}% deposit (${{ "zanzibar-essentials-3day" | catInfo("depositAmount") }}) to confirm</span>
       </div>
       <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
         <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg">Check availability &amp; book</button>
@@ -40,6 +40,20 @@ lang: "en"
       </section>
 
       <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">Zanzibar Essentials at a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> 3 days / 2 nights.</li>
+            <li><strong>Price:</strong> {% catPrice "zanzibar-essentials-3day" %} per person (2+ travelers); {{ "zanzibar-essentials-3day" | catInfo("depositPercent") }}% deposit (${{ "zanzibar-essentials-3day" | catInfo("depositAmount") }} on the $185 rate).</li>
+            <li><strong>Included:</strong> roundtrip airport transfers, Stone Town guided tour + spice plantation lunch, full-day Safari Blue Menai Bay dhow cruise, marine conservation fees and government taxes.</li>
+            <li><strong>Not included:</strong> hotels — we can arrange a contracted partner hotel at wholesale rates.</li>
+            <li><strong>Best for:</strong> first-time visitors with 3 days who want Stone Town, spice heritage and Menai Bay in one booking.</li>
+            <li><strong>Book ahead:</strong> 3+ days in advance during peak season (July–August, December–January).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
         <h2>Detailed Itinerary</h2>
         <div style="display: grid; gap: 1.5rem; margin-top: 1.25rem;">
           <div class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-radius: 12px; overflow: hidden; border: 1px solid #e2e8ed; background: #fff;">
@@ -49,9 +63,9 @@ lang: "en"
             <div style="padding: 1.25rem;">
               <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
                 <span style="background: var(--dct-ocean); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;">1</span>
-                <h3 style="margin: 0; color: #003853; font-size: 1.15rem;">Day 1 — Stone Town Culture &amp; Night Market</h3>
+                <h3 style="margin: 0; color: #003853; font-size: 1.15rem;">Day 1 — Arrival, Stone Town Heritage Walk &amp; Spice Farm Lunch</h3>
               </div>
-              <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.5; margin: 0;">Private airport arrival transfer from ZNZ (all terminals) + guided UNESCO Stone Town historical walking tour with licensed guide + evening seafood tasting walk at Forodhani Gardens waterfront.</p>
+              <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.5; margin: 0;">Private airport pickup from ZNZ (all terminals) in an A/C minivan, then a guided Stone Town historical walking tour with a licensed guide and an organic spice plantation harvest lunch.</p>
             </div>
           </div>
 
@@ -75,9 +89,9 @@ lang: "en"
             <div style="padding: 1.25rem;">
               <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
                 <span style="background: #059669; color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;">3</span>
-                <h3 style="margin: 0; color: #003853; font-size: 1.15rem;">Day 3 — Spice Plantation &amp; Departure Transfer</h3>
+                <h3 style="margin: 0; color: #003853; font-size: 1.15rem;">Day 3 — Leisure Morning &amp; Private Airport Drop-Off</h3>
               </div>
-              <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.5; margin: 0;">Interactive sensory spice walk through cloves, cinnamon, and vanilla, complete with palm leaf crowning and traditional Swahili farm lunch, followed by private departure transfer to ZNZ Airport.</p>
+              <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.5; margin: 0;">Unhurried morning at leisure, followed by your private departure transfer to Zanzibar Airport (ZNZ) timed for your flight.</p>
             </div>
           </div>
         </div>
@@ -86,14 +100,11 @@ lang: "en"
       <section class="tour-section">
         <h2>Inclusions</h2>
         <ul class="includes-list">
-          <li>Licensed English-speaking guide throughout</li>
-          <li>All airport transfers (any arrival/departure zone)</li>
-          <li>All entry fees: Stone Town museums, Menai Bay marine conservation ($10), spice farm</li>
-          <li>Snorkel gear, towels, and beach essentials provided</li>
-          <li>Dhow boat, crew, and fuel for Safari Blue</li>
-          <li>Seafood barbecue lunch on sandbank (Day 2)</li>
-          <li>Spice farm lunch with local dishes (Day 3)</li>
-          <li>WhatsApp support throughout your trip</li>
+          <li>Roundtrip airport transfers in private A/C minivan</li>
+          <li>Full-day Safari Blue Menai Bay dhow cruise &amp; sandbank buffet</li>
+          <li>Stone Town historical guided tour + organic spice plantation lunch</li>
+          <li>All marine reserve conservation fees &amp; government taxes (Menai Bay $10, Mnemba $25)</li>
+          <li>Direct WhatsApp support from our team before and during your trip</li>
         </ul>
       </section>
 
@@ -101,23 +112,24 @@ lang: "en"
         <h2>Important Notes</h2>
         <ul class="notes-list">
           <li>Hotels not included — we can arrange partner accommodation at wholesale rates</li>
-          <li>Marine conservation fees included: Menai Bay $10 per non-EAC adult</li>
+          <li>Marine conservation fees included: Menai Bay $10, Mnemba $25</li>
           <li>Price assumes 2+ travelers — single supplement applies</li>
           <li>Book 3+ days in advance during peak season (July–August, December–January)</li>
           <li>Bring swimwear, hat, reef-safe sunscreen, and a light jacket for evenings</li>
         </ul>
       </section>
+      {% include "tour-local-content.njk" %}
       {% include "tour-reviews.njk" %}
       {% include "tour-faq.njk" %}
     </div>
 
     <aside class="tour-sidebar">
       <div class="booking-card">
-        <div class="price">$185–$260 <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ person</span></div>
+        <div class="price">{% catPrice "zanzibar-essentials-3day" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ person</span></div>
         <h3>Ready to Book?</h3>
         <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send us your dates and group size on WhatsApp. We'll confirm availability and send the final price including all fees.</p>
         <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%20would%20like%20to%20book%20the%20Zanzibar%20Essentials%203-day%20package" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
-        <p class="note">✓ Verified published rate • Marine conservation fees included • Zero booking deposit</p>
+        <p class="note">✓ Verified published rate • Marine conservation fees included • {{ "zanzibar-essentials-3day" | catInfo("depositPercent") }}% deposit (${{ "zanzibar-essentials-3day" | catInfo("depositAmount") }})</p>
       </div>
     </aside>
   </div>

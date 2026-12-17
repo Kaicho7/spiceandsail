@@ -142,15 +142,15 @@ permalink: "/self-drive/index.html"
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
-          {"@type":"Question","name":"How much does it cost to rent a car in Zanzibar?","acceptedAnswer":{"@type":"Answer","text":"A compact car is $30-$35 per day, an SUV or 4x4 is $40-$55 per day, and a scooter is $20-$25 per day. Longer rentals are cheaper: monthly rates are $750, $1,050 and $450 respectively."}},
-          {"@type":"Question","name":"Do I need a driving permit for Zanzibar car hire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A temporary Zanzibar driving permit costs $15 and is required in addition to your national licence or IDP. Our partners process it before the vehicle is delivered."}},
-          {"@type":"Question","name":"Is fuel included in Zanzibar car rental?","acceptedAnswer":{"@type":"Answer","text":"No. Rentals use a full-to-full fuel policy: collect with a full tank and return it full. Fuel stations are sparse on the south and east coasts."}},
-          {"@type":"Question","name":"What deposit is required?","acceptedAnswer":{"@type":"Answer","text":"A 20% deposit secures the booking. Basic third-party insurance is included and a comprehensive upgrade is available on request."}},
-          {"@type":"Question","name":"Can I rent a scooter with a normal car licence?","acceptedAnswer":{"@type":"Answer","text":"Your licence or IDP must carry a motorcycle endorsement for a scooter, and the minimum age is 18. A helmet is included and mandatory by law. Scooters are not suitable for long highway journeys."}},
+          {"@type":"Question","name":"How much does it cost to rent a car in Zanzibar?","acceptedAnswer":{"@type":"Answer","text":"A compact car is {{ "self-drive-compact" | catInfo("display") }}, an SUV or 4x4 is {{ "self-drive-suv-4x4" | catInfo("display") }}, and a scooter is {{ "scooter-moped-rental" | catInfo("display") }}. Longer rentals are cheaper: monthly rates are ${{ "self-drive-compact" | catInfo("monthlyRate") }}, ${{ "self-drive-suv-4x4" | catInfo("monthlyRate") }} and ${{ "scooter-moped-rental" | catInfo("monthlyRate") }} respectively."}},
+          {"@type":"Question","name":"Do I need a driving permit for Zanzibar car hire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A temporary Zanzibar driving permit costs ${{ "self-drive-compact" | catInfo("permitFee") }} and is required in addition to your national licence or IDP. Our partners process it before the vehicle is delivered."}},
+          {"@type":"Question","name":"Is fuel included in Zanzibar car rental?","acceptedAnswer":{"@type":"Answer","text":"No. Rentals use a full-to-full fuel policy: collect with a full tank and return it full. Fuel stations are sparse on the south and east coasts, so refuel in Stone Town or the main towns."}},
+          {"@type":"Question","name":"What deposit is required?","acceptedAnswer":{"@type":"Answer","text":"A {{ "self-drive-compact" | catInfo("depositPercent") }}% deposit secures the booking. Basic third-party insurance is included and a comprehensive upgrade is available on request."}},
+          {"@type":"Question","name":"Can I rent a scooter with a normal car licence?","acceptedAnswer":{"@type":"Answer","text":"Your licence or IDP must carry a motorcycle endorsement for a scooter, and the minimum age is 18. A helmet for rider and passenger is included and mandatory by law. Scooters are not suitable for long highway journeys — use a car instead."}},
           {"@type":"Question","name":"Can I rent a car in Kendwa?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our rental partners deliver vehicles to hotels around Zanzibar, including Kendwa. Choose a compact car, SUV or 4x4, or scooter, then ask us to confirm the vehicle, delivery arrangements and fixed quote for your dates before booking."}},
           {"@type":"Question","name":"Do you deliver rental cars to Pwani Mchangani and the east coast?","acceptedAnswer":{"@type":"Answer","text":"Yes. We deliver compact cars, SUVs and 4x4s, and scooters to hotels in Pwani Mchangani, Kiwengwa, Matemwe, Paje, Jambiani and Kendwa. Send your hotel name, dates and preferred vehicle and we will confirm availability, delivery arrangements and the fixed quote including the permit."}},
-          {"@type":"Question","name":"Can I rent a 4x4 in Zanzibar?","acceptedAnswer":{"@type":"Answer","text":"Yes. SUVs and 4x4s are $40-$55 per day and suit rougher beach roads on the east and southeast coasts. Send your hotel area and dates and we will confirm the vehicle and delivery."}},
-          {"@type":"Question","name":"Are there cheap or long-term rentals?","acceptedAnswer":{"@type":"Answer","text":"Longer rentals cost less per day: monthly rates are $750 (compact), $1,050 (SUV/4x4) and $450 (scooter). Send your dates for a fixed quote including the permit."}},
+          {"@type":"Question","name":"Can I rent a 4x4 in Zanzibar?","acceptedAnswer":{"@type":"Answer","text":"Yes. SUVs and 4x4s are {{ "self-drive-suv-4x4" | catInfo("display") }} and suit rougher beach roads on the east and southeast coasts. Send your hotel area and dates and we will confirm the vehicle and delivery."}},
+          {"@type":"Question","name":"Are there cheap or long-term rentals?","acceptedAnswer":{"@type":"Answer","text":"Longer rentals cost less per day: monthly rates are ${{ "self-drive-compact" | catInfo("monthlyRate") }} (compact), ${{ "self-drive-suv-4x4" | catInfo("monthlyRate") }} (SUV/4x4) and ${{ "scooter-moped-rental" | catInfo("monthlyRate") }} (scooter). Send your dates for a fixed quote including the permit."}},
           {"@type":"Question","name":"Where can I collect my rental car?","acceptedAnswer":{"@type":"Answer","text":"We deliver to ZNZ Airport, Stone Town ferry terminal or your hotel anywhere on the island, with a short orientation on local driving conditions and permit handover."}}
         ]
       }
@@ -168,7 +168,8 @@ permalink: "/self-drive/index.html"
         <a href="/blog/getting-around-zanzibar-transport/" class="btn btn-outline btn-lg">Taxi vs Car vs Daladala Guide</a>
       </div>
     </div>
-  </div>
+  </section>
+
   <div class="supplementary-cta">
     {% if page.intent %}
       <p>Still have questions about car rental in Zanzibar? <span class="whatsapp-cta">{{ page.intent.cta_text }}</span></p>
@@ -176,7 +177,6 @@ permalink: "/self-drive/index.html"
       <p>Still have questions? <span class="whatsapp-cta">{{ default.intent.cta_text }}</span></p>
     {% endif %}
   </div>
-</section>
-
-  {% include "footer.njk" %}
 </main>
+
+{% include "footer.njk" %}

@@ -16,8 +16,8 @@ lang: "en"
       <p class="tour-meta">5 Days / 4 Nights • Zanzibar ⇄ Mikumi National Park + Private Catamaran</p>
       <div class="tour-price-box">
         <span class="price-label">From</span>
-        <span class="price-amount">$890–$1,250</span>
-        <span class="price-note">per person • Charter flights, park fees &amp; private yacht included</span>
+        <span class="price-amount">{% catPrice "bush-to-beach-vip-luxury" %}</span>
+        <span class="price-note">per person • {{ "bush-to-beach-vip-luxury" | catInfo("depositPercent") }}% deposit (${{ "bush-to-beach-vip-luxury" | catInfo("depositAmount") }}) • Flights, park fees &amp; private yacht included</span>
       </div>
       <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
         <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg">Check availability &amp; book</button>
@@ -33,6 +33,20 @@ lang: "en"
       <section class="tour-section">
         <h2>Overview</h2>
         <p>Experience Tanzania's finest bush and ocean contrast in 5 seamless days: executive airport transfers on arrival, a charter fly-in safari from Zanzibar directly into Mikumi National Park in open 4x4 game cruisers, and a private 40ft sailing catamaran charter paired with Mnemba Atoll snorkeling.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">Bush to Beach VIP at a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> 5 days / 4 nights.</li>
+            <li><strong>Price:</strong> {% catPrice "bush-to-beach-vip-luxury" %} per person; {{ "bush-to-beach-vip-luxury" | catInfo("depositPercent") }}% deposit (${{ "bush-to-beach-vip-luxury" | catInfo("depositAmount") }} on the $1,450 rate).</li>
+            <li><strong>Included:</strong> return fly-in flights Zanzibar ⇄ Mikumi airstrip, 4x4 pop-up game drive with certified naturalist, TANAPA park entry fees and conservation levies ($35.40/day), private 40ft catamaran day charter with seafood lunch &amp; sunset wine, and VIP airport &amp; inter-hotel transfers.</li>
+            <li><strong>Best for:</strong> travelers who want a mainland big-game safari and a private island yacht day in one itinerary.</li>
+            <li><strong>Deposit:</strong> 30% on confirmation to issue domestic safari flight tickets.</li>
+            <li><strong>Weather:</strong> the catamaran day is weather-dependent; we confirm the marine forecast before departure.</li>
+          </ul>
+        </div>
       </section>
 
       <section class="tour-section">
@@ -82,35 +96,36 @@ lang: "en"
       <section class="tour-section">
         <h2>Inclusions</h2>
         <ul class="includes-list">
-          <li>Return charter flights Zanzibar ⇄ Mikumi airstrip</li>
-          <li>4x4 open-sided pop-up safari game drive with certified TANAPA naturalist</li>
-          <li>All TANAPA national park entry passes &amp; marine conservation levies</li>
-          <li>Private 40ft Catamaran yacht charter with seafood BBQ &amp; sunset wine</li>
-          <li>VIP private airport &amp; inter-hotel transfers in Zanzibar</li>
+          <li>Same-day or overnight return fly-in flights Zanzibar ⇄ Mikumi airstrip</li>
+          <li>4x4 open-sided pop-up safari game drive with certified naturalist</li>
+          <li>All TANAPA national park entry fees &amp; conservation levies ($35.40/day included)</li>
+          <li>Private 40ft catamaran day charter with seafood lunch &amp; sunset wine</li>
+          <li>VIP private airport &amp; inter-hotel executive transfers</li>
         </ul>
       </section>
 
       <section class="tour-section">
         <h2>Important Notes</h2>
         <ul class="notes-list">
-          <li>Hotels not included — pair with <a href="/hotels/the-one-resort-zanzibar/">The One Resort Zanzibar</a> or <a href="/hotels/le-paradis-boutique-hotel-zanzibar/">Le Paradis Boutique</a> at contracted partner rates</li>
-          <li>Soft luggage limit: 15 kg pp on domestic bush charter aircraft</li>
-          <li>30% deposit required upon confirmation to issue domestic safari flight tickets</li>
-          <li>Zero-pressure 100% weather refund guarantee on flights and private charters</li>
+          <li>Tell us your preferred hotel and room category — we pair the trip with <a href="/hotels/the-one-resort-zanzibar/">The One Resort Zanzibar</a> or <a href="/hotels/le-paradis-boutique-hotel-zanzibar/">Le Paradis Boutique Hotel</a> and confirm the full quote in writing</li>
+          <li>Pack light for the domestic bush charter and ask us to confirm the current baggage allowance for your flight</li>
+          <li>30% deposit required on confirmation to issue domestic safari flight tickets</li>
+          <li>The private catamaran day is weather-dependent — we confirm the marine forecast before departure</li>
         </ul>
       </section>
+      {% include "tour-local-content.njk" %}
       {% include "tour-reviews.njk" %}
       {% include "tour-faq.njk" %}
     </div>
 
     <aside class="tour-sidebar">
       <div class="booking-card">
-        <div class="price">$890–$1,250 <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ person</span></div>
+        <div class="price">{% catPrice "bush-to-beach-vip-luxury" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ person</span></div>
         <h3>Ready to Book?</h3>
         <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send your dates and group size. We verify Mikumi charter seat availability and catamaran dates immediately.</p>
         <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Check availability</button>
         <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%20would%20like%20to%20book%20Bush%20to%20Beach%20VIP%20(5%20Days)." target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
-        <p class="note">✓ Verified published rate • TANAPA &amp; marine fees included</p>
+        <p class="note">✓ Verified published rate • TANAPA fees included • {{ "bush-to-beach-vip-luxury" | catInfo("depositPercent") }}% deposit</p>
       </div>
     </aside>
   </div>

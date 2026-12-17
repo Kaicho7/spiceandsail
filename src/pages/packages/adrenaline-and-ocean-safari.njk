@@ -16,8 +16,8 @@ lang: "en"
       <p class="tour-meta">3 Days / 2 Nights • Nungwi, Kiwengwa &amp; Mnemba Atoll • Return transfers included</p>
       <div class="tour-price-box">
         <span class="price-label">From</span>
-        <span class="price-amount">$285–$375</span>
-        <span class="price-note">per person • 30% deposit to lock boats &amp; guides</span>
+        <span class="price-amount">{% catPrice "adrenaline-and-ocean-safari" %}</span>
+        <span class="price-note">per person • {{ "adrenaline-and-ocean-safari" | catInfo("depositPercent") }}% deposit (${{ "adrenaline-and-ocean-safari" | catInfo("depositAmount") }}) to lock boats &amp; guides</span>
       </div>
       <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
         <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg">Check availability &amp; book</button>
@@ -33,6 +33,20 @@ lang: "en"
       <section class="tour-section">
         <h2>Overview</h2>
         <p>Built for travelers who want Zanzibar's highest-adrenaline ocean and off-road adventures combined into one seamless 3-day flow: bareback ocean horse swimming at high tide, a 3-hour guided quad/ATV safari through coral-rag trails and rural villages, and snorkeling with dolphins around Mnemba Atoll.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">Adrenaline &amp; Ocean Safari at a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> 3 days / 2 nights.</li>
+            <li><strong>Price:</strong> {% catPrice "adrenaline-and-ocean-safari" %} per person; {{ "adrenaline-and-ocean-safari" | catInfo("depositPercent") }}% deposit (${{ "adrenaline-and-ocean-safari" | catInfo("depositAmount") }} on the $285 rate).</li>
+            <li><strong>Included:</strong> ocean horse-swimming session with equestrian guides, 3-hour quad/ATV adventure with helmets &amp; fuel, private Mnemba Atoll boat excursion with dolphin spotting, and private hotel &amp; airport transport.</li>
+            <li><strong>Not included:</strong> hotels — pair with The One Resort Zanzibar or Le Paradis Boutique Hotel.</li>
+            <li><strong>Best for:</strong> active couples, friends and families who want three high-energy days without arranging each activity separately.</li>
+            <li><strong>Weather &amp; tides:</strong> horse-swimming times follow the tide; Mnemba boat departures follow the marine forecast.</li>
+          </ul>
+        </div>
       </section>
 
       <section class="tour-section">
@@ -73,7 +87,7 @@ lang: "en"
                 <span style="background: #059669; color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;">3</span>
                 <h3 style="margin: 0; color: #003853; font-size: 1.15rem;">Day 3 — Mnemba Atoll Boat Excursion &amp; Departure</h3>
               </div>
-              <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.5; margin: 0;">Private boat trip to Mnemba Atoll Marine Conservation Area with ethical dolphin spotting, coral reef snorkeling, fresh fruit &amp; chilled drinks ($25 marine reserve fee included), followed by ZNZ departure transfer.</p>
+              <p style="font-size: 0.88rem; color: #4e5d66; line-height: 1.5; margin: 0;">Private boat trip to Mnemba Atoll Marine Conservation Area with ethical dolphin spotting and coral reef snorkeling, followed by your departure transfer.</p>
             </div>
           </div>
         </div>
@@ -85,33 +99,33 @@ lang: "en"
           <li>Swimming with horses beach session with certified equestrian guides</li>
           <li>3-hour guided off-road Quad/ATV adventure with helmets &amp; fuel</li>
           <li>Private boat excursion to Mnemba Atoll marine reserve with dolphin spotting</li>
-          <li>Official $25/person Mnemba marine reserve conservation fee included</li>
           <li>Private door-to-door hotel &amp; airport transport throughout</li>
-          <li>WhatsApp support from our Mbuzini operations desk</li>
+          <li>Direct WhatsApp support from our team before and during your trip</li>
         </ul>
       </section>
 
       <section class="tour-section">
         <h2>Important Notes</h2>
         <ul class="notes-list">
-          <li>Hotels not included — pair with <a href="/hotels/the-one-resort-zanzibar/">our contracted partner hotels</a> at direct rates</li>
-          <li>Quad drivers must hold a valid driver's license (passengers welcome with no license)</li>
-          <li>Tide-dependent horse swim timing confirmed by our team before pickup</li>
-          <li>Zero-pressure 100% weather guarantee on Mnemba boat departures</li>
+          <li>Hotels not included — pair with <a href="/hotels/the-one-resort-zanzibar/">The One Resort Zanzibar</a> or <a href="/hotels/le-paradis-boutique-hotel-zanzibar/">Le Paradis Boutique Hotel</a> at contracted partner rates</li>
+          <li>Tide-dependent horse swim timing is confirmed by our team before pickup</li>
+          <li>Mnemba boat departures depend on sea conditions and are confirmed from the marine forecast</li>
+          <li>Tell us your group size and dates so we can match horses, quads and boat places</li>
         </ul>
       </section>
+      {% include "tour-local-content.njk" %}
       {% include "tour-reviews.njk" %}
       {% include "tour-faq.njk" %}
     </div>
 
     <aside class="tour-sidebar">
       <div class="booking-card">
-        <div class="price">$285–$375 <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ person</span></div>
+        <div class="price">{% catPrice "adrenaline-and-ocean-safari" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ person</span></div>
         <h3>Ready to Book?</h3>
         <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send us your dates and group size. Our team locks your tide window for horse swimming, quads, and Mnemba boat crew.</p>
         <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Check availability</button>
         <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%20would%20like%20to%20book%20the%20Adrenaline%20%26%20Ocean%20Safari%20(3%20Days)." target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
-        <p class="note">✓ Verified published rate • Marine fees included • Private transfers</p>
+        <p class="note">✓ Verified published rate • Private transfers • {{ "adrenaline-and-ocean-safari" | catInfo("depositPercent") }}% deposit</p>
       </div>
     </aside>
   </div>
