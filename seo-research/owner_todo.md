@@ -166,3 +166,9 @@ Full playbook: `/root/spiceandsail-brand-identity-optimization.md` (repo copy `s
 ## 2026-12-18 follow-up (tour price tables)
 - Added catalogue-backed "price by group size / option" tables (with deposit + cancellation notes) to 7 tour pages: `safari-blue`, `mnemba-snorkeling`, `prison-island-nakupenda`, `jozani-forest`, `kizimkazi-dolphin-tour`, `sunset-dhow-cruise`, `nakupenda-sandbank`. All tiered rates taken from `concierge-catalogue.json`.
 - Reindex candidates: those 7 tour URLs.
+
+## 2026-12-18 follow-up (full tour playbook depth)
+- Tour price tables (`id="prices"`, catalogue child rates, deposits and cancellation notes) added to `chumbe-island`, `kuza-cave-seaweed`, `village-community-tour`, `stone-town-walking-tour`, `mikumi-nyerere-day-safari`, `saadani-national-park-safari`, `selous-nyerere-fly-in-safari`, `serengeti-3day-flyin` (spice-farm, combo and the 7 tours updated in 027c3a0 already had tables).
+- Spice-farm-style playbook sections (`id="worth-it"`, `id="best-time"`, `id="compare"`, `id="getting-there"`) added to all 16 remaining tour pages, with named-tour comparisons, seasonal guidance and catalogue transfer routes/links.
+- Shared include cleanup with FAQ schema parity preserved: `tour-faq.njk` + `seo.njk` generic FAQ wording aligned to catalogue (0/20/30% deposits, sea 24h / land 12h cancellation, removed DPO/Pesapal and vehicle/note claims), `whatsapp-booking-panel.njk` payment line and `safari-blue` hero table note cleaned.
+- Reindex candidates: all 16 tour URLs touched here plus `/tours/`.

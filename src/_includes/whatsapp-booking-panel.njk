@@ -26,7 +26,7 @@
   <div class="sns-payment-summary">
     <div><strong>Due now:</strong> {% if wp_svc.pricing.depositPercent > 0 %}{{ wp_svc.pricing.depositPercent }}% deposit{% if wp_svc.pricing.depositAmount %} (from ${{ wp_svc.pricing.depositAmount }}){% endif %} only after Mbuzini desk confirmation{% else %}$0 advance deposit (0% upfront){% endif %}</div>
     <div><strong>Due on {% if booking_kind == "transfer" %}arrival{% else %}tour day{% endif %}:</strong> {% if wp_svc.pricing.depositPercent > 0 %}Remaining balance on arrival or via secure payment link{% else %}Full confirmed rate paid directly on {% if booking_kind == "transfer" %}arrival{% else %}the day{% endif %}{% endif %}</div>
-    <div><strong>Accepted payment methods:</strong> USD cash (2013+ notes), EUR, TZS, or secure DPO / Pesapal card link on confirmation</div>
+    <div><strong>Accepted payment methods:</strong> USD cash, EUR, TZS, or card payment link on confirmation</div>
   </div>
   {% endif %}
   <ul class="sns-trust-compact" style="margin:0.75rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem 1.15rem;font-size:0.8rem;color:var(--wood-soft);font-weight:600;">

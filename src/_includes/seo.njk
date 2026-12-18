@@ -133,7 +133,7 @@
       ],
       "priceRange": "$$",
       "currenciesAccepted": "USD, EUR, TZS",
-      "paymentAccepted": "Cash (USD, EUR, TZS), Mobile Money (M-Pesa, Airtel Money, Tigo Pesa), Card (via DPO/Pesapal payment link)",
+      "paymentAccepted": "Cash (USD, EUR, TZS), Mobile Money (M-Pesa, Airtel Money, Tigo Pesa), Card (payment link on confirmation)",
       "areaServed": [
         "Zanzibar",
         "Stone Town",
@@ -294,7 +294,7 @@
         {
           "@type": "Question",
           "name": "How do I book and when do I pay?",
-          "acceptedAnswer": { "@type": "Answer", "text": {{ ("Booking is fast and flexible via WhatsApp (" + site.contact.whatsapp_display + "). For private airport and hotel transfers, zero advance deposit is required — you pay your driver upon arrival. For maritime excursions (Safari Blue, Mnemba, Prison Island), a 20% advance deposit via secure DPO/Pesapal link is required to lock in boat captain, fuel, and seafood lunch, with the remaining 80% payable on tour day. Fly-in mainland safaris require a 30% advance deposit to lock domestic flight seats and TANAPA park permits.") | json | safe }} }
+          "acceptedAnswer": { "@type": "Answer", "text": {{ ("Booking is fast and flexible via WhatsApp (" + site.contact.whatsapp_display + "). Private transfers and land tours require no advance deposit — you pay on arrival or tour day. For sea excursions (Safari Blue, Mnemba, Prison Island), a 20% advance deposit is required to lock in the boat captain, fuel and seafood lunch, with the remaining 80% payable on tour day. Fly-in mainland safaris require a 30% advance deposit to lock domestic flight seats and TANAPA park permits.") | json | safe }} }
         },
         {
           "@type": "Question",
@@ -304,7 +304,7 @@
         {
           "@type": "Question",
           "name": "What is your cancellation and weather policy?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Free cancellation up to 24 hours before your tour with no charge. Within 24 hours, a modest vehicle mobilization fee ($20) applies for private transfers and land tours. For maritime excursions, cancellations within 24 hours forfeit the 20% deposit due to pre-booked captains and fresh seafood. Under our Captain's Weather Guarantee, if the Zanzibar Maritime Authority advises against safe sailing, you receive a 100% full refund or free priority reschedule. Fly-in safari cancellations follow domestic airline and TANAPA permit rules (85% refund 7+ days before, 50% refund 3–6 days before, non-refundable under 72 hours)." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Free cancellation up to 24 hours before sea excursions and up to 12 hours before land tours. Sea excursions cancelled inside 24 hours forfeit the 20% deposit due to pre-booked captains and fresh seafood. Under our Captain's Weather Guarantee, if the Zanzibar Maritime Authority advises against safe sailing, you receive a 100% full refund or free priority reschedule. Fly-in safari cancellations follow domestic airline and TANAPA permit rules (85% refund 7+ days before, 50% refund 3–6 days before, non-refundable under 72 hours)." }
         }{% if not (tcFaqs and tcFaqs.faqs) %},
         {
           "@type": "Question",
