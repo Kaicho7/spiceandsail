@@ -1,0 +1,1522 @@
+[
+  {
+    "se_type": "google",
+    "target": "zanzibartoursandtravel.com",
+    "metrics": {
+      "organic": {
+        "etv": 24.66248514689505,
+        "count": 75
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "gallerytours.net",
+    "metrics": {
+      "organic": {
+        "etv": 2.1691131097031757,
+        "count": 22
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "eddytours-safaris.com",
+    "metrics": {
+      "organic": {
+        "etv": 238.15894000999106,
+        "count": 1855
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "habibucarrental.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.671907100462704,
+        "count": 5
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibarairporttransfer.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "rickshawtravels.com",
+    "metrics": {
+      "organic": {
+        "etv": 26.87516449735267,
+        "count": 121
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "experiencezanzibartours.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.20455791722633876,
+        "count": 3
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "bestridezanzibar.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.28866127226501703,
+        "count": 7
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "scootercarrental.com",
+    "metrics": {
+      "organic": {
+        "etv": 1.191903829574585,
+        "count": 1
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibartours.net",
+    "metrics": {
+      "organic": {
+        "etv": 22.161129751373664,
+        "count": 27
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "gosmartzanzibartours.com",
+    "metrics": {
+      "organic": {
+        "etv": 25.057294831000036,
+        "count": 267
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "colorsofzanzibar.com",
+    "metrics": {
+      "organic": {
+        "etv": 75.43254156626062,
+        "count": 141
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "meruslopestours.com",
+    "metrics": {
+      "organic": {
+        "etv": 23.03530396250426,
+        "count": 131
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "goshenisafaris.com",
+    "metrics": {
+      "organic": {
+        "etv": 260.0367701709183,
+        "count": 566
+      },
+      "paid": {
+        "etv": 32.73066210746765,
+        "count": 4
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibardestination.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0.21670622704550624,
+        "count": 4
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "uniquezanzibartaxi.com",
+    "metrics": {
+      "organic": {
+        "etv": 6.866483915247954,
+        "count": 19
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "splashznztours.com",
+    "metrics": {
+      "organic": {
+        "etv": 1.8276641443371773,
+        "count": 4
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "savingtour.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 3.4629367981979158,
+        "count": 38
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibaribrahimtour.com",
+    "metrics": {
+      "organic": {
+        "etv": 10.452731467434205,
+        "count": 39
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zantours.com",
+    "metrics": {
+      "organic": {
+        "etv": 14.591034157492686,
+        "count": 73
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zancars.com",
+    "metrics": {
+      "organic": {
+        "etv": 7.674928272143006,
+        "count": 31
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "wildgazesafaris.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 4.230538971023634,
+        "count": 13
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "tanzaniatourguides.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.08393035180051811,
+        "count": 7
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibarcarhire.com",
+    "metrics": {
+      "organic": {
+        "etv": 50.983666761312634,
+        "count": 22
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "optimumtravel.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0.29654811206273735,
+        "count": 11
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "modyzanzibartours.com",
+    "metrics": {
+      "organic": {
+        "etv": 1.0636088475002907,
+        "count": 13
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "safezantours.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.07805763930082321,
+        "count": 5
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "africantrekstravel.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.5366852511651814,
+        "count": 23
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "kearsleys.tz",
+    "metrics": {
+      "organic": {
+        "etv": 43.92248367500724,
+        "count": 106
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "savannahexplorers.net",
+    "metrics": {
+      "organic": {
+        "etv": 571.1927735354402,
+        "count": 875
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "taxitripzanzibar.com",
+    "metrics": {
+      "organic": {
+        "etv": 6.219601325690746,
+        "count": 9
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibarbestcarrental.com",
+    "metrics": {
+      "organic": {
+        "etv": 6.712706312537193,
+        "count": 14
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "friendlytaxiandtours.com",
+    "metrics": {
+      "organic": {
+        "etv": 23.447505591320805,
+        "count": 28
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "thesullezanzibartours.co.uk",
+    "metrics": {
+      "organic": {
+        "etv": 0.03673681244254112,
+        "count": 1
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "naruzanzibar.com",
+    "metrics": {
+      "organic": {
+        "etv": 9.61658445536159,
+        "count": 42
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "africanaturaltours.com",
+    "metrics": {
+      "organic": {
+        "etv": 130.74706650778535,
+        "count": 1136
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "hellozanzibartours.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 1.4712104224599898,
+        "count": 7
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "tanzania-specialist.com",
+    "metrics": {
+      "organic": {
+        "etv": 2071.095338003215,
+        "count": 2035
+      },
+      "paid": {
+        "etv": 2.2453665733337402,
+        "count": 1
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibardetours.com",
+    "metrics": {
+      "organic": {
+        "etv": 4.04523650277406,
+        "count": 10
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "alpinechatadventure.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.37266305880621076,
+        "count": 10
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibarchoumtour.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.043254733085632324,
+        "count": 1
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "diddytourszanzibar.com",
+    "metrics": {
+      "organic": {
+        "etv": 4.6336394883692265,
+        "count": 4
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "skylinktanzania.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanocean.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.21346926866681315,
+        "count": 9
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "safarisolestours.com",
+    "metrics": {
+      "organic": {
+        "etv": 414.19268550637935,
+        "count": 524
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "coralsitestours.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0.11140655458439142,
+        "count": 8
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "babusafaris.com",
+    "metrics": {
+      "organic": {
+        "etv": 1.175763491075486,
+        "count": 5
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "shadowsofafrica.com",
+    "metrics": {
+      "organic": {
+        "etv": 4056.4755692541294,
+        "count": 3580
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "olazanzibar.com",
+    "metrics": {
+      "organic": {
+        "etv": 2.3999313339591026,
+        "count": 13
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "ztrans.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 15.787686811760068,
+        "count": 13
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "takimsholidays.com",
+    "metrics": {
+      "organic": {
+        "etv": 12.313271513208747,
+        "count": 58
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "beachholidaytours.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.002977789146825671,
+        "count": 1
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "gigidizanzibartours.com",
+    "metrics": {
+      "organic": {
+        "etv": 3.3822104390128516,
+        "count": 21
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zenithtours.com",
+    "metrics": {
+      "organic": {
+        "etv": 7.2442874850239605,
+        "count": 18
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "spiceandsail.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.5087546229187865,
+        "count": 17
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zotetours.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.10020314902067184,
+        "count": 1
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "kilingeadventures.com",
+    "metrics": {
+      "organic": {
+        "etv": 48.25632802322798,
+        "count": 309
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "afrotaxitransferandcarrental.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.5908038914203644,
+        "count": 2
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "explorezanzi.com",
+    "metrics": {
+      "organic": {
+        "etv": 3.1009061255754204,
+        "count": 11
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "easytravel.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 391.9383552911022,
+        "count": 1652
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanziphoria.com",
+    "metrics": {
+      "organic": {
+        "etv": 7.008669827133417,
+        "count": 8
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "serengetismile.com",
+    "metrics": {
+      "organic": {
+        "etv": 73.15337650547735,
+        "count": 139
+      },
+      "paid": {
+        "etv": 16.10206413269043,
+        "count": 7
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "miragezanzibartours.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0.77976170781767,
+        "count": 18
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "kitongatours.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.41552238559233956,
+        "count": 4
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "nurzanzibartours.com",
+    "metrics": {
+      "organic": {
+        "etv": 7.499431536067277,
+        "count": 12
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "safari56.com",
+    "metrics": {
+      "organic": {
+        "etv": 1.5470238404814154,
+        "count": 20
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "top-guide-adventures.com",
+    "metrics": {
+      "organic": {
+        "etv": 0.3211347844917327,
+        "count": 18
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zansafaritours.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0.21603121748194098,
+        "count": 4
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "leopard-tours.com",
+    "metrics": {
+      "organic": {
+        "etv": 141.52560448856093,
+        "count": 392
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "safaristride.com",
+    "metrics": {
+      "organic": {
+        "etv": 3.4102393883513287,
+        "count": 68
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "burigichatosafaris.com",
+    "metrics": {
+      "organic": {
+        "etv": 15.49005337926792,
+        "count": 200
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibarexpresscarhire.com",
+    "metrics": {
+      "organic": {
+        "etv": 8.758648302406073,
+        "count": 13
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "kibabucars.com",
+    "metrics": {
+      "organic": {
+        "etv": 3.307539191097021,
+        "count": 11
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibarcars.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 2.0124724011402577,
+        "count": 20
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "tanzaniasafarisourcetours.com",
+    "metrics": {
+      "organic": {
+        "etv": 16.059526966142585,
+        "count": 239
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibarnaturetrails.com",
+    "metrics": {
+      "organic": {
+        "etv": 11.875133036228362,
+        "count": 32
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "lionkingadventures.com",
+    "metrics": {
+      "organic": {
+        "etv": 586.7717387985322,
+        "count": 381
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "kwetumbalitour.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "sahzanzibartours.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanmulatotours.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanzibarbesttour.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "yalidazanzibartours.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "wonderfulzanzibar.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "shehanzanzibartours.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "ishakazanzibartours.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "zanscooterandcarhire.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "sufianbikescarrentalzanzibar.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "kapengaro-scooter-rent.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "tuktukzanzibar.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "happybikeszanzibar.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "dodoscooterrental.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "hajiscooterrent-tours.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "rafikirentals.co.tz",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "funkyscooterrental.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  },
+  {
+    "se_type": "google",
+    "target": "masuminsafaris.com",
+    "metrics": {
+      "organic": {
+        "etv": 0,
+        "count": 0
+      },
+      "paid": {
+        "etv": 0,
+        "count": 0
+      },
+      "local_pack": null,
+      "featured_snippet": null
+    }
+  }
+]

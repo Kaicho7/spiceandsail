@@ -629,7 +629,10 @@ module.exports = function(eleventyConfig) {
     "sunset-dhow-cruise-guide": "sunset-dhow-cruise-zanzibar-stone-town.jpg",
     "prison-island-vs-nakupenda": "prison-island-nakupenda-combo-tour-zanzibar.jpg",
     "zanzibar-2-day-safari-guide": "giraffe-savanna-afrika-wildlife.jpg",
-    "zanzibar-currency-guide": "stone-town-market-stall-grains-fruits.jpg"
+    "zanzibar-currency-guide": "stone-town-market-stall-grains-fruits.jpg",
+    "tanzania-airports-zanzibar-flights-guide": "zanzibar-airport-transfer-private-minivan-taxi.jpg",
+    "zanzibar-driving-permit-guide": "suzuki-grand-vitara-4x4-rental-zanzibar.jpg",
+    "zanzibar-natural-caves-guide": "people-swimming-turquoise-water-steps.jpg"
   };
 
   // Map area zone name → existing image filename (for /areas/ cards and zone pages)
