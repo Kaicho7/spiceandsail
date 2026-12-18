@@ -162,3 +162,7 @@ Full playbook: `/root/spiceandsail-brand-identity-optimization.md` (repo copy `s
 - `/forty-activities/`: added catalogue-backed published-rate table (11 experiences), fixed Mkwaja→Nakupenda sandbank link, corrected Mikumi "Big Five" to "4 of the Big Five", softened response-time promises to WhatsApp office hours, added 4-Q visible FAQ + matching FAQPage schema, linked to the cultural guide.
 - `/zanzibar-cultural-experiences/`: fixed malformed cooking-class heading, added catalogue-backed rates table (5 experiences), softened unverifiable "community-owned/max 6/local guides" claims, added 4-Q visible FAQ + matching FAQPage schema.
 - Reindex candidates: `/forty-activities/`, `/zanzibar-cultural-experiences/`.
+
+## 2026-12-18 follow-up (tour price tables)
+- Added catalogue-backed "price by group size / option" tables (with deposit + cancellation notes) to 7 tour pages: `safari-blue`, `mnemba-snorkeling`, `prison-island-nakupenda`, `jozani-forest`, `kizimkazi-dolphin-tour`, `sunset-dhow-cruise`, `nakupenda-sandbank`. All tiered rates taken from `concierge-catalogue.json`.
+- Reindex candidates: those 7 tour URLs.
