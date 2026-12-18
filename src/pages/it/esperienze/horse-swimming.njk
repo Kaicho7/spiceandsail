@@ -1,0 +1,126 @@
+---
+title: "Nuotare con i Cavalli a Zanzibar"
+description: "Bagno a cavallo nell’oceano a Zanzibar (Nungwi/Kiwengwa): $150 condiviso / $200 privato a persona, 1,5–2 ore con alta marea. Deposito 20%."
+permalink: "/it/esperienze/horse-swimming/"
+tour_slug: "horse-swimming"
+lang: it
+alternate_en: "https://spiceandsail.com/experiences/horse-swimming/"
+alternate_de: "https://spiceandsail.com/de/erlebnisse/horse-swimming/"
+alternate_fr: "https://spiceandsail.com/fr/experiences/horse-swimming/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'women-horse-riding-ocean-water-zanzibar.jpg' | cdnFile }}" alt="{{ 'women-horse-riding-ocean-water-zanzibar.jpg' | canonicalAlt }}" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-marine">Esperienza Unica</span>
+      <h1>Nuotare con i Cavalli a Zanzibar</h1>
+      <p class="tour-meta">1,5–2 ore · Nungwi / Kiwengwa · alta marea</p>
+      <div class="tour-price-box">
+        <span class="price-label">Da</span>
+        <span class="price-amount">{% catPrice "horse-swimming" %}</span>
+        <span class="price-note">a persona • {{ svc.pricing.depositPercent }}% deposito</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="horse-swimming" class="btn btn-primary btn-lg">Verifica e prenota</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Nuotare con i Cavalli a Zanzibar' | urlencode }}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Prenota su WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Panoramica</h2>
+        <p>Cavalca e nuota con cavalli addestrati nelle acque turchesi della costa nord di Zanzibar. Le uscite si svolgono con l’alta marea in gruppi ristretti per sicurezza e benessere degli animali.</p><p>Tariffa pubblicata: <strong>$150 a persona in piccolo gruppo (max 4)</strong> oppure <strong>$200 a persona privato (1–2 ospiti)</strong>, transfer da Nungwi/Kiwengwa incluso.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">In breve</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Durata:</strong> {{ svc.duration }}.</li>
+            <li><strong>Località:</strong> {{ svc.location }}.</li>
+            <li><strong>Tariffa pubblicata:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Deposito:</strong> {{ svc.pricing.depositPercent }}%.</li>
+            <li><strong>Ideale per:</strong> Coppie e viaggiatori a proprio agio con i cavalli in cerca di un’esperienza memorabile.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Prezzi e opzioni</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Opzione</th><th style="text-align:left;">Tariffa catalogo</th><th style="text-align:left;">Deposito</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Nuotare con i Cavalli a Zanzibar</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Sessione condivisa vs privata</h2>
+        <ul style="line-height:1.8;"><li><strong>Piccolo gruppo ($150 pp):</strong> massimo 4 partecipanti con guide equestri.</li><li><strong>Sessione privata ($200 pp):</strong> 1–2 partecipanti, ideale per coppie.</li><li><strong>Dipendente dalla marea:</strong> confermiamo l’orario esatto su WhatsApp in base alle maree del giorno.</li></ul>
+      </section>
+
+      <section class="tour-section faq-section">
+        <h2>Domande frequenti</h2>
+        <div class="tour-faq">
+          <details class="tour-faq-item" open><summary class="tour-faq-summary">Quanto costa nuotare con i cavalli a Zanzibar?</summary><div class="tour-faq-answer">La tariffa di catalogo è $150 a persona in piccolo gruppo (max 4) o $200 a persona in sessione privata (1–2 ospiti), transfer da Nungwi/Kiwengwa incluso. Deposito 20%.</div></details>
+          <details class="tour-faq-item"><summary class="tour-faq-summary">Quando si svolge l’esperienza?</summary><div class="tour-faq-answer">Solo con l’alta marea. Confermiamo l’orario esatto dopo la prenotazione.</div></details>
+        </div>
+      </section>
+
+      <section class="tour-section related-tours">
+        <h2>Proposte correlate</h2>
+        <p><a href="/it/esperienze/" class="btn btn-outline btn-sm">Tutte le esperienze</a> <a href="/it/pacchetti/" class="btn btn-outline btn-sm">Tutti i pacchetti Zanzibar</a> <a href="/it/trasferimenti/" class="btn btn-outline btn-sm">Vedi tutti i trasferimenti</a></p>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "horse-swimming" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">a persona</span></div>
+        <h3>Pronto a prenotare?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Inviaci le tue date e il numero di persone. Il nostro team conferma disponibilità e tariffa fissa prima di qualsiasi pagamento.</p>
+        <button type="button" data-sns-booking-open data-service-slug="horse-swimming" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Verifica disponibilità</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Nuotare con i Cavalli a Zanzibar' | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "it",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quanto costa nuotare con i cavalli a Zanzibar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La tariffa di catalogo è $150 a persona in piccolo gruppo (max 4) o $200 a persona in sessione privata (1–2 ospiti), transfer da Nungwi/Kiwengwa incluso. Deposito 20%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quando si svolge l’esperienza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solo con l’alta marea. Confermiamo l’orario esatto dopo la prenotazione."
+      }
+    }
+  ]
+}
+</script>
+
+{% include "footer.njk" %}

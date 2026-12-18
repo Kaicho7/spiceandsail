@@ -277,7 +277,7 @@
           "item": "{{ SITE_URL | safe }}{{ page.url }}"
         }
       ]
-    }{% endif %}{% if tour_slug and (page.url.includes('/tours/') or page.url.includes('/experiences/') or page.url.includes('/packages/')) %},
+    }{% endif %}{% if tour_slug and (not lang or lang == 'en') and (page.url.includes('/tours/') or page.url.includes('/experiences/') or page.url.includes('/packages/')) %},
     {
       "@type": "FAQPage",
       "@id": "{{ SITE_URL | safe }}{{ page.url }}#faq",

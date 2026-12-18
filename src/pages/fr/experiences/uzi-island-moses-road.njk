@@ -1,0 +1,126 @@
+---
+title: "Île d’Uzi & « Moses Road » à Marée Basse"
+description: "Expédition île d’Uzi « Moses Road » à Zanzibar : 100 $ partagé / 150 $ privé par pers., 4–5h à marée basse uniquement. Acompte 20 %."
+permalink: "/fr/experiences/uzi-island-moses-road/"
+tour_slug: "uzi-island-moses-road"
+lang: fr
+alternate_en: "https://spiceandsail.com/experiences/uzi-island-moses-road/"
+alternate_de: "https://spiceandsail.com/de/erlebnisse/uzi-island-moses-road/"
+alternate_it: "https://spiceandsail.com/it/esperienze/uzi-island-moses-road/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'dhow-boat-mangroves-turquoise-water.jpg' | cdnFile }}" alt="{{ 'dhow-boat-mangroves-turquoise-water.jpg' | canonicalAlt }}" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-marine">Expédition Marée Basse</span>
+      <h1>Expédition Île d’Uzi « Moses Road »</h1>
+      <p class="tour-meta">4–5 heures · Île d’Uzi · marée basse uniquement</p>
+      <div class="tour-price-box">
+        <span class="price-label">À partir de</span>
+        <span class="price-amount">{% catPrice "uzi-island-moses-road" %}</span>
+        <span class="price-note">par personne • {{ svc.pricing.depositPercent }}% acompte</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="uzi-island-moses-road" class="btn btn-primary btn-lg">Vérifier et réserver</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Île d’Uzi & « Moses Road » à Marée Basse' | urlencode }}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Réserver via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Aperçu</h2>
+        <p>Empruntez la légendaire « Moses Road », une chaussée submersible qui n’apparaît qu’à marée basse pour relier Zanzibar à l’île d’Uzi, puis explorez les mangroves et villages côtiers avec un guide local.</p><p>Tarif publié : <strong>100 $/pers. en bateau partagé (max 8)</strong> ou <strong>150 $/pers. en privé (1–6 pers.)</strong>, incluant bateau, guide, coordination des marées et visite du village.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">En un coup d’œil</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Durée:</strong> {{ svc.duration }}.</li>
+            <li><strong>Lieu:</strong> {{ svc.location }}.</li>
+            <li><strong>Tarif publié:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Acompte:</strong> {{ svc.pricing.depositPercent }}%.</li>
+            <li><strong>Idéal pour:</strong> Voyageurs curieux d’une sortie authentique entre mangroves, marées et vie locale.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Tarifs et options</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Option</th><th style="text-align:left;">Tarif catalogue</th><th style="text-align:left;">Acompte</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Île d’Uzi & « Moses Road » à Marée Basse</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Spécificités de l’île d’Uzi</h2>
+        <ul style="line-height:1.8;"><li><strong>Uniquement à marée basse :</strong> l’heure de départ dépend strictement de l’horaire des marées.</li><li><strong>Hors des sentiers battus :</strong> mangroves préservées et villages de pêcheurs paisibles.</li></ul>
+      </section>
+
+      <section class="tour-section faq-section">
+        <h2>Questions fréquentes</h2>
+        <div class="tour-faq">
+          <details class="tour-faq-item" open><summary class="tour-faq-summary">Quel est le tarif de l’excursion île d’Uzi ?</summary><div class="tour-faq-answer">100 $ par personne en sortie partagée (max 8) ou 150 $ par personne en bateau privé (1–6 pers.), avec 20 % d’acompte.</div></details>
+          <details class="tour-faq-item"><summary class="tour-faq-summary">Pourquoi faut-il partir à marée basse ?</summary><div class="tour-faq-answer">La route de Moses Road est recouverte à marée haute et n’est praticable qu’autour de la marée basse.</div></details>
+        </div>
+      </section>
+
+      <section class="tour-section related-tours">
+        <h2>Offres associées</h2>
+        <p><a href="/fr/experiences/" class="btn btn-outline btn-sm">Toutes les expériences</a> <a href="/fr/forfaits/" class="btn btn-outline btn-sm">Tous nos forfaits à Zanzibar</a> <a href="/fr/transferts/" class="btn btn-outline btn-sm">Voir tous nos transferts</a></p>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "uzi-island-moses-road" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">par personne</span></div>
+        <h3>Prêt à réserver ?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Envoyez-nous vos dates et la taille de votre groupe. Notre équipe confirme la disponibilité et le tarif fixe avant tout paiement.</p>
+        <button type="button" data-sns-booking-open data-service-slug="uzi-island-moses-road" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Vérifier la disponibilité</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Île d’Uzi & « Moses Road » à Marée Basse' | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quel est le tarif de l’excursion île d’Uzi ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "100 $ par personne en sortie partagée (max 8) ou 150 $ par personne en bateau privé (1–6 pers.), avec 20 % d’acompte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi faut-il partir à marée basse ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La route de Moses Road est recouverte à marée haute et n’est praticable qu’autour de la marée basse."
+      }
+    }
+  ]
+}
+</script>
+
+{% include "footer.njk" %}

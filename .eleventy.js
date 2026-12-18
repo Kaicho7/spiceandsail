@@ -98,7 +98,7 @@ module.exports = function(eleventyConfig) {
     safari_blue: { en: "/tours/safari-blue/", it: "/it/tour/safari-blue/", de: "/de/tour/safari-blue/", fr: "/fr/tour/safari-blue/", es: "/es/tour/safari-blue/", nl: "/nl/tour/safari-blue/" },
     mnemba_snorkeling: { en: "/tours/mnemba-snorkeling/", it: "/it/tour/mnemba-snorkeling/", de: "/de/tour/mnemba-snorkeling/", fr: "/fr/tour/mnemba-snorkeling/", es: "/es/tour/mnemba-snorkeling/", nl: "/nl/tour/mnemba-snorkeling/" },
     stone_town_walking_tour: { en: "/tours/stone-town-walking-tour/" },
-    experiences: { en: "/experiences/" },
+    experiences: { en: "/experiences/", de: "/de/erlebnisse/", fr: "/fr/experiences/", it: "/it/esperienze/" },
     spice_farm: { en: "/tours/spice-farm/", it: "/it/tour/spice-farm/", de: "/de/tour/spice-farm/", fr: "/fr/tour/spice-farm/", es: "/es/tour/spice-farm/", nl: "/nl/tour/spice-farm/" },
     attractions: { en: "/attractions/" },
     transfers: { en: "/transfers/", it: "/it/trasferimenti/", de: "/de/transfers/", fr: "/fr/transferts/", es: "/es/traslados/", nl: "/nl/transfers/" },

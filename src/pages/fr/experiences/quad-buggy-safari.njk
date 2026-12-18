@@ -1,0 +1,126 @@
+---
+title: "Safari Quad & Buggy Zanzibar"
+description: "Safari tout-terrain en quad/buggy à Zanzibar : 120 $ par quad (1–2 pers.), 4 heures, transfert inclus. Pistes coralliennes et villages."
+permalink: "/fr/experiences/quad-buggy-safari/"
+tour_slug: "quad-buggy-safari"
+lang: fr
+alternate_en: "https://spiceandsail.com/experiences/quad-buggy-safari/"
+alternate_de: "https://spiceandsail.com/de/erlebnisse/quad-buggy-safari/"
+alternate_it: "https://spiceandsail.com/it/esperienze/quad-buggy-safari/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'atv-ride-dirt-path-green-landscape.jpg' | cdnFile }}" alt="{{ 'atv-ride-dirt-path-green-landscape.jpg' | canonicalAlt }}" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-marine">Aventure</span>
+      <h1>Safari Quad &amp; Buggy à Zanzibar</h1>
+      <p class="tour-meta">4 heures · pistes coralliennes et villages côtiers · transfert inclus</p>
+      <div class="tour-price-box">
+        <span class="price-label">À partir de</span>
+        <span class="price-amount">{% catPrice "quad-buggy-safari" %}</span>
+        <span class="price-note">par quad • {{ svc.pricing.depositPercent }}% acompte</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="quad-buggy-safari" class="btn btn-primary btn-lg">Vérifier et réserver</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Safari Quad & Buggy Zanzibar' | urlencode }}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Réserver via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Aperçu</h2>
+        <p>Parcourez les pistes intérieures de Zanzibar, chemins coralliens et villages de pêcheurs lors d’une excursion guidée de 4 heures en quad ou buggy.</p><p>Tarif publié : <strong>120 $ par quad (1–2 personnes)</strong> pour 4 heures, transfert inclus. Le tarif est par quad, pas par personne.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">En un coup d’œil</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Durée:</strong> {{ svc.duration }}.</li>
+            <li><strong>Lieu:</strong> {{ svc.location }}.</li>
+            <li><strong>Tarif publié:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Acompte:</strong> {{ svc.pricing.depositPercent }}%.</li>
+            <li><strong>Idéal pour:</strong> Amateurs d’aventure, amis et couples souhaitant explorer l’intérieur de l’île.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Tarifs et options</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Option</th><th style="text-align:left;">Tarif catalogue</th><th style="text-align:left;">Acompte</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Safari Quad & Buggy Zanzibar</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Conseils pratiques avant le départ</h2>
+        <ul style="line-height:1.8;"><li><strong>Tarif par véhicule :</strong> 120 $ couvre 1 conducteur ou un duo (conducteur + passager) sur le même quad.</li><li><strong>À prévoir :</strong> chaussures fermées, lunettes/foulard anti-poussière et tenue adaptée.</li></ul>
+      </section>
+
+      <section class="tour-section faq-section">
+        <h2>Questions fréquentes</h2>
+        <div class="tour-faq">
+          <details class="tour-faq-item" open><summary class="tour-faq-summary">Le tarif de 120 $ est-il par personne ou par quad ?</summary><div class="tour-faq-answer">C’est 120 $ par quad (1 à 2 personnes) pour 4 heures avec transfert inclus. Acompte de 20 % (24 $).</div></details>
+          <details class="tour-faq-item"><summary class="tour-faq-summary">Le transfert depuis l’hôtel est-il inclus ?</summary><div class="tour-faq-answer">Oui, le transfert est inclus ; nous confirmons le point de prise en charge sur WhatsApp.</div></details>
+        </div>
+      </section>
+
+      <section class="tour-section related-tours">
+        <h2>Offres associées</h2>
+        <p><a href="/fr/experiences/" class="btn btn-outline btn-sm">Toutes les expériences</a> <a href="/fr/forfaits/" class="btn btn-outline btn-sm">Tous nos forfaits à Zanzibar</a> <a href="/fr/transferts/" class="btn btn-outline btn-sm">Voir tous nos transferts</a></p>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "quad-buggy-safari" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">par quad</span></div>
+        <h3>Prêt à réserver ?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Envoyez-nous vos dates et la taille de votre groupe. Notre équipe confirme la disponibilité et le tarif fixe avant tout paiement.</p>
+        <button type="button" data-sns-booking-open data-service-slug="quad-buggy-safari" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Vérifier la disponibilité</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Safari Quad & Buggy Zanzibar' | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Le tarif de 120 $ est-il par personne ou par quad ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C’est 120 $ par quad (1 à 2 personnes) pour 4 heures avec transfert inclus. Acompte de 20 % (24 $)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le transfert depuis l’hôtel est-il inclus ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, le transfert est inclus ; nous confirmons le point de prise en charge sur WhatsApp."
+      }
+    }
+  ]
+}
+</script>
+
+{% include "footer.njk" %}

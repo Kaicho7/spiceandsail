@@ -1,0 +1,126 @@
+---
+title: "Isola di Uzi & «Moses Road»"
+description: "Spedizione all’Isola di Uzi sulla «Moses Road» a Zanzibar: $100 condiviso / $150 privato pp, 4–5 ore solo con bassa marea. Deposito 20%."
+permalink: "/it/esperienze/uzi-island-moses-road/"
+tour_slug: "uzi-island-moses-road"
+lang: it
+alternate_en: "https://spiceandsail.com/experiences/uzi-island-moses-road/"
+alternate_de: "https://spiceandsail.com/de/erlebnisse/uzi-island-moses-road/"
+alternate_fr: "https://spiceandsail.com/fr/experiences/uzi-island-moses-road/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'dhow-boat-mangroves-turquoise-water.jpg' | cdnFile }}" alt="{{ 'dhow-boat-mangroves-turquoise-water.jpg' | canonicalAlt }}" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-marine">Spedizione Maree</span>
+      <h1>Spedizione Isola di Uzi «Moses Road»</h1>
+      <p class="tour-meta">4–5 ore · Isola di Uzi · solo con bassa marea</p>
+      <div class="tour-price-box">
+        <span class="price-label">Da</span>
+        <span class="price-amount">{% catPrice "uzi-island-moses-road" %}</span>
+        <span class="price-note">a persona • {{ svc.pricing.depositPercent }}% deposito</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="uzi-island-moses-road" class="btn btn-primary btn-lg">Verifica e prenota</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Isola di Uzi & «Moses Road»' | urlencode }}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Prenota su WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Panoramica</h2>
+        <p>Attraversa la celebre «Moses Road», il passaggio che affiora solo con la bassa marea collegando Unguja all’isola di Uzi, ed esplora foreste di mangrovie e villaggi locali con guida certificata.</p><p>Tariffa: <strong>$100 pp (barca condivisa max 8)</strong> oppure <strong>$150 pp (charter privato 1–6 ospiti)</strong>, inclusi barca, guida, pianificazione maree e visita al villaggio.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">In breve</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Durata:</strong> {{ svc.duration }}.</li>
+            <li><strong>Località:</strong> {{ svc.location }}.</li>
+            <li><strong>Tariffa pubblicata:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Deposito:</strong> {{ svc.pricing.depositPercent }}%.</li>
+            <li><strong>Ideale per:</strong> Viaggiatori in cerca di un’esperienza autentica tra maree, mangrovie e cultura locale.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Prezzi e opzioni</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Opzione</th><th style="text-align:left;">Tariffa catalogo</th><th style="text-align:left;">Deposito</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Isola di Uzi & «Moses Road»</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Perché l’isola di Uzi è speciale</h2>
+        <ul style="line-height:1.8;"><li><strong>Solo con bassa marea:</strong> confermiamo l’orario di partenza in base alle tavole di marea del giorno.</li><li><strong>Fuori dal turismo di massa:</strong> canali di mangrovie e comunità di pescatori del sud.</li></ul>
+      </section>
+
+      <section class="tour-section faq-section">
+        <h2>Domande frequenti</h2>
+        <div class="tour-faq">
+          <details class="tour-faq-item" open><summary class="tour-faq-summary">Quanto costa la gita all’isola di Uzi?</summary><div class="tour-faq-answer">$100 a persona in gruppo condiviso (max 8) o $150 a persona in barca privata (1–6 ospiti). Deposito 20%.</div></details>
+          <details class="tour-faq-item"><summary class="tour-faq-summary">Perché si fa solo con la bassa marea?</summary><div class="tour-faq-answer">La strada rialzata verso Uzi resta sommersa con l’alta marea ed è percorribile solo durante la bassa marea.</div></details>
+        </div>
+      </section>
+
+      <section class="tour-section related-tours">
+        <h2>Proposte correlate</h2>
+        <p><a href="/it/esperienze/" class="btn btn-outline btn-sm">Tutte le esperienze</a> <a href="/it/pacchetti/" class="btn btn-outline btn-sm">Tutti i pacchetti Zanzibar</a> <a href="/it/trasferimenti/" class="btn btn-outline btn-sm">Vedi tutti i trasferimenti</a></p>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "uzi-island-moses-road" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">a persona</span></div>
+        <h3>Pronto a prenotare?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Inviaci le tue date e il numero di persone. Il nostro team conferma disponibilità e tariffa fissa prima di qualsiasi pagamento.</p>
+        <button type="button" data-sns-booking-open data-service-slug="uzi-island-moses-road" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Verifica disponibilità</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Isola di Uzi & «Moses Road»' | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "it",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quanto costa la gita all’isola di Uzi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$100 a persona in gruppo condiviso (max 8) o $150 a persona in barca privata (1–6 ospiti). Deposito 20%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Perché si fa solo con la bassa marea?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La strada rialzata verso Uzi resta sommersa con l’alta marea ed è percorribile solo durante la bassa marea."
+      }
+    }
+  ]
+}
+</script>
+
+{% include "footer.njk" %}

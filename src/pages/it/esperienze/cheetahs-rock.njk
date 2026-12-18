@@ -1,0 +1,126 @@
+---
+title: "Cheetah’s Rock Zanzibar Tour"
+description: "Cheetah’s Rock Zanzibar: VIP Otter $150, Great Wildlife $180, Combinato $300 a persona. Solo 15+ anni con passaporto. Deposito 20%."
+permalink: "/it/esperienze/cheetahs-rock/"
+tour_slug: "cheetahs-rock"
+lang: it
+alternate_en: "https://spiceandsail.com/experiences/cheetahs-rock/"
+alternate_de: "https://spiceandsail.com/de/erlebnisse/cheetahs-rock/"
+alternate_fr: "https://spiceandsail.com/fr/experiences/cheetahs-rock/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'cheetahs-rock-header.jpg' | cdnFile }}" alt="{{ 'cheetahs-rock-header.jpg' | canonicalAlt }}" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-marine">Centro Recupero Fauna</span>
+      <h1>Cheetah’s Rock Tour Faunistico</h1>
+      <p class="tour-meta">3–5 ore · Kama (costa ovest) · solo 15+ anni</p>
+      <div class="tour-price-box">
+        <span class="price-label">Da</span>
+        <span class="price-amount">{% catPrice "cheetahs-rock" %}</span>
+        <span class="price-note">a persona • {{ svc.pricing.depositPercent }}% deposito</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="cheetahs-rock" class="btn btn-primary btn-lg">Verifica e prenota</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Cheetah’s Rock Zanzibar Tour' | urlencode }}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Prenota su WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Panoramica</h2>
+        <p>Cheetah’s Rock è un centro di recupero e tutela della fauna selvatica a Kama (costa ovest, vicino a Stone Town) con visite guidate educative sotto supervisione dello staff.</p><p>Tariffe pubblicate (a persona): <strong>VIP Otter $150</strong> · <strong>Great Wildlife Tour $180</strong> · <strong>Combinato $300</strong>, transfer da Stone Town, Nungwi, Kendwa e Kiwengwa incluso.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">In breve</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Durata:</strong> {{ svc.duration }}.</li>
+            <li><strong>Località:</strong> {{ svc.location }}.</li>
+            <li><strong>Tariffa pubblicata:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Deposito:</strong> {{ svc.pricing.depositPercent }}%.</li>
+            <li><strong>Ideale per:</strong> Visitatori dai 15 anni in su interessati a un incontro educativo controllato.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Prezzi e opzioni</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Opzione</th><th style="text-align:left;">Tariffa catalogo</th><th style="text-align:left;">Deposito</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Cheetah’s Rock Zanzibar Tour</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Regole di ingresso</h2>
+        <ul style="line-height:1.8;"><li><strong>Età minima 15+:</strong> controllo passaporto/documento all’ingresso senza eccezioni.</li><li><strong>Posti limitati:</strong> prenotazione anticipata obbligatoria; confermiamo la data su WhatsApp.</li></ul>
+      </section>
+
+      <section class="tour-section faq-section">
+        <h2>Domande frequenti</h2>
+        <div class="tour-faq">
+          <details class="tour-faq-item" open><summary class="tour-faq-summary">Quanto costa il biglietto per Cheetah’s Rock?</summary><div class="tour-faq-answer">VIP Otter $150 pp, Great Wildlife $180 pp, Tour Combinato $300 pp, con deposito del 20% alla conferma.</div></details>
+          <details class="tour-faq-item"><summary class="tour-faq-summary">Qual è l’età minima per partecipare?</summary><div class="tour-faq-answer">È richiesto un minimo di 15 anni compiuti con documento d’identità o passaporto valido.</div></details>
+        </div>
+      </section>
+
+      <section class="tour-section related-tours">
+        <h2>Proposte correlate</h2>
+        <p><a href="/it/esperienze/" class="btn btn-outline btn-sm">Tutte le esperienze</a> <a href="/it/pacchetti/" class="btn btn-outline btn-sm">Tutti i pacchetti Zanzibar</a> <a href="/it/trasferimenti/" class="btn btn-outline btn-sm">Vedi tutti i trasferimenti</a></p>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "cheetahs-rock" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">a persona</span></div>
+        <h3>Pronto a prenotare?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Inviaci le tue date e il numero di persone. Il nostro team conferma disponibilità e tariffa fissa prima di qualsiasi pagamento.</p>
+        <button type="button" data-sns-booking-open data-service-slug="cheetahs-rock" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Verifica disponibilità</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Cheetah’s Rock Zanzibar Tour' | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "it",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quanto costa il biglietto per Cheetah’s Rock?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "VIP Otter $150 pp, Great Wildlife $180 pp, Tour Combinato $300 pp, con deposito del 20% alla conferma."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual è l’età minima per partecipare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "È richiesto un minimo di 15 anni compiuti con documento d’identità o passaporto valido."
+      }
+    }
+  ]
+}
+</script>
+
+{% include "footer.njk" %}

@@ -36,6 +36,27 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/luchthaven-stone-town/"
         <li><strong>Suivi de vol &amp; accueil :</strong> 60 minutes d'attente offertes avec pancarte nominative dès la sortie des arrivées.</li>
       </ul>
       <p style="margin-top: 1.25rem;">Prolongez votre découverte avec notre <a href="/fr/tour/spice-farm/" style="color:#005f8a;text-decoration:underline;">visite d'une ferme aux épices</a> ou un <a href="/fr/forfaits/" style="color:#005f8a;text-decoration:underline;">circuit de 3 à 7 jours</a>.</p>
+
+      <div style="margin-top: 2rem; overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.95rem;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;">
+          <thead><tr style="background:#003d5c;color:#fff;text-align:left;"><th style="padding:12px 16px;">Véhicule</th><th style="padding:12px 16px;">Passagers</th><th style="padding:12px 16px;">Tarif publié</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:12px 16px;font-weight:600;">Berline privée</td><td style="padding:12px 16px;">1–3 passagers</td><td style="padding:12px 16px;color:#005f8a;font-weight:700;">18 $</td></tr>
+            <tr><td style="padding:12px 16px;font-weight:600;">Minivan privé</td><td style="padding:12px 16px;">4–6 passagers</td><td style="padding:12px 16px;color:#005f8a;font-weight:700;">35 $</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: #f8fafc; padding: 3rem 0;">
+    <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 1rem;">
+      <h2 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--dct-charcoal); margin-bottom: 1.25rem;">Questions fréquentes — Transfert ZNZ vers Stone Town</h2>
+      <div style="display: grid; gap: 1rem;">
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem 1.25rem;"><summary style="font-weight: 700; color: var(--dct-ocean); cursor: pointer;">Combien coûte un transfert de l’aéroport ZNZ à Stone Town ?</summary><p style="color: var(--dct-text-muted); line-height: 1.6; margin: .75rem 0 0;">18 $ en berline (1–3 passagers) ou 35 $ en minivan (4–6 passagers) par véhicule, sans frais cachés ni acompte.</p></details>
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem 1.25rem;"><summary style="font-weight: 700; color: var(--dct-ocean); cursor: pointer;">La voiture peut-elle accéder devant tous les riads de Stone Town ?</summary><p style="color: var(--dct-text-muted); line-height: 1.6; margin: .75rem 0 0;">Certaines ruelles historiques sont piétonnes : le chauffeur vous dépose au point carrossable le plus proche et vous aide avec les bagages jusqu’à votre hôtel.</p></details>
+        <details style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem 1.25rem;"><summary style="font-weight: 700; color: var(--dct-ocean); cursor: pointer;">Comment se passe le rendez-vous aux arrivées ?</summary><p style="color: var(--dct-text-muted); line-height: 1.6; margin: .75rem 0 0;">Votre chauffeur vous attend juste après la sortie des bagages avec une pancarte à votre nom et 60 minutes d’attente offertes.</p></details>
+      </div>
     </div>
   </section>
 </main>
@@ -43,17 +64,30 @@ alternate_nl: "https://spiceandsail.com/nl/transfers/luchthaven-stone-town/"
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Transfert Privé Aéroport Zanzibar (ZNZ) vers Stone Town",
-  "provider": { "@type": "TravelAgency", "name": "Spice and Sail Zanzibar" },
-  "areaServed": ["Zanzibar", "Stone Town"],
-  "offers": {
-    "@type": "AggregateOffer",
-    "lowPrice": {{ 'airport-transfer-znz-to-stone-town' | catMin }},
-    "highPrice": {{ 'airport-transfer-znz-to-stone-town' | catMax }},
-    "priceCurrency": "USD",
-    "url": "https://spiceandsail.com/fr/transferts/aeroport-stone-town/"
-  }
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Transfert Privé Aéroport Zanzibar (ZNZ) vers Stone Town",
+      "provider": { "@type": "TravelAgency", "name": "Spice and Sail Zanzibar" },
+      "areaServed": ["Zanzibar", "Stone Town"],
+      "offers": {
+        "@type": "AggregateOffer",
+        "lowPrice": {{ 'airport-transfer-znz-to-stone-town' | catMin }},
+        "highPrice": {{ 'airport-transfer-znz-to-stone-town' | catMax }},
+        "priceCurrency": "USD",
+        "url": "https://spiceandsail.com/fr/transferts/aeroport-stone-town/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {"@type":"Question","name":"Combien coûte un transfert de l’aéroport ZNZ à Stone Town ?","acceptedAnswer":{"@type":"Answer","text":"18 $ en berline (1–3 passagers) ou 35 $ en minivan (4–6 passagers) par véhicule, sans frais cachés ni acompte."}},
+        {"@type":"Question","name":"La voiture peut-elle accéder devant tous les riads de Stone Town ?","acceptedAnswer":{"@type":"Answer","text":"Certaines ruelles historiques sont piétonnes : le chauffeur vous dépose au point carrossable le plus proche et vous aide avec les bagages jusqu’à votre hôtel."}},
+        {"@type":"Question","name":"Comment se passe le rendez-vous aux arrivées ?","acceptedAnswer":{"@type":"Answer","text":"Votre chauffeur vous attend juste après la sortie des bagages avec une pancarte à votre nom et 60 minutes d’attente offertes."}}
+      ]
+    }
+  ]
 }
 </script>
 

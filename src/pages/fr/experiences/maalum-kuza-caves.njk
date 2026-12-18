@@ -1,0 +1,126 @@
+---
+title: "Baignade Grottes Maalum & Kuza"
+description: "Baignade dans le cénote de Maalum et la grotte Kuza à Zanzibar : 80 $ partagé / 120 $ privé par pers., 2–3h, transfert Paje/Jambiani inclus."
+permalink: "/fr/experiences/maalum-kuza-caves/"
+tour_slug: "maalum-kuza-caves"
+lang: fr
+alternate_en: "https://spiceandsail.com/experiences/maalum-kuza-caves/"
+alternate_de: "https://spiceandsail.com/de/erlebnisse/maalum-kuza-caves/"
+alternate_it: "https://spiceandsail.com/it/esperienze/maalum-kuza-caves/"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'people-swimming-turquoise-water-steps.jpg' | cdnFile }}" alt="{{ 'people-swimming-turquoise-water-steps.jpg' | canonicalAlt }}" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-marine">Grottes & Cénote</span>
+      <h1>Baignade Grottes Maalum &amp; Kuza</h1>
+      <p class="tour-meta">2–3 heures · Paje / Jambiani · selon la marée</p>
+      <div class="tour-price-box">
+        <span class="price-label">À partir de</span>
+        <span class="price-amount">{% catPrice "maalum-kuza-caves" %}</span>
+        <span class="price-note">par personne • {{ svc.pricing.depositPercent }}% acompte</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="maalum-kuza-caves" class="btn btn-primary btn-lg">Vérifier et réserver</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Baignade Grottes Maalum & Kuza' | urlencode }}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Réserver via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Aperçu</h2>
+        <p>Nagez dans les piscines naturelles d’eau douce de Maalum et Kuza sur la côte sud-est de Zanzibar. L’accès est régulé et la crème solaire chimique est interdite afin de préserver la pureté de l’eau.</p><p>Tarif publié : <strong>80 $/pers. en petit groupe (max 6)</strong> ou <strong>120 $/pers. en privé (1–4 pers.)</strong>, guide, transfert Paje/Jambiani et droit de préservation inclus.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">En un coup d’œil</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Durée:</strong> {{ svc.duration }}.</li>
+            <li><strong>Lieu:</strong> {{ svc.location }}.</li>
+            <li><strong>Tarif publié:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Acompte:</strong> {{ svc.pricing.depositPercent }}%.</li>
+            <li><strong>Idéal pour:</strong> Voyageurs en quête d’un site naturel préservé loin de la foule.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Tarifs et options</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Option</th><th style="text-align:left;">Tarif catalogue</th><th style="text-align:left;">Acompte</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Baignade Grottes Maalum & Kuza</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Maalum et Kuza : quelle différence ?</h2>
+        <ul style="line-height:1.8;"><li><strong>Maalum :</strong> cénote naturel d’eau douce entouré de jungle, accès par créneaux limités.</li><li><strong>Kuza Cave :</strong> grotte sacrée à Jambiani avec histoire culturelle (voir aussi <a href="/tours/kuza-cave-seaweed/">Kuza Cave &amp; ferme aux algues</a>).</li></ul>
+      </section>
+
+      <section class="tour-section faq-section">
+        <h2>Questions fréquentes</h2>
+        <div class="tour-faq">
+          <details class="tour-faq-item" open><summary class="tour-faq-summary">Quel est le prix pour les grottes Maalum et Kuza ?</summary><div class="tour-faq-answer">80 $ par personne en petit groupe (max 6) ou 120 $ par personne en privé (1–4 pers.), incluant guide, transfert depuis Paje/Jambiani et droits d’entrée. Acompte 20 %.</div></details>
+          <details class="tour-faq-item"><summary class="tour-faq-summary">La crème solaire est-elle autorisée ?</summary><div class="tour-faq-answer">Non, les crèmes solaires chimiques sont interdites pour préserver l’eau douce naturelle.</div></details>
+        </div>
+      </section>
+
+      <section class="tour-section related-tours">
+        <h2>Offres associées</h2>
+        <p><a href="/fr/experiences/" class="btn btn-outline btn-sm">Toutes les expériences</a> <a href="/fr/forfaits/" class="btn btn-outline btn-sm">Tous nos forfaits à Zanzibar</a> <a href="/fr/transferts/" class="btn btn-outline btn-sm">Voir tous nos transferts</a></p>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "maalum-kuza-caves" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">par personne</span></div>
+        <h3>Prêt à réserver ?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Envoyez-nous vos dates et la taille de votre groupe. Notre équipe confirme la disponibilité et le tarif fixe avant tout paiement.</p>
+        <button type="button" data-sns-booking-open data-service-slug="maalum-kuza-caves" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Vérifier la disponibilité</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Baignade Grottes Maalum & Kuza' | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quel est le prix pour les grottes Maalum et Kuza ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "80 $ par personne en petit groupe (max 6) ou 120 $ par personne en privé (1–4 pers.), incluant guide, transfert depuis Paje/Jambiani et droits d’entrée. Acompte 20 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La crème solaire est-elle autorisée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non, les crèmes solaires chimiques sont interdites pour préserver l’eau douce naturelle."
+      }
+    }
+  ]
+}
+</script>
+
+{% include "footer.njk" %}
