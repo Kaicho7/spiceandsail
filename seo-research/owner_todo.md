@@ -157,3 +157,8 @@ Full playbook: `/root/spiceandsail-brand-identity-optimization.md` (repo copy `s
 - Normalized IT transfer pages (`/it/trasferimenti/aeroporto-nungwi/`, `aeroporto-paje/`, `aeroporto-stone-town/`): catalogue durations (70–90 / 55–70 / 10–20 min), removed km/Alphard/HiAce/2013/DPO-Pesapal/flight-number-example claims, converted FAQs to `<details>` and rebuilt FAQPage JSON-LD to match visible text.
 - Fixed dist-wide FAQ/visible parity on `alternatives`, `areas/stone-town`, `compare-tours`, `pricing`, `tours`, `vs/hello-zanzibar-tours`, `vs/taxi-trip-zanzibar` (visible `<details>` aligned with FAQPage schema; removed stale 2013/DPO-Pesapal/cash-series copy from pricing).
 - Reindex candidates after deploy: the 10 pages above plus the 3 IT transfer pages.
+
+## 2026-12-18 follow-up (activities/cultural guides)
+- `/forty-activities/`: added catalogue-backed published-rate table (11 experiences), fixed Mkwaja→Nakupenda sandbank link, corrected Mikumi "Big Five" to "4 of the Big Five", softened response-time promises to WhatsApp office hours, added 4-Q visible FAQ + matching FAQPage schema, linked to the cultural guide.
+- `/zanzibar-cultural-experiences/`: fixed malformed cooking-class heading, added catalogue-backed rates table (5 experiences), softened unverifiable "community-owned/max 6/local guides" claims, added 4-Q visible FAQ + matching FAQPage schema.
+- Reindex candidates: `/forty-activities/`, `/zanzibar-cultural-experiences/`.

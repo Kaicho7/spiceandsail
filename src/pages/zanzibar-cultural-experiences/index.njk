@@ -28,11 +28,28 @@ intent:
       </section>
 
       <section class="problem-section">
+        <h2>Cultural Experiences and Published Rates</h2>
+        <p>Rates below are our published per-person ranges. The team confirms the final price for your date, group size and pickup point on WhatsApp.</p>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th>Experience</th><th>Published rate</th><th>Duration</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td>Stone Town walking tour</td><td>{% catPrice "stone-town-walking-tour" %} pp</td><td>2–4 hours</td><td><a href="/tours/stone-town-walking-tour/">Walking tour</a></td></tr>
+              <tr><td>Spice farm tour</td><td>{% catPrice "spice-farm" %} pp</td><td>3–4 hours</td><td><a href="/tours/spice-farm/">Spice farm</a></td></tr>
+              <tr><td>Village / community tour</td><td>{% catPrice "village-community-tour" %} pp</td><td>2–4 hours</td><td><a href="/tours/village-community-tour/">Village tour</a></td></tr>
+              <tr><td>Kuza Cave + seaweed farm</td><td>{% catPrice "kuza-cave-seaweed" %} pp</td><td>3–5 hours</td><td><a href="/tours/kuza-cave-seaweed/">Cave &amp; seaweed</a></td></tr>
+              <tr><td>Stone Town + Spice Farm + Prison Island</td><td>{% catPrice "stone-town-spice-prison-combo" %} pp</td><td>5–8 hours</td><td><a href="/tours/stone-town-spice-prison-combo/">Combo day</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="problem-section">
         <h2>Local Insights & Solutions</h2>
         <div class="solution-content">
           <h3>Authentic Cultural Experiences (Not Tourist Performances)</h3>
           
-          ...1. Swahili Home Cooking Class</h4>
+          <h4>1. Swahili Home Cooking Class</h4>
           <ul>
             <li>Join a local family in Stone Town or Jambiani</li>
             <li>Shop Darajani Market for ingredients with your host</li>
@@ -91,11 +108,11 @@ intent:
 
           <h3>Why These Are Different From Standard Tours</h3>
           <ul>
-            <li><strong>Community-owned:</strong> Fees go directly to families/cooperatives</li>
-            <li><strong>No staged performances:</strong> You participate in real daily activities</li>
-            <li><strong>Small groups:</strong> Max 6 people for intimate experience</li>
-            <li><strong>Local guides:</strong> Born in the villages, not imported from Stone Town</li>
-            <li><strong>Flexible timing:</strong> We adjust to tide, weather, family schedules</li>
+            <li><strong>Community-run options:</strong> Village and seaweed visits where fees support local projects — the village tour includes a community donation.</li>
+            <li><strong>Real daily activities:</strong> You join in normal village, farm or kitchen work rather than a staged show.</li>
+            <li><strong>Small-group friendly:</strong> Tell us your group size and the team confirms the best format.</li>
+            <li><strong>Local guides:</strong> Guides who know the villages, farms and Stone Town alleys first-hand.</li>
+            <li><strong>Tide-aware timing:</strong> Seaweed and cave visits depend on tides; the team confirms the best slot for your date.</li>
           </ul>
         </div>
       </section>
@@ -114,6 +131,14 @@ intent:
         </ul>
       </section>
 
+      <section class="problem-section">
+        <h2>Cultural Experience FAQs</h2>
+        <details style="margin-bottom:.75rem;"><summary><strong>How much do Zanzibar cultural experiences cost?</strong></summary><p>Published per-person rates: Stone Town walking tour $35–$90, spice farm $40–$75, village community tour $30–$50, Kuza Cave + seaweed farm $25–$130 and the Stone Town + spice + Prison Island combo $75–$165. The team confirms the final rate for your date and group size.</p></details>
+        <details style="margin-bottom:.75rem;"><summary><strong>Do cultural tours require a deposit?</strong></summary><p>The walking tour, spice farm, village tour and Kuza Cave visits are published with no advance deposit. The combined Stone Town + spice + Prison Island package takes a 20% deposit (about $15).</p></details>
+        <details style="margin-bottom:.75rem;"><summary><strong>When is the best time for a seaweed farm or Kuza Cave visit?</strong></summary><p>Both are tide-dependent. Send your dates on WhatsApp and the team confirms the best low-tide slot; the cave and village visit are usually paired in one 3–5 hour trip.</p></details>
+        <details style="margin-bottom:.75rem;"><summary><strong>Can I combine cultural experiences with a beach day?</strong></summary><p>Yes. Kuza Cave + seaweed farm pairs with Jozani Forest on the same cross-island route, and the Stone Town walking tour can be followed by an afternoon at Nakupenda sandbank.</p></details>
+      </section>
+
       <section class="problem-section cta-section">
         <h2>Still Have Questions?</h2>
         <p>Every Zanzibar trip is unique. Message us on WhatsApp with your specific situation — we'll give you personalized guidance.</p>
@@ -130,12 +155,53 @@ intent:
         </ul>
         <div class="booking-card">
           <h3>Get Personalized Help</h3>
-          <p style="opacity: 0.8; margin-bottom: 1.5rem;">Share your specific interests on WhatsApp. We respond within 2 hours with tailored cultural itinerary options.</p>
+          <p style="opacity: 0.8; margin-bottom: 1.5rem;">Share your specific interests on WhatsApp. We reply during WhatsApp office hours (06:00–23:00 EAT) with tailored cultural itinerary options.</p>
           <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Message%20us%20on%20WhatsApp%20for%20authentic%20Zanzibar%20cultural%20experiences" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
         </div>
       </div>
     </aside>
   </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much do Zanzibar cultural experiences cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Published per-person rates: Stone Town walking tour $35–$90, spice farm $40–$75, village community tour $30–$50, Kuza Cave + seaweed farm $25–$130 and the Stone Town + spice + Prison Island combo $75–$165. The team confirms the final rate for your date and group size."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do cultural tours require a deposit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The walking tour, spice farm, village tour and Kuza Cave visits are published with no advance deposit. The combined Stone Town + spice + Prison Island package takes a 20% deposit (about $15)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is the best time for a seaweed farm or Kuza Cave visit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both are tide-dependent. Send your dates on WhatsApp and the team confirms the best low-tide slot; the cave and village visit are usually paired in one 3–5 hour trip."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I combine cultural experiences with a beach day?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Kuza Cave + seaweed farm pairs with Jozani Forest on the same cross-island route, and the Stone Town walking tour can be followed by an afternoon at Nakupenda sandbank."
+        }
+      }
+    ]
+  }
+  </script>
 </main>
 
 {% include "footer.njk" %}
