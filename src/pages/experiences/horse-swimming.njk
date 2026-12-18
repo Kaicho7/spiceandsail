@@ -1,0 +1,119 @@
+---
+title: "Swimming with Horses Zanzibar | $150–200"
+description: "Swim with horses in Zanzibar at Nungwi or Kiwengwa. $150 shared / $200 private per person, 1.5–2 hours, high tide dependent. 20% deposit to confirm."
+permalink: "/experiences/horse-swimming/"
+tour_slug: "horse-swimming"
+lang: "en"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'women-horse-riding-ocean-water-zanzibar.jpg' | cdnFile }}" alt="Rider guiding a horse in the turquoise water off Zanzibar's coast" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-marine">Rare Experience</span>
+      <h1>Swimming with Horses in Zanzibar</h1>
+      <p class="tour-meta">1.5–2 hours · Nungwi / Kiwengwa · high tide dependent</p>
+      <div class="tour-price-box">
+        <span class="price-label">From</span>
+        <span class="price-amount">{% catPrice "horse-swimming" %}</span>
+        <span class="price-note">per person • {{ svc.pricing.depositPercent }}% deposit ({{ '${svc.pricing.depositAmount}' if svc.pricing.depositAmount else '' }}) to confirm</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="horse-swimming" class="btn btn-primary btn-lg">Check availability &amp; book</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20{h1}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Book via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Overview</h2>
+        <p>Ride and swim with trained horses in the shallow turquoise water off Zanzibar's north coast. Sessions run at high tide from the Nungwi/Kiwengwa area and are kept small for safety and animal welfare.</p>
+        <p>The published rate is <strong>$150 per person for a shared small-group session (max 4 riders)</strong> or <strong>$200 per person for a private session (1–2 riders)</strong>. Transfer from Nungwi/Kiwengwa area hotels is included in the published rate.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">Swimming with Horses in Zanzibar at a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> {{ svc.duration }}.</li>
+            <li><strong>Location:</strong> {{ svc.location }}.</li>
+            <li><strong>Published rate:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Deposit:</strong> {{ svc.pricing.depositPercent }}% ({{ '${svc.pricing.depositAmount}' if svc.pricing.depositAmount else 'confirmed by team' }}) to confirm — balance settled on the day.</li>
+            <li><strong>Best for:</strong> couples, bucket-list travellers and confident riders looking for a rare Zanzibar ocean experience..</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Price and options</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Option</th><th style="text-align:left;">Published rate</th><th style="text-align:left;">Deposit</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Published options</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}% ({{ '${svc.pricing.depositAmount}' if svc.pricing.depositAmount else 'confirmed' }})</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem;color:#64748b;margin-top:0.75rem;">Rates come from our published Zanzibar service catalogue. Our team confirms the exact option, slot and final rate on WhatsApp before any payment.</p>
+      </section>
+
+      <section class="tour-section"><h2>Shared vs private session</h2>
+        <ul style="line-height:1.8;"><li><strong>Shared small-group ($150 pp):</strong> best value, maximum 4 riders, social and guided.</li><li><strong>Private session ($200 pp):</strong> 1–2 riders, more time with the guide and horses, ideal for couples or proposals.</li><li><strong>Not a riding lesson:</strong> you should be comfortable around horses; tell us your experience level on WhatsApp.</li></ul></section>
+      <section class="tour-section"><h2>Best time and tide</h2>
+        <p><strong>Tide:</strong> This experience is high-tide dependent. We confirm the exact session time after booking based on the tide table for your date.</p>
+        <p><strong>Season:</strong> Available year-round when sea conditions are calm. The driest months (June–October, December–March) are the most comfortable; green season (April 1–May 31) and shoulder season (November 1–December 15) can be quieter.</p></section>
+      <section class="tour-section"><h2>Getting there</h2>
+        <p>Sessions take place in the Nungwi/Kiwengwa area. Transfer from Nungwi/Kiwengwa area hotels is included in the published rate. If you are staying elsewhere (Stone Town, Paje, Jambiani), ask us for a transfer quote — see <a href="/transfers/">Zanzibar transfers</a>.</p></section>
+
+      {% if svc.includes and svc.includes.length %}
+      <section class="tour-section">
+        <h2>What's included</h2>
+        <ul class="includes-list">
+          {% for item in svc.includes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if svc.importantNotes and svc.importantNotes.length %}
+      <section class="tour-section">
+        <h2>Important notes</h2>
+        <ul class="notes-list">
+          {% for item in svc.importantNotes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% include "tour-local-content.njk" %}
+      {% include "tour-reviews.njk" %}
+      {% include "tour-faq.njk" %}
+      <section class="tour-section related-tours">
+        <h2>Related experiences &amp; tours</h2>
+        <div class="cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/sunset-dhow-cruise/">Sunset dhow cruise</a></h3><p class="card-description">A classic north-coast evening on the water.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/mnemba-snorkeling/">Mnemba snorkeling</a></h3><p class="card-description">Reef snorkeling near Mnemba Atoll from the north coast.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/experiences/">All experiences</a></h3><p class="card-description">Browse more rare Zanzibar activities and charters.</p></div></article>
+        </div>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "horse-swimming" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">per person</span></div>
+        <h3>Ready to Book?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send your preferred date and group size. We confirm availability, the slot and the exact published rate before you pay the deposit.</p>
+        <button type="button" data-sns-booking-open data-service-slug="horse-swimming" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Check availability</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20{h1}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+        <p class="note">✓ Published catalogue rate • {{ svc.pricing.depositPercent }}% deposit • WhatsApp support before and during your trip</p>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+{% include "footer.njk" %}

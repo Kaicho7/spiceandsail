@@ -1,0 +1,119 @@
+---
+title: "Quad Buggy Safari Zanzibar | $120"
+description: "Off-road quad/buggy safari in Zanzibar. $120 per quad (1–2 riders), 4 hours, transfer included. Coral trails and village scenery. 20% deposit to confirm."
+permalink: "/experiences/quad-buggy-safari/"
+tour_slug: "quad-buggy-safari"
+lang: "en"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'atv-ride-dirt-path-green-landscape.jpg' | cdnFile }}" alt="ATV riding on a dirt path through green landscape in Zanzibar" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-safari">Rare Experience</span>
+      <h1>Zanzibar Quad & Buggy Safari</h1>
+      <p class="tour-meta">4 hours · coral rock trails & fishing villages · transfer included</p>
+      <div class="tour-price-box">
+        <span class="price-label">From</span>
+        <span class="price-amount">{% catPrice "quad-buggy-safari" %}</span>
+        <span class="price-note">per quad • {{ svc.pricing.depositPercent }}% deposit ({{ '${svc.pricing.depositAmount}' if svc.pricing.depositAmount else '' }}) to confirm</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="quad-buggy-safari" class="btn btn-primary btn-lg">Check availability &amp; book</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20{h1}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Book via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Overview</h2>
+        <p>Drive a quad/buggy through Zanzibar's backroads, coral-rock trails and local fishing villages on a guided 4-hour off-road safari. It's a dusty, fun way to see the island beyond the beach.</p>
+        <p>The published rate is <strong>$120 per quad (1–2 riders)</strong> for 4 hours, with transfer included. Price is per quad, not per person.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">Zanzibar Quad & Buggy Safari at a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> {{ svc.duration }}.</li>
+            <li><strong>Location:</strong> {{ svc.location }}.</li>
+            <li><strong>Published rate:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Deposit:</strong> {{ svc.pricing.depositPercent }}% ({{ '${svc.pricing.depositAmount}' if svc.pricing.depositAmount else 'confirmed by team' }}) to confirm — balance settled on the day.</li>
+            <li><strong>Best for:</strong> adventure seekers, friends and couples who want an off-road Zanzibar experience (1–2 riders per quad)..</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Price and options</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Option</th><th style="text-align:left;">Published rate</th><th style="text-align:left;">Deposit</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Published options</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}% ({{ '${svc.pricing.depositAmount}' if svc.pricing.depositAmount else 'confirmed' }})</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem;color:#64748b;margin-top:0.75rem;">Rates come from our published Zanzibar service catalogue. Our team confirms the exact option, slot and final rate on WhatsApp before any payment.</p>
+      </section>
+
+      <section class="tour-section"><h2>Is a quad safari worth it?</h2>
+        <ul style="line-height:1.8;"><li><strong>Good for:</strong> travellers who want action and village scenery, not a museum-style tour.</li><li><strong>Not ideal for:</strong> anyone uncomfortable with dust, noise or off-road driving.</li><li><strong>Shared quad:</strong> one quad can carry 1–2 riders (driver + passenger) for the same $120 published rate.</li></ul></section>
+      <section class="tour-section"><h2>What to bring and when to go</h2>
+        <p><strong>Bring:</strong> closed shoes, sunglasses/bandana for dust, sunscreen and clothes you don't mind getting dirty.</p>
+        <p><strong>Season:</strong> Runs year-round. Dry months (June–October, December–March) are less muddy; green season (April–May) can be muddier and more adventurous.</p></section>
+      <section class="tour-section"><h2>Getting there</h2>
+        <p>Transfer is included in the published rate (confirm pickup area on WhatsApp when booking). For self-drive alternatives see <a href="/self-drive/">Zanzibar car &amp; scooter rental</a>.</p></section>
+
+      {% if svc.includes and svc.includes.length %}
+      <section class="tour-section">
+        <h2>What's included</h2>
+        <ul class="includes-list">
+          {% for item in svc.includes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if svc.importantNotes and svc.importantNotes.length %}
+      <section class="tour-section">
+        <h2>Important notes</h2>
+        <ul class="notes-list">
+          {% for item in svc.importantNotes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% include "tour-local-content.njk" %}
+      {% include "tour-reviews.njk" %}
+      {% include "tour-faq.njk" %}
+      <section class="tour-section related-tours">
+        <h2>Related experiences &amp; tours</h2>
+        <div class="cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/jozani-forest/">Jozani Forest tour</a></h3><p class="card-description">A nature walk with red colobus monkeys.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/kuza-cave-seaweed/">Kuza Cave &amp; seaweed farm</a></h3><p class="card-description">South-coast cave swim and cultural visit.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/experiences/">All experiences</a></h3><p class="card-description">Browse more rare Zanzibar activities.</p></div></article>
+        </div>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "quad-buggy-safari" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">per quad</span></div>
+        <h3>Ready to Book?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send your preferred date and group size. We confirm availability, the slot and the exact published rate before you pay the deposit.</p>
+        <button type="button" data-sns-booking-open data-service-slug="quad-buggy-safari" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Check availability</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20{h1}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+        <p class="note">✓ Published catalogue rate • {{ svc.pricing.depositPercent }}% deposit • WhatsApp support before and during your trip</p>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+{% include "footer.njk" %}

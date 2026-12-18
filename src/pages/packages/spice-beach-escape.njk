@@ -1,0 +1,104 @@
+---
+title: "Spice & Beach Escape | 2 Nights"
+description: "2-night Jambiani package: Mkeka Spice Lodge B&B, return airport transfer and a spice farm tour with lunch. From $95 per person."
+permalink: "/packages/spice-beach-escape/"
+tour_slug: "spice-beach-escape"
+lang: "en"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <section class="package-hero">
+    <div class="tour-hero-content">
+      <span class="card-badge badge-package" style="background: linear-gradient(135deg, var(--dct-spice), var(--dct-coral));">PKG — 2 Nights / 3 Days</span>
+      <h1>Spice &amp; Beach Escape (2 Nights)</h1>
+      <p class="tour-meta">2 nights / 3 days • Mkeka Spice Lodge (B&amp;B) + transfer + spice farm tour</p>
+      <div class="tour-price-box">
+        <span class="price-label">From</span>
+        <span class="price-amount">{% catPrice "spice-beach-escape" %}</span>
+        <span class="price-note">per person (2 adults sharing) • {{ "spice-beach-escape" | catInfo("depositPercent") }}% deposit (${{ "spice-beach-escape" | catInfo("depositAmount") }}) to confirm</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg">Check availability &amp; book</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%27d%20like%20to%20book%20the%20Spice%20%26%20Beach%20Escape%20(2%20nights)." target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Book via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Overview</h2>
+        <p>A short Jambiani break that pairs beach time with Zanzibar's spice heritage: two nights at <a href="/hotels/mkeka-spice-lodge/">Mkeka Spice Lodge</a> (breakfast included), a private return airport transfer, and a guided <a href="/tours/spice-farm/">Zanzibar spice farm tour</a> with lunch.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">Spice &amp; Beach Escape at a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> 2 nights / 3 days.</li>
+            <li><strong>Price:</strong> {% catPrice "spice-beach-escape" %} per person (2 adults sharing). {{ "spice-beach-escape" | catInfo("depositPercent") }}% deposit (${{ "spice-beach-escape" | catInfo("depositAmount") }}) to confirm.</li>
+            <li><strong>Hotel:</strong> Mkeka Spice Lodge (Jambiani), breakfast included.</li>
+            <li><strong>Includes:</strong> 2 nights B&amp;B, return private ZNZ airport transfer, spice farm tour with lunch.</li>
+            <li><strong>Best for:</strong> couples and short-stay travellers who want a beach base plus one signature Zanzibar culture tour.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>How the stay usually runs</h2>
+        <ol style="padding-left:1.25rem;line-height:1.8;">
+          <li style="margin-bottom:0.6rem;"><strong>Day 1 — Arrival &amp; beach time.</strong> Private pickup from Zanzibar Airport (ZNZ) and transfer to Mkeka Spice Lodge in Jambiani. Check in and enjoy the south-east coast.</li>
+          <li style="margin-bottom:0.6rem;"><strong>Day 2 — Spice farm tour with lunch.</strong> Guided visit to a working spice farm: taste cloves, vanilla, cinnamon and tropical fruit, with a local lunch included.</li>
+          <li style="margin-bottom:0.6rem;"><strong>Day 3 — Departure.</strong> Breakfast and private transfer back to ZNZ airport or the ferry terminal.</li>
+        </ol>
+      </section>
+
+      <section class="tour-section">
+        <h2>Inclusions</h2>
+        <ul class="includes-list">
+          <li>2 nights at Mkeka Spice Lodge (breakfast included)</li>
+          <li>Return private airport transfer (ZNZ ⇄ Jambiani)</li>
+          <li>Spice farm tour with lunch</li>
+        </ul>
+      </section>
+
+      <section class="tour-section">
+        <h2>Important Notes</h2>
+        <ul class="notes-list">
+          <li>Indicative bundle rate — exact room type and dates are confirmed by the team before any payment.</li>
+          <li>Hotel room + transfers + tours billed as one package; hotel tax and insurance levies are paid separately on arrival.</li>
+        </ul>
+      </section>
+
+      {% include "tour-local-content.njk" %}
+      {% include "tour-reviews.njk" %}
+      {% include "tour-faq.njk" %}
+      <section class="tour-section related-tours">
+        <h2>Related Tours &amp; Stays</h2>
+        <div class="cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/spice-farm/">Zanzibar spice farm tour</a></h3><p class="card-description">The spice farm experience included in this package, also bookable on its own.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/hotels/mkeka-spice-lodge/">Mkeka Spice Lodge</a></h3><p class="card-description">The Jambiani partner lodge used for this package.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/transfers/airport-to-jambiani/">ZNZ to Jambiani transfer</a></h3><p class="card-description">Private airport transfer to Jambiani from $45 per vehicle.</p></div></article>
+        </div>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "spice-beach-escape" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ person</span></div>
+        <h3>Ready to Book?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send your dates and group size. We confirm room availability, transfer pickup and the final package total before you pay the deposit.</p>
+        <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Check availability</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%20would%20like%20to%20book%20the%20Spice%20%26%20Beach%20Escape." target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+        <p class="note">✓ Verified published rate • {{ "spice-beach-escape" | catInfo("depositPercent") }}% deposit • Team confirms before payment</p>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+{% include "footer.njk" %}

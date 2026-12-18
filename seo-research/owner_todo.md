@@ -178,3 +178,29 @@ Full playbook: `/root/spiceandsail-brand-identity-optimization.md` (repo copy `s
 - Catalogue price/fact corrections: `safari-from-zanzibar-guide` Mikumi $440→$495 and Serengeti $900→$2,100, 4-hour game drive, 45–55 min flights, softened 15-min quote promise; `zanzibar-itinerary-7-days` Mikumi corrected to "4 of the Big Five", 45–55 min flights, 4-hour game drive, stale schedule removed, VIP package $1,450–$1,950 and budget totals $1,205–$1,885; `zanzibar-itinerary-5-days` removed false "Included in 4-Day Pass" for Mnemba, budget totals $445–$935, hidden-gems pass scope clarified (Maalum/Kuza/Uzi/Salaam, not Mnemba), combo total replaced with catalogue package prices + quote CTA; `zanzibar-itinerary-3-days` hero spice-farm anchor fixed to `/tours/spice-farm/`, Safari Blue DIY $85–$150, total $275–$555, savings $90–$295; `stone-town-walking-tour-guide` Safari Blue extension corrected to full-day Fumba/Menai Bay/Kwale with Stone Town pickup; `dateModified` bumped to 2026-12-18 on all 17.
 - Verified: `npm run build` exit 0 (sitemap 311 URLs), `check_dist.py` BAD 0, touched dist pages 0 broken internal links / 0 unrendered Nunjucks, `npm test` 219/219.
 - Reindex candidates (17 blog URLs): `/blog/how-many-days-in-zanzibar/`, `/blog/nungwi-vs-kendwa/`, `/blog/safari-blue-vs-mnemba-snorkeling/`, `/blog/safari-from-zanzibar-guide/`, `/blog/stone-town-forodhani-swahili-food/`, `/blog/stone-town-vs-nungwi-and-turtles/`, `/blog/stone-town-walking-tour-guide/`, `/blog/tanzania-vs-kenya-safari/`, `/blog/where-to-stay-in-zanzibar/`, `/blog/zanzibar-2-day-safari-guide/`, `/blog/zanzibar-airport-transfer-cost-2026/`, `/blog/zanzibar-in-december/`, `/blog/zanzibar-itinerary-3-days/`, `/blog/zanzibar-itinerary-5-days/`, `/blog/zanzibar-itinerary-7-days/`, `/blog/zanzibar-marine-fees-explained/`, `/blog/zanzibar-vs-pemba-vs-mafia/`.
+
+## 2026-12-18 — All-services expansion (new money pages, request indexing)
+After deploy is live, request indexing in GSC for:
+- https://spiceandsail.com/packages/stone-town-starter/
+- https://spiceandsail.com/packages/spice-beach-escape/
+- https://spiceandsail.com/packages/jambiani-rooftop-romance/
+- https://spiceandsail.com/packages/south-coast-family/
+- https://spiceandsail.com/packages/kokoni-city-sea/
+- https://spiceandsail.com/experiences/horse-swimming/
+- https://spiceandsail.com/experiences/quad-buggy-safari/
+- https://spiceandsail.com/experiences/maalum-kuza-caves/
+- https://spiceandsail.com/experiences/uzi-island-moses-road/
+- https://spiceandsail.com/experiences/cheetahs-rock/
+- https://spiceandsail.com/experiences/private-catamaran-charter/
+- https://spiceandsail.com/transfers/airport-to-fumba/
+- https://spiceandsail.com/transfers/stone-town-to-nungwi/
+- https://spiceandsail.com/transfers/full-day-island-hire/
+- https://spiceandsail.com/transfers/
+- https://spiceandsail.com/zanzibar-airport-transfer/
+- https://spiceandsail.com/experiences/
+- https://spiceandsail.com/packages/
+
+Notes:
+- New pages use catalogue-backed rates only; no reviews/ratings schema invented.
+- Localized money-page parity (DE/FR/IT) for these new package/experience pages is still pending; EN pages shipped first.
+- Mnemba FR/IT cannibalization still needs monitoring/targeting follow-up.

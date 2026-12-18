@@ -1,0 +1,119 @@
+---
+title: "Maalum & Kuza Cave Swim Zanzibar | $80+"
+description: "Maalum & Kuza secret cave swim in Zanzibar. $80 shared / $120 private per person, 2–3 hours, low tide dependent. 20% deposit to confirm."
+permalink: "/experiences/maalum-kuza-caves/"
+tour_slug: "maalum-kuza-caves"
+lang: "en"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'people-swimming-turquoise-water-steps.jpg' | cdnFile }}" alt="Guests swimming in a turquoise natural cave pool in Zanzibar" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-cultural">Rare Experience</span>
+      <h1>Maalum & Kuza Secret Cave Swim</h1>
+      <p class="tour-meta">2–3 hours · Kizimbani / Jambiani · low tide dependent</p>
+      <div class="tour-price-box">
+        <span class="price-label">From</span>
+        <span class="price-amount">{% catPrice "maalum-kuza-caves" %}</span>
+        <span class="price-note">per person • {{ svc.pricing.depositPercent }}% deposit to confirm</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="maalum-kuza-caves" class="btn btn-primary btn-lg">Check availability &amp; book</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20{h1}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Book via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Overview</h2>
+        <p>Swim in Zanzibar’s natural cave pools on a combined Maalum and Kuza cave experience. Maalum is a crystal-clear natural cenote near Paje/Jambiani; Kuza Cave in Jambiani is a cultural and nature site with a freshwater pool and local traditions.</p>
+        <p>The published rate is <strong>$80 per person (shared small-group, max 6)</strong> or <strong>$120 per person (private, 1–4 guests)</strong>. The rate includes guide, transfer from Paje/Jambiani area hotels, and the chemical-free preservation/entry fee as noted in the catalogue.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">At a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> {{ svc.duration }}.</li>
+            <li><strong>Location:</strong> {{ svc.location }}.</li>
+            <li><strong>Published rate:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Deposit:</strong> {{ svc.pricing.depositPercent }}% to confirm — balance settled on the day (or as confirmed by our team).</li>
+            <li><strong>Best for:</strong> travellers who want a natural swimming cenote/cave experience away from the main beach crowds..</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Price and options</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Option</th><th style="text-align:left;">Published rate</th><th style="text-align:left;">Deposit</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Published options</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem;color:#64748b;margin-top:0.75rem;">Rates come from our published Zanzibar service catalogue. Our team confirms the exact option, slot and final rate on WhatsApp before any payment.</p>
+      </section>
+
+      <section class="tour-section"><h2>Maalum vs Kuza — what's the difference?</h2>
+        <ul style="line-height:1.8;"><li><strong>Maalum:</strong> a natural cenote-style swimming hole with clear freshwater; limited slots and preservation rules.</li><li><strong>Kuza Cave:</strong> a cultural cave in Jambiani with a freshwater pool, local stories and occasional drumming/workshops.</li><li><strong>This experience:</strong> combines the cave swim experience into one south-coast outing — we confirm the exact stops and timing on WhatsApp.</li></ul></section>
+      <section class="tour-section"><h2>Best time to visit</h2>
+        <p><strong>Tide/access:</strong> Cave access can be tide-dependent. Low tide is required for some cave access; we confirm timing when you book.</p>
+        <p><strong>Season:</strong> Open year-round. Dry months (June–October, December–March) are most comfortable. Green season (April–May) is quieter.</p></section>
+      <section class="tour-section"><h2>Getting there</h2>
+        <p>Located on the south-east/south coast (Kizimbani / Jambiani area). Transfer from Paje/Jambiani area hotels is included in the published rate; other areas can be quoted. See <a href="/transfers/">transfers</a> or combine with a <a href="/packages/spice-beach-escape/">Jambiani package</a>.</p></section>
+
+      {% if svc.includes and svc.includes.length %}
+      <section class="tour-section">
+        <h2>What's included</h2>
+        <ul class="includes-list">
+          {% for item in svc.includes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if svc.importantNotes and svc.importantNotes.length %}
+      <section class="tour-section">
+        <h2>Important notes</h2>
+        <ul class="notes-list">
+          {% for item in svc.importantNotes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% include "tour-local-content.njk" %}
+      {% include "tour-reviews.njk" %}
+      {% include "tour-faq.njk" %}
+      <section class="tour-section related-tours">
+        <h2>Related experiences &amp; tours</h2>
+        <div class="cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/kuza-cave-seaweed/">Kuza Cave &amp; seaweed farm tour</a></h3><p class="card-description">The longer cultural cave + seaweed-farm tour option.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/jozani-forest/">Jozani Forest</a></h3><p class="card-description">Pair a cave swim with red colobus monkeys.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/experiences/">All experiences</a></h3><p class="card-description">Browse more rare Zanzibar activities.</p></div></article>
+        </div>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "maalum-kuza-caves" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">per person</span></div>
+        <h3>Ready to Book?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send your preferred date and group size. We confirm availability, the slot and the exact published rate before you pay the deposit.</p>
+        <button type="button" data-sns-booking-open data-service-slug="maalum-kuza-caves" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Check availability</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20{h1}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+        <p class="note">✓ Published catalogue rate • {{ svc.pricing.depositPercent }}% deposit • WhatsApp support before and during your trip</p>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+{% include "footer.njk" %}

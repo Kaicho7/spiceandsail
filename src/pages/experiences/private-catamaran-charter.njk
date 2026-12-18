@@ -1,0 +1,119 @@
+---
+title: "Private Catamaran Charter Zanzibar | $850+"
+description: "Private luxury catamaran charter from Nungwi/Zanzibar. Half day $850, full day $1,400, sunset $1,950 per boat (up to 6). 20% deposit to confirm."
+permalink: "/experiences/private-catamaran-charter/"
+tour_slug: "private-catamaran-charter"
+lang: "en"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'dhow-sail-nungwi-beach-zanzibar.jpg' | cdnFile }}" alt="Sailing boat on turquoise water off Zanzibar's north coast" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-marine">Rare Experience</span>
+      <h1>Private Luxury Catamaran Charter Zanzibar</h1>
+      <p class="tour-meta">4–6 hours (by option) · Nungwi / north-west coast · up to 6 guests</p>
+      <div class="tour-price-box">
+        <span class="price-label">From</span>
+        <span class="price-amount">{% catPrice "private-catamaran-charter" %}</span>
+        <span class="price-note">per boat • {{ svc.pricing.depositPercent }}% deposit to confirm</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="private-catamaran-charter" class="btn btn-primary btn-lg">Check availability &amp; book</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20{h1}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Book via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Overview</h2>
+        <p>Charter a private catamaran from Zanzibar's north coast for a half-day, full-day or sunset sail. The boat is private for your group (up to 6 passengers) with captain, crew, snorkel gear, seafood lunch and fuel included on the published charter rates.</p>
+        <p>Published rates (per boat, up to 6 passengers): <strong>Half day (4 hrs) $850</strong> · <strong>Full day (6 hrs) $1,400</strong> · <strong>Sunset sail (2 hrs) $1,950</strong>.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">At a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> {{ svc.duration }}.</li>
+            <li><strong>Location:</strong> {{ svc.location }}.</li>
+            <li><strong>Published rate:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Deposit:</strong> {{ svc.pricing.depositPercent }}% to confirm — balance settled on the day (or as confirmed by our team).</li>
+            <li><strong>Best for:</strong> couples, families and small groups who want a private boat day with crew, snorkel gear and food included..</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Price and options</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Option</th><th style="text-align:left;">Published rate</th><th style="text-align:left;">Deposit</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Published options</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem;color:#64748b;margin-top:0.75rem;">Rates come from our published Zanzibar service catalogue. Our team confirms the exact option, slot and final rate on WhatsApp before any payment.</p>
+      </section>
+
+      <section class="tour-section"><h2>Which charter option fits?</h2>
+        <ul style="line-height:1.8;"><li><strong>Half day ($850, 4 hrs):</strong> snorkel stop + cruising, good for families and mixed groups.</li><li><strong>Full day ($1,400, 6 hrs):</strong> longer sailing, snorkel time and seafood lunch on board.</li><li><strong>Sunset sail ($1,950, 2 hrs):</strong> premium private sunset experience for couples/small groups.</li><li><strong>Group size:</strong> up to 6 passengers per boat; ask us for larger-group options.</li></ul></section>
+      <section class="tour-section"><h2>Best time and conditions</h2>
+        <p><strong>Weather:</strong> charters are weather dependent and may be rescheduled if seas are rough (Captain's Weather Guarantee applies).</p>
+        <p><strong>Season:</strong> best sailing conditions are usually June–October and December–March. Green/shoulder seasons can still be beautiful but have more variable weather.</p></section>
+      <section class="tour-section"><h2>Getting there</h2>
+        <p>Departures are from the Nungwi/north-west coast area. Hotel pickup/drop-off in the Nungwi/Kiwengwa area is included in the published rate; other areas quoted on WhatsApp. See <a href="/transfers/">Zanzibar transfers</a>.</p></section>
+
+      {% if svc.includes and svc.includes.length %}
+      <section class="tour-section">
+        <h2>What's included</h2>
+        <ul class="includes-list">
+          {% for item in svc.includes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if svc.importantNotes and svc.importantNotes.length %}
+      <section class="tour-section">
+        <h2>Important notes</h2>
+        <ul class="notes-list">
+          {% for item in svc.importantNotes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% include "tour-local-content.njk" %}
+      {% include "tour-reviews.njk" %}
+      {% include "tour-faq.njk" %}
+      <section class="tour-section related-tours">
+        <h2>Related experiences &amp; tours</h2>
+        <div class="cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/mnemba-snorkeling/">Mnemba snorkeling</a></h3><p class="card-description">A shared snorkeling option near Mnemba Atoll.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/sunset-dhow-cruise/">Sunset dhow cruise</a></h3><p class="card-description">A lower-cost shared sunset option.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/experiences/">All experiences</a></h3><p class="card-description">Browse more rare Zanzibar activities.</p></div></article>
+        </div>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "private-catamaran-charter" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">per boat</span></div>
+        <h3>Ready to Book?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send your preferred date and group size. We confirm availability, the slot and the exact published rate before you pay the deposit.</p>
+        <button type="button" data-sns-booking-open data-service-slug="private-catamaran-charter" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Check availability</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20{h1}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+        <p class="note">✓ Published catalogue rate • {{ svc.pricing.depositPercent }}% deposit • WhatsApp support before and during your trip</p>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+{% include "footer.njk" %}

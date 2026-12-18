@@ -1,0 +1,119 @@
+---
+title: "Cheetah's Rock Zanzibar Tour | $150–300"
+description: "Cheetah's Rock Zanzibar wildlife tour. VIP Otter $150, Great Wildlife $180, Combined $300 per person. 15+ only, passport ID. 20% deposit."
+permalink: "/experiences/cheetahs-rock/"
+tour_slug: "cheetahs-rock"
+lang: "en"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'cheetahs-rock-header.jpg' | cdnFile }}" alt="Cheetah's Rock wildlife sanctuary in Zanzibar" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-safari">Rare Experience</span>
+      <h1>Cheetah's Rock Animal Welfare Tour</h1>
+      <p class="tour-meta">3–5 hours · Kama (West Coast) · 15+ only</p>
+      <div class="tour-price-box">
+        <span class="price-label">From</span>
+        <span class="price-amount">{% catPrice "cheetahs-rock" %}</span>
+        <span class="price-note">per person • {{ svc.pricing.depositPercent }}% deposit to confirm</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="cheetahs-rock" class="btn btn-primary btn-lg">Check availability &amp; book</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20{h1}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Book via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Overview</h2>
+        <p>Cheetah's Rock is a dedicated wildlife rescue and conservation centre in Kama (west coast, near Stone Town). The visit is guided and educational, with close but controlled interactions with rescued animals under staff supervision.</p>
+        <p>Published rates (per person): <strong>VIP Otter Experience $150</strong>, <strong>Great Wildlife Tour $180</strong>, or <strong>Combined Tour $300</strong>. Roundtrip transfer is included from Stone Town, Nungwi, Kendwa and Kiwengwa (remote south hotels may carry a surcharge confirmed by our team).</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">At a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> {{ svc.duration }}.</li>
+            <li><strong>Location:</strong> {{ svc.location }}.</li>
+            <li><strong>Published rate:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Deposit:</strong> {{ svc.pricing.depositPercent }}% to confirm — balance settled on the day (or as confirmed by our team).</li>
+            <li><strong>Best for:</strong> wildlife lovers aged 15+ who want an ethical, educational animal encounter near Stone Town..</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Price and options</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Option</th><th style="text-align:left;">Published rate</th><th style="text-align:left;">Deposit</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Published options</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem;color:#64748b;margin-top:0.75rem;">Rates come from our published Zanzibar service catalogue. Our team confirms the exact option, slot and final rate on WhatsApp before any payment.</p>
+      </section>
+
+      <section class="tour-section"><h2>Which Cheetah's Rock tour should you choose?</h2>
+        <ul style="line-height:1.8;"><li><strong>VIP Otter Experience ($150):</strong> focused otter interaction and sanctuary visit.</li><li><strong>Great Wildlife Tour ($180):</strong> the broader guided wildlife experience (cheetahs, zebras, lemurs and more, as scheduled).</li><li><strong>Combined Tour ($300):</strong> both experiences in one visit.</li><li><strong>Age rule:</strong> guests must be 15+ (passport/ID checked at entry). No exceptions.</li></ul></section>
+      <section class="tour-section"><h2>Good to know</h2>
+        <p><strong>Booking:</strong> advance reservation is mandatory due to limited daily capacity. Send your preferred date, group size and hotel area on WhatsApp.</p>
+        <p><strong>Season:</strong> open year-round on scheduled tour days; availability varies. We confirm the next available slot before taking the deposit.</p></section>
+      <section class="tour-section"><h2>Getting there</h2>
+        <p>Cheetah's Rock is in Kama on Zanzibar's west coast. Roundtrip hotel transfer is included from Stone Town, Nungwi, Kendwa and Kiwengwa. For other areas, ask our team for the transfer supplement. See also <a href="/transfers/">Zanzibar transfers</a>.</p></section>
+
+      {% if svc.includes and svc.includes.length %}
+      <section class="tour-section">
+        <h2>What's included</h2>
+        <ul class="includes-list">
+          {% for item in svc.includes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if svc.importantNotes and svc.importantNotes.length %}
+      <section class="tour-section">
+        <h2>Important notes</h2>
+        <ul class="notes-list">
+          {% for item in svc.importantNotes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% include "tour-local-content.njk" %}
+      {% include "tour-reviews.njk" %}
+      {% include "tour-faq.njk" %}
+      <section class="tour-section related-tours">
+        <h2>Related experiences &amp; tours</h2>
+        <div class="cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/attractions/cheetahs-rock/">Cheetah's Rock attraction guide</a></h3><p class="card-description">Read the attraction overview and visitor info.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/stone-town-walking-tour/">Stone Town walking tour</a></h3><p class="card-description">Combine with a Stone Town day on the west coast.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/experiences/">All experiences</a></h3><p class="card-description">Browse more rare Zanzibar activities.</p></div></article>
+        </div>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "cheetahs-rock" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">per person</span></div>
+        <h3>Ready to Book?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send your preferred date and group size. We confirm availability, the slot and the exact published rate before you pay the deposit.</p>
+        <button type="button" data-sns-booking-open data-service-slug="cheetahs-rock" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Check availability</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20{h1}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+        <p class="note">✓ Published catalogue rate • {{ svc.pricing.depositPercent }}% deposit • WhatsApp support before and during your trip</p>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+{% include "footer.njk" %}

@@ -1,0 +1,105 @@
+---
+title: "Stone Town Starter Break | 2 Nights"
+description: "2-night Stone Town package: Stone Town View Hotel B&B, return airport transfer and a guided Stone Town walking tour. From $95 per person."
+permalink: "/packages/stone-town-starter/"
+tour_slug: "stone-town-starter"
+lang: "en"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main class="" id="main-content">
+  <section class="package-hero">
+    <div class="tour-hero-content">
+      <span class="card-badge badge-package" style="background: linear-gradient(135deg, var(--dct-spice), var(--dct-coral));">PKG — 2 Nights / 3 Days</span>
+      <h1>Stone Town Starter Break (2 Nights)</h1>
+      <p class="tour-meta">2 nights / 3 days • Stone Town View Hotel (B&B) + transfer + walking tour</p>
+      <div class="tour-price-box">
+        <span class="price-label">From</span>
+        <span class="price-amount">{% catPrice "stone-town-starter" %}</span>
+        <span class="price-note">per person (2 adults sharing) • {{ "stone-town-starter" | catInfo("depositPercent") }}% deposit (${{ "stone-town-starter" | catInfo("depositAmount") }}) to confirm</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg">Check availability &amp; book</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%27d%20like%20to%20book%20the%20Stone%20Town%20Starter%20Break%20(2%20nights)." target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Book via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Overview</h2>
+        <p>A simple Stone Town arrival package for travellers who want the essentials handled: two nights at <a href="/hotels/stone-town-view-hotel/">Stone Town View Hotel</a> on a bed-and-breakfast basis, a private return airport transfer, and a guided <a href="/tours/stone-town-walking-tour/">Stone Town walking tour</a> with a licensed local historian guide.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">Stone Town Starter Break at a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> 2 nights / 3 days.</li>
+            <li><strong>Price:</strong> {% catPrice "stone-town-starter" %} per person (2 adults sharing). {{ "stone-town-starter" | catInfo("depositPercent") }}% deposit (${{ "stone-town-starter" | catInfo("depositAmount") }}) to confirm.</li>
+            <li><strong>Hotel:</strong> Stone Town View Hotel (Malindi, Stone Town), Double room, breakfast included.</li>
+            <li><strong>Includes:</strong> 2 nights B&amp;B, return private ZNZ airport transfer, Stone Town walking tour with licensed guide.</li>
+            <li><strong>Best for:</strong> first-time visitors, short stays, and arrivals who want a guided introduction to Stone Town.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>How the stay usually runs</h2>
+        <ol style="padding-left:1.25rem;line-height:1.8;">
+          <li style="margin-bottom:0.6rem;"><strong>Day 1 — Arrival &amp; check-in.</strong> Private pickup from Zanzibar Airport (ZNZ) and transfer to Stone Town View Hotel. Settle in and explore the seafront at your own pace.</li>
+          <li style="margin-bottom:0.6rem;"><strong>Day 2 — Stone Town walking tour.</strong> Guided walk through Stone Town's historic alleys, markets and landmarks with a licensed local guide (museum entry fees, where applicable, are paid separately on site).</li>
+          <li style="margin-bottom:0.6rem;"><strong>Day 3 — Departure.</strong> Breakfast and private transfer back to ZNZ airport or the ferry terminal.</li>
+        </ol>
+      </section>
+
+      <section class="tour-section">
+        <h2>Inclusions</h2>
+        <ul class="includes-list">
+          <li>2 nights at Stone Town View Hotel (Double, B&amp;B)</li>
+          <li>Return private airport transfer (ZNZ ⇄ Stone Town)</li>
+          <li>Stone Town walking tour with licensed historian guide</li>
+        </ul>
+      </section>
+
+      <section class="tour-section">
+        <h2>Important Notes</h2>
+        <ul class="notes-list">
+          <li>Indicative bundle rate — exact room type and dates are confirmed by the team before any payment.</li>
+          <li>Hotel room + transfers + tours billed as one package; hotel tax and insurance levies are paid separately on arrival.</li>
+          <li>Stone Town walking tour museum entry fees ($5–10 per person) are not included.</li>
+        </ul>
+      </section>
+
+      {% include "tour-local-content.njk" %}
+      {% include "tour-reviews.njk" %}
+      {% include "tour-faq.njk" %}
+      <section class="tour-section related-tours">
+        <h2>Related Tours &amp; Stays</h2>
+        <div class="cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/stone-town-walking-tour/">Stone Town walking tour</a></h3><p class="card-description">The guided walk included in this package, also bookable on its own.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/hotels/stone-town-view-hotel/">Stone Town View Hotel</a></h3><p class="card-description">The partner hotel used for this package in Malindi, Stone Town.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/transfers/airport-to-stone-town/">ZNZ to Stone Town transfer</a></h3><p class="card-description">Need just the transfer? Private airport pickup from $18 per vehicle.</p></div></article>
+        </div>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "stone-town-starter" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">/ person</span></div>
+        <h3>Ready to Book?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send your dates and group size. We confirm room availability, transfer pickup and the final package total before you pay the deposit.</p>
+        <button type="button" data-sns-booking-open data-service-slug="{{ tour_slug }}" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Check availability</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%20would%20like%20to%20book%20the%20Stone%20Town%20Starter%20Break." target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+        <p class="note">✓ Verified published rate • {{ "stone-town-starter" | catInfo("depositPercent") }}% deposit • Team confirms before payment</p>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+{% include "footer.njk" %}
