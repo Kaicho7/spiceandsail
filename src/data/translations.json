@@ -726,7 +726,9 @@
       "fr": "Appeler",
       "pl": "Zadzwo\u0144",
       "ar": "\u0627\u062a\u0635\u0644",
-      "ru": "\u041f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u044c"
+      "ru": "\u041f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u044c",
+      "es": "Llamar",
+      "nl": "Bellen"
     },
     "footer_whatsapp_label": {
       "en": "WhatsApp",
@@ -3122,7 +3124,207 @@
       "fr": "avis",
       "pl": "opinia",
       "ar": "\u0631\u0623\u064a",
-      "ru": "\u043e\u0442\u0437\u044b\u0432"
+      "ru": "\u043e\u0442\u0437\u044b\u0432",
+      "es": "rese\u00f1a",
+      "nl": "beoordeling"
+    },
+    "reviews_count_word_plural": {
+      "en": "reviews",
+      "it": "recensioni",
+      "de": "Bewertungen",
+      "fr": "avis",
+      "pl": "opinie",
+      "ar": "\u0622\u0631\u0627\u0621",
+      "ru": "\u043e\u0442\u0437\u044b\u0432\u044b",
+      "es": "rese\u00f1as",
+      "nl": "beoordelingen"
+    },
+    "footer_operations_desk": {
+      "en": "Operations Desk:",
+      "it": "Ufficio Operativo:",
+      "de": "Betriebsb\u00fcro:",
+      "fr": "Bureau des op\u00e9rations :",
+      "pl": "Biuro operacyjne:",
+      "ar": "\u0645\u0643\u062a\u0628 \u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a:",
+      "ru": "\u041e\u043f\u0435\u0440\u0430\u0446\u0438\u043e\u043d\u043d\u044b\u0439 \u043e\u0444\u0438\u0441:",
+      "es": "Oficina de operaciones:",
+      "nl": "Operatiestaf:"
+    },
+    "footer_registered_office": {
+      "en": "Registered Office:",
+      "it": "Sede Legale:",
+      "de": "Eingetragener Firmensitz:",
+      "fr": "Si\u00e8ge social :",
+      "pl": "Siedziba zarejestrowana:",
+      "ar": "\u0627\u0644\u0645\u0643\u062a\u0628 \u0627\u0644\u0645\u0633\u062c\u0644:",
+      "ru": "\u042e\u0440\u0438\u0434\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0430\u0434\u0440\u0435\u0441:",
+      "es": "Oficina registrada:",
+      "nl": "Geregistreerd kantoor:"
+    },
+    "footer_airport_transfer_prices": {
+      "en": "Airport transfer prices",
+      "it": "Tariffe transfer aeroporto",
+      "de": "Flughafentransfer-Preise",
+      "fr": "Tarifs transferts a\u00e9roport",
+      "pl": "Ceny transfer\u00f3w lotniskowych",
+      "ar": "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0646\u0642\u0644 \u0645\u0646 \u0627\u0644\u0645\u0637\u0627\u0631",
+      "ru": "\u0426\u0435\u043d\u044b \u043d\u0430 \u0442\u0440\u0430\u043d\u0441\u0444\u0435\u0440 \u0438\u0437 \u0430\u044d\u0440\u043e\u043f\u043e\u0440\u0442\u0430",
+      "es": "Precios de traslados del aeropuerto",
+      "nl": "Prijzen luchthaventransfers"
+    },
+    "footer_plan_your_trip": {
+      "en": "Plan your trip",
+      "it": "Pianifica il viaggio",
+      "de": "Planen Sie Ihre Reise",
+      "fr": "Planifiez votre voyage",
+      "pl": "Zaplanuj podr\u00f3\u017c",
+      "ar": "\u062e\u0637\u0637 \u0644\u0631\u062d\u0644\u062a\u0643",
+      "ru": "\u0421\u043f\u043b\u0430\u043d\u0438\u0440\u0443\u0439\u0442\u0435 \u043f\u043e\u0435\u0437\u0434\u043a\u0443",
+      "es": "Planifica tu viaje",
+      "nl": "Plan je reis"
+    },
+    "footer_compare_budget": {
+      "en": "Compare & budget",
+      "it": "Confronta e preventiva",
+      "de": "Vergleichen & budgetieren",
+      "fr": "Comparez et budg\u00e9tez",
+      "pl": "Por\u00f3wnaj i zaplanuj bud\u017cet",
+      "ar": "\u0642\u0627\u0631\u0646 \u0648\u062d\u062f\u062f \u0627\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629",
+      "ru": "\u0421\u0440\u0430\u0432\u043d\u0438\u0442\u0435 \u0438 \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0439\u0442\u0435 \u0431\u044e\u0434\u0436\u0435\u0442",
+      "es": "Compara y presupuesta",
+      "nl": "Vergelijk & begroot"
+    },
+    "footer_about": {
+      "en": "About Spice & Sail Zanzibar",
+      "it": "Chi \u00e8 Spice & Sail Zanzibar",
+      "de": "\u00dcber Spice & Sail Sansibar",
+      "fr": "\u00c0 propos de Spice & Sail Zanzibar",
+      "pl": "O Spice & Sail Zanzibar",
+      "ar": "\u0639\u0646 Spice & Sail \u0632\u0646\u062c\u0628\u0627\u0631",
+      "ru": "\u041e Spice & Sail \u0417\u0430\u043d\u0437\u0438\u0431\u0430\u0440",
+      "es": "Sobre Spice & Sail Zanzibar",
+      "nl": "Over Spice & Sail Zanzibar"
+    },
+    "footer_pricing": {
+      "en": "Tour prices & transfer rates",
+      "it": "Prezzi tour e tariffe transfer",
+      "de": "Tourenpreise & Transfertarife",
+      "fr": "Prix des excursions et tarifs de transfert",
+      "pl": "Ceny wycieczek i transfer\u00f3w",
+      "ar": "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u062c\u0648\u0644\u0627\u062a \u0648\u0627\u0644\u062a\u0646\u0642\u0644\u0627\u062a",
+      "ru": "\u0426\u0435\u043d\u044b \u0442\u0443\u0440\u043e\u0432 \u0438 \u0442\u0430\u0440\u0438\u0444\u044b \u043d\u0430 \u0442\u0440\u0430\u043d\u0441\u0444\u0435\u0440",
+      "es": "Precios de tours y traslados",
+      "nl": "Tourprijzen & transfertarieven"
+    },
+    "footer_alternatives": {
+      "en": "Operator alternatives compared",
+      "it": "Alternative operatori a confronto",
+      "de": "Anbieter-Alternativen im Vergleich",
+      "fr": "Alternatives d'op\u00e9rateurs compar\u00e9es",
+      "pl": "Por\u00f3wnanie alternatywnych operator\u00f3w",
+      "ar": "\u0645\u0642\u0627\u0631\u0646\u0629 \u0628\u062f\u0627\u0626\u0644 \u0627\u0644\u0645\u0634\u063a\u0644\u064a\u0646",
+      "ru": "\u0421\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435 \u0430\u043b\u044c\u0442\u0435\u0440\u043d\u0430\u0442\u0438\u0432\u043d\u044b\u0445 \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u043e\u0432",
+      "es": "Alternativas de operadores comparadas",
+      "nl": "Alternatieve aanbieders vergeleken"
+    },
+    "footer_compare_tours": {
+      "en": "Compare tours & prices",
+      "it": "Confronta tour e prezzi",
+      "de": "Touren & Preise vergleichen",
+      "fr": "Comparer excursions et prix",
+      "pl": "Por\u00f3wnaj wycieczki i ceny",
+      "ar": "\u0642\u0627\u0631\u0646 \u0627\u0644\u062c\u0648\u0644\u0627\u062a \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631",
+      "ru": "\u0421\u0440\u0430\u0432\u043d\u0438\u0442\u044c \u0442\u0443\u0440\u044b \u0438 \u0446\u0435\u043d\u044b",
+      "es": "Compara tours y precios",
+      "nl": "Vergelijk tours & prijzen"
+    },
+    "footer_budget_calculator": {
+      "en": "Budget calculator",
+      "it": "Calcolatore di budget",
+      "de": "Budgetrechner",
+      "fr": "Calculateur de budget",
+      "pl": "Kalkulator bud\u017cetu",
+      "ar": "\u062d\u0627\u0633\u0628\u0629 \u0627\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629",
+      "ru": "\u041a\u0430\u043b\u044c\u043a\u0443\u043b\u044f\u0442\u043e\u0440 \u0431\u044e\u0434\u0436\u0435\u0442\u0430",
+      "es": "Calculadora de presupuesto",
+      "nl": "Budgetcalculator"
+    },
+    "footer_custom_itinerary": {
+      "en": "Custom itinerary",
+      "it": "Itinerario personalizzato",
+      "de": "Individuelle Reiseroute",
+      "fr": "Itin\u00e9raire sur mesure",
+      "pl": "Plan podr\u00f3\u017cy na miar\u0119",
+      "ar": "\u062e\u0637 \u0633\u064a\u0631 \u0645\u062e\u0635\u0635",
+      "ru": "\u0418\u043d\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043b\u044c\u043d\u044b\u0439 \u043c\u0430\u0440\u0448\u0440\u0443\u0442",
+      "es": "Itinerario personalizado",
+      "nl": "Maatwerkreis"
+    },
+    "footer_cultural_experiences": {
+      "en": "Cultural experiences",
+      "it": "Esperienze culturali",
+      "de": "Kulturelle Erlebnisse",
+      "fr": "Exp\u00e9riences culturelles",
+      "pl": "Do\u015bwiadczenia kulturowe",
+      "ar": "\u062a\u062c\u0627\u0631\u0628 \u062b\u0642\u0627\u0641\u064a\u0629",
+      "ru": "\u041a\u0443\u043b\u044c\u0442\u0443\u0440\u043d\u044b\u0435 \u0432\u043f\u0435\u0447\u0430\u0442\u043b\u0435\u043d\u0438\u044f",
+      "es": "Experiencias culturales",
+      "nl": "Culturele ervaringen"
+    },
+    "footer_forty_activities": {
+      "en": "40 things to do",
+      "it": "40 cose da fare",
+      "de": "40 Dinge zu tun",
+      "fr": "40 choses \u00e0 faire",
+      "pl": "40 rzeczy do zrobienia",
+      "ar": "40 \u0634\u064a\u0626\u064b\u0627 \u0644\u0644\u0642\u064a\u0627\u0645 \u0628\u0647",
+      "ru": "40 \u0437\u0430\u043d\u044f\u0442\u0438\u0439",
+      "es": "40 cosas que hacer",
+      "nl": "40 dingen om te doen"
+    },
+    "footer_groups_corporate": {
+      "en": "Groups & corporate",
+      "it": "Gruppi e aziende",
+      "de": "Gruppen & Firmen",
+      "fr": "Groupes et entreprises",
+      "pl": "Grupy i firmy",
+      "ar": "\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0627\u062a \u0648\u0627\u0644\u0634\u0631\u0643\u0627\u062a",
+      "ru": "\u0413\u0440\u0443\u043f\u043f\u044b \u0438 \u043a\u043e\u0440\u043f\u043e\u0440\u0430\u0442\u0438\u0432\u044b",
+      "es": "Grupos y empresas",
+      "nl": "Groepen & bedrijven"
+    },
+    "footer_hotel_partners": {
+      "en": "Hotel partners",
+      "it": "Hotel partner",
+      "de": "Hotelpartner",
+      "fr": "H\u00f4tels partenaires",
+      "pl": "Hotele partnerskie",
+      "ar": "\u0627\u0644\u0641\u0646\u0627\u062f\u0642 \u0627\u0644\u0634\u0631\u064a\u0643\u0629",
+      "ru": "\u041e\u0442\u0435\u043b\u0438-\u043f\u0430\u0440\u0442\u043d\u0451\u0440\u044b",
+      "es": "Hoteles asociados",
+      "nl": "Hotelpartners"
+    },
+    "footer_popular_hotels": {
+      "en": "Popular hotels:",
+      "it": "Hotel popolari:",
+      "de": "Beliebte Hotels:",
+      "fr": "H\u00f4tels populaires :",
+      "pl": "Popularne hotele:",
+      "ar": "\u0627\u0644\u0641\u0646\u0627\u062f\u0642 \u0627\u0644\u0634\u0627\u0626\u0639\u0629:",
+      "ru": "\u041f\u043e\u043f\u0443\u043b\u044f\u0440\u043d\u044b\u0435 \u043e\u0442\u0435\u043b\u0438:",
+      "es": "Hoteles populares:",
+      "nl": "Populaire hotels:"
+    },
+    "footer_legal": {
+      "en": "Legal",
+      "it": "Note legali",
+      "de": "Rechtliches",
+      "fr": "Mentions l\u00e9gales",
+      "pl": "Informacje prawne",
+      "ar": "\u0642\u0627\u0646\u0648\u0646\u064a",
+      "ru": "\u041f\u0440\u0430\u0432\u043e\u0432\u0430\u044f \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f",
+      "es": "Aviso legal",
+      "nl": "Juridisch"
     },
     "section_featured_tours": {
       "en": "Top Zanzibar Excursions & Tours",

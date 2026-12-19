@@ -3,8 +3,8 @@
     <div class="footer-brand">
       <a href="{{ 'home' | navUrl(lang) }}" class="footer-wordmark">Spice <em>&amp;</em> Sail</a>
       <p>{{ "footer_tagline" | t(lang) }}</p>
-      <p class="footer-location"><strong>Operations Desk:</strong> {{ site.address.short }}</p>
-      {% if site.legal and site.legal.company %}<p class="footer-location"><strong>Registered Office:</strong> {{ site.legal.company }}, Malindi, Stone Town ({{ site.legal.registration }})</p>{% endif %}
+      <p class="footer-location"><strong>{{ "footer_operations_desk" | t(lang) }}</strong> {{ site.address.short }}</p>
+      {% if site.legal and site.legal.company %}<p class="footer-location"><strong>{{ "footer_registered_office" | t(lang) }}</strong> {{ site.legal.company }}, Malindi, Stone Town ({{ site.legal.registration }})</p>{% endif %}
       {% if site.social and (site.social.instagram or site.social.tiktok or site.social.youtube or site.social.facebook or site.social.tripadvisor) %}
       <div class="footer-social" aria-label="Social media channels">
         {% if site.social.instagram %}<a href="{{ site.social.instagram }}" target="_blank" rel="noopener noreferrer">{{ "footer_instagram" | t(lang) }}</a>{% endif %}
@@ -29,25 +29,25 @@
       <p class="footer-col-title">{{ "footer_usafiri" | t(lang) }} <span>{{ "footer_getting_around" | t(lang) }}</span></p>
       <ul>
         <li><a href="{{ 'transfers' | navUrl(lang) }}">{{ "footer_airport_transfers" | t(lang) }}</a></li>
-        <li><a href="/zanzibar-airport-transfer/">Airport transfer prices</a></li>
+        <li><a href="/zanzibar-airport-transfer/">{{ "footer_airport_transfer_prices" | t(lang) }}</a></li>
         <li><a href="{{ 'nungwi_transfer' | navUrl(lang) }}">{{ "footer_airport_to_nungwi" | t(lang) }}</a></li>
         <li><a href="{{ 'areas' | navUrl(lang) }}">{{ "footer_explore_areas" | t(lang) }}</a></li>
         <li><a href="{{ 'travel_guide' | navUrl(lang) }}">{{ "footer_travel_guide" | t(lang) }}</a></li>
       </ul>
     </div>
     <div class="footer-col">
-      <p class="footer-col-title">Plan your trip <span>Compare &amp; budget</span></p>
+      <p class="footer-col-title">{{ "footer_plan_your_trip" | t(lang) }} <span>{{ "footer_compare_budget" | t(lang) }}</span></p>
       <ul>
-        <li><a href="/about/">About Spice &amp; Sail Zanzibar</a></li>
-        <li><a href="/pricing/">Tour prices &amp; transfer rates</a></li>
-        <li><a href="/alternatives/">Operator alternatives compared</a></li>
-        <li><a href="/compare-tours/">Compare tours &amp; prices</a></li>
-        <li><a href="/budget-calculator/">Budget calculator</a></li>
-        <li><a href="/custom-itinerary/">Custom itinerary</a></li>
-        <li><a href="/zanzibar-cultural-experiences/">Cultural experiences</a></li>
-        <li><a href="/forty-activities/">40 things to do</a></li>
-        <li><a href="/groups-corporate/">Groups &amp; corporate</a></li>
-        <li><a href="/hotel-partners/">Hotel partners</a></li>
+        <li><a href="/about/">{{ "footer_about" | t(lang) }}</a></li>
+        <li><a href="/pricing/">{{ "footer_pricing" | t(lang) }}</a></li>
+        <li><a href="/alternatives/">{{ "footer_alternatives" | t(lang) }}</a></li>
+        <li><a href="/compare-tours/">{{ "footer_compare_tours" | t(lang) }}</a></li>
+        <li><a href="/budget-calculator/">{{ "footer_budget_calculator" | t(lang) }}</a></li>
+        <li><a href="/custom-itinerary/">{{ "footer_custom_itinerary" | t(lang) }}</a></li>
+        <li><a href="/zanzibar-cultural-experiences/">{{ "footer_cultural_experiences" | t(lang) }}</a></li>
+        <li><a href="/forty-activities/">{{ "footer_forty_activities" | t(lang) }}</a></li>
+        <li><a href="/groups-corporate/">{{ "footer_groups_corporate" | t(lang) }}</a></li>
+        <li><a href="/hotel-partners/">{{ "footer_hotel_partners" | t(lang) }}</a></li>
       </ul>
     </div>
     <div class="footer-col footer-contact">
@@ -60,10 +60,10 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>Popular hotels: <a href="/hotels/spice-island-hotel-resort/">Spice Island Hotel &amp; Resort</a> · <a href="/hotels/spice-palace-hotel/">Spice Palace Hotel</a> · <a href="/hotels/azanzi-beach-hotel/">Azanzi Beach Hotel</a> · <a href="/hotels/house-of-spices/">House of Spices</a> · <a href="/hotels/oxygen-paje/">Oxygen Paje</a></p>
+    <p>{{ "footer_popular_hotels" | t(lang) }} <a href="/hotels/spice-island-hotel-resort/">Spice Island Hotel &amp; Resort</a> · <a href="/hotels/spice-palace-hotel/">Spice Palace Hotel</a> · <a href="/hotels/azanzi-beach-hotel/">Azanzi Beach Hotel</a> · <a href="/hotels/house-of-spices/">House of Spices</a> · <a href="/hotels/oxygen-paje/">Oxygen Paje</a></p>
     {% if site.legal and site.legal.copyright %}<p class="footer-copyright">{{ site.legal.copyright }}</p>{% endif %}
     <p>{{ "footer_all_rights_reserved" | t(lang) }}</p>
-    <nav aria-label="Legal">
+    <nav aria-label="{{ "footer_legal" | t(lang) }}">
       <a href="{{ 'privacy' | navUrl(lang) }}">{{ "footer_privacy" | t(lang) }}</a>
       <a href="{{ 'terms' | navUrl(lang) }}">{{ "footer_terms" | t(lang) }}</a>
       <a href="{{ 'cancellation' | navUrl(lang) }}">{{ "footer_cancellation" | t(lang) }}</a>
@@ -85,7 +85,7 @@
     <button type="button" class="sns-trust-bar__close" id="snsTrustClose" aria-label="Dismiss trust banner">&times;</button>
     <div class="sns-trust-bar__cta">
       <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail%2C%20I%27d%20like%20to%20book%20a%20Zanzibar%20tour" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" data-sns-event="whatsapp_sticky_click" data-sns-funnel="general" data-sns-label="Sticky Trust Bar WhatsApp">{{ "footer_chat_whatsapp" | t(lang) }}</a>
-      <a href="tel:{{ site.contact.phone }}" class="btn btn-outline btn-sm" data-sns-event="phone_call_click" data-sns-funnel="general" data-sns-label="Sticky Trust Bar Call">Call</a>
+      <a href="tel:{{ site.contact.phone }}" class="btn btn-outline btn-sm" data-sns-event="phone_call_click" data-sns-funnel="general" data-sns-label="Sticky Trust Bar Call">{{ "footer_call" | t(lang) }}</a>
       <a href="{{ 'tours' | navUrl(lang) }}" class="btn btn-outline btn-sm">{{ "footer_browse_tours" | t(lang) }}</a>
     </div>
   </div>

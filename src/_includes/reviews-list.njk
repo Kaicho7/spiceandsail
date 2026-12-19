@@ -27,13 +27,9 @@
     </div>
 
     <div class="reviews-summary-bar reveal">
-      {% set reviewPlural = '' %}
-      {% if reviewCount != 1 %}
-        {% set reviewPlural = 's' %}
-      {% endif %}
       <span class="summary-rating">{{ avgRating | round(1) }}</span>
       <span class="summary-max">/ 5</span>
-      <span class="summary-count">{{ reviewCount }} {{ "reviews_count_word" | t(lang | default('en')) }}{{ reviewPlural }}</span>
+      <span class="summary-count">{{ reviewCount }} {% if reviewCount == 1 %}{{ "reviews_count_word" | t(lang | default('en')) }}{% else %}{{ "reviews_count_word_plural" | t(lang | default('en')) }}{% endif %}</span>
       <span class="summary-divider">·</span>
       <span class="summary-trust">{{ "reviews_trust" | t(lang | default('en')) }}</span>
     </div>
