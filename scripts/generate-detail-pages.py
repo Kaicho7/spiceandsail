@@ -70,6 +70,25 @@ PARTNER_TRANSFER_URLS = {
     "oxygen-paje": "/transfers/hotel-oxygen-paje/",
     "lux-marijani-zanzibar": "/transfers/hotel-lux-marijani/",
 }
+
+# GSC hotel-name queries with impressions but 0 clicks: the title/description
+# must answer the branded query with a concrete value hook (rates, transfer, tours).
+HOTEL_TITLE_OVERRIDES = {
+    "spice-island-hotel-resort": "Spice Island Hotel & Resort: $45 Transfer",
+    "azanzi-beach-hotel": "Azanzi Beach Hotel: Rates & Transfers",
+    "spice-palace-hotel": "Spice Palace Hotel: Rates & Transfers",
+    "oxygen-paje": "Oxygen Paje: Rates, Transfer & Tours",
+    "hakuna-matata-beach-lodge": "Hakuna Matata Lodge Bububu: Rates",
+    "house-of-spices": "House of Spices Zanzibar: Rates",
+}
+HOTEL_DESCRIPTION_OVERRIDES = {
+    "spice-island-hotel-resort": "Spice Island Hotel & Resort, Jambiani: direct rates, private airport transfer from $45 and nearby Zanzibar tours. WhatsApp booking with Spice & Sail.",
+    "azanzi-beach-hotel": "Azanzi Beach Hotel, Matemwe: direct rates, private ZNZ airport transfer and nearby snorkeling tours. Book on WhatsApp with Spice & Sail.",
+    "spice-palace-hotel": "Spice Palace Hotel, Stone Town: direct rates, airport transfer from $18 and Stone Town walking tours. Book on WhatsApp with Spice & Sail.",
+    "oxygen-paje": "Oxygen Paje, Zanzibar: direct rates, private airport transfer from $45 and Paje kite-surfing and snorkeling tours. Book on WhatsApp with Spice & Sail.",
+    "hakuna-matata-beach-lodge": "Hakuna Matata Beach Lodge, Bububu: direct rates, private airport transfer and nearby Stone Town tours. Book on WhatsApp with Spice & Sail.",
+    "house-of-spices": "House of Spices, Stone Town: direct rates, airport transfer from $18 and spice-farm tours. Book on WhatsApp with Spice & Sail.",
+}
 PARTNER_CROSS_LINKS = [
     ("The One Resort Zanzibar", "/hotels/the-one-resort-zanzibar/", "Makunduchi · From $136"),
     ("Le Paradis Boutique Hotel", "/hotels/le-paradis-boutique-hotel-zanzibar/", "Jambiani / Paje"),
@@ -840,8 +859,8 @@ for h in hotels_build:
         "---\n"
         "layout: layouts/base.njk\n"
         f'permalink: "/hotels/{slug}/"\n'
-        f"title: {yaml_str(make_title(name, zone_label))}\n"
-        f"description: {yaml_str(truncate(meta_desc, 158))}\n"
+        f"title: {yaml_str(HOTEL_TITLE_OVERRIDES.get(slug) or make_title(name, zone_label))}\n"
+        f"description: {yaml_str(HOTEL_DESCRIPTION_OVERRIDES.get(slug) or truncate(meta_desc, 158))}\n"
         "lang: en\n"
         f'metaRobots: "{robots}"\n'
         f'og_image: "{photo}"\n'

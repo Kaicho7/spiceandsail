@@ -1,0 +1,35 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+
+// Hotel-name queries from GSC with impressions but 0 clicks. The metadata must
+// answer the branded query with a concrete hook, within SERP length limits.
+const CTR_TARGETS = {
+  'spice-island-hotel-resort': 'Spice Island Hotel & Resort',
+  'azanzi-beach-hotel': 'Azanzi Beach Hotel',
+  'spice-palace-hotel': 'Spice Palace Hotel',
+  'oxygen-paje': 'Oxygen Paje',
+  'hakuna-matata-beach-lodge': 'Hakuna Matata Lodge',
+  'house-of-spices': 'House of Spices',
+};
+
+test('hotel-name CTR targets have intent-matched titles and descriptions', () => {
+  const problems = [];
+  for (const [slug, name] of Object.entries(CTR_TARGETS)) {
+    const file = path.join(ROOT, 'src/pages/hotels', slug + '.njk');
+    const src = fs.readFileSync(file, 'utf8');
+    const title = (src.match(/^title: "(.*)"$/m) || [])[1] || '';
+    const desc = (src.match(/^description: "(.*)"$/m) || [])[1] || '';
+    if (!title.startsWith(name)) problems.push(`${slug}: title does not lead with "${name}"`);
+    if (title.length > 60) problems.push(`${slug}: title is ${title.length} chars (max 60)`);
+    if (!/rate|\$\d/i.test(title)) problems.push(`${slug}: title has no rate hook`);
+    if (desc.length > 158) problems.push(`${slug}: description is ${desc.length} chars (max 158)`);
+    if (!/transfer|tour/i.test(desc)) problems.push(`${slug}: description has no transfer/tour hook`);
+  }
+  assert.deepEqual(problems, []);
+});
