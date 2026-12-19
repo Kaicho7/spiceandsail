@@ -102,12 +102,29 @@ test('POST /api/track records aggregate cookieless counters and filters bots/inv
   assert.strictEqual(enquiryRes.status, 204);
   const bookingRes = await callEndpoint('track', 'POST', { event: 'booking_click', funnel: 'tours', page: '/tours/safari-blue/' }, kv);
   assert.strictEqual(bookingRes.status, 204);
+  const quoteRes = await callEndpoint('track', 'POST', { event: 'quote_requested', funnel: 'tours', page: '/tours/safari-blue/' }, kv);
+  assert.strictEqual(quoteRes.status, 204);
   const withConversions = JSON.parse(kv.m.get(dayKey));
   assert.strictEqual(withConversions.events.enquiry_submit, 1);
   assert.strictEqual(withConversions.events.booking_click, 1);
+  assert.strictEqual(withConversions.events.quote_requested, 1);
 
   const badOrigin = await callEndpoint('track', 'POST', { event: 'whatsapp_click' }, kv, { origin: 'https://evil.example' });
   assert.strictEqual(badOrigin.status, 403);
+});
+
+test('quote_requested fires only with a lead reference; WhatsApp clicks carry a first-per-session flag', () => {
+  const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+  const main = read('public/js/main.js');
+  const concierge = read('public/js/concierge.js');
+  const chat = read('public/js/sns-chat.js');
+
+  assert.match(main, /if \(ref\) \{[\s\S]{0,300}trackEvent\('quote_requested'/, 'airport form must emit quote_requested only when a reference exists');
+  assert.match(main, /trackEvent\('quote_requested', \{\s*event_category: 'Lead'/, 'contact form must emit quote_requested');
+  assert.match(concierge, /gtag\('event', 'quote_requested'/, 'concierge must emit quote_requested with its reference');
+  assert.match(chat, /'quote_requested'/, 'chat must emit quote_requested when a lead reference is returned');
+  assert.match(main, /is_first_click: firstWhatsAppClick\(waFunnel\)/, 'WhatsApp clicks must carry the first-per-session flag');
+  assert.match(main, /function firstWhatsAppClick/, 'first-click helper must exist');
 });
 
 test('GET /api/stats enforces STAFF_PASSCODE and aggregates telemetry + leads', async () => {

@@ -372,6 +372,9 @@
         var keyPayload = Object.assign({ lead_source: 'concierge', page_location: window.location.pathname }, payload);
         if (name === 'lead' && payload.ref && !keyPayload.reference) keyPayload.reference = payload.ref;
         window.gtag('event', keyEvent, keyPayload);
+        if (name === 'lead' && keyPayload.reference) {
+          window.gtag('event', 'quote_requested', keyPayload);
+        }
       }
     } catch (e) {}
   }

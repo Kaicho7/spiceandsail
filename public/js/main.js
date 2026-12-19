@@ -266,6 +266,13 @@ document.addEventListener('DOMContentLoaded', function () {
           reference: res.data.reference || '',
           transport_type: 'beacon'
         });
+        trackEvent('quote_requested', {
+          event_category: 'Lead',
+          event_label: field('interests') || 'general_inquiry',
+          lead_source: 'contact_form',
+          reference: res.data.reference || '',
+          transport_type: 'beacon'
+        });
         trackEvent('enquiry_submit', {
           event_category: 'Lead',
           event_label: field('interests') || 'general_inquiry',
@@ -397,6 +404,7 @@ document.addEventListener('DOMContentLoaded', function () {
           }
           if (ref) {
             trackEvent('lead_submitted', { lead_source: 'znz_airport_form', reference: ref });
+            trackEvent('quote_requested', { lead_source: 'znz_airport_form', reference: ref });
             trackEvent('enquiry_submit', { lead_source: 'znz_airport_form', reference: ref });
           }
           openWhatsApp(ref);
@@ -467,6 +475,17 @@ document.addEventListener('DOMContentLoaded', function () {
     return 'general';
   }
 
+  function firstWhatsAppClick(funnelStage) {
+    try {
+      var key = 'sns_wa_first_' + funnelStage;
+      if (window.sessionStorage.getItem(key)) return false;
+      window.sessionStorage.setItem(key, '1');
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function trackEvent(eventName, eventParams) {
     if (!eventName || typeof window.gtag !== 'function') return;
     window.gtag('event', eventName, eventParams || {});
@@ -512,13 +531,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       }
       var ctaContext = link.getAttribute('data-sns-hotel') || link.getAttribute('data-sns-tour') || link.getAttribute('title') || link.innerText.trim() || 'WhatsApp CTA';
+      var waFunnel = inferFunnelStage(href + ' ' + window.location.pathname);
       var waParams = {
         event_category: 'Engagement',
-        funnel_stage: inferFunnelStage(href + ' ' + window.location.pathname),
+        funnel_stage: waFunnel,
         event_label: ctaContext.slice(0, 100),
         page_location: window.location.pathname,
         link_url: href,
-        transport_type: 'beacon'
+        transport_type: 'beacon',
+        is_first_click: firstWhatsAppClick(waFunnel)
       };
       trackEvent('whatsapp_conversion_click', waParams);
       trackEvent('whatsapp_click', waParams);

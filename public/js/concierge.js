@@ -560,6 +560,12 @@
             lead_source: 'concierge',
             booking_reference: ref
           });
+          window.gtag('event', 'quote_requested', {
+            event_category: 'Lead',
+            event_label: serviceName(),
+            lead_source: 'concierge',
+            booking_reference: ref
+          });
         }
         var reply = res.json.reply_link || null;
         var s = showStatus('success');
