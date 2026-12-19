@@ -60,3 +60,21 @@ test('templates do not render tour.price.display directly', () => {
     );
   }
 });
+
+test('every catalogue service has coherent pricing and deposit math', () => {
+  const catalogue = readJson('src/data/concierge-catalogue.json').services;
+  const bad = [];
+  for (const service of catalogue) {
+    const p = service.pricing || {};
+    if (!(Number(p.min) > 0)) bad.push(`${service.slug}: min missing`);
+    if (!(Number(p.max) >= Number(p.min))) bad.push(`${service.slug}: max below min`);
+    if (!p.display) bad.push(`${service.slug}: display missing`);
+    if (p.depositPercent > 0) {
+      const expected = Math.round((p.depositPercent * Number(p.min)) / 100);
+      if (p.depositAmount !== expected) {
+        bad.push(`${service.slug}: depositAmount ${p.depositAmount} != ${expected} (${p.depositPercent}% of ${p.min})`);
+      }
+    }
+  }
+  assert.deepEqual(bad, [], 'catalogue pricing/deposit drift:\n' + bad.join('\n'));
+});
