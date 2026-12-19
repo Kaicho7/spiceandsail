@@ -1,6 +1,6 @@
 ---
 title: "Spice & Sail Budget Calculator: Zanzibar Trip Costs"
-description: "Calculate your Zanzibar trip budget: accommodation, meals, tours, transfers, and extras. Get a realistic daily cost estimate for your travel style."
+description: "Calculate your 2026 Zanzibar trip budget with verified Spice & Sail prices: hotel stays, transfers split per vehicle, tours, safaris, ZIC insurance, and deposit split."
 permalink: /budget-calculator/index.html
 ---
 {% include "seo.njk" %}
@@ -9,101 +9,140 @@ permalink: /budget-calculator/index.html
 <main class="" id="main-content">
   <header class="page-header">
     <h1>Spice &amp; Sail Zanzibar Budget Calculator</h1>
-    <p class="page-meta">Estimate your daily and total trip costs based on your travel style, group size, and planned activities.</p>
+    <p class="page-meta">Estimate your total Zanzibar trip cost using live Spice &amp; Sail catalogue rates — including per-vehicle airport transfers, Green/Shoulder season savings, mandatory ZIC insurance, and exact deposit-due-now vs pay-on-arrival totals.</p>
   </header>
 
   <section class="section">
-    <div class="container" style="max-width:800px;">
-      <div style="background:#f8fafc;border-radius:12px;padding:2rem;margin-bottom:2rem;">
-        <h2 style="margin-top:0;">Trip Parameters</h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem;">
+    <div class="container" style="max-width:860px;">
+      <div style="background:#f8fafc;border-radius:12px;padding:2rem;margin-bottom:2rem;border:1px solid #e2e8f0;">
+        <h2 style="margin-top:0;">1. Trip Parameters &amp; Season</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1rem;margin-bottom:1.5rem;">
           <div>
-            <label for="travelers" style="display:block;font-weight:600;margin-bottom:0.25rem;">Travelers</label>
-            <input type="number" id="travelers" value="2" min="1" max="10" style="width:100%;padding:0.5rem;border:1px solid #cbd5e1;border-radius:6px;">
+            <label for="travelers" style="display:block;font-weight:600;margin-bottom:0.25rem;">Adults</label>
+            <input type="number" id="travelers" value="2" min="1" max="20" style="width:100%;padding:0.5rem;border:1px solid #cbd5e1;border-radius:6px;">
+          </div>
+          <div>
+            <label for="children" style="display:block;font-weight:600;margin-bottom:0.25rem;">Children (6–14)</label>
+            <input type="number" id="children" value="0" min="0" max="15" style="width:100%;padding:0.5rem;border:1px solid #cbd5e1;border-radius:6px;">
           </div>
           <div>
             <label for="nights" style="display:block;font-weight:600;margin-bottom:0.25rem;">Nights</label>
             <input type="number" id="nights" value="7" min="1" max="30" style="width:100%;padding:0.5rem;border:1px solid #cbd5e1;border-radius:6px;">
           </div>
           <div>
-            <label for="tier" style="display:block;font-weight:600;margin-bottom:0.25rem;">Travel Style</label>
+            <label for="tier" style="display:block;font-weight:600;margin-bottom:0.25rem;">Stay &amp; Dining Style</label>
             <select id="tier" style="width:100%;padding:0.5rem;border:1px solid #cbd5e1;border-radius:6px;">
-              <option value="budget">Budget ($75-130/day)</option>
-              <option value="mid" selected>Mid-Range ($160-320/day)</option>
-              <option value="luxury">Luxury ($380-850+/day)</option>
+              <option value="budget">Budget ($29–$75/room + meals)</option>
+              <option value="mid" selected>Mid-Range ($56–$140/room + meals)</option>
+              <option value="luxury">Luxury ($250–$550+/room + meals)</option>
+            </select>
+          </div>
+          <div>
+            <label for="season" style="display:block;font-weight:600;margin-bottom:0.25rem;">Travel Season</label>
+            <select id="season" style="width:100%;padding:0.5rem;border:1px solid #cbd5e1;border-radius:6px;">
+              <option value="peak" selected>Dry / Peak (Jun–Oct, Dec–Mar)</option>
+              <option value="shoulder">Shoulder (Nov 1–Dec 15: 10% off safaris)</option>
+              <option value="green">Green Season (Apr 1–May 31: 10% day trips / 20% safaris)</option>
+            </select>
+          </div>
+          <div>
+            <label for="transferZone" style="display:block;font-weight:600;margin-bottom:0.25rem;">Return ZNZ Airport Transfer</label>
+            <select id="transferZone" style="width:100%;padding:0.5rem;border:1px solid #cbd5e1;border-radius:6px;">
+              <option value="stonetown">Stone Town ($18 sedan / $35 van each way)</option>
+              <option value="fumba">Fumba ($30 sedan / $45 van each way)</option>
+              <option value="matemwe">Matemwe / Kiwengwa ($40 sedan / $50 van)</option>
+              <option value="nungwi" selected>Nungwi / Kendwa / Paje / Jambiani ($45 / $50)</option>
+              <option value="kizimkazi">Kizimkazi / Michamvi ($50 each way)</option>
+              <option value="none">No airport transfer needed ($0)</option>
             </select>
           </div>
         </div>
 
-        <h3 style="margin-bottom:0.75rem;">Activities (per person)</h3>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.5rem;margin-bottom:1.5rem;">
-          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="stonetown" checked> Stone Town Walk ($45-80)</label>
-          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="spice" checked> Spice Farm ($35-80)</label>
-          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="safariblue"> Safari Blue ($60-160)</label>
-          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="mnemba"> Mnemba Snorkel ($70-150)</label>
-          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="prison"> Prison Island ($75-145)</label>
-          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="jozani"> Jozani Forest ($45-98)</label>
-          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="sunset"> Sunset Dhow ($30-85)</label>
+        <h3 style="margin-bottom:0.75rem;">2. Published Zanzibar Tours, Experiences &amp; Safaris</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0.6rem;margin-bottom:1.25rem;">
+          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="stonetown" checked> Stone Town Walk ($35–$90 pp · 0% dep)</label>
+          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="spice" checked> Spice Farm Tour ($40–$75 pp · 0% dep)</label>
+          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="safariblue"> Safari Blue ($85–$150 pp · 20% dep)</label>
+          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="mnemba"> Mnemba Snorkeling ($75–$95 pp · 20% dep)</label>
+          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="prison"> Prison Island + Nakupenda ($85–$95 pp · 20% dep)</label>
+          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="jozani"> Jozani Forest ($50–$95 pp · 0% dep)</label>
+          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="sunset"> Sunset Dhow Cruise ($30–$95 pp · 20% dep)</label>
+          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="caves"> Maalum &amp; Kuza Caves ($80–$120 pp · 20% dep)</label>
+          <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" class="activity" value="mikumi"> Mikumi Fly-In Day Safari ($495–$550 pp · 30% dep)</label>
         </div>
 
-        <button id="budget-calculate" type="button" style="background:#003853;color:#fff;border:none;padding:0.75rem 2rem;border-radius:8px;font-size:1rem;cursor:pointer;font-weight:600;">Calculate Budget</button>
+        <label style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1.25rem;font-size:0.92rem;">
+          <input type="checkbox" id="includeGovFees" checked> Include mandatory ZIC insurance ($44/adult, $22/child) &amp; standard $50/person visa estimate
+        </label>
+
+        <button id="budget-calculate" type="button" class="btn btn-primary btn-lg">Calculate Fair Budget &amp; Deposit Split</button>
       </div>
 
       <div id="results" style="display:none;background:#fff;border:2px solid #003853;border-radius:12px;padding:2rem;">
-        <h2 style="margin-top:0;">Your Estimated Budget</h2>
+        <h2 style="margin-top:0;">Your Itemized Zanzibar Budget</h2>
         <table style="width:100%;border-collapse:collapse;">
           <tbody id="breakdown"></tbody>
           <tfoot>
             <tr style="border-top:2px solid #003853;font-weight:700;font-size:1.1rem;">
-              <td style="padding:0.75rem;">Total Trip Cost</td>
+              <td style="padding:0.75rem;">Estimated Total Trip Cost</td>
               <td style="padding:0.75rem;text-align:right;" id="total">$0</td>
             </tr>
+            <tr style="font-weight:600;color:#059669;">
+              <td style="padding:0.5rem;">Spice &amp; Sail Deposit Due to Confirm (Transfers &amp; Land = $0)</td>
+              <td style="padding:0.5rem;text-align:right;" id="depositDue">$0</td>
+            </tr>
+            <tr style="font-weight:600;color:#475569;">
+              <td style="padding:0.5rem;">Balance Paid on Arrival / Tour Day</td>
+              <td style="padding:0.5rem;text-align:right;" id="balanceDue">$0</td>
+            </tr>
             <tr style="font-weight:600;color:#64748b;">
-              <td style="padding:0.5rem;">Per Person</td>
+              <td style="padding:0.5rem;">Per Person (Average)</td>
               <td style="padding:0.5rem;text-align:right;" id="perperson">$0</td>
             </tr>
             <tr style="font-weight:600;color:#64748b;">
-              <td style="padding:0.5rem;">Per Day (total)</td>
+              <td style="padding:0.5rem;">Per Day (Group Total)</td>
               <td style="padding:0.5rem;text-align:right;" id="perday">$0</td>
             </tr>
           </tfoot>
         </table>
-        <p style="margin-top:1.5rem;font-size:0.85rem;color:#64748b;">Estimates are indicative. Actual costs vary by season, availability, and group size. Contact us for a precise quote.</p>
+        <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+          <a id="wa-quote-link" href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Send This Itemized Plan to WhatsApp →</a>
+          <a href="/pricing/" class="btn btn-secondary btn-sm">Full Published Rate Card</a>
+        </div>
+        <p style="margin-top:1rem;font-size:0.85rem;color:#64748b;">Tour, transfer &amp; seasonal discount calculations use Spice &amp; Sail’s published catalogue rates (marine &amp; TANAPA fees included). Accommodation &amp; meals are indicative room-sharing benchmarks; confirm exact hotel rates on WhatsApp.</p>
       </div>
     </div>
   </section>
 
   <section class="section" style="padding-top: 0;">
-    <div class="container" style="max-width: 800px;">
+    <div class="container" style="max-width: 860px;">
       <div style="background: #f8fafc; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8e0;">
-        <h2 style="margin-top: 0; font-size: 1.45rem; color: #0f172a;">How Zanzibar Trip Costs Break Down in 2026</h2>
-        <p style="color: #475569; line-height: 1.7;">Daily Zanzibar expenses vary mainly by coastal area, hotel standard, and whether you book excursions privately or share boats. Couples sharing private <a href="/zanzibar-airport-transfer/">ZNZ airport transfers</a> (usually $18–$60 per vehicle depending on zone) and multi-activity days quickly reduce per-person transport costs.</p>
+        <h2 style="margin-top: 0; font-size: 1.45rem; color: #0f172a;">How Zanzibar Trip Costs &amp; Fair Deposits Work in 2026</h2>
+        <p style="color: #475569; line-height: 1.7;">Daily Zanzibar expenses vary mainly by coastal area, hotel standard, and whether you book excursions privately or share boats. Couples or families sharing private <a href="/zanzibar-airport-transfer/">ZNZ airport transfers</a> ($18–$50 per vehicle) and bundling <a href="/packages/">multi-day packages</a> immediately cut per-person transport costs.</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.25rem 0;">
           <div style="background: #fff; padding: 1rem 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0;">
-            <strong style="color: #003853;">Hidden Costs to Factor In</strong>
-            <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin: 0.4rem 0 0;">Remember mandatory <a href="/blog/zanzibar-mandatory-insurance/">ZIC inbound insurance ($44/adult)</a>, Tanzania <a href="/blog/zanzibar-visa-guide-2026/">tourist visas ($50–$100)</a>, and island marine conservation park levies covered in our <a href="/blog/zanzibar-marine-fees-explained/">marine fees guide</a>.</p>
+            <strong style="color: #003853;">Government Fees to Budget</strong>
+            <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin: 0.4rem 0 0;">Factor in mandatory <a href="/blog/zanzibar-mandatory-insurance/">ZIC inbound insurance ($44/adult, $22/child)</a> and Tanzania <a href="/blog/zanzibar-visa-guide-2026/">tourist visas ($50–$100)</a>. Marine conservation fees ($25 Mnemba, $10 Menai Bay) are already inside our sea-tour quotes (<a href="/blog/zanzibar-marine-fees-explained/">marine fees guide</a>).</p>
           </div>
           <div style="background: #fff; padding: 1rem 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0;">
-            <strong style="color: #003853;">Smart Ways to Save</strong>
-            <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin: 0.4rem 0 0;">Compare bundled pricing across our <a href="/packages/">3-to-7 day island packages</a>, use our <a href="/custom-itinerary/">custom itinerary builder</a> for route-based logistics, or check off-peak dates in our <a href="/blog/zanzibar-in-rainy-season/">rainy season guide</a>.</p>
+            <strong style="color: #003853;">Fair Financials &amp; Season Discounts</strong>
+            <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin: 0.4rem 0 0;">We charge <strong>0% deposit</strong> on airport transfers &amp; land walks, <strong>10% off day trips &amp; 20% off safaris</strong> in Green Season (Apr–May), and <strong>100% weather refunds</strong> if sea advisories cancel your boat (<a href="/pricing/">full pricing</a>).</p>
           </div>
         </div>
-        <h3 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 0.5rem;">Quick Budgeting Tips</h3>
+        <h3 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 0.5rem;">Quick Budgeting Rules</h3>
         <ul style="color: #475569; line-height: 1.7; padding-left: 1.25rem; margin: 0;">
-          <li><strong>USD cash rule:</strong> Carry clean USD bills printed in <strong>2013 or newer</strong> for local cash payments, visas, and tips; Tanzanian Shillings (TZS) work best at markets and local cafes.</li>
-          <li><strong>Transfers vs excursions:</strong> Private vehicle rates are charged per car, not per seat—so a family of 4–6 splits the $35–$60 minivan rate evenly.</li>
-          <li><strong>Popular benchmark tours:</strong> Budget ~$85–$150 pp for <a href="/tours/safari-blue/">Safari Blue</a> and ~$75–$95 pp for <a href="/tours/mnemba-snorkeling/">Mnemba Atoll snorkeling</a> with marine fees clearly itemised.</li>
+          <li><strong>USD cash rule:</strong> Carry clean USD bills printed in <strong>2013 or newer</strong> for local cash payments, visas, and balances; Tanzanian Shillings (TZS) work best at markets and local cafes (<a href="/blog/zanzibar-currency-guide/">currency guide</a>).</li>
+          <li><strong>Per-vehicle transfer savings:</strong> Airport transfers are charged per car, not per seat—so 4–6 guests split the $35–$50 van rate evenly.</li>
+          <li><strong>Direct vs OTA benchmarks:</strong> Booking <a href="/tours/safari-blue/">Safari Blue ($85–$150 pp)</a> and <a href="/tours/mnemba-snorkeling/">Mnemba snorkeling ($75–$95 pp)</a> directly avoids 20–30% marketplace markups.</li>
         </ul>
-        <h3 style="font-size: 1.05rem; color: #0f172a; margin: 1.25rem 0 0.5rem;">Worked Example: One-Off Entry Costs for Two</h3>
-        <p style="color: #475569; line-height: 1.7; margin: 0;">Beyond daily spending, two per-person costs apply to almost every trip: mandatory <a href="/blog/zanzibar-mandatory-insurance/">ZIC inbound insurance at $44 per adult</a> ($88 for two) and Tanzania <a href="/blog/zanzibar-visa-guide-2026/">tourist visas at $50–$100 per person</a> ($100–$200 for two, depending on nationality and entry type). Add a private airport transfer at $18–$60 per vehicle, and a realistic entry-cost subtotal for a couple lands around <strong>$206–$348 before accommodation, meals, or tours</strong>. That is why the calculator above treats daily living costs and activities separately — price the one-off government fees first, then plan the rest of the trip around them.</p>
       </div>
     </div>
   </section>
 
   <section class="cta-section">
     <div class="cta-content reveal">
-      <h2>Want a Precise Quote?</h2>
-      <p>Send us your dates, group size, and preferences. We'll return a detailed itinerary with exact pricing within 24 hours.</p>
+      <h2>Want an Exact Written Quote?</h2>
+      <p>Send us your dates, hotel zone, and group size. Our Mbuzini desk replies within 2 hours (Every day 06:00–23:00 EAT) with locked-in totals and zero hidden fees.</p>
       <div class="cta-buttons">
         <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ "I'd like a detailed quote for my Zanzibar trip" | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">Get Exact Quote on WhatsApp</a>
       </div>
@@ -113,49 +152,113 @@ permalink: /budget-calculator/index.html
 
 <script>
 const tierCosts = {
-  budget: { accom: 50, food: 25, transport: 15, activities: 0 },
-  mid: { accom: 135, food: 50, transport: 47, activities: 0 },
-  luxury: { accom: 450, food: 105, transport: 95, activities: 0 }
+  budget: { roomPerNight: 45, foodPerPersonDay: 22 },
+  mid: { roomPerNight: 95, foodPerPersonDay: 45 },
+  luxury: { roomPerNight: 320, foodPerPersonDay: 90 }
 };
 
-const activityCosts = {
-  stonetown: 62, spice: 57, safariblue: 110, mnemba: 110, prison: 110, jozani: 71, sunset: 57
+const transferRates = {
+  stonetown: { sedan: 18, van: 35, label: 'ZNZ ↔ Stone Town' },
+  fumba: { sedan: 30, van: 45, label: 'ZNZ ↔ Fumba' },
+  matemwe: { sedan: 40, van: 50, label: 'ZNZ ↔ Matemwe/Kiwengwa' },
+  nungwi: { sedan: 45, van: 50, label: 'ZNZ ↔ Nungwi/Kendwa/Paje/Jambiani' },
+  kizimkazi: { sedan: 50, van: 50, label: 'ZNZ ↔ Kizimkazi/Michamvi' },
+  none: { sedan: 0, van: 0, label: 'None' }
+};
+
+// Catalogue-verified adult rate, child (6-14) rate, deposit %, and type
+const activityCatalog = {
+  stonetown: { name: 'Stone Town Walk', adult: 35, child: 20, dep: 0, type: 'day' },
+  spice: { name: 'Spice Farm Tour', adult: 40, child: 25, dep: 0, type: 'day' },
+  safariblue: { name: 'Safari Blue', adult: 95, child: 50, dep: 0.2, type: 'day' },
+  mnemba: { name: 'Mnemba Snorkeling', adult: 85, child: 50, dep: 0.2, type: 'day' },
+  prison: { name: 'Prison Island + Nakupenda', adult: 85, child: 55, dep: 0.2, type: 'day' },
+  jozani: { name: 'Jozani Forest', adult: 50, child: 40, dep: 0, type: 'day' },
+  sunset: { name: 'Sunset Dhow Cruise', adult: 30, child: 20, dep: 0.2, type: 'day' },
+  caves: { name: 'Maalum & Kuza Caves', adult: 80, child: 50, dep: 0.2, type: 'day' },
+  mikumi: { name: 'Mikumi Day Safari', adult: 495, child: 200, dep: 0.3, type: 'safari' }
 };
 
 function calculate() {
-  const travelers = parseInt(document.getElementById('travelers').value) || 2;
-  const nights = parseInt(document.getElementById('nights').value) || 7;
+  const adults = Math.max(1, parseInt(document.getElementById('travelers').value, 10) || 2);
+  const children = Math.max(0, parseInt(document.getElementById('children').value, 10) || 0);
+  const totalPax = adults + children;
+  const nights = Math.max(1, parseInt(document.getElementById('nights').value, 10) || 7);
   const tier = document.getElementById('tier').value;
+  const season = document.getElementById('season').value;
+  const zone = document.getElementById('transferZone').value;
+  const includeGov = document.getElementById('includeGovFees').checked;
+
   const t = tierCosts[tier];
+  const rooms = Math.max(1, Math.ceil(adults / 2));
+  const accomTotal = t.roomPerNight * rooms * nights;
+  const foodTotal = Math.round(t.foodPerPersonDay * (nights + 1) * (adults + children * 0.6));
 
-  const activities = document.querySelectorAll('.activity:checked');
-  let activityTotal = 0;
-  activities.forEach(a => { activityTotal += activityCosts[a.value] || 0; });
+  const z = transferRates[zone] || transferRates.none;
+  const oneWayTransfer = totalPax <= 3 ? z.sedan : z.van;
+  const transferReturnTotal = oneWayTransfer * 2;
 
-  const accomTotal = t.accom * nights * travelers;
-  const foodTotal = t.food * (nights + 1) * travelers;
-  const transportTotal = t.transport * nights * travelers;
-  const actTotal = activityTotal * travelers;
-  const total = accomTotal + foodTotal + transportTotal + actTotal;
-  const perPerson = total / travelers;
+  const dayDiscount = season === 'green' ? 0.10 : 0;
+  const safariDiscount = season === 'green' ? 0.20 : (season === 'shoulder' ? 0.10 : 0);
+
+  let actTotal = 0;
+  let actDeposit = 0;
+  let seasonalSavings = 0;
+  const pickedNames = [];
+
+  document.querySelectorAll('.activity:checked').forEach(a => {
+    const item = activityCatalog[a.value];
+    if (!item) return;
+    let adultRate = item.adult;
+    if (a.value === 'safariblue' && totalPax >= 3) adultRate = 85;
+    if (a.value === 'mnemba' && totalPax >= 4) adultRate = 75;
+    const raw = (adultRate * adults) + (item.child * children);
+    const discRate = item.type === 'safari' ? safariDiscount : dayDiscount;
+    const saved = Math.round(raw * discRate);
+    const net = raw - saved;
+    actTotal += net;
+    seasonalSavings += saved;
+    actDeposit += Math.round(net * item.dep);
+    pickedNames.push(item.name);
+  });
+
+  const govFees = includeGov ? ((adults * 44) + (children * 22) + (totalPax * 50)) : 0;
+  const total = accomTotal + foodTotal + transferReturnTotal + actTotal + govFees;
+  const balanceOnDay = actTotal + transferReturnTotal - actDeposit;
+  const perPerson = total / totalPax;
   const perDay = total / (nights + 1);
 
   const rows = [
-    ['Accommodation (' + nights + ' nights)', accomTotal],
-    ['Meals & Drinks (' + (nights+1) + ' days)', foodTotal],
-    ['Local Transport', transportTotal],
-    ['Tours & Activities', actTotal],
+    ['Accommodation (' + rooms + ' room' + (rooms > 1 ? 's' : '') + ' × ' + nights + ' nights)', accomTotal],
+    ['Meals & Drinks (' + (nights + 1) + ' days)', foodTotal],
+    ['Return Private Airport Transfer (' + z.label + ' · 0% deposit)', transferReturnTotal],
+    ['Spice & Sail Tours & Safaris (' + pickedNames.length + ' selected)', actTotal],
   ];
+  if (seasonalSavings > 0) {
+    rows.push(['Seasonal Fair Discount Applied (Green/Shoulder)', -seasonalSavings]);
+  }
+  if (govFees > 0) {
+    rows.push(['Entry Visas (~$50 pp) + Mandatory ZIC Insurance ($44/$22)', govFees]);
+  }
 
   const tbody = document.getElementById('breakdown');
   tbody.innerHTML = rows.map(([label, val]) =>
-    '<tr><td style="padding:0.5rem;border-bottom:1px solid #e2e8ed;">' + label + '</td><td style="padding:0.5rem;text-align:right;border-bottom:1px solid #e2e8ed;font-weight:600;">$' + val.toLocaleString() + '</td></tr>'
+    '<tr><td style="padding:0.5rem;border-bottom:1px solid #e2e8ed;">' + label + '</td><td style="padding:0.5rem;text-align:right;border-bottom:1px solid #e2e8ed;font-weight:600;">' + (val < 0 ? '-$' + Math.abs(val).toLocaleString() : '$' + val.toLocaleString()) + '</td></tr>'
   ).join('');
 
   document.getElementById('total').textContent = '$' + total.toLocaleString();
+  document.getElementById('depositDue').textContent = '$' + actDeposit.toLocaleString() + ' (for selected tours/safaris only)';
+  document.getElementById('balanceDue').textContent = '$' + balanceOnDay.toLocaleString() + ' (transfers + tour balance)';
   document.getElementById('perperson').textContent = '$' + Math.round(perPerson).toLocaleString();
   document.getElementById('perday').textContent = '$' + Math.round(perDay).toLocaleString();
   document.getElementById('results').style.display = 'block';
+
+  const msg = `Jambo Spice & Sail! Budget estimate for ${adults} adults` +
+    (children > 0 ? `, ${children} kids` : '') +
+    ` (${nights} nights, ${season} season): ${z.label} return transfer ($${transferReturnTotal}, $0 deposit) + ` +
+    (pickedNames.length ? pickedNames.join(', ') : 'custom tours') +
+    ` ($${actTotal}, deposit ~$${actDeposit}). Please confirm exact dates and availability.`;
+  document.getElementById('wa-quote-link').href = 'https://wa.me/{{ site.contact.whatsapp }}?text=' + encodeURIComponent(msg);
 }
 
 document.getElementById('budget-calculate').addEventListener('click', calculate);
