@@ -248,7 +248,7 @@ module.exports = function(eleventyConfig) {
     
     if (p.tieredDisplay) {
       // Parse tieredDisplay and create a concise "From $X / From $Y" format
-      const tiers = p.tieredDisplay.split('•').map(t => t.trim());
+      const tiers = p.tieredDisplay.split(/[•|]/).map(t => t.trim()).filter(Boolean);
       const shared = tiers.find(t => t.toLowerCase().includes('shared') || t.toLowerCase().includes('group') || t.toLowerCase().includes('walking'));
       const privateOption = tiers.find(t => t.toLowerCase().includes('private'));
       
@@ -287,13 +287,14 @@ module.exports = function(eleventyConfig) {
     if (p.basis === "on_request" || p.min == null || p.max == null) return "Price on request";
     
     if (p.tieredDisplay) {
-      const tiers = p.tieredDisplay.split('•').map(t => t.trim());
-      const lowest = tiers.reduce((min, t) => {
-        const match = t.match(/\$(\d+)/);
-        return match ? Math.min(min, parseInt(match[1])) : min;
-      }, Infinity);
+      const lowest = typeof p.min === 'number'
+        ? p.min
+        : p.tieredDisplay.split(/[•|]/).reduce((min, t) => {
+            const match = t.match(/\$(\d+)/);
+            return match ? Math.min(min, parseInt(match[1])) : min;
+          }, Infinity);
       if (lowest !== Infinity) {
-        const escapedTip = p.tieredDisplay.replace(/&/g, '&').replace(/"/g, '"');
+        const escapedTip = p.tieredDisplay.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
         return `<span class="price-short" tabindex="0" data-tooltip="${escapedTip}">From $${lowest} <span class="price-basis">${p.basis === 'per_person' ? 'per person' : 'per vehicle'}</span></span>`;
       }
     }
