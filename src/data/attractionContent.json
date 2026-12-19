@@ -378,8 +378,58 @@
         "Yes. It pairs naturally with the Kidichi Spice Farm Tour and a Kidichi–Kizimbani farm walk, or with a morning Stone Town walking tour. The full-day Stone Town + Spice Farm + Prison Island combo covers Stone Town, a farm and Changuu."
       ],
       [
-        "Is Princess Salme Spice Garden suitable for families?",
+        "Is the visit suitable for younger children?",
         "Yes. The visit is short and the storytelling appeals to teenagers and adults; the spice tasting keeps younger children interested. Mornings are easiest in the heat."
+      ]
+    ]
+  },
+  "zanzibar-horse-riding-nungwi": {
+    "heading": "Ocean horse swimming & sunset rides in Nungwi",
+    "paragraphs": [
+      "Nungwi's north-coast lagoon is one of the few places in East Africa where you can ride along white coral sand and swim bareback alongside trained horses in warm, turquoise Indian Ocean water. Swimming sessions run strictly around daily high tide so horses have safe footing into deep water, while sunset beach rides follow the open shoreline.",
+      "Sessions suit beginners through experienced riders, with safety briefings and guided water entry included. Our bookable Zanzibar Horse Swimming experience is published at $150 per person (shared) or $200 per person (private), including 1.5–2 hours of riding and ocean swimming."
+    ],
+    "paragraphsHtml": [
+      "Ready to lock in a high-tide slot? Book directly on our <a href=\"/experiences/horse-swimming/\"><strong>Swimming with Horses in Zanzibar ($150–$200 pp)</strong></a> page, or pair Nungwi beach riding with <a href=\"/tours/mnemba-snorkeling/\">Mnemba Atoll snorkelling ($75–$95 pp)</a> and a <a href=\"/transfers/airport-to-nungwi/\">zero-deposit ZNZ → Nungwi transfer ($45–$50)</a>."
+    ],
+    "goodToKnow": [
+      "Ocean horse swimming is strictly tide-dependent and scheduled around daily high tide.",
+      "Wear swimwear under quick-dry shorts and bring water shoes or reef-safe sunscreen.",
+      "20% deposit secures your high-tide riding slot; balance paid on the day."
+    ],
+    "faqs": [
+      [
+        "How much does swimming with horses in Nungwi cost?",
+        "Our published Zanzibar Horse Swimming experience is $150 per person (shared) or $200 per person (private) for a 1.5–2 hour guided high-tide session."
+      ],
+      [
+        "Do I need prior horse-riding experience?",
+        "No — well-trained horses and experienced guides walk alongside beginners in shallow-to-deep water, while confident riders can enjoy trotting and deeper ocean swimming."
+      ]
+    ]
+  },
+  "cheetahs-rock": {
+    "heading": "Pre-booked ethical wildlife encounters in Kama",
+    "paragraphs": [
+      "Cheetah's Rock in Kama (north of Stone Town near Bububu) is a strictly pre-booked, small-group wildlife rescue sanctuary caring for rescued cheetahs, zebras, otters, bushbabies, and lemurs. Daily visitor numbers are capped to protect animal welfare, and every guest receives a guided educational briefing before entering.",
+      "Minimum age is 15 years old. Standard packages include round-trip private transfers from major Zanzibar hotel zones."
+    ],
+    "paragraphsHtml": [
+      "Book your timed entry and round-trip hotel pickup directly on our <a href=\"/experiences/cheetahs-rock/\"><strong>Cheetah's Rock Zanzibar Tour ($150–$300 pp)</strong></a> page — choose between the VIP Otter Experience ($150), Great Wildlife Tour ($180), or Combined Tour ($300), all with licensed transfer logistics."
+    ],
+    "goodToKnow": [
+      "Strict minimum age 15+ years and advance reservation required (no walk-ins).",
+      "Follow keeper instructions at all times — no flash photography or sudden movements.",
+      "Roundtrip private transfers from Stone Town, Nungwi, Kendwa, Paje, and Jambiani are included in the experience options."
+    ],
+    "faqs": [
+      [
+        "How much are Cheetah's Rock Zanzibar tickets?",
+        "Published experience tiers are $150 pp (VIP Otter Experience), $180 pp (Great Wildlife Tour), and $300 pp (Combined Tour), including roundtrip hotel transfers."
+      ],
+      [
+        "What is the minimum age for Cheetah's Rock?",
+        "Guests must be at least 15 years old for safety and animal welfare reasons. Families with younger children can pair Jozani Forest and Prison Island tortoises instead."
       ]
     ]
   }

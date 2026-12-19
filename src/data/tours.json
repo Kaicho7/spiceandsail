@@ -772,19 +772,19 @@
     "duration": "2 days / 1 night",
     "location": "Zanzibar → Selous / Nyerere National Park → Zanzibar",
     "price": {
-      "min": 750,
+      "min": 670,
       "max": 1100,
-      "basis": "per person ($750–$850 shared flight & tented camp; $950–$1,100 luxury river lodge with private 4x4)",
-      "display": "$750–$1,100"
+      "basis": "per person ($670 shared 4x4 & safari lodge; $700 private 4x4; $950–$1,100 luxury river lodge)",
+      "display": "$670–$1,100"
     },
     "includes": [
       "Return domestic flights, all 4x4 game drives, sunset Rufiji River boat safari, park conservation fees, full-board accommodation, lunch and water"
     ],
     "product_type": "Safari",
     "source_quality": "Authentic 2026 Selous fly-in package verified with licensed Tanzanian operators",
-    "source_files": "Zanzibar_Master_Venture_Plan.md; TANAPA Nyerere National Park rates",
+    "source_files": "Zanzibar_Master_Venture_Plan.md; TANAPA Nyerere National Park rates; Dec 2026 Selous Safari Lodge quote",
     "category": "SAF",
-    "meta_description": "Book 2-day Selous (Nyerere) fly-in safari from Zanzibar. Rufiji River boat safari, 4x4 big game drives, tented camp stay, all flights included. From $750/person.",
+    "meta_description": "Book 2-day Selous (Nyerere) fly-in safari from Zanzibar. Rufiji River boat safari, 4x4 big game drives, tented camp stay, all flights included. From $670/person.",
     "overview": "The Selous Game Reserve (now Nyerere National Park) is one of the largest protected wilderness areas on Earth and home to Africa’s greatest concentrations of elephants, lions, buffaloes, and rare African wild dogs. Reached in a 45-minute flight from Zanzibar, this 2-day expedition combines classic 4x4 wildlife drives with an extraordinary boat safari along the wide Rufiji River, where hippos and crocodiles crowd the channels under golden sunsets.",
     "what_to_expect": [
       "Scenic 45-minute light aircraft flight from Zanzibar (ZNZ) straight into the heart of Selous (Mtemere Airstrip)",

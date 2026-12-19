@@ -1655,19 +1655,19 @@
       "duration": "2 days / 1 night",
       "pricing": {
         "basis": "per_person",
-        "min": 750,
+        "min": 670,
         "max": 1100,
-        "display": "$750\u2013$1,100",
-        "basisNote": "per person ($750\u2013$850 shared flight & tented camp; $950\u2013$1,100 luxury river lodge with private 4x4)",
+        "display": "$670\u2013$1,100",
+        "basisNote": "per person ($670 shared 4x4 & safari lodge; $700 private 4x4; $950\u2013$1,100 luxury river lodge)",
         "sourceQuality": "Authentic 2026 Selous fly-in package verified with licensed Tanzanian operators",
-        "sourceFiles": "Zanzibar_Master_Venture_Plan.md; TANAPA Nyerere National Park rates",
+        "sourceFiles": "Zanzibar_Master_Venture_Plan.md; TANAPA Nyerere National Park rates; Dec 2026 Selous Safari Lodge quote",
         "verified": true,
         "viatorAnchor": 950,
         "depositPercent": 30,
-        "depositAmount": 225,
-        "savingsVsViator": 200,
-        "savingsPercent": 21,
-        "childRate": 350
+        "depositAmount": 201,
+        "savingsVsViator": 280,
+        "savingsPercent": 29,
+        "childRate": 530
       },
       "includes": [
         "Return domestic flights, all 4x4 game drives, sunset Rufiji River boat safari, park conservation fees, full-board accommodation, lunch and water"
