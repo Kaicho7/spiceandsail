@@ -18,6 +18,7 @@ const { hmacSha256Hex, timingSafeEqual, randomBytesHex } = require('../concierge
 const { getService, CONFIG } = require('../concierge/catalogue');
 const { runConciergeTurn } = require('./chat');
 const { getDepositConfig, buildPaymentLinks } = require('./payment-link');
+const { forwardInboundToChatwoot } = require('./chatwoot-bridge');
 
 const MAX_WA_BODY_BYTES = 65536;
 const MAX_TEXT_LENGTH = 3800;
@@ -502,7 +503,16 @@ async function handleGuestMessage(opts) {
       }
       await notifyOpsWebhooks(alertText);
     }
-    return { ok: true, action: 'media_escalated', type: inbound.type };
+
+    const cwMedia = await forwardInboundToChatwoot({
+      store: store,
+      digits: inbound.fromDigits,
+      name: contactName,
+      text: '[' + inbound.type + ' message]',
+      waMessageId: inbound.id,
+      needsHuman: true,
+    });
+    return { ok: true, action: 'media_escalated', type: inbound.type, chatwoot: cwMedia.forwarded };
   }
 
   const convKey = 'wa_conv:' + inbound.fromDigits;
@@ -557,12 +567,21 @@ async function handleGuestMessage(opts) {
         'Service: ' + slugInfo + '\nReply: https://wa.me/' + inbound.fromDigits + '\nMsg: "' + inbound.text.slice(0, 180) + '"'
       );
     }
+    const cwReply = await forwardInboundToChatwoot({
+      store: store,
+      digits: inbound.fromDigits,
+      name: conv.contactName,
+      text: inbound.text,
+      waMessageId: inbound.id,
+      conciergeReply: formattedReply,
+    });
     return {
       ok: true,
       action: 'replied',
       intent: turn.intent,
       lang: lang,
       needsApproval: false,
+      chatwoot: cwReply.forwarded,
     };
   }
 
@@ -599,6 +618,17 @@ async function handleGuestMessage(opts) {
   await sendWhatsAppText(cfg, inbound.fromDigits, guestPendingMsg, outboundLog);
   await notifyStaffForApproval(approval, cfg, outboundLog);
 
+  const cwApproval = await forwardInboundToChatwoot({
+    store: store,
+    digits: inbound.fromDigits,
+    name: conv.contactName,
+    text: inbound.text,
+    waMessageId: inbound.id,
+    conciergeReply: formattedReply,
+    needsHuman: true,
+    approvalId: approvalId,
+  });
+
   return {
     ok: true,
     action: 'approval_requested',
@@ -606,6 +636,7 @@ async function handleGuestMessage(opts) {
     intent: turn.intent,
     lang: lang,
     needsApproval: true,
+    chatwoot: cwApproval.forwarded,
   };
 }
 
