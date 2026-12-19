@@ -222,6 +222,9 @@ test('eco-swahili.js enriches generic wa.me links and admin-leads.js parses clea
   const adminJs = fs.readFileSync(path.join(ROOT, 'public/js/admin-leads.js'), 'utf8');
   assert.doesNotThrow(() => new Function(adminJs));
   assert.ok(!/innerHTML\s*=/.test(adminJs));
+  assert.ok(adminJs.includes('FOLLOW_UP_HOURS'), 'admin console must compute follow-up age');
+  assert.ok(adminJs.includes('followUpBadge'), 'admin console must surface due/overdue follow-ups');
+  assert.ok(adminJs.includes('OVERDUE'), 'admin console must distinguish overdue leads');
 
   const adminNjk = fs.readFileSync(path.join(ROOT, 'src/pages/admin.njk'), 'utf8');
   assert.ok(adminNjk.includes('noindex, nofollow'));

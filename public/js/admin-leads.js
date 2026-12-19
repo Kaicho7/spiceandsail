@@ -103,6 +103,28 @@
       });
     }
 
+    // Follow-up SLA: an enquiry still in request_received/on_hold after 2h is due,
+    // after 24h it is overdue. Surfaces the oldest unanswered leads to staff.
+    var FOLLOW_UP_HOURS = 2;
+    var OVERDUE_HOURS = 24;
+    function leadAgeHours(lead) {
+      if (!lead.created_at) return null;
+      var t = new Date(lead.created_at).getTime();
+      if (!isFinite(t)) return null;
+      return (Date.now() - t) / 36e5;
+    }
+    function followUpBadge(lead) {
+      var status = lead.status || 'request_received';
+      if (status !== 'request_received' && status !== 'on_hold') return null;
+      var age = leadAgeHours(lead);
+      if (age === null || age < FOLLOW_UP_HOURS) return null;
+      var overdue = age >= OVERDUE_HOURS;
+      return h('span', {
+        text: (overdue ? '⏰ OVERDUE ' : '⏰ Follow up ') + Math.round(age) + 'h',
+        style: 'font-size:0.78rem;font-weight:700;color:' + (overdue ? '#b91c1c' : '#b45309') + ';background:' + (overdue ? '#fee2e2' : '#fef3c7') + ';border-radius:999px;padding:0.15rem 0.55rem;'
+      });
+    }
+
     function renderLeads() {
       var filter = filterEl ? filterEl.value : 'all';
       var filtered = allLeads.filter(function (l) { return filter === 'all' || l.status === filter; });
@@ -150,7 +172,10 @@
         var card = h('article', { style: 'background:#fff;border:1px solid #e2e8ed;border-radius:12px;padding:1.25rem;box-shadow:var(--shadow-sm);' }, [
           h('div', { style: 'display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;' }, [
             h('strong', { text: lead.reference + ' — ' + (lead.name || 'Guest') + (lead.referral_code ? ' · Ref: ' + lead.referral_code : ''), style: 'font-size:1.05rem;color:#003853;' }),
-            h('span', { text: (lead.status || 'unknown') + ' · ' + (lead.created_at ? lead.created_at.slice(0, 16).replace('T', ' ') : ''), style: 'font-size:0.82rem;color:#475569;font-weight:600;' }),
+            h('span', { style: 'display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;' }, [
+              h('span', { text: (lead.status || 'unknown') + ' · ' + (lead.created_at ? lead.created_at.slice(0, 16).replace('T', ' ') : ''), style: 'font-size:0.82rem;color:#475569;font-weight:600;' }),
+              followUpBadge(lead)
+            ].filter(Boolean)),
           ]),
           h('pre', { text: lead.whatsapp_brief || '', style: 'white-space:pre-wrap;font-family:inherit;font-size:0.9rem;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:0.75rem;margin:0 0 0.85rem;' }),
           h('div', { style: 'display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;' }, actions),
