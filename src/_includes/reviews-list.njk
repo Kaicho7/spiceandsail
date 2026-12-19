@@ -1,5 +1,6 @@
 {# Static reviews component — renders from src/data/reviews.json at build time #}
 {% set serviceSlug = serviceSlug | default("") %}
+{% set reviewLang = lang | default('en') %}
 {% set googleReviewUrl = site.social.google_review or site.social.google_maps %}
 
 {# First pass: count and sum #}
@@ -53,16 +54,12 @@
             {% endfor %}
           </div>
         </div>
-        <p class="review-text">{{ r.text }}</p>
+        <p class="review-text" lang="{{ reviewLang if (r.textTranslations and r.textTranslations[reviewLang]) else 'en' }}">{{ (r.textTranslations and r.textTranslations[reviewLang]) or r.text }}</p>
         <div class="review-meta">
           <span class="review-service">{{ r.serviceName }}</span>
           <span class="review-date">{{ r.tripDate }}</span>
           {% if r.groupSize %}
-            {% set groupPlural = '' %}
-            {% if r.groupSize != 1 %}
-              {% set groupPlural = 's' %}
-            {% endif %}
-            <span class="review-group">{{ r.groupSize }} guest{{ groupPlural }}</span>
+            <span class="review-group">{{ r.groupSize }} {{ ("reviews_guest_word" if r.groupSize == 1 else "reviews_guest_word_plural") | t(reviewLang) }}</span>
           {% endif %}
         </div>
       </article>
@@ -70,6 +67,9 @@
         {% endif %}
       {% endfor %}
     </div>
+    {% if reviewLang != 'en' %}
+    <p class="reviews-disclosure">{{ "reviews_translated_note" | t(reviewLang) }}</p>
+    {% endif %}
     {% endif %}
 
     {% if reviewCount > 0 or googleReviewUrl %}

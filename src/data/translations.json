@@ -1082,13 +1082,13 @@
       "ru": "WhatsApp \u0434\u043b\u044f \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u0432"
     },
     "whatsapp_docs_desc": {
-      "en": "For formal inquiries, group bookings, or documentation requests, send them over WhatsApp \u2014 we reply in minutes.",
-      "it": "Per richieste formali, prenotazioni di gruppo o richieste di documentazione, inviale via WhatsApp \u2014 rispondiamo in minuti.",
-      "de": "F\u00fcr formelle Anfragen, Gruppenbuchungen oder Dokumentenanfragen senden Sie diese \u00fcber WhatsApp \u2014 wir antworten in Minuten.",
-      "fr": "Pour les demandes formelles, les r\u00e9servations de groupe ou les demandes de documentation, envoyez-les via WhatsApp \u2014 nous r\u00e9pondons en quelques minutes.",
-      "pl": "W przypadku oficjalnych zapyta\u0144, rezerwacji grupowych lub wniosk\u00f3w o dokumentacj\u0119, wy\u015blij je przez WhatsApp \u2014 odpowiemy w kilka minut.",
-      "ar": "\u0644\u0644\u0627\u0633\u062a\u0641\u0633\u0627\u0631\u0627\u062a \u0627\u0644\u0631\u0633\u0645\u064a\u0629\u060c \u0627\u0644\u062d\u062c\u0648\u0632\u0627\u062a \u0627\u0644\u062c\u0645\u0627\u0639\u064a\u0629\u060c \u0623\u0648 \u0637\u0644\u0628\u0627\u062a \u0627\u0644\u0648\u062b\u0627\u0626\u0642\u060c \u0623\u0631\u0633\u0644\u0647\u0627 \u0639\u0628\u0631 \u0648\u0627\u062a\u0633\u0627\u0628 \u2014 \u0646\u0631\u062f \u0641\u064a \u062f\u0642\u0627\u0626\u0642.",
-      "ru": "\u0414\u043b\u044f \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0445 \u0437\u0430\u043f\u0440\u043e\u0441\u043e\u0432, \u0433\u0440\u0443\u043f\u043f\u043e\u0432\u044b\u0445 \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0439 \u0438\u043b\u0438 \u0437\u0430\u043f\u0440\u043e\u0441\u043e\u0432 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u0446\u0438\u0438 \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u044f\u0439\u0442\u0435 \u0438\u0445 \u0447\u0435\u0440\u0435\u0437 WhatsApp \u2014 \u043c\u044b \u043e\u0442\u0432\u0435\u0447\u0430\u0435\u043c \u0437\u0430 \u043c\u0438\u043d\u0443\u0442\u044b."
+      "en": "For formal inquiries, group bookings, or documentation requests, send them over WhatsApp \u2014 we reply within 2 hours during business hours.",
+      "it": "Per richieste formali, prenotazioni di gruppo o richieste di documentazione, inviale via WhatsApp \u2014 rispondiamo entro 2 ore durante l'orario lavorativo.",
+      "de": "F\u00fcr formelle Anfragen, Gruppenbuchungen oder Dokumentenanfragen senden Sie diese \u00fcber WhatsApp \u2014 wir antworten innerhalb von 2 Stunden w\u00e4hrend der Gesch\u00e4ftszeiten.",
+      "fr": "Pour les demandes formelles, les r\u00e9servations de groupe ou les demandes de documentation, envoyez-les via WhatsApp \u2014 nous r\u00e9pondons sous 2 heures pendant les heures d'ouverture.",
+      "pl": "W przypadku oficjalnych zapyta\u0144, rezerwacji grupowych lub wniosk\u00f3w o dokumentacj\u0119, wy\u015blij je przez WhatsApp \u2014 odpowiemy w ci\u0105gu 2 godzin w godzinach pracy.",
+      "ar": "\u0644\u0644\u0627\u0633\u062a\u0641\u0633\u0627\u0631\u0627\u062a \u0627\u0644\u0631\u0633\u0645\u064a\u0629\u060c \u0627\u0644\u062d\u062c\u0648\u0632\u0627\u062a \u0627\u0644\u062c\u0645\u0627\u0639\u064a\u0629\u060c \u0623\u0648 \u0637\u0644\u0628\u0627\u062a \u0627\u0644\u0648\u062b\u0627\u0626\u0642\u060c \u0623\u0631\u0633\u0644\u0647\u0627 \u0639\u0628\u0631 \u0648\u0627\u062a\u0633\u0627\u0628 \u2014 \u0646\u0631\u062f \u062e\u0644\u0627\u0644 \u0633\u0627\u0639\u062a\u064a\u0646 \u062e\u0644\u0627\u0644 \u0633\u0627\u0639\u0627\u062a \u0627\u0644\u0639\u0645\u0644.",
+      "ru": "\u0414\u043b\u044f \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0445 \u0437\u0430\u043f\u0440\u043e\u0441\u043e\u0432, \u0433\u0440\u0443\u043f\u043f\u043e\u0432\u044b\u0445 \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0439 \u0438\u043b\u0438 \u0437\u0430\u043f\u0440\u043e\u0441\u043e\u0432 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u0446\u0438\u0438 \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u044f\u0439\u0442\u0435 \u0438\u0445 \u0447\u0435\u0440\u0435\u0437 WhatsApp \u2014 \u043c\u044b \u043e\u0442\u0432\u0435\u0447\u0430\u0435\u043c \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 2 \u0447\u0430\u0441\u043e\u0432 \u0432 \u0440\u0430\u0431\u043e\u0447\u0438\u0435 \u0447\u0430\u0441\u044b."
     },
     "btn_message_whatsapp": {
       "en": "Message us on WhatsApp",
@@ -3325,6 +3325,39 @@
       "ru": "\u041f\u0440\u0430\u0432\u043e\u0432\u0430\u044f \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f",
       "es": "Aviso legal",
       "nl": "Juridisch"
+    },
+    "reviews_guest_word": {
+      "en": "guest",
+      "it": "ospite",
+      "de": "Gast",
+      "fr": "voyageur",
+      "pl": "go\u015b\u0107",
+      "ar": "\u0636\u064a\u0641",
+      "ru": "\u0433\u043e\u0441\u0442\u044c",
+      "es": "hu\u00e9sped",
+      "nl": "gast"
+    },
+    "reviews_guest_word_plural": {
+      "en": "guests",
+      "it": "ospiti",
+      "de": "G\u00e4ste",
+      "fr": "voyageurs",
+      "pl": "go\u015bcie",
+      "ar": "\u0636\u064a\u0648\u0641",
+      "ru": "\u0433\u043e\u0441\u0442\u0438",
+      "es": "hu\u00e9spedes",
+      "nl": "gasten"
+    },
+    "reviews_translated_note": {
+      "en": "Reviews translated from the guest's original English.",
+      "it": "Recensioni tradotte dall'originale in inglese dell'ospite.",
+      "de": "Bewertungen aus dem englischen Original des Gastes \u00fcbersetzt.",
+      "fr": "Avis traduits de l'original anglais du voyageur.",
+      "pl": "Opinie przet\u0142umaczone z orygina\u0142u go\u015bcia w j\u0119zyku angielskim.",
+      "ar": "\u062a\u0645\u062a \u062a\u0631\u062c\u0645\u0629 \u0627\u0644\u0622\u0631\u0627\u0621 \u0645\u0646 \u0627\u0644\u0646\u0635 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a \u0627\u0644\u0623\u0635\u0644\u064a \u0644\u0644\u0636\u064a\u0641.",
+      "ru": "\u041e\u0442\u0437\u044b\u0432\u044b \u043f\u0435\u0440\u0435\u0432\u0435\u0434\u0435\u043d\u044b \u0441 \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0430\u043d\u0433\u043b\u0438\u0439\u0441\u043a\u043e\u0433\u043e \u0442\u0435\u043a\u0441\u0442\u0430 \u0433\u043e\u0441\u0442\u044f.",
+      "es": "Rese\u00f1as traducidas del original en ingl\u00e9s del hu\u00e9sped.",
+      "nl": "Beoordelingen vertaald uit het Engelse origineel van de gast."
     },
     "section_featured_tours": {
       "en": "Top Zanzibar Excursions & Tours",

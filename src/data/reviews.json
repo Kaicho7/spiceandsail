@@ -11,7 +11,17 @@
     "tripDate": "2026-10-12",
     "groupSize": 4,
     "approved": true,
-    "source": "guest"
+    "source": "guest",
+    "textTranslations": {
+      "it": "Esperienza Safari Blue assolutamente incredibile. La tassa del parco marino era inclusa in anticipo: nessun costo a sorpresa sulla spiaggia. La nostra guida era preparata e il pranzo di pesce fresco è stato il pasto migliore del nostro viaggio a Zanzibar.",
+      "de": "Absolut unglaubliche Safari-Blue-Erfahrung. Die Meerespark-Gebühr war im Voraus enthalten – keine Überraschungskosten am Strand. Unser Guide war sehr kompetent und das frische Fischmittagessen war die beste Mahlzeit unserer Sansibar-Reise.",
+      "fr": "Expérience Safari Blue absolument incroyable. Les frais du parc marin étaient inclus d'avance — aucun frais surprise sur la plage. Notre guide était compétent et le déjeuner de poisson frais a été le meilleur repas de notre voyage à Zanzibar.",
+      "pl": "Absolutnie niesamowite doświadczenie Safari Blue. Opłata za park morski była wliczona z góry – żadnych niespodziewanych kosztów na plaży. Nasz przewodnik był kompetentny, a świeży lunch z owoców morza był najlepszym posiłkiem podczas naszej podróży na Zanzibar.",
+      "ar": "تجربة سفاري بلو رائعة حقًا. كانت رسوم المحمية البحرية مشمولة مسبقًا - بلا رسوم مفاجئة على الشاطئ. كان مرشدنا خبيرًا، وكان غداء المأكولات البحرية الطازجة أفضل وجبة في رحلتنا إلى زنجبار.",
+      "ru": "Абсолютно потрясающий опыт Safari Blue. Сбор морского парка был включён заранее — никаких неожиданных расходов на пляже. Наш гид был знающим, а обед со свежими морепродуктами стал лучшей едой за всю нашу поездку на Занзибар.",
+      "es": "Experiencia Safari Blue absolutamente increíble. La tasa del parque marino estaba incluida por adelantado: sin cargos sorpresa en la playa. Nuestro guía era experto y el almuerzo de marisco fresco fue la mejor comida de nuestro viaje a Zanzíbar.",
+      "nl": "Absoluut geweldige Safari Blue-ervaring. De zeeparkkosten waren vooraf inbegrepen – geen verrassingskosten op het strand. Onze gids was deskundig en de verse vislunch was de beste maaltijd van onze reis naar Zanzibar."
+    }
   },
   {
     "id": "rev-002",
@@ -25,7 +35,17 @@
     "tripDate": "2026-10-18",
     "groupSize": 2,
     "approved": true,
-    "source": "guest"
+    "source": "guest",
+    "textTranslations": {
+      "it": "Il transfer dall'aeroporto a Nungwi è stato impeccabile. L'autista ci aspettava con un cartello con il nome, il volo era monitorato e il van era pulito e climatizzato. Nessun anticipo richiesto: pagato all'arrivo. Prenoterò di nuovo.",
+      "de": "Der Flughafentransfer nach Nungwi war reibungslos. Der Fahrer wartete mit einem Namensschild, der Flug wurde verfolgt, und der Van war sauber und klimatisiert. Keine Anzahlung nötig – bezahlt bei Ankunft. Buche ich wieder.",
+      "fr": "Le transfert de l'aéroport à Nungwi s'est déroulé sans accroc. Le chauffeur attendait avec une pancarte à notre nom, le vol était suivi, et le van était propre et climatisé. Aucun acompte exigé — payé à l'arrivée. Je réserverai à nouveau.",
+      "pl": "Transfer z lotniska do Nungwi przebiegł bezproblemowo. Kierowca czekał z tabliczką z nazwiskiem, lot był śledzony, a van był czysty i klimatyzowany. Zero zaliczki – zapłata na miejscu. Skorzystam ponownie.",
+      "ar": "كان النقل من المطار إلى نونغوي سلسًا. كان السائق ينتظرنا بلوحة تحمل اسمنا، وتمت متابعة الرحلة، وكانت السيارة نظيفة ومكيفة. لم تُطلب أي عربون - دفعنا عند الوصول. سأحجز مرة أخرى.",
+      "ru": "Трансфер из аэропорта в Нунгви прошёл безупречно. Водитель ждал нас с табличкой с именем, рейс отслеживался, микроавтобус был чистым и с кондиционером. Предоплата не требовалась — оплатили по прибытии. Закажу снова.",
+      "es": "El traslado del aeropuerto a Nungwi fue impecable. El conductor esperaba con un cartel con nuestro nombre, el vuelo estaba monitorizado, y la furgoneta era limpia y tenía aire acondicionado. Sin depósito: pagamos a la llegada. Volveré a reservar.",
+      "nl": "De luchthaventransfer naar Nungwi verliep vlekkeloos. De chauffeur stond klaar met een naambordje, de vlucht werd gevolgd en het busje was schoon en airconditioned. Geen aanbetaling nodig – betaald bij aankomst. Ik boek opnieuw."
+    }
   },
   {
     "id": "rev-003",
@@ -39,7 +59,17 @@
     "tripDate": "2026-10-22",
     "groupSize": 2,
     "approved": true,
-    "source": "guest"
+    "source": "guest",
+    "textTranslations": {
+      "it": "Il tour a piedi di Stone Town con una guida locale autorizzata è stato il momento migliore del nostro viaggio. La guida conosceva ogni porta intagliata e ogni vicolo delle spezie. Prezzi trasparenti, nessuna contrattazione. Consiglio vivamente Spice & Sail.",
+      "de": "Die Stone-Town-Walking-Tour mit einem lizenzierten lokalen Guide war der Höhepunkt unserer Reise. Der Guide kannte jede geschnitzte Tür und jede Gewürzgasse. Transparente Preise, kein Feilschen. Sehr zu empfehlen: Spice & Sail.",
+      "fr": "La visite à pied de Stone Town avec un guide local agréé a été le point fort de notre voyage. Le guide connaissait chaque porte sculptée et chaque ruelle aux épices. Prix transparents, aucun marchandage. Je recommande vivement Spice & Sail.",
+      "pl": "Zwiedzanie Stone Town pieszo z licencjonowanym lokalnym przewodnikiem było największą atrakcją naszej podróży. Przewodnik znał każde rzeźbione drzwi i każdą alejkę przypraw. Przejrzyste ceny, bez targowania. Bardzo polecam Spice & Sail.",
+      "ar": "كانت جولة المشي في ستون تاون مع مرشد محلي مرخّص أفضل ما في رحلتنا. كان المرشد يعرف كل باب منحوت وكل زقاق للتوابل. أسعار شفافة بلا مساومة. أوصي بشدة بـ Spice & Sail.",
+      "ru": "Пешеходная экскурсия по Стоун-Тауну с лицензированным местным гидом стала главным впечатлением нашей поездки. Гид знал каждую резную дверь и каждый переулок со специями. Прозрачные цены, без торга. Очень рекомендую Spice & Sail.",
+      "es": "El tour a pie por Stone Town con un guía local titulado fue lo mejor de nuestro viaje. El guía conocía cada puerta tallada y cada callejón de especias. Precios transparentes, sin regateo. Recomiendo mucho Spice & Sail.",
+      "nl": "De wandeltocht door Stone Town met een gelicentieerde lokale gids was het hoogtepunt van onze reis. De gids kende elke gebeeldhouwde deur en elk specerijsteegje. Transparante prijzen, geen onderhandelen. Ik raad Spice & Sail zeer aan."
+    }
   },
   {
     "id": "rev-004",
@@ -53,7 +83,17 @@
     "tripDate": "2026-10-30",
     "groupSize": 6,
     "approved": true,
-    "source": "guest"
+    "source": "guest",
+    "textTranslations": {
+      "it": "Lo snorkeling all'atollo di Mnemba è stato magico. Abbiamo visto tartarughe e delfini. La tassa marina di $25 era chiaramente inclusa nel prezzo: nessuna richiesta di contanti sulla barca. Equipaggio professionale e attrezzatura ottima.",
+      "de": "Das Schnorcheln am Mnemba-Atoll war magisch. Wir sahen Schildkröten und Delfine. Die 25-$-Meeresgebühr war klar im Preis enthalten – keine Barforderungen auf dem Boot. Professionelle Crew und tolle Ausrüstung.",
+      "fr": "Le snorkeling à l'atoll de Mnemba était magique. Nous avons vu des tortues et des dauphins. Les 25 $ de frais marins étaient clairement inclus dans le prix — aucune demande d'espèces sur le bateau. Équipage professionnel et excellent matériel.",
+      "pl": "Snorkeling na atolu Mnemba był magiczny. Widzieliśmy żółwie i delfiny. Opłata morska 25 $ była wyraźnie wliczona w cenę – żadnych żądań gotówki na łodzi. Profesjonalna załoga i świetny sprzęt.",
+      "ar": "كان الغوص السطحي في حلقات منيمبا ساحرًا. رأينا سلاحف ودلافين. كانت رسوم المحمية البحرية البالغة 25 دولارًا مشمولة بوضوح في السعر - بلا مطالب نقدية على القارب. طاقم محترف ومعدات رائعة.",
+      "ru": "Снорклинг на атолле Мнемба был волшебным. Мы видели черепах и дельфинов. Морской сбор $25 явно входил в цену — никаких требований наличных на лодке. Профессиональная команда и отличное снаряжение.",
+      "es": "El snorkel en el atolón de Mnemba fue mágico. Vimos tortugas y delfines. La tasa marina de $25 estaba claramente incluida en el precio: sin exigencias de efectivo en el barco. Tripulación profesional y buen equipo.",
+      "nl": "Het snorkelen bij het Mnemba-atol was magisch. We zagen schildpadden en dolfijnen. De zeeparkkosten van $25 waren duidelijk inbegrepen in de prijs – geen contante eisen op de boot. Professionele bemanning en goede uitrusting."
+    }
   },
   {
     "id": "rev-005",
@@ -67,7 +107,17 @@
     "tripDate": "2026-10-26",
     "groupSize": 2,
     "approved": true,
-    "source": "guest"
+    "source": "guest",
+    "textTranslations": {
+      "it": "Il tour della Foresta di Jozani per vedere i colobi rossi è stato istruttivo e divertente. La guida ci ha spiegato il lavoro di conservazione. Il transfer dal nostro hotel a Paje è stato puntuale e professionale.",
+      "de": "Die Jozani-Wald-Tour zu den Roten Stummelaffen war lehrreich und unterhaltsam. Unser Guide erklärte die Naturschutzarbeit. Der Transfer von unserem Hotel in Paje war pünktlich und professionell.",
+      "fr": "La visite de la forêt de Jozani pour voir les colobes roux était instructive et amusante. Notre guide a expliqué le travail de conservation. Le transfert depuis notre hôtel à Paje était ponctuel et professionnel.",
+      "pl": "Wycieczka do lasu Jozani, aby zobaczyć małpy gereza rdzawe, była pouczająca i zabawna. Nasz przewodnik wyjaśnił działania na rzecz ochrony przyrody. Transfer z naszego hotelu w Paje był punktualny i profesjonalny.",
+      "ar": "كانت جولة غابة جوزاني لمشاهدة قرود الكولوبوس الحمراء مفيدة وممتعة. شرح مرشدنا جهود الحفاظ على الطبيعة. وكان النقل من فندقنا في باييه في الموعد واحترافيًا.",
+      "ru": "Экскурсия в лес Джозани к рыжим колобусам была познавательной и весёлой. Наш гид рассказал о работе по охране природы. Трансфер из нашего отеля в Падже был вовремя и профессионально.",
+      "es": "El tour por el Bosque de Jozani para ver los colobos rojos fue educativo y divertido. Nuestro guía explicó el trabajo de conservación. El traslado desde nuestro hotel en Paje fue puntual y profesional.",
+      "nl": "De Jozani Forest-tour om de rode colobusapen te zien was leerzaam en leuk. Onze gids legde het natuurbeschermingswerk uit. De transfer van ons hotel in Paje was op tijd en professioneel."
+    }
   },
   {
     "id": "rev-006",
@@ -81,7 +131,17 @@
     "tripDate": "2026-10-15",
     "groupSize": 4,
     "approved": true,
-    "source": "guest"
+    "source": "guest",
+    "textTranslations": {
+      "it": "Safari Blue è stata una giornata lunga ma ne è valsa la pena. La secca con la bassa marea era spettacolare. Unico suggerimento: più ombra sulla barca. Per il resto ottimo rapporto qualità-prezzo con le tasse marine incluse.",
+      "de": "Safari Blue war ein langer Tag, aber es hat sich gelohnt. Die Sandbank bei Niedrigwasser war umwerfend. Einziger Vorschlag: mehr Schatten auf dem Boot. Ansonsten ausgezeichnetes Preis-Leistungs-Verhältnis inklusive Meeresgebühren.",
+      "fr": "Safari Blue a été une longue journée mais cela valait la peine. Le banc de sable à marée basse était magnifique. Seule suggestion : plus d'ombre sur le bateau. Sinon excellent rapport qualité-prix, frais marins inclus.",
+      "pl": "Safari Blue to był długi dzień, ale warto. Piaszczysta ławica podczas odpływu była zachwycająca. Jedyna sugestia: więcej cienia na łodzi. Poza tym świetny stosunek jakości do ceny z wliczonymi opłatami morskimi.",
+      "ar": "كان يوم سفاري بلو طويلًا لكنه يستحق. كانت الجزيرة الرملية عند الجزر مذهلة. الاقتراح الوحيد: مزيد من الظل على القارب. عدا ذلك قيمة ممتازة مع شمول الرسوم البحرية.",
+      "ru": "Safari Blue — длинный день, но оно того стоило. Песчаная отмель во время отлива была потрясающей. Единственное пожелание: больше тени на лодке. В остальном отличное соотношение цены и качества, морские сборы включены.",
+      "es": "Safari Blue fue un día largo pero valió la pena. El banco de arena con marea baja era espectacular. Única sugerencia: más sombra en el barco. Por lo demás, excelente relación calidad-precio con las tasas marinas incluidas.",
+      "nl": "Safari Blue was een lange dag, maar de moeite waard. De zandbank bij laag water was prachtig. Enige suggestie: meer schaduw op de boot. Verder uitstekende prijs-kwaliteitverhouding met inbegrepen zeeparkkosten."
+    }
   },
   {
     "id": "rev-007",
@@ -95,7 +155,17 @@
     "tripDate": "2026-11-03",
     "groupSize": 3,
     "approved": true,
-    "source": "guest"
+    "source": "guest",
+    "textTranslations": {
+      "it": "Operatore locale con vere guide zanzibaresi. Ho prenotato un transfer privato per Paje e un tour di una fattoria delle spezie. Prezzi giusti, servizio puntuale e il team parla inglese e swahili molto bene.",
+      "de": "Lokaler Anbieter mit echten sansibarischen Guides. Ich buchte einen privaten Transfer nach Paje und eine Gewürzfarm-Tour. Faire Preise, pünktlicher Service, und das Team spricht ausgezeichnet Englisch und Swahili.",
+      "fr": "Opérateur local avec de vrais guides zanzibarites. J'ai réservé un transfert privé vers Paje et une visite de ferme aux épices. Prix corrects, service ponctuel, et l'équipe parle très bien anglais et swahili.",
+      "pl": "Lokalny operator z prawdziwymi zanzibarskimi przewodnikami. Zamówiłem prywatny transfer do Paje i wycieczkę na farmę przypraw. Uczciwe ceny, punktualna obsługa, a zespół świetnie mówi po angielsku i suahili.",
+      "ar": "مشغّل محلي بمرشدين زنجباريين حقيقيين. حجزت نقلًا خاصًا إلى باييه وجولة في مزرعة توابل. أسعار عادلة وخدمة دقيقة، والفريق يتحدث الإنجليزية والسواحيلية بامتياز.",
+      "ru": "Местный оператор с настоящими занзибарскими гидами. Заказывала частный трансфер в Падже и экскурсию на плантацию специй. Честные цены, пунктуальный сервис, и команда отлично говорит по-английски и на суахили.",
+      "es": "Operador local con guías zanzibaríes de verdad. Reservé un traslado privado a Paje y un tour por una finca de especias. Precios justos, servicio puntual, y el equipo habla inglés y suajili excelentemente.",
+      "nl": "Lokale operator met echte Zanzibari-gidsen. Ik boekte een privétransfer naar Paje en een specerijboerderijtour. Eerlijke prijzen, stipte service, en het team spreekt uitstekend Engels en Swahili."
+    }
   },
   {
     "id": "rev-008",
@@ -109,6 +179,16 @@
     "tripDate": "2026-10-07",
     "groupSize": 2,
     "approved": true,
-    "source": "guest"
+    "source": "guest",
+    "textTranslations": {
+      "it": "La prenotazione dell'hotel The Island Stonetown è stata impeccabile tramite Spice & Sail. Tariffe verificate, nessuna tassa alberghiera a sorpresa e il transfer dall'aeroporto era incluso nel nostro pacchetto. Ottima comunicazione via WhatsApp.",
+      "de": "Die Buchung des Hotels The Island Stonetown lief über Spice & Sail reibungslos. Verifizierte Raten, keine überraschende Hotelsteuer, und der Flughafentransfer war in unserem Paket enthalten. Tolle Kommunikation über WhatsApp.",
+      "fr": "La réservation de l'hôtel The Island Stonetown s'est faite sans accroc via Spice & Sail. Tarifs vérifiés, aucune taxe hôtelière surprise, et le transfert aéroport était inclus dans notre forfait. Excellente communication via WhatsApp.",
+      "pl": "Rezerwacja hotelu The Island Stonetown przez Spice & Sail przebiegła bezproblemowo. Zweryfikowane ceny, bez niespodziewanego podatku hotelowego, a transfer z lotniska był wliczony w pakiet. Świetny kontakt przez WhatsApp.",
+      "ar": "كان حجز فندق The Island Stonetown سلسًا عبر Spice & Sail. أسعار موثقة، بلا ضريبة فندقية مفاجئة، وكان النقل من المطار مشمولًا في باقتنا. تواصل رائع عبر واتساب.",
+      "ru": "Бронирование отеля The Island Stonetown через Spice & Sail прошло безупречно. Проверенные тарифы, никакого неожиданного гостиничного налога, а трансфер из аэропорта входил в наш пакет. Отличная коммуникация через WhatsApp.",
+      "es": "La reserva del hotel The Island Stonetown fue impecable a través de Spice & Sail. Tarifas verificadas, sin impuesto hotelero sorpresa, y el traslado del aeropuerto estaba incluido en nuestro paquete. Excelente comunicación por WhatsApp.",
+      "nl": "De boeking van hotel The Island Stonetown verliep vlekkeloos via Spice & Sail. Gecontroleerde tarieven, geen verrassende hotelbelasting, en de luchthaventransfer was inbegrepen in ons pakket. Uitstekende communicatie via WhatsApp."
+    }
   }
 ]
