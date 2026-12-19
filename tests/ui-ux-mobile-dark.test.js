@@ -95,3 +95,20 @@ test('growth-seo: spice-farm and travel-guide answer People Also Ask questions c
   assert.ok(tgBuilt.includes('swim with sea turtles in Zanzibar'), 'travel-guide must cover turtle sanctuary pricing');
   assert.ok(tgBuilt.includes('Asante'), 'travel-guide must cover Swahili thank-you & dress/camouflage FAQ');
 });
+
+test('ui-ux: tour and safari pricing tables sit in scrollable wrappers on mobile', () => {
+  const files = [
+    ...fs.readdirSync(path.join(ROOT, 'src/pages/tours')).filter((f) => f.endsWith('.njk')).map((f) => `src/pages/tours/${f}`),
+    ...fs.readdirSync(path.join(ROOT, 'src/pages/blog')).filter((f) => /^(safari|zanzibar-2-day).*\.njk$/.test(f)).map((f) => `src/pages/blog/${f}`),
+    'src/pages/safaris.njk',
+  ];
+  const unwrapped = [];
+  for (const file of files) {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    for (const match of src.matchAll(/<table\b/g)) {
+      const before = src.slice(Math.max(0, match.index - 300), match.index);
+      if (!/table-responsive|table-wrapper|budget-table-wrap/.test(before)) unwrapped.push(file);
+    }
+  }
+  assert.deepEqual(unwrapped, [], 'tables outside a horizontal-scroll wrapper are clipped on mobile');
+});
