@@ -1,0 +1,130 @@
+---
+title: "Private Beach Movie Night Zanzibar | $180+"
+description: "Private outdoor movie night on the Zanzibar coast: projector, screen, sound, seating and snacks delivered and set up at your villa or hotel. From $180."
+permalink: "/experiences/private-beach-movie-night/"
+tour_slug: "private-beach-movie-night"
+lang: "en"
+og_image: "/images/dhows-beach-sunset-zanzibar.jpg"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% set svc = (conciergeCat.services | findBySlug(tour_slug)) %}
+<main class="" id="main-content">
+  <section class="tour-hero" style="background: linear-gradient(135deg, var(--dct-ocean) 0%, var(--dct-palm) 100%);">
+    <div class="tour-hero-content">
+      <img src="{{ 'dhows-beach-sunset-zanzibar.jpg' | cdnFile }}" alt="{{ 'dhows-beach-sunset-zanzibar.jpg' | canonicalAlt('Wooden dhows resting on a Zanzibar beach at sunset') }}" class="tour-hero-image" loading="eager">
+      <span class="card-badge badge-marine">Rare Experience · New for 2026</span>
+      <h1>Private Beach Movie Night in Zanzibar</h1>
+      <p class="tour-meta">2–3 hours (evening) · Island-wide beaches &amp; villa lawns · up to 12 guests</p>
+      <div class="tour-price-box">
+        <span class="price-label">From</span>
+        <span class="price-amount">{% catPrice "private-beach-movie-night" %}</span>
+        <span class="price-note">per night • {{ svc.pricing.depositPercent }}% deposit ({{ '$' + svc.pricing.depositAmount if svc.pricing.depositAmount else '' }}) to confirm</span>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button type="button" data-sns-booking-open data-service-slug="private-beach-movie-night" class="btn btn-primary btn-lg">Check availability &amp; book</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20a%20Private%20Beach%20Movie%20Night%20in%20Zanzibar." target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Book via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "tour-booking-panel.njk" %}
+
+  <div class="tour-grid">
+    <div class="tour-main">
+      <section class="tour-section">
+        <h2>Overview</h2>
+        <p>Our Private Beach Movie Night brings the cinema to your villa lawn, beachfront terrace or hotel garden. We deliver a projector, projection screen, sound system, beanbags, blankets and snacks, set everything up before sunset, and collect it all after the film.</p>
+        <p>Published launch rates are <strong>per night</strong>: {{ svc.pricing.tieredDisplay }}. That covers the whole setup, not per person. A {{ svc.pricing.depositPercent }}% deposit (from ${{ svc.pricing.depositAmount }}) confirms the date and setup, with the balance settled on the night.</p>
+      </section>
+
+      <section class="tour-section">
+        <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
+          <h2 style="margin-top:0;">Private Beach Movie Night at a glance</h2>
+          <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
+            <li><strong>Duration:</strong> {{ svc.duration }}.</li>
+            <li><strong>Location:</strong> {{ svc.location }}.</li>
+            <li><strong>Published rate:</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Deposit:</strong> {{ svc.pricing.depositPercent }}% (from ${{ svc.pricing.depositAmount }}) to confirm — balance settled on the night.</li>
+            <li><strong>Best for:</strong> honeymoons, proposals, family evenings, villa groups and anyone who wants a private cinema under the stars.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tour-section">
+        <h2>Price and options</h2>
+        <div class="table-responsive" style="overflow-x:auto;">
+          <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+            <thead><tr><th style="text-align:left;">Option</th><th style="text-align:left;">Guests</th><th style="text-align:left;">Published rate</th><th style="text-align:left;">Deposit</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Classic setup</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">Up to 6 guests</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">${{ svc.pricing.min }} per night</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}% (${{ svc.pricing.depositAmount }})</td></tr>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Large setup</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">Up to 12 guests</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">${{ svc.pricing.max }} per night</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}% (${{ (svc.pricing.max * svc.pricing.depositPercent / 100) | round }} on Large)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem;color:#64748b;margin-top:0.75rem;">Rates come from our published Zanzibar service catalogue. Our team confirms the exact setup, spot and final rate on WhatsApp before any payment. Delivery outside the main beach areas is quoted separately.</p>
+      </section>
+
+      {% if svc.includes and svc.includes.length %}
+      <section class="tour-section">
+        <h2>What's included</h2>
+        <ul class="includes-list">
+          {% for item in svc.includes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="tour-section">
+        <h2>Where we can set up</h2>
+        <p>We set up on a flat outdoor space at your villa, hotel or beachfront property — a lawn, terrace or garden — and confirm the exact spot and power access with you or reception before the day. Popular areas include <a href="/areas/nungwi/">Nungwi</a>, <a href="/areas/kendwa/">Kendwa</a>, <a href="/areas/paje/">Paje</a>, <a href="/areas/jambiani/">Jambiani</a>, <a href="/areas/kiwengwa/">Kiwengwa</a>, <a href="/areas/matemwe/">Matemwe</a>, <a href="/areas/michamvi/">Michamvi</a> and the <a href="/areas/stone-town/">Stone Town</a> coast. Staying elsewhere? Message us and we will confirm whether we can reach you and any travel supplement.</p>
+        <p>If you are not staying at a partner hotel, please arrange permission with your hotel or villa. We are happy to coordinate directly with reception so the setup runs smoothly.</p>
+      </section>
+
+      <section class="tour-section">
+        <h2>How booking works</h2>
+        <ol style="padding-left:1.25rem;line-height:1.8;">
+          <li><strong>Message us on WhatsApp</strong> with your preferred date, area, guest count and whether you want the Classic or Large setup.</li>
+          <li><strong>We confirm the spot and timing</strong> with your hotel or villa, and check the sunset time for your date.</li>
+          <li><strong>Pay a {{ svc.pricing.depositPercent }}% deposit</strong> through a secure DPO or Pesapal payment link to lock the date. No card details are entered on this website.</li>
+          <li><strong>Enjoy the film</strong> — we set up before sunset, stay reachable during the screening and collect everything afterwards. The balance is settled on the night.</li>
+        </ol>
+      </section>
+
+      {% if svc.importantNotes and svc.importantNotes.length %}
+      <section class="tour-section">
+        <h2>Important notes</h2>
+        <ul class="notes-list">
+          {% for item in svc.importantNotes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% include "tour-local-content.njk" %}
+      {% include "tour-reviews.njk" %}
+      {% include "tour-faq.njk" %}
+      <section class="tour-section related-tours">
+        <h2>Related experiences &amp; planning tools</h2>
+        <div class="cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/tours/sunset-dhow-cruise/">Sunset dhow cruise</a></h3><p class="card-description">A classic Zanzibar evening on the water before your film.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/experiences/private-catamaran-charter/">Private catamaran charter</a></h3><p class="card-description">A private boat day or sunset sail for up to 6 guests.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/guides/zanzibar-planning-kit/">Zanzibar Planning Kit</a></h3><p class="card-description">Editable itinerary, budget and packing tools for your whole trip.</p></div></article>
+          <article class="card reveal"><div class="card-content"><h3 class="card-title"><a href="/experiences/">All experiences</a></h3><p class="card-description">Browse more rare Zanzibar activities and charters.</p></div></article>
+        </div>
+      </section>
+    </div>
+
+    <aside class="tour-sidebar">
+      <div class="booking-card">
+        <div class="price">{% catPrice "private-beach-movie-night" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">per night</span></div>
+        <h3>Ready to Book?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Send your preferred date, area and guest count. We confirm availability, the setup and the exact published rate before you pay the deposit.</p>
+        <button type="button" data-sns-booking-open data-service-slug="private-beach-movie-night" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Check availability</button>
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text=Jambo%20Spice%20%26%20Sail!%20I%20would%20like%20to%20book%20a%20Private%20Beach%20Movie%20Night%20in%20Zanzibar." target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+        <p class="note">✓ Published catalogue rate • {{ svc.pricing.depositPercent }}% deposit • WhatsApp support before and during your trip</p>
+      </div>
+    </aside>
+  </div>
+  {% include "tour-mobile-sticky.njk" %}
+</main>
+
+{% include "footer.njk" %}

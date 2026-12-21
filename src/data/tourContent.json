@@ -1484,5 +1484,45 @@
         "Charters are weather dependent. If sea conditions are unsafe, we reschedule or apply the appropriate weather/cancellation terms confirmed at booking."
       ]
     ]
+  },
+  "private-beach-movie-night": {
+    "heading": "A private outdoor cinema on the Zanzibar coast",
+    "paragraphs": [
+      "Our Private Beach Movie Night brings the cinema to your villa lawn, beachfront terrace or hotel garden. We deliver a projector, screen, sound system, beanbags, blankets and snacks, set everything up before sunset, and collect it all after the film.",
+      "Published launch rates are per night: $180 for the Classic setup (up to 6 guests) or $260 for the Large setup (up to 12 guests). A 20% deposit ($36 on the Classic setup) confirms the date and setup."
+    ],
+    "itinerary": [
+      { "stop": "Before sunset", "detail": "Our team arrives at your villa, hotel or beachfront spot to set up the screen, projector, sound system and seating." },
+      { "stop": "After dark", "detail": "Your film starts under the stars with popcorn and spiced Zanzibar snacks. Bring your own device or choose from our family-friendly library." },
+      { "stop": "End of the film", "detail": "We pack down the equipment and leave the space as we found it. You do not need to lift a thing." }
+    ],
+    "goodToKnow": [
+      "Price is per night for the whole setup, not per person — Classic covers up to 6 guests, Large covers up to 12.",
+      "We need a flat outdoor space and a standard power point; we confirm the exact spot with your hotel or villa before the day.",
+      "Outdoor screenings are weather dependent. If wind or rain makes it unsafe, choose a free date change or a deposit refund.",
+      "Book at least 48 hours ahead. Travel outside the main beach areas can be quoted on WhatsApp."
+    ],
+    "faqs": [
+      [
+        "How much does a private beach movie night in Zanzibar cost?",
+        "Published launch rates are $180 per night for the Classic setup (up to 6 guests) and $260 per night for the Large setup (up to 12 guests), including delivery, setup, collection, projector, screen, sound system, seating and snacks. A 20% deposit confirms the date."
+      ],
+      [
+        "Where can you set up the movie night?",
+        "On a flat outdoor space at your villa, hotel or beachfront property — a lawn, terrace or garden. We confirm the exact spot and power access with you or reception before the day."
+      ],
+      [
+        "What is included in the setup?",
+        "An outdoor projector, projection screen, sound system, beanbags and blankets for your group, popcorn and spiced Zanzibar snacks, plus delivery, setup and collection."
+      ],
+      [
+        "Can we choose our own film?",
+        "Yes. Bring your own device and film, or choose from our family-friendly library. Tell us your preference when booking so we can check the setup."
+      ],
+      [
+        "What happens if it rains?",
+        "If wind or rain makes an outdoor screening unsafe, we offer a free date change or refund the deposit. We monitor the forecast and confirm the go/no-go with you on the day."
+      ]
+    ]
   }
 }

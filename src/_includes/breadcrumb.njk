@@ -30,6 +30,16 @@
 {% elif pageUrl | startsWith("/safaris/") %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": "Safaris", "url": site.url + "/safaris/" }]) %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}
+{% elif pageUrl | startsWith("/guides/") %}
+  {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": "Guides & Shop", "url": site.url + "/guides/" }]) %}
+  {% if pageUrl != "/guides/" %}
+    {% if product %}
+      {% set guideCrumbName = product.name %}
+    {% else %}
+      {% set guideCrumbName = breadcrumb_label or title or (page.fileSlug | replace("-", " ") | capitalize) %}
+    {% endif %}
+    {% set breadcrumbs = breadcrumbs.concat([{ "name": guideCrumbName, "url": site.url + pageUrl }]) %}
+  {% endif %}
 {% elif pageUrl | startsWith("/blog/") %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": "Home", "url": site.url + "/" }, { "name": "Blog", "url": site.url + "/blog/" }]) %}
   {% set breadcrumbs = breadcrumbs.concat([{ "name": title or (page.fileSlug | replace("-", " ") | capitalize), "url": site.url + pageUrl }]) %}

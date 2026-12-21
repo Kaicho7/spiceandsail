@@ -30,6 +30,7 @@ In a separate terminal window*
 
 
 # local backups and generated review files
+digital-products/
 *.backup-*
 hotel-images-review.html
 _archive/

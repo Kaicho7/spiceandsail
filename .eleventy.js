@@ -26,6 +26,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({"public/fonts": "fonts"});
   eleventyConfig.addPassthroughCopy({"public/images": "images"});
   eleventyConfig.addPassthroughCopy({"public/videos": "videos"});
+  eleventyConfig.addPassthroughCopy({"public/downloads": "downloads"});
   eleventyConfig.addPassthroughCopy({"public/favicon.ico": "favicon.ico"});
   eleventyConfig.addPassthroughCopy({"public/site.webmanifest": "site.webmanifest"});
   // Client-side review capture lives under src/js; copy it into the served js dir.
@@ -117,6 +118,7 @@ module.exports = function(eleventyConfig) {
     nungwi_kendwa: { en: "/areas/nungwi/" },
     paje_jambiani: { en: "/areas/paje/" },
     travel_guide: { en: "/travel-guide/", de: "/de/sansibar-reisefuhrer/", fr: "/fr/guide-voyage-zanzibar/", it: "/it/guida-zanzibar/", pl: "/pl/przewodnik-zanzibar/", es: "/es/guia-de-viaje-zanzibar/", nl: "/nl/zanzibar-reisgids/" },
+    guides: { en: "/guides/" },
     blog: { en: "/blog/" },
     cancellation: { en: "/cancellation/" },
     health_safety: { en: "/health-safety/", de: "/de/gesundheit-sicherheit/", it: "/it/salute-sicurezza/", fr: "/fr/sante-securite/", pl: "/pl/zdrowie-bezpieczenstwo/", ru: "/ru/zdorovye-bezopasnost/", ar: "/ar/health-safety/", es: "/es/salud-seguridad/", nl: "/nl/gezondheid-veiligheid/" },

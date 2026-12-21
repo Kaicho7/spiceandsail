@@ -1,0 +1,167 @@
+---
+title: "Free Zanzibar Google Map (20 Places) | Spice & Sail"
+description: "Free printable Zanzibar Google Map with 20 favourite places, one-tap Google Maps links, local tips and a 3-day starter route from our Mbuzini team."
+permalink: "/guides/free-zanzibar-map/"
+breadcrumb_label: "Free Zanzibar Google Map"
+lang: "en"
+og_image: "/images/zanzibar-beach-palm-trees-thatched-huts.jpg"
+---
+{% set hasBreadcrumbNav = true %}
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% include "breadcrumb.njk" %}
+
+{% set freeMap = digitalProducts.freeMap %}
+{% set mapPack = digitalProducts.products | findBySlug('zanzibar-map-pack') %}
+{% set freeFaqs = [
+  ["Is the Zanzibar Google Map really free?", "Yes. The 20-place PDF is free to download and share for your own trip. We only ask for your email or WhatsApp number if you would like us to send it to you and share occasional Zanzibar planning tips."],
+  ["Does the map work offline?", "The PDF is printable and works offline. The Google Maps links inside it need mobile data or Wi-Fi when you tap them, because they open the Google Maps app or website."],
+  ["How is the free map different from the $19 Map Pack?", "The free map covers 20 selected places with Google Maps links and a starter route. The Map Pack covers all 56 places from our island directory, adds six zone-by-zone CSV link sheets, 3-, 5- and 7-day route lists, transfer prices and 12 months of updates."],
+  ["How do you send the free map?", "You can download the PDF immediately from this page. If you submit the form, we also send it by email or WhatsApp within 2 hours during business hours (every day, 06:00–23:00 EAT)."]
+] %}
+
+<main id="main-content">
+  <header class="page-header" style="position: relative; isolation: isolate; overflow: hidden; text-align: left;">
+    <img class="page-header-bg-image" src="{{ 'zanzibar-beach-palm-trees-thatched-huts.jpg' | cdnFile }}" alt="{{ 'zanzibar-beach-palm-trees-thatched-huts.jpg' | canonicalAlt }}" loading="eager" fetchpriority="high" style="opacity: 0.34;">
+    <div class="container" style="position: relative; z-index: 1; max-width: 900px;">
+      <span class="card-badge" style="background: var(--dct-gold, #D4AF37); color: #0C1A24;">Free Download · No Payment</span>
+      <h1>Free Zanzibar Google Map (20 Places)</h1>
+      <p style="font-size: 1.1rem; max-width: 720px;">A printable one-page PDF with 20 of our favourite places across Stone Town, the beaches and the interior — each with a one-tap Google Maps link, zone notes and a 3-day starter route.</p>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem;">
+        <a href="{{ freeMap.pdfPath }}" class="btn btn-accent btn-lg" download>Download the free map (PDF)</a>
+        <a href="#map-form" class="btn btn-secondary btn-lg">Email or WhatsApp it to me</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container" style="max-width: 960px;">
+      <div class="section-header reveal">
+        <span class="section-tag">What's Inside</span>
+        <h2>20 Places We Actually Send Guests To</h2>
+        <p class="section-subtitle">Chosen by our Mbuzini team from the 56 places in our island directory. Each entry links to the place name in Google Maps so you can navigate without typing.</p>
+      </div>
+      <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        {% for slug in freeMap.placeSlugs %}
+        {% set place = attractions.attractions | findBySlug(slug) %}
+        {% if place %}
+        <article class="card reveal">
+          <div class="card-content" style="padding: 1.15rem;">
+            <span class="card-badge badge-cultural">{{ place.zone }}</span>
+            <h3 style="font-size: 1.08rem; margin: 0.35rem 0 0.4rem;"><a href="/attractions/{{ place.slug }}/">{{ place.name }}</a></h3>
+            <p style="font-size: 0.9rem; color: var(--wood-soft); line-height: 1.55; margin: 0 0 0.65rem;">{{ place.meta_description }}</p>
+            <a href="https://www.google.com/maps/search/?api=1&query={{ (place.name + ' ' + place.zone + ' Zanzibar') | urlencode }}" target="_blank" rel="noopener" style="font-size: 0.85rem; font-weight: 700;">Open in Google Maps ↗</a>
+          </div>
+        </article>
+        {% endif %}
+        {% endfor %}
+      </div>
+      <p style="margin-top: 1.25rem; font-size: 0.88rem; color: var(--muted); text-align: center;">Google Maps links are search links built from each place name and zone — check opening hours and boat timings with the operator or ask us on WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container" style="max-width: 960px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: start;">
+        <div>
+          <div class="section-header reveal" style="text-align: left; margin-bottom: 1rem;">
+            <span class="section-tag">Plan Smarter</span>
+            <h2>How to use the free map</h2>
+          </div>
+          <ul style="list-style: none; padding: 0; color: var(--wood-soft); line-height: 1.7;">
+            <li style="padding-left: 1.4rem; position: relative; margin-bottom: 0.6rem;"><span aria-hidden="true" style="position: absolute; left: 0; color: var(--palm-text); font-weight: 700;">✓</span><strong>Pick a base first.</strong> Stone Town for culture, Nungwi or Kendwa for sunsets, Paje or Jambiani for kitesurfing and long beaches. Our <a href="/areas/">area guides</a> compare them.</li>
+            <li style="padding-left: 1.4rem; position: relative; margin-bottom: 0.6rem;"><span aria-hidden="true" style="position: absolute; left: 0; color: var(--palm-text); font-weight: 700;">✓</span><strong>Save the places to a Google Maps list.</strong> Open each link on your phone, tap Save, and add it to a list called Zanzibar so everything is in one place.</li>
+            <li style="padding-left: 1.4rem; position: relative; margin-bottom: 0.6rem;"><span aria-hidden="true" style="position: absolute; left: 0; color: var(--palm-text); font-weight: 700;">✓</span><strong>Plan by coast, not by crossing the island.</strong> Stone Town and the west coast in one day, Nungwi and Kendwa together, Paje and Jambiani together, Jozani and the south coast together.</li>
+            <li style="padding-left: 1.4rem; position: relative; margin-bottom: 0.6rem;"><span aria-hidden="true" style="position: absolute; left: 0; color: var(--palm-text); font-weight: 700;">✓</span><strong>Check the tide and season.</strong> Many beach and cave visits are tide dependent. Read our <a href="/blog/best-time-to-visit-zanzibar-2026/">best time to visit guide</a> and <a href="/blog/zanzibar-marine-fees-explained/">marine fees explainer</a>.</li>
+            <li style="padding-left: 1.4rem; position: relative; margin-bottom: 0.6rem;"><span aria-hidden="true" style="position: absolute; left: 0; color: var(--palm-text); font-weight: 700;">✓</span><strong>Build a 3-day starter route.</strong> Day 1: Stone Town (Forodhani, Old Fort, House of Wonders, Palace Museum). Day 2: Prison Island and Nakupenda sandbank, sunset at Forodhani. Day 3: Jozani Forest, Kuza Cave and a Paje or Jambiani beach afternoon.</li>
+          </ul>
+        </div>
+
+        <div id="map-form" class="card" style="padding: 1.5rem;">
+          <span class="card-badge badge-marine">Send it to me</span>
+          <h3 style="margin: 0.35rem 0 0.5rem; font-size: 1.3rem;">Email or WhatsApp me the free map</h3>
+          <p style="color: var(--wood-soft); line-height: 1.6; margin-bottom: 1rem;">Leave your details and our team will send the PDF within 2 hours during business hours (every day, 06:00–23:00 EAT). You can also just use the download button above.</p>
+          <form class="free-map-form" name="free-map-request" method="POST" action="/api/lead">
+            <div class="form-group" style="margin-bottom: 0.85rem;">
+              <label for="map-name">Your name</label>
+              <input type="text" id="map-name" name="name" required autocomplete="name">
+            </div>
+            <div class="form-group" style="margin-bottom: 0.85rem;">
+              <label for="map-email">Email</label>
+              <input type="email" id="map-email" name="email" required autocomplete="email">
+            </div>
+            <div class="form-group" style="margin-bottom: 0.85rem;">
+              <label for="map-phone">WhatsApp number <small style="font-weight: 400; color: var(--muted);">(optional — include country code)</small></label>
+              <input type="tel" id="map-phone" name="phone" placeholder="+44 7700 900000" autocomplete="tel">
+            </div>
+            <input type="hidden" name="interests" value="Free Zanzibar Google Map download">
+            <input type="hidden" name="message" value="Please send me the free 20-place Zanzibar Google Map PDF.">
+            <div class="form-group" style="margin: 1rem 0;">
+              <label style="display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.88rem; color: var(--wood-soft); cursor: pointer;">
+                <input type="checkbox" name="consent_contact" required style="margin-top: 0.2rem; min-height: 44px; min-width: 44px; cursor: pointer;">
+                <span>I agree to be contacted about this map request and occasional Zanzibar planning tips. See our <a href="/privacy/">privacy policy</a>.</span>
+              </label>
+            </div>
+            {% include "turnstile-field.njk" %}
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Send me the free map</button>
+            <p style="font-size: 0.8rem; color: var(--muted); text-align: center; margin: 0.6rem 0 0;">We do not sell your details. Reply STOP at any time.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 960px;">
+      <div class="card" style="padding: 1.75rem; border-left: 4px solid var(--dct-gold, #D4AF37); background: #fffdf7;">
+        <div style="display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; justify-content: space-between;">
+          <div style="flex: 1 1 320px;">
+            <span class="card-badge badge-marine">Upgrade · {{ mapPack.priceDisplay }}</span>
+            <h2 style="margin: 0.25rem 0 0.5rem; font-size: 1.45rem;">Want all 56 places, six zone sheets and route plans?</h2>
+            <p style="margin: 0; color: var(--wood-soft); line-height: 1.65;">The <a href="/guides/zanzibar-map-pack/">{{ mapPack.name }}</a> adds every attraction, dive centre, kite school and food stop from our directory, plus 3-, 5- and 7-day route lists and a transfer price cheat sheet. Or get both downloads in the <a href="/guides/zanzibar-explorer-bundle/">Explorer Bundle</a> for {{ (digitalProducts.products | findBySlug('zanzibar-explorer-bundle')).priceDisplay }}.</p>
+          </div>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="/guides/zanzibar-map-pack/" class="btn btn-primary">See the Map Pack</a>
+            <a href="/guides/" class="btn btn-outline">All guides &amp; tools</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container" style="max-width: 820px;">
+      <div class="section-header reveal">
+        <span class="section-tag">Questions</span>
+        <h2>Free Map FAQ</h2>
+      </div>
+      <div class="tour-faq" style="padding: 0;">
+        {% for qa in freeFaqs %}
+        <details class="tour-faq-item"{% if loop.first %} open{% endif %}>
+          <summary class="tour-faq-summary">{{ qa[0] }}</summary>
+          <div class="tour-faq-answer">{{ qa[1] }}</div>
+        </details>
+        {% endfor %}
+      </div>
+      <p style="text-align: center; margin-top: 1.5rem; color: var(--wood-soft);">Planning a full trip? Read our <a href="/blog/zanzibar-itinerary-3-days/">3-day</a>, <a href="/blog/zanzibar-itinerary-5-days/">5-day</a> and <a href="/blog/zanzibar-itinerary-7-days/">7-day</a> itineraries or <a href="/custom-itinerary/">ask our team to plan it</a>.</p>
+    </div>
+  </section>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {% for qa in freeFaqs %}
+      {
+        "@type": "Question",
+        "name": {{ qa[0] | json | safe }},
+        "acceptedAnswer": { "@type": "Answer", "text": {{ qa[1] | json | safe }} }
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+  </script>
+</main>
+
+{% include "footer.njk" %}

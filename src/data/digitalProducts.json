@@ -1,0 +1,261 @@
+{
+  "currency": "USD",
+  "updated": "2026-12-21",
+  "paymentNote": "We send a secure payment link (DPO or Pesapal — card or mobile money) on WhatsApp or email. No card details are entered on this website.",
+  "deliveryNote": "Files are delivered by email or WhatsApp within 2 hours during business hours (every day, 06:00–23:00 EAT).",
+  "products": [
+    {
+      "id": "DIG-01",
+      "sku": "DIG-MAP-01",
+      "slug": "zanzibar-map-pack",
+      "name": "Zanzibar Interactive Map Pack",
+      "shortName": "Map Pack",
+      "price": 19,
+      "priceDisplay": "$19",
+      "format": "PDF + CSV Google Maps link sheets",
+      "tagline": "56 curated places, six coast-by-coast Google Maps link sheets and three ready-made itinerary routes.",
+      "summary": "Every attraction, dive centre, beach stop and food spot from our island directory, grouped by coast with one-tap Google Maps links — plus 3-, 5- and 7-day route lists and a transfer price cheat sheet.",
+      "includes": [
+        "Zanzibar Interactive Map Pack PDF — zone overview, 56 places with Google Maps links, three itinerary routes, transfer prices and arrival tips",
+        "Master Google Maps link sheet (CSV) with all 56 places, zones and categories",
+        "Six zone-by-zone Google Maps link sheets (CSV): Stone Town & West Coast, Nungwi & Kendwa, Paje & Jambiani, Kiwengwa & Matemwe, South Coast & Jozani, Pemba",
+        "3-day, 5-day and 7-day route lists with map links",
+        "Airport transfer price cheat sheet and marine-fee reminder",
+        "Free updates for 12 months when we add new places"
+      ],
+      "deliverables": [
+        "digital-products/zanzibar-map-pack/zanzibar-interactive-map-pack.pdf",
+        "digital-products/zanzibar-map-pack/zanzibar-google-maps-links.csv",
+        "digital-products/zanzibar-map-pack/maps-stone-town-west.csv",
+        "digital-products/zanzibar-map-pack/maps-nungwi-kendwa.csv",
+        "digital-products/zanzibar-map-pack/maps-paje-jambiani.csv",
+        "digital-products/zanzibar-map-pack/maps-kiwengwa-matemwe.csv",
+        "digital-products/zanzibar-map-pack/maps-south-jozani.csv",
+        "digital-products/zanzibar-map-pack/maps-pemba.csv"
+      ],
+      "metaTitle": "Zanzibar Interactive Map Pack ($19) | Spice and Sail",
+      "metaDescription": "56 Zanzibar places with one-tap Google Maps links, six zone sheets, 3/5/7-day routes and transfer prices. $19 PDF + CSV, delivered via WhatsApp.",
+      "image": "/images/aerial-beach-zanzibar-turquoise-water.jpg",
+      "imageAlt": "Aerial view of turquoise water meeting a white sand beach surrounded by green trees",
+      "faqs": [
+        [
+          "What do I get in the Zanzibar Interactive Map Pack?",
+          "You get a PDF guide to 56 places across Unguja and Pemba, a master CSV of Google Maps links, six zone-by-zone CSV sheets, 3-, 5- and 7-day route lists and an airport transfer price cheat sheet."
+        ],
+        [
+          "How is the Map Pack delivered?",
+          "After you confirm on WhatsApp and pay through the secure DPO or Pesapal payment link, we send the PDF and CSV files by email or WhatsApp within 2 hours during business hours (every day, 06:00-23:00 EAT)."
+        ],
+        [
+          "Do the Google Maps links work offline?",
+          "No. The CSV links open in the Google Maps app or website, so you need mobile data or Wi-Fi. The PDF includes the place names, zones and descriptions so you can plan offline."
+        ],
+        [
+          "Are the places and prices kept up to date?",
+          "Yes. The Map Pack includes free updates for 12 months whenever we add new places or change published rates."
+        ],
+        [
+          "Can I buy the Map Pack and Planning Kit together?",
+          "Yes. The Zanzibar Explorer Bundle includes both products for $34, saving $9 compared with buying them separately."
+        ]
+      ]
+    },
+    {
+      "id": "DIG-02",
+      "sku": "DIG-KIT-02",
+      "slug": "zanzibar-planning-kit",
+      "name": "Zanzibar Planning Kit",
+      "shortName": "Planning Kit",
+      "price": 24,
+      "priceDisplay": "$24",
+      "format": "PDF + Google Sheets / Excel CSV",
+      "tagline": "Editable itinerary planner, trip budget sheet, packing checklist and Swahili phrasebook.",
+      "summary": "The worksheets our Mbuzini team uses to plan island trips — a fillable itinerary planner, a formula-ready budget spreadsheet, a complete packing checklist and a practical Swahili phrasebook.",
+      "includes": [
+        "Zanzibar Planning Kit PDF — how to plan a 3, 5 or 7-day trip, booking timeline, budget framework and local etiquette",
+        "Trip budget planner (CSV with formulas) — pre-loaded with published transfer and tour rates, editable for your own flights and hotels",
+        "Itinerary planner (CSV) — day-by-day worksheet with morning, afternoon, evening, area and booking-reference columns",
+        "Packing checklist (CSV) — beach, Stone Town, safari, health and tech sections",
+        "Swahili phrasebook (CSV) — greetings, market, restaurant, transport and emergency phrases with pronunciation",
+        "Free updates for 12 months"
+      ],
+      "deliverables": [
+        "digital-products/zanzibar-planning-kit/zanzibar-planning-kit.pdf",
+        "digital-products/zanzibar-planning-kit/zanzibar-trip-budget-planner.csv",
+        "digital-products/zanzibar-planning-kit/zanzibar-itinerary-planner.csv",
+        "digital-products/zanzibar-planning-kit/zanzibar-packing-checklist.csv",
+        "digital-products/zanzibar-planning-kit/swahili-phrasebook.csv"
+      ],
+      "metaTitle": "Zanzibar Planning Kit ($24) | Spice and Sail",
+      "metaDescription": "Editable Zanzibar itinerary planner, budget spreadsheet with published rates, packing checklist and Swahili phrasebook. $24, delivered via WhatsApp.",
+      "image": "/images/sunset-boats-palm-trees-zanzibar.jpg",
+      "imageAlt": "White boats floating on calm water as the sun sets behind palm trees on the shore",
+      "faqs": [
+        [
+          "What is included in the Zanzibar Planning Kit?",
+          "You get a planning PDF, an editable trip budget planner (CSV with formulas), a day-by-day itinerary planner, a complete packing checklist and a practical Swahili phrasebook."
+        ],
+        [
+          "Do I need Microsoft Excel to use the CSV files?",
+          "No. The CSV files open in Google Sheets, Microsoft Excel, Apple Numbers and most spreadsheet apps on a phone or computer."
+        ],
+        [
+          "Can I edit the budget with my own flights and hotel prices?",
+          "Yes. The budget planner is pre-loaded with our published transfer and tour rates and has editable rows and formulas so you can add your own flights, hotels and spending."
+        ],
+        [
+          "How is the Planning Kit delivered?",
+          "After you confirm on WhatsApp and pay through the secure DPO or Pesapal payment link, we send the PDF and CSV files by email or WhatsApp within 2 hours during business hours (every day, 06:00-23:00 EAT)."
+        ],
+        [
+          "Are updates included?",
+          "Yes. The Planning Kit includes free updates for 12 months when we add new worksheets or update published rates."
+        ]
+      ]
+    },
+    {
+      "id": "DIG-03",
+      "sku": "DIG-BND-03",
+      "slug": "zanzibar-explorer-bundle",
+      "name": "Zanzibar Explorer Bundle",
+      "shortName": "Explorer Bundle",
+      "price": 34,
+      "compareAt": 43,
+      "priceDisplay": "$34",
+      "compareAtDisplay": "$43",
+      "format": "Map Pack + Planning Kit",
+      "tagline": "Both digital products in one download — save $9 versus buying them separately.",
+      "summary": "The complete self-planning bundle: the Zanzibar Interactive Map Pack plus the Zanzibar Planning Kit, delivered together as one ZIP.",
+      "includes": [
+        "Everything in the Zanzibar Interactive Map Pack ($19 value)",
+        "Everything in the Zanzibar Planning Kit ($24 value)",
+        "One ZIP download with both folders and a start-here README",
+        "Free updates for 12 months"
+      ],
+      "deliverables": [
+        "digital-products/zanzibar-explorer-bundle/zanzibar-explorer-bundle.zip"
+      ],
+      "metaTitle": "Zanzibar Explorer Bundle ($34) | Spice and Sail",
+      "metaDescription": "Get the Zanzibar Interactive Map Pack and Planning Kit together for $34 instead of $43. One download with PDFs and editable CSVs, via WhatsApp.",
+      "image": "/images/zanzibar-beach-palm-trees-thatched-huts.jpg",
+      "imageAlt": "Sandy Zanzibar beach with palm trees and thatched huts under a cloudy sky",
+      "faqs": [
+        [
+          "What is the Zanzibar Explorer Bundle?",
+          "It combines the Zanzibar Interactive Map Pack ($19 value) and the Zanzibar Planning Kit ($24 value) in one download for $34, saving $9."
+        ],
+        [
+          "What files are in the bundle?",
+          "One ZIP folder containing the Map Pack PDF and Google Maps CSV sheets, the Planning Kit PDF and worksheets, and a start-here README."
+        ],
+        [
+          "How is the bundle delivered?",
+          "After you confirm on WhatsApp and pay through the secure DPO or Pesapal payment link, we send the bundle by email or WhatsApp within 2 hours during business hours (every day, 06:00-23:00 EAT)."
+        ],
+        [
+          "Can I buy the Map Pack or Planning Kit on its own?",
+          "Yes. The Zanzibar Interactive Map Pack is $19 and the Zanzibar Planning Kit is $24, both available as separate pages in our guides shop."
+        ],
+        [
+          "Are updates included?",
+          "Yes. The bundle includes free updates for 12 months when we add new places, worksheets or published rates."
+        ]
+      ]
+    },
+    {
+      "id": "MEM-04",
+      "sku": "MEM-INS-04",
+      "slug": "insider",
+      "name": "Spice & Sail Insider",
+      "shortName": "Insider Club",
+      "price": 9,
+      "annualPrice": 79,
+      "priceDisplay": "$9/month",
+      "annualPriceDisplay": "$79/year",
+      "format": "Travel club membership",
+      "tagline": "The map pack, planning kit, self-guided Stone Town walk and priority WhatsApp planning — in one membership.",
+      "summary": "A monthly travel club for people planning, repeating or extending a Zanzibar trip. Join by WhatsApp, get your welcome pack, and keep your trip questions in one place.",
+      "includes": [
+        "Zanzibar Interactive Map Pack and Zanzibar Planning Kit included",
+        "Insider-only Stone Town Self-Guided Walk PDF with map links and food stops",
+        "Priority WhatsApp planning with our Mbuzini team (same 2-hour business-hours reply promise)",
+        "Monthly Island Brief by WhatsApp or email: tides, events, new tours and seasonal notes",
+        "Member rates on selected tours and transfers, confirmed on WhatsApp",
+        "Founding-member price locked while your membership stays active"
+      ],
+      "deliverables": [
+        "digital-products/insider/insider-welcome.pdf",
+        "digital-products/insider/stone-town-self-guided-walk.pdf",
+        "digital-products/zanzibar-map-pack/ (full folder)",
+        "digital-products/zanzibar-planning-kit/ (full folder)"
+      ],
+      "metaTitle": "Insider Travel Club ($9/month) | Spice and Sail",
+      "metaDescription": "Join the Spice and Sail Insider club for $9/month or $79/year: both digital products, a self-guided Stone Town walk, priority WhatsApp planning and briefs.",
+      "image": "/images/stone-town-guided-walking-tour-zanzibar.jpg",
+      "imageAlt": "Travelers exploring the historic narrow stone alleys on a guided Stone Town walking tour",
+      "faqs": [
+        [
+          "How do I join Spice & Sail Insider?",
+          "Message us on WhatsApp to choose the monthly ($9/month) or annual ($79/year) plan. We send a secure DPO or Pesapal payment link, then deliver your welcome pack by email or WhatsApp within 2 hours during business hours."
+        ],
+        [
+          "What is included in the Insider membership?",
+          "Both the Zanzibar Interactive Map Pack and the Planning Kit, an Insider-only Stone Town Self-Guided Walk PDF, priority WhatsApp planning, a monthly Island Brief and member rates on selected tours and transfers."
+        ],
+        [
+          "Is the reply time different for members?",
+          "No. Members get the same 2-hour business-hours reply promise (every day, 06:00-23:00 EAT), with their questions handled as a priority in the WhatsApp queue."
+        ],
+        [
+          "Can I cancel my membership?",
+          "Yes. Message us on WhatsApp before your next renewal to cancel. Your membership stays active until the end of the period you have paid for."
+        ],
+        [
+          "Will my membership price change later?",
+          "Founding-member pricing is locked while your membership stays active. If we change public prices for new members, your rate stays the same."
+        ]
+      ]
+    }
+  ],
+  "b2b": {
+    "id": "B2B-01",
+    "slug": "hotel-guest-map",
+    "name": "Custom Guest Map for Hotels & Villas",
+    "priceFrom": 149,
+    "priceDisplay": "From $149 per property",
+    "summary": "A branded Google Maps link sheet and printable guest map showing your property, nearby beaches, restaurants, attractions and our tours — built for your front desk and welcome folder.",
+    "includes": [
+      "Custom Google Maps link sheet with your property pinned plus our curated nearby places",
+      "Printable A4 guest map / welcome sheet with your logo and front-desk QR code",
+      "Optional WhatsApp booking QR code for your guests",
+      "One round of updates after launch"
+    ]
+  },
+  "freeMap": {
+    "name": "Free Zanzibar Google Map",
+    "slug": "free-zanzibar-map",
+    "pdfPath": "/downloads/free-zanzibar-map.pdf",
+    "placeSlugs": [
+      "forodhani-market-official",
+      "old-fort-cultural-desk",
+      "house-of-wonders",
+      "palace-museum",
+      "prison-island-changuu",
+      "nakupenda-sandbank",
+      "stone-town-food-market",
+      "baraka-aquarium-main",
+      "mnarani-marine-turtle-pond",
+      "cheetahs-rock",
+      "mangapwani-slave-chambers",
+      "princess-salme-spice-garden",
+      "spice-farm-tour-kidichi",
+      "jozani-chwaka-bay-nat-park",
+      "zanzibar-butterfly-park",
+      "kuza-cave",
+      "seaweed-center-paje",
+      "the-rock-restaurant",
+      "salaam-cave-turtle-aquarium",
+      "menai-bay-conservation"
+    ]
+  }
+}

@@ -46,7 +46,11 @@ function getDepositConfig(svc) {
   
   if (isTransfer) return { percent: 0, label: 'Zero advance deposit — pay driver on arrival (USD, EUR, TZS cash or card)' };
   if (isSafari) return { percent: 30, label: '30% deposit locks domestic flights & TANAPA park permits' };
-  if (isSeaTour || isExperience) return { percent: 20, label: '20% deposit locks boat captain, fuel & fresh seafood procurement' };
+  if (isExperience) {
+    if (svc.slug === 'private-beach-movie-night') return { percent: 20, label: '20% deposit confirms your private movie night setup' };
+    return { percent: 20, label: '20% deposit locks boat captain, fuel & fresh seafood procurement' };
+  }
+  if (isSeaTour) return { percent: 20, label: '20% deposit locks boat captain, fuel & fresh seafood procurement' };
   if (isPackage) return { percent: 30, label: '30% deposit secures your package — balance before departure' };
   return { percent: 0, label: 'Zero advance deposit — pay on arrival' };
 }

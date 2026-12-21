@@ -313,6 +313,80 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Free Zanzibar map lead form -> save lead server-side -> inline success (no WhatsApp popup)
+  var freeMapForm = document.querySelector('form.free-map-form');
+  if (freeMapForm) {
+    freeMapForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var f = freeMapForm;
+      function val(name) {
+        var el = f.elements[name];
+        return el ? String(el.value || '').trim() : '';
+      }
+      var submitBtn = f.querySelector('button[type="submit"]');
+      var originalText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+      var attr = window.snsGetAttribution ? window.snsGetAttribution() : {};
+      var payload = {
+        name: val('name'),
+        email: val('email') || undefined,
+        whatsapp: val('phone') || undefined,
+        services: val('interests') || 'Free Zanzibar Google Map download',
+        notes: val('message') || 'Please send me the free 20-place Zanzibar Google Map PDF.',
+        consent_contact: f.elements['consent_contact'] ? f.elements['consent_contact'].checked : false,
+        session_id: 'free-map-form-' + Date.now(),
+        referral_code: attr.referral_code || undefined,
+        utm_source: attr.utm_source || undefined,
+        utm_medium: attr.utm_medium || undefined,
+        utm_campaign: attr.utm_campaign || undefined,
+        turnstile_token: val('cf-turnstile-response') || undefined
+      };
+      fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function(r) { return r.json().then(function(j) { return { ok: r.ok, data: j }; }); })
+      .then(function(res) {
+        if (!res.ok) {
+          var detail = (res.data && res.data.details) ? res.data.details.join(', ') : 'Submission failed';
+          throw new Error(detail);
+        }
+        trackEvent('lead_submitted', {
+          event_category: 'Lead',
+          event_label: 'free_zanzibar_map',
+          lead_source: 'free_map_form',
+          reference: res.data.reference || '',
+          transport_type: 'beacon'
+        });
+        var box = document.createElement('div');
+        box.className = 'form-success';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'background:#ecfdf5;color:#065f46;padding:1rem 1.15rem;border-radius:8px;margin-top:1rem;font-size:0.92rem;line-height:1.55;';
+        box.textContent = 'Asante, ' + val('name') + '! Your free Zanzibar map is on its way to the email or WhatsApp number you gave us (within 2 hours during business hours, 06:00–23:00 EAT). You can also download the PDF right now using the button above.';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Request sent ✓';
+          submitBtn.insertAdjacentElement('afterend', box);
+        } else {
+          f.appendChild(box);
+        }
+        f.reset();
+      })
+      .catch(function(err) {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalText; }
+        var box = f.querySelector('.form-error');
+        if (!box) {
+          box = document.createElement('div');
+          box.className = 'form-error';
+          box.style.cssText = 'background:#fee;color:#c00;padding:1rem;border-radius:6px;margin-top:1rem;font-size:0.9rem;';
+          f.appendChild(box);
+        }
+        box.textContent = 'Could not send your request: ' + err.message + '. Please email philip.jumbe@spiceandsail.com or message us on WhatsApp.';
+      });
+    });
+  }
+
   // Inline Airport Transfer Arrival Enquiry Form (/zanzibar-airport-transfer/)
   var airportForm = document.getElementById('znz-airport-form');
   if (airportForm) {

@@ -301,7 +301,7 @@ alternate_nl: "https://spiceandsail.com/nl/"
       <div class="section-header reveal">
         <span class="section-tag">High-Impact Bucket List</span>
         <h2>Rare Experiences &amp; Quiet Corners</h2>
-        <p class="section-subtitle">Beyond the ordinary itinerary: swim with horses at high tide, power quad buggies through ancient baobabs, plunge into secret freshwater cenotes, or cross the tidal 'Moses Road' to Uzi Island.</p>
+        <p class="section-subtitle">Beyond the ordinary itinerary: swim with horses at high tide, power quad buggies through ancient baobabs, plunge into secret freshwater cenotes, or book a private beach movie night under the stars.</p>
       </div>
       <div class="cards-grid">
         <article class="card itinerary-card reveal">
@@ -351,9 +351,24 @@ alternate_nl: "https://spiceandsail.com/nl/"
             </div>
           </div>
         </article>
+        <article class="card itinerary-card reveal">
+          <div class="card-image" style="position:relative; height:200px; overflow:hidden;">
+            <img src="{{ 'zanzibar-beach-sunset-walk-group.jpg' | cdnFile }}" alt="People walking along a Zanzibar beach at sunset" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+            <span style="position:absolute; top:0.75rem; right:0.75rem; background:#0d6b5c; color:#fff; font-size:0.7rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:50px; text-transform:uppercase;">New for 2026</span>
+          </div>
+          <div class="card-content">
+            <span class="card-badge badge-marine">Villa Lawns &amp; Beaches</span>
+            <h3 class="card-title">Private Beach Movie Night</h3>
+            <p class="card-description">Projector, screen, sound, seating and snacks delivered and set up at your villa or hotel — a private cinema under the stars.</p>
+            <div class="card-footer">
+              <span class="card-price">{{ 'private-beach-movie-night' | catPriceShort | safe }} <span class="price-basis">per night</span></span>
+              <a href="/experiences/private-beach-movie-night/" class="btn btn-primary btn-sm">Explore Experience</a>
+            </div>
+          </div>
+        </article>
       </div>
       <p class="view-all reveal" style="text-align:center; margin-top:2rem;">
-        <a href="/experiences/" class="btn btn-accent btn-lg">View All 12 Rare Experiences →</a>
+        <a href="/experiences/" class="btn btn-accent btn-lg">View All Rare Experiences →</a>
       </p>
     </div>
   </section>
@@ -534,6 +549,70 @@ alternate_nl: "https://spiceandsail.com/nl/"
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="guides-shop">
+    <div class="container">
+      {% set dpMap = digitalProducts.products | findBySlug('zanzibar-map-pack') %}
+      {% set dpKit = digitalProducts.products | findBySlug('zanzibar-planning-kit') %}
+      {% set dpBundle = digitalProducts.products | findBySlug('zanzibar-explorer-bundle') %}
+      {% set dpInsider = digitalProducts.products | findBySlug('insider') %}
+      <div class="section-header reveal">
+        <span class="section-tag">New · Plan It Yourself</span>
+        <h2>Zanzibar Maps, Planning Kits &amp; Insider Club</h2>
+        <p class="section-subtitle">Download our local Google Maps pack and trip-planning worksheets — or join the Insider club for priority WhatsApp planning and a self-guided Stone Town walk.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="card reveal">
+          <div class="card-content">
+            <span class="card-badge badge-package">Free Download</span>
+            <h3 class="card-title"><a href="/guides/free-zanzibar-map/">Free Zanzibar Google Map</a></h3>
+            <p class="card-description">20 of our favourite places across Stone Town, the beaches and the interior — with one-tap Google Maps links in a printable PDF.</p>
+            <div class="card-footer">
+              <span class="card-price">Free</span>
+              <a href="/guides/free-zanzibar-map/" class="btn btn-primary btn-sm">Get the map</a>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-content">
+            <span class="card-badge badge-marine">Interactive Map Pack</span>
+            <h3 class="card-title"><a href="/guides/zanzibar-map-pack/">{{ dpMap.name }}</a></h3>
+            <p class="card-description">All 56 places from our island directory, six zone-by-zone Google Maps link sheets, three route plans and a transfer price cheat sheet.</p>
+            <div class="card-footer">
+              <span class="card-price">{{ dpMap.priceDisplay }}</span>
+              <a href="/guides/zanzibar-map-pack/" class="btn btn-primary btn-sm">View Map Pack</a>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-content">
+            <span class="card-badge badge-cultural">Planning Kit</span>
+            <h3 class="card-title"><a href="/guides/zanzibar-planning-kit/">{{ dpKit.name }}</a></h3>
+            <p class="card-description">Editable itinerary planner, budget spreadsheet pre-loaded with published rates, packing checklist and Swahili phrasebook.</p>
+            <div class="card-footer">
+              <span class="card-price">{{ dpKit.priceDisplay }}</span>
+              <a href="/guides/zanzibar-planning-kit/" class="btn btn-primary btn-sm">View Planning Kit</a>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-content">
+            <span class="card-badge badge-safari">Membership</span>
+            <h3 class="card-title"><a href="/guides/insider/">{{ dpInsider.name }}</a></h3>
+            <p class="card-description">Both digital products, a self-guided Stone Town walk, priority WhatsApp planning and a monthly island brief. {{ dpInsider.priceDisplay }} or {{ dpInsider.annualPriceDisplay }}.</p>
+            <div class="card-footer">
+              <span class="card-price">{{ dpInsider.priceDisplay }}</span>
+              <a href="/guides/insider/" class="btn btn-primary btn-sm">Join Insider</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="view-all reveal" style="text-align:center; margin-top:2rem;">
+        <a href="/guides/" class="btn btn-accent btn-lg">Browse all guides &amp; tools →</a>
+        <span style="display:block;margin-top:0.75rem;font-size:0.9rem;color:var(--wood-soft);">Or save {{ dpBundle.compareAt - dpBundle.price }} with the <a href="/guides/zanzibar-explorer-bundle/">{{ dpBundle.name }}</a> — {{ dpBundle.priceDisplay }} for both products.</span>
+      </p>
     </div>
   </section>
 

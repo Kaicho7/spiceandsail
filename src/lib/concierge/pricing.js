@@ -247,6 +247,18 @@ function getQuote(input) {
     return finalize(base, lines, notes, flags, input);
   }
 
+  // Per-night rentals (e.g. private beach movie night) are priced per booking, not per guest.
+  if (p.basis === 'per_night') {
+    lines.push({ label: svc.name + ' — per night', low: p.min, high: p.max, note: 'per night (setup included)' });
+    base.status = 'quoted';
+    base.basis = 'per_night';
+    base.totalLow = p.min;
+    base.totalHigh = p.max;
+    base.totalDisplay = range(p.min, p.max);
+    if (svc.duration) notes.push('Duration: ' + svc.duration + '.');
+    return finalize(base, lines, notes, flags, input);
+  }
+
   // Per-vehicle / per-scooter daily rentals: priced per unit per day, never multiplied by guests.
   if (p.basis === 'per_vehicle_per_day' || p.basis === 'per_scooter_per_day') {
     const days = Math.max(1, Math.floor(input.days || input.nights || 1));

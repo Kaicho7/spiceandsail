@@ -1591,6 +1591,60 @@
       ]
     },
     {
+      "id": "EXP-07",
+      "slug": "private-beach-movie-night",
+      "name": "Private Beach Movie Night",
+      "type": "experience",
+      "category": "EXP",
+      "location": "Island-wide beaches & villa lawns (Nungwi, Kendwa, Paje, Jambiani, Kiwengwa, Stone Town coast)",
+      "zones": [],
+      "duration": "2\u20133 hours (evening)",
+      "pricing": {
+        "basis": "per_night",
+        "min": 180,
+        "max": 260,
+        "display": "$180\u2013$260",
+        "tieredDisplay": "Classic setup (up to 6 guests): $180 per night \u2022 Large setup (up to 12 guests): $260 per night \u2022 Delivery, setup and collection included",
+        "basisNote": "per night; includes outdoor projector, screen, sound system, beanbags/blankets, popcorn snacks, delivery, setup and collection; travel outside main beach areas quoted on WhatsApp",
+        "sourceQuality": "Spice & Sail direct rental rate card (launch pricing, Dec 2026)",
+        "sourceFiles": "Spice & Sail Operations",
+        "verified": true,
+        "depositPercent": 20,
+        "depositAmount": 36
+      },
+      "includes": [
+        "Outdoor projector, projection screen and sound system",
+        "Beanbags, blankets and cushioned seating for your group",
+        "Popcorn and spiced Zanzibar snacks",
+        "Delivery, setup before sunset and collection after the film",
+        "Choice of film from your own device or our family-friendly library"
+      ],
+      "importantNotes": [
+        "Weather dependent \u2014 if wind or rain makes an outdoor screening unsafe, choose a free date change or a refund of the deposit.",
+        "Needs a flat outdoor space (villa lawn, beachfront terrace or hotel garden) and a standard power point; we confirm the exact spot with your hotel or villa.",
+        "Book at least 48 hours ahead so we can confirm the setup and film timing.",
+        "Where the property is not one of our partner hotels, the guest arranges permission with the hotel or villa; we are happy to coordinate with reception.",
+        "No entry fee \u2014 private setup and rental only."
+      ],
+      "whatToExpect": [
+        "Evening setup on a beachfront lawn or terrace before sunset",
+        "Private screening for your group with cushioned seating and snacks",
+        "We deliver, set up, stay reachable during the film and collect everything afterwards"
+      ],
+      "description": "Private outdoor movie night on the Zanzibar coast \u2014 we deliver, set up and collect a projector, screen, sound system and cushioned seating for a movie under the stars.",
+      "meetingPoint": "",
+      "interests": [
+        "romance",
+        "honeymoon",
+        "family",
+        "private",
+        "unique"
+      ],
+      "timeOfDay": [
+        "evening"
+      ]
+    },
+    {
       "id": "SAF-03",
       "slug": "saadani-national-park-safari",
       "name": "Saadani National Park safari from Zanzibar",

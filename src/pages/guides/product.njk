@@ -1,0 +1,259 @@
+---
+pagination:
+  data: digitalProducts.products
+  size: 1
+  alias: product
+  addAllPagesToCollections: true
+permalink: "/guides/{{ product.slug }}/"
+lang: "en"
+eleventyComputed:
+  title: "{{ product.metaTitle }}"
+  description: "{{ product.metaDescription }}"
+  og_image: "{{ product.image }}"
+---
+{% set hasBreadcrumbNav = true %}
+{% include "seo.njk" %}
+{% include "header.njk" %}
+{% include "breadcrumb.njk" %}
+
+{% set waOrder = 'Jambo Spice & Sail! I would like to order the ' + product.name + ' (' + product.priceDisplay + '). Please send the payment link.' %}
+
+<main id="main-content">
+  <header class="page-header" style="text-align: left;">
+    <div class="container" style="max-width: 900px;">
+      <span class="card-badge" style="background: var(--dct-gold, #D4AF37); color: #0C1A24;">
+        {% if product.id == 'DIG-01' %}Digital download · PDF + CSV{% elif product.id == 'DIG-02' %}Digital download · PDF + editable CSVs{% elif product.id == 'DIG-03' %}Digital bundle · Save $9{% else %}Travel club membership{% endif %}
+      </span>
+      <h1>{{ product.name }}</h1>
+      <p style="font-size: 1.1rem; max-width: 700px;">{{ product.tagline }}</p>
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+        <span style="font-size: 1.6rem; font-weight: 800; color: #fff;">{{ product.priceDisplay }}</span>
+        {% if product.compareAt %}<span style="font-size: 1rem; color: #cbd5e1; text-decoration: line-through;">{{ product.compareAtDisplay }}</span>{% endif %}
+        {% if product.annualPrice %}<span style="font-size: 1rem; color: #e6d8c5;">or {{ product.annualPriceDisplay }}</span>{% endif %}
+        <span style="font-size: 0.9rem; color: #e6d8c5;">· {{ product.format }}</span>
+      </div>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem;">
+        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ waOrder | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg" data-sns-event="whatsapp_shop_click" data-sns-funnel="general" data-sns-label="Product order {{ product.slug }}">Order on WhatsApp</a>
+        <a href="/guides/" class="btn btn-secondary btn-lg">All guides &amp; tools</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="tour-detail">
+    <div class="tour-grid">
+      <div class="tour-main">
+        <section class="tour-section">
+          <h2>Overview</h2>
+          <p>{{ product.summary }}</p>
+          <div style="margin: 1.25rem 0; border-radius: 12px; overflow: hidden;">
+            <img src="{{ product.image }}" alt="{{ product.imageAlt }}" loading="lazy" style="width: 100%; height: auto; display: block;">
+          </div>
+          {% if product.slug == 'zanzibar-map-pack' %}
+          <p>Built from our own island directory, the Map Pack covers <strong>56 places</strong> across Unguja and Pemba: Stone Town heritage sites, beaches, dive centres, kite schools, spice farms, caves and food stops. Every row has a Google Maps search link generated from the place name and zone — open it in the Google Maps app and navigate. The PDF adds zone notes, three ready-made routes and the transfer prices we publish on this site.</p>
+          <p>Want to try it first? Download the <a href="/guides/free-zanzibar-map/">free 20-place Zanzibar Google Map</a> and upgrade any time.</p>
+          {% elif product.slug == 'zanzibar-planning-kit' %}
+          <p>The Planning Kit is the worksheet set our team uses when a guest asks for help structuring a trip. It does not book anything for you — it gives you a clear plan, a realistic budget frame and the right questions to ask before you pay deposits. The budget sheet is pre-loaded with our published transfer and tour rates, and every cell is editable for your flights, hotel and spending money.</p>
+          <p>Not sure how many days you need? Read our free <a href="/blog/zanzibar-itinerary-3-days/">3-day</a>, <a href="/blog/zanzibar-itinerary-5-days/">5-day</a> and <a href="/blog/zanzibar-itinerary-7-days/">7-day</a> itineraries first.</p>
+          {% elif product.slug == 'zanzibar-explorer-bundle' %}
+          <p>The Explorer Bundle is the simplest way to get both of our self-planning products: the <a href="/guides/zanzibar-map-pack/">Zanzibar Interactive Map Pack</a> ($19 value) and the <a href="/guides/zanzibar-planning-kit/">Zanzibar Planning Kit</a> ($24 value) in one folder for $34. That is $9 less than buying them separately.</p>
+          <p>Use the Map Pack on your phone to navigate between beaches, restaurants and attractions, and the Planning Kit on a laptop or phone to shape your days, budget and packing list before you fly.</p>
+          {% elif product.slug == 'insider' %}
+          <p>Spice &amp; Sail Insider is a travel club for people planning, repeating or extending a Zanzibar trip. Join by WhatsApp, receive your welcome pack, and keep your trip questions in one place with our Mbuzini team. Membership includes both digital products, a self-guided Stone Town walk, priority WhatsApp planning, a monthly Island Brief and member rates on selected tours and transfers.</p>
+          <p>Choose <strong>{{ product.priceDisplay }}</strong> for a monthly membership or <strong>{{ product.annualPriceDisplay }}</strong> for a full year. Founding-member pricing stays locked while your membership remains active.</p>
+          {% endif %}
+        </section>
+
+        <section class="tour-section">
+          <h2>What's included</h2>
+          <ul>
+            {% for item in product.includes %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        {% if product.slug == 'zanzibar-map-pack' %}
+        <section class="tour-section">
+          <h2>What's inside the Map Pack</h2>
+          <div class="table-responsive" style="overflow-x: auto;">
+            <table class="comparison-table" style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+              <thead><tr><th style="text-align: left;">File</th><th style="text-align: left;">Format</th><th style="text-align: left;">What it does</th></tr></thead>
+              <tbody>
+                <tr><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);"><strong>Zanzibar Interactive Map Pack</strong></td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">PDF</td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">Zone overview, 56 places with Google Maps links, 3-, 5- and 7-day routes, transfer prices and arrival tips.</td></tr>
+                <tr><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);"><strong>Master Google Maps links</strong></td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">CSV</td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">All 56 places with zone, category, island and a one-tap Google Maps search link.</td></tr>
+                <tr><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);"><strong>Six zone sheets</strong></td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">CSV</td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">Stone Town &amp; West Coast, Nungwi &amp; Kendwa, Paje &amp; Jambiani, Kiwengwa &amp; Matemwe, South Coast &amp; Jozani, and Pemba.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--muted); margin-top: 0.75rem;">CSV files open in Google Sheets, Excel and Apple Numbers. Google Maps links need mobile data or Wi-Fi.</p>
+        </section>
+        {% elif product.slug == 'zanzibar-planning-kit' %}
+        <section class="tour-section">
+          <h2>What's inside the Planning Kit</h2>
+          <div class="table-responsive" style="overflow-x: auto;">
+            <table class="comparison-table" style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+              <thead><tr><th style="text-align: left;">File</th><th style="text-align: left;">Format</th><th style="text-align: left;">What it does</th></tr></thead>
+              <tbody>
+                <tr><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);"><strong>Zanzibar Planning Kit</strong></td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">PDF</td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">How to plan a 3, 5 or 7-day trip, booking timeline, budget framework and local etiquette.</td></tr>
+                <tr><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);"><strong>Trip budget planner</strong></td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">CSV with formulas</td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">Pre-loaded with published transfer and tour rates; editable for flights, hotels and spending.</td></tr>
+                <tr><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);"><strong>Itinerary planner</strong></td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">CSV</td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">Day-by-day worksheet with morning, afternoon, evening, area and booking-reference columns.</td></tr>
+                <tr><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);"><strong>Packing checklist</strong></td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">CSV</td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">Beach, Stone Town, safari, health and tech sections you can tick off before you fly.</td></tr>
+                <tr><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);"><strong>Swahili phrasebook</strong></td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">CSV</td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">Greetings, market, restaurant, transport and emergency phrases with pronunciation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        {% elif product.slug == 'insider' %}
+        <section class="tour-section">
+          <h2>Membership options</h2>
+          <div class="table-responsive" style="overflow-x: auto;">
+            <table class="comparison-table" style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+              <thead><tr><th style="text-align: left;">Plan</th><th style="text-align: left;">Price</th><th style="text-align: left;">Best for</th></tr></thead>
+              <tbody>
+                <tr><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);"><strong>Monthly</strong></td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">{{ product.priceDisplay }}</td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">Trips coming up in the next few weeks, or trying the club before committing to a year.</td></tr>
+                <tr><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);"><strong>Annual</strong></td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">{{ product.annualPriceDisplay }}</td><td style="padding: 0.65rem; border-bottom: 1px solid var(--border);">Longer planning windows, repeat visits and members who want the best yearly value.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--muted); margin-top: 0.75rem;">Message us on WhatsApp to start either plan. We confirm renewal dates in writing before sending the payment link.</p>
+        </section>
+        {% endif %}
+
+        <section class="tour-section">
+          <h2>How ordering and delivery works</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0;">
+            <div style="background: #f6fafb; border-radius: 10px; padding: 1rem;">
+              <strong style="color: var(--wood);">1. Message us on WhatsApp</strong>
+              <p style="margin: 0.4rem 0 0; color: var(--wood-soft); line-height: 1.55; font-size: 0.92rem;">Tell us which product you want and the best email or WhatsApp number for delivery. We confirm the price and what is included.</p>
+            </div>
+            <div style="background: #f6fafb; border-radius: 10px; padding: 1rem;">
+              <strong style="color: var(--wood);">2. Pay through a secure link</strong>
+              <p style="margin: 0.4rem 0 0; color: var(--wood-soft); line-height: 1.55; font-size: 0.92rem;">We send a DPO or Pesapal payment link that accepts card or mobile money. No card details are entered on this website.</p>
+            </div>
+            <div style="background: #f6fafb; border-radius: 10px; padding: 1rem;">
+              <strong style="color: var(--wood);">3. Receive your files</strong>
+              <p style="margin: 0.4rem 0 0; color: var(--wood-soft); line-height: 1.55; font-size: 0.92rem;">We send your PDFs, CSVs or ZIP by email or WhatsApp within 2 hours during business hours (every day, 06:00–23:00 EAT).</p>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--wood-soft);">{{ digitalProducts.paymentNote }} {{ digitalProducts.deliveryNote }}</p>
+        </section>
+
+        <section class="tour-section">
+          <h2>Frequently asked questions</h2>
+          <div class="tour-faq" style="padding: 0; margin: 0;">
+            {% for qa in product.faqs %}
+            <details class="tour-faq-item"{% if loop.first %} open{% endif %}>
+              <summary class="tour-faq-summary">{{ qa[0] }}</summary>
+              <div class="tour-faq-answer">{{ qa[1] }}</div>
+            </details>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="tour-section related-tours">
+          <h2>More planning tools</h2>
+          <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; padding: 0;">
+            <article class="card reveal"><div class="card-content" style="padding: 1rem;">
+              <span class="card-badge badge-package">Free</span>
+              <h3 class="card-title" style="font-size: 1.05rem;"><a href="/guides/free-zanzibar-map/">Free Zanzibar Google Map</a></h3>
+              <p class="card-description">20 favourite places with Google Maps links in a printable PDF.</p>
+            </div></article>
+            {% for item in digitalProducts.products %}
+            {% if item.slug != product.slug %}
+            <article class="card reveal"><div class="card-content" style="padding: 1rem;">
+              <span class="card-badge {% if item.id == 'DIG-01' %}badge-marine{% elif item.id == 'DIG-02' %}badge-cultural{% elif item.id == 'DIG-03' %}badge-package{% else %}badge-safari{% endif %}">{{ item.priceDisplay }}</span>
+              <h3 class="card-title" style="font-size: 1.05rem;"><a href="/guides/{{ item.slug }}/">{{ item.name }}</a></h3>
+              <p class="card-description">{{ item.tagline }}</p>
+            </div></article>
+            {% endif %}
+            {% endfor %}
+          </div>
+        </section>
+      </div>
+
+      <aside class="tour-sidebar">
+        <div class="booking-card">
+          <div class="price">{{ product.priceDisplay }}{% if product.compareAt %} <span style="font-size: 0.95rem; font-weight: 500; opacity: 0.7; text-decoration: line-through;">{{ product.compareAtDisplay }}</span>{% endif %}</div>
+          <h3>Order {{ product.shortName }}</h3>
+          <p style="opacity: 0.8; margin-bottom: 1.25rem;">Message us on WhatsApp to confirm your order and receive a secure DPO or Pesapal payment link. Files are sent within 2 hours during business hours (06:00–23:00 EAT).</p>
+          <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ waOrder | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-sns-event="whatsapp_shop_click" data-sns-funnel="general" data-sns-label="Sidebar order {{ product.slug }}">Order on WhatsApp</a>
+          <p class="note">✓ No card details on this site • DPO / Pesapal link • Manual delivery by our Mbuzini team</p>
+        </div>
+        <div class="info-card">
+          <h3>Product details</h3>
+          <ul>
+            <li><span>Format</span><strong>{{ product.format }}</strong></li>
+            <li><span>SKU</span><strong>{{ product.sku }}</strong></li>
+            <li><span>Currency</span><strong>{{ digitalProducts.currency }}</strong></li>
+            <li><span>Delivery</span><strong>2 hours (06:00–23:00 EAT)</strong></li>
+            <li><span>Updates</span><strong>{% if product.id == 'MEM-04' %}While membership active{% else %}12 months included{% endif %}</strong></li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Prefer it planned for you?</h3>
+          <p style="color: var(--wood-soft); line-height: 1.6;">Our team can build a custom Zanzibar itinerary with transfers, tours and hotels, or answer questions on WhatsApp before you buy.</p>
+          <p style="margin: 0.75rem 0 0;"><a href="/custom-itinerary/">Custom itinerary planner →</a></p>
+          <p style="margin: 0.4rem 0 0;"><a href="/contact/">Contact our team →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ product.name | json | safe }},
+    "description": {{ product.metaDescription | json | safe }},
+    "image": "{{ site.url }}{{ product.image }}",
+    "sku": "{{ product.sku }}",
+    "brand": { "@type": "Brand", "name": "Spice and Sail Zanzibar" },
+    "url": "{{ site.url }}/guides/{{ product.slug }}/",
+    {% if product.annualPrice %}
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Monthly membership",
+        "price": {{ product.price }},
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "{{ site.url }}/guides/{{ product.slug }}/"
+      },
+      {
+        "@type": "Offer",
+        "name": "Annual membership",
+        "price": {{ product.annualPrice }},
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "{{ site.url }}/guides/{{ product.slug }}/"
+      }
+    ]
+    {% else %}
+    "offers": {
+      "@type": "Offer",
+      "price": {{ product.price }},
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "{{ site.url }}/guides/{{ product.slug }}/"
+    }
+    {% endif %}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {% for qa in product.faqs %}
+      {
+        "@type": "Question",
+        "name": {{ qa[0] | json | safe }},
+        "acceptedAnswer": { "@type": "Answer", "text": {{ qa[1] | json | safe }} }
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+  </script>
+</main>
+
+{% include "footer.njk" %}
