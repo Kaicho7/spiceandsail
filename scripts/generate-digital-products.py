@@ -13,12 +13,14 @@ Outputs:
   - public/downloads/free-zanzibar-map.pdf  (free lead magnet, public)
   - digital-products/                       (paid deliverables, local only; do not commit)
 
-Requires ps2pdf (Ghostscript) for PDF output. Pure standard-library Python otherwise.
+Requires Ghostscript (ps2pdf) and FFmpeg for PDF output and JPEG preparation.
+All catalogue and PDF generation logic otherwise uses the Python standard library.
 """
 import csv
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -264,44 +266,28 @@ class PDFBuilder:
         self.y = 612
 
     def _prepared_jpeg(self, filename, target_w=800):
-        """A cached, downscaled copy of a local JPEG at phone-screen resolution."""
+        """A cached baseline JPEG at phone-screen resolution for PDF embedding."""
         src = os.path.join(self.IMAGES_DIR, filename)
         cache_dir = os.path.join(ROOT, "digital-products", ".image-cache")
         os.makedirs(cache_dir, exist_ok=True)
-        out = os.path.join(cache_dir, f"{os.path.splitext(filename)[0]}-{target_w}.jpg")
+        out = os.path.join(cache_dir, f"{os.path.splitext(filename)[0]}-{target_w}-baseline.jpg")
         if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(src):
             return out
-        with open(src, "rb") as f:
-            data = f.read()
-        size = jpeg_size(data)
+        ffmpeg = shutil.which("ffmpeg")
+        if not ffmpeg:
+            raise RuntimeError("ffmpeg is required to prepare JPEG photos for the PDFs")
+        result = subprocess.run(
+            [ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", src,
+             "-vf", f"scale=w='min({target_w},iw)':h=-2:flags=lanczos",
+             "-q:v", "4", "-pix_fmt", "yuvj420p", "-frames:v", "1", out],
+            capture_output=True, text=True,
+        )
+        size = jpeg_size(open(out, "rb").read()) if result.returncode == 0 and os.path.exists(out) else None
         if not size:
-            return src
-        iw, ih = size
-        h = target_w * ih / iw
-        hexdata = data.hex()
-        ps = [
-            "%!PS-Adobe-3.0",
-            "/DeviceRGB setcolorspace",
-            f"/ImData {len(data)} string def",
-            "currentfile ImData readhexstring pop pop",
-            *[hexdata[i:i + 76] for i in range(0, len(hexdata), 76)],
-            "/Im { ImData } bind def",
-            f"0 0 translate {target_w} {h:.2f} scale",
-            f"<< /ImageType 1 /Width {iw} /Height {ih} /BitsPerComponent 8 "
-            f"/ImageMatrix [{iw} 0 0 -{ih} 0 {ih}] /Filter /DCTDecode /DataSource Im >> image",
-            "showpage",
-            "%%EOF",
-        ]
-        with tempfile.TemporaryDirectory() as tmp:
-            ps_path = os.path.join(tmp, "img.ps")
-            with open(ps_path, "w", encoding="ascii") as f:
-                f.write("\n".join(ps) + "\n")
-            result = subprocess.run(
-                ["gs", "-q", "-dNOPAUSE", "-dBATCH", "-sDEVICE=jpeg", "-dJPEGQ=78",
-                 "-r72", f"-sOutputFile={out}", ps_path],
-                capture_output=True, text=True,
-            )
-        return out if result.returncode == 0 and os.path.exists(out) else src
+            if os.path.exists(out):
+                os.remove(out)
+            raise RuntimeError(f"Could not prepare PDF photo {filename}: {result.stderr.strip()}")
+        return out
 
     def photo(self, filename, height=96, width=None, caption=None, indent=0):
         """Embed a real local JPEG (DCTDecode pass-through, no invented images).
@@ -325,12 +311,20 @@ class PDFBuilder:
             self.images[filename] = ("Im%d" % (len(self.images) + 1), data, iw, ih)
         name, _, iw, ih = self.images[filename]
         x, y = self.LEFT + indent, self.y - height
+        frame_w = w
+        frame_h = height
+        scale = max(frame_w / iw, frame_h / ih)
+        image_w = iw * scale
+        image_h = ih * scale
+        image_x = (frame_w - image_w) / 2
+        image_y = (frame_h - image_h) / 2
         self.ops.append("gsave")
-        self.ops.append(f"{x} {y} translate {w} {height} scale")
+        self.ops.append(f"{x} {y} translate newpath 0 0 {frame_w} {frame_h} rectclip")
+        self.ops.append(f"{image_x:.2f} {image_y:.2f} translate {image_w:.2f} {image_h:.2f} scale")
         self.ops.append("/DeviceRGB setcolorspace")
         self.ops.append(
             f"<< /ImageType 1 /Width {iw} /Height {ih} /BitsPerComponent 8 "
-            f"/ImageMatrix [{iw} 0 0 -{ih} 0 {ih}] /Filter /DCTDecode /DataSource {name} >> image"
+            f"/ImageMatrix [{iw} 0 0 -{ih} 0 {ih}] /DataSource {name}Data /DCTDecode filter >> image"
         )
         self.ops.append("grestore")
         self.y -= height + 4
@@ -355,7 +349,6 @@ class PDFBuilder:
             chunks.append(f"currentfile {name}Data readhexstring pop pop")
             hexdata = data.hex()
             chunks.extend(hexdata[i:i + 76] for i in range(0, len(hexdata), 76))
-            chunks.append(f"/{name} {{ {name}Data }} bind def")
         for ops in self.pages:
             chunks.extend(ops)
             chunks.append("showpage")
@@ -469,7 +462,8 @@ def build_free_map_pdf():
         place = BY_SLUG.get(slug)
         if not place:
             continue
-        pdf.ensure(58)
+        # Keep each place heading with its photo, description and map link.
+        pdf.ensure(210)
         pdf.h3(f"{i}. {place['name']} - {place['zone']} ({place['category']})")
         pdf.photo(place_photo(place), height=76)
         pdf.para(place.get("meta_description") or place.get("description") or "", size=9.5, width=95, gap=1)
@@ -571,7 +565,8 @@ def build_map_pack():
         pdf.h1(title)
         pdf.para(f"{len(places)} places in this zone. Tap 'Open in Google Maps' to navigate, or use {filename} in the spreadsheet.", size=9.5, color=(0.35, 0.35, 0.35))
         for place in places:
-            pdf.ensure(60)
+            # Avoid orphaned place headings when the description runs over a page.
+            pdf.ensure(210)
             pdf.h3(f"{place['name']}  ({place['category']})")
             pdf.photo(place_photo(place), height=84)
             pdf.para(place.get("description") or place.get("meta_description") or "", size=9.3, width=96, gap=1)
