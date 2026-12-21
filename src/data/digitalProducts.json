@@ -10,8 +10,8 @@
       "slug": "zanzibar-map-pack",
       "name": "Zanzibar Interactive Map Pack",
       "shortName": "Map Pack",
-      "price": 19,
-      "priceDisplay": "$19",
+      "price": 9,
+      "priceDisplay": "$9",
       "format": "PDF + CSV Google Maps link sheets",
       "tagline": "56 curated places, six coast-by-coast Google Maps link sheets and three ready-made itinerary routes.",
       "summary": "Every attraction, dive centre, beach stop and food spot from our island directory, grouped by coast with one-tap Google Maps links — plus 3-, 5- and 7-day route lists and a transfer price cheat sheet.",
@@ -33,8 +33,8 @@
         "digital-products/zanzibar-map-pack/maps-south-jozani.csv",
         "digital-products/zanzibar-map-pack/maps-pemba.csv"
       ],
-      "metaTitle": "Zanzibar Interactive Map Pack ($19) | Spice and Sail",
-      "metaDescription": "56 Zanzibar places with one-tap Google Maps links, six zone sheets, 3/5/7-day routes and transfer prices. $19 PDF + CSV, delivered via WhatsApp.",
+      "metaTitle": "Zanzibar Interactive Map Pack ($9) | Spice and Sail",
+      "metaDescription": "56 Zanzibar places with one-tap Google Maps links, six zone sheets, 3/5/7-day routes and transfer prices. $9 PDF + CSV, delivered via WhatsApp.",
       "image": "/images/aerial-beach-zanzibar-turquoise-water.jpg",
       "imageAlt": "Aerial view of turquoise water meeting a white sand beach surrounded by green trees",
       "faqs": [
@@ -56,7 +56,7 @@
         ],
         [
           "Can I buy the Map Pack and Planning Kit together?",
-          "Yes. The Zanzibar Explorer Bundle includes both products for $34, saving $9 compared with buying them separately."
+          "Yes. The Zanzibar Explorer Bundle includes both products for $15, saving $6 compared with buying them separately."
         ]
       ]
     },
@@ -66,8 +66,8 @@
       "slug": "zanzibar-planning-kit",
       "name": "Zanzibar Planning Kit",
       "shortName": "Planning Kit",
-      "price": 24,
-      "priceDisplay": "$24",
+      "price": 12,
+      "priceDisplay": "$12",
       "format": "PDF + Google Sheets / Excel CSV",
       "tagline": "Editable itinerary planner, trip budget sheet, packing checklist and Swahili phrasebook.",
       "summary": "The worksheets our Mbuzini team uses to plan island trips — a fillable itinerary planner, a formula-ready budget spreadsheet, a complete packing checklist and a practical Swahili phrasebook.",
@@ -86,8 +86,8 @@
         "digital-products/zanzibar-planning-kit/zanzibar-packing-checklist.csv",
         "digital-products/zanzibar-planning-kit/swahili-phrasebook.csv"
       ],
-      "metaTitle": "Zanzibar Planning Kit ($24) | Spice and Sail",
-      "metaDescription": "Editable Zanzibar itinerary planner, budget spreadsheet with published rates, packing checklist and Swahili phrasebook. $24, delivered via WhatsApp.",
+      "metaTitle": "Zanzibar Planning Kit ($12) | Spice and Sail",
+      "metaDescription": "Editable Zanzibar itinerary planner, budget spreadsheet with published rates, packing checklist and Swahili phrasebook. $12, delivered via WhatsApp.",
       "image": "/images/sunset-boats-palm-trees-zanzibar.jpg",
       "imageAlt": "White boats floating on calm water as the sun sets behind palm trees on the shore",
       "faqs": [
@@ -119,30 +119,30 @@
       "slug": "zanzibar-explorer-bundle",
       "name": "Zanzibar Explorer Bundle",
       "shortName": "Explorer Bundle",
-      "price": 34,
-      "compareAt": 43,
-      "priceDisplay": "$34",
-      "compareAtDisplay": "$43",
+      "price": 15,
+      "compareAt": 21,
+      "priceDisplay": "$15",
+      "compareAtDisplay": "$21",
       "format": "Map Pack + Planning Kit",
-      "tagline": "Both digital products in one download — save $9 versus buying them separately.",
+      "tagline": "Both digital products in one download — save $6 versus buying them separately.",
       "summary": "The complete self-planning bundle: the Zanzibar Interactive Map Pack plus the Zanzibar Planning Kit, delivered together as one ZIP.",
       "includes": [
-        "Everything in the Zanzibar Interactive Map Pack ($19 value)",
-        "Everything in the Zanzibar Planning Kit ($24 value)",
+        "Everything in the Zanzibar Interactive Map Pack ($9 value)",
+        "Everything in the Zanzibar Planning Kit ($12 value)",
         "One ZIP download with both folders and a start-here README",
         "Free updates for 12 months"
       ],
       "deliverables": [
         "digital-products/zanzibar-explorer-bundle/zanzibar-explorer-bundle.zip"
       ],
-      "metaTitle": "Zanzibar Explorer Bundle ($34) | Spice and Sail",
-      "metaDescription": "Get the Zanzibar Interactive Map Pack and Planning Kit together for $34 instead of $43. One download with PDFs and editable CSVs, via WhatsApp.",
+      "metaTitle": "Zanzibar Explorer Bundle ($15) | Spice and Sail",
+      "metaDescription": "Get the Zanzibar Interactive Map Pack and Planning Kit together for $15 instead of $21. One download with PDFs and editable CSVs, via WhatsApp.",
       "image": "/images/zanzibar-beach-palm-trees-thatched-huts.jpg",
       "imageAlt": "Sandy Zanzibar beach with palm trees and thatched huts under a cloudy sky",
       "faqs": [
         [
           "What is the Zanzibar Explorer Bundle?",
-          "It combines the Zanzibar Interactive Map Pack ($19 value) and the Zanzibar Planning Kit ($24 value) in one download for $34, saving $9."
+          "It combines the Zanzibar Interactive Map Pack ($9 value) and the Zanzibar Planning Kit ($12 value) in one download for $15, saving $6."
         ],
         [
           "What files are in the bundle?",
@@ -154,7 +154,7 @@
         ],
         [
           "Can I buy the Map Pack or Planning Kit on its own?",
-          "Yes. The Zanzibar Interactive Map Pack is $19 and the Zanzibar Planning Kit is $24, both available as separate pages in our guides shop."
+          "Yes. The Zanzibar Interactive Map Pack is $9 and the Zanzibar Planning Kit is $12, both available as separate pages in our guides shop."
         ],
         [
           "Are updates included?",
@@ -168,10 +168,10 @@
       "slug": "insider",
       "name": "Spice & Sail Insider",
       "shortName": "Insider Club",
-      "price": 9,
-      "annualPrice": 79,
-      "priceDisplay": "$9/month",
-      "annualPriceDisplay": "$79/year",
+      "price": 5,
+      "annualPrice": 39,
+      "priceDisplay": "$5/month",
+      "annualPriceDisplay": "$39/year",
       "format": "Travel club membership",
       "tagline": "The map pack, planning kit, self-guided Stone Town walk and priority WhatsApp planning — in one membership.",
       "summary": "A monthly travel club for people planning, repeating or extending a Zanzibar trip. Join by WhatsApp, get your welcome pack, and keep your trip questions in one place.",
@@ -189,14 +189,14 @@
         "digital-products/zanzibar-map-pack/ (full folder)",
         "digital-products/zanzibar-planning-kit/ (full folder)"
       ],
-      "metaTitle": "Insider Travel Club ($9/month) | Spice and Sail",
-      "metaDescription": "Join the Spice and Sail Insider club for $9/month or $79/year: both digital products, a self-guided Stone Town walk, priority WhatsApp planning and briefs.",
+      "metaTitle": "Insider Travel Club ($5/month) | Spice and Sail",
+      "metaDescription": "Join the Spice and Sail Insider club for $5/month or $39/year: both digital products, a self-guided Stone Town walk, priority WhatsApp planning and briefs.",
       "image": "/images/stone-town-guided-walking-tour-zanzibar.jpg",
       "imageAlt": "Travelers exploring the historic narrow stone alleys on a guided Stone Town walking tour",
       "faqs": [
         [
           "How do I join Spice & Sail Insider?",
-          "Message us on WhatsApp to choose the monthly ($9/month) or annual ($79/year) plan. We send a secure DPO or Pesapal payment link, then deliver your welcome pack by email or WhatsApp within 2 hours during business hours."
+          "Message us on WhatsApp to choose the monthly ($5/month) or annual ($39/year) plan. We send a secure DPO or Pesapal payment link, then deliver your welcome pack by email or WhatsApp within 2 hours during business hours."
         ],
         [
           "What is included in the Insider membership?",
@@ -221,8 +221,8 @@
     "id": "B2B-01",
     "slug": "hotel-guest-map",
     "name": "Custom Guest Map for Hotels & Villas",
-    "priceFrom": 149,
-    "priceDisplay": "From $149 per property",
+    "priceFrom": 99,
+    "priceDisplay": "From $99 per property",
     "summary": "A branded Google Maps link sheet and printable guest map showing your property, nearby beaches, restaurants, attractions and our tours — built for your front desk and welcome folder.",
     "includes": [
       "Custom Google Maps link sheet with your property pinned plus our curated nearby places",

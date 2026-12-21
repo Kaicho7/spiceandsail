@@ -18,6 +18,7 @@ Requires ps2pdf (Ghostscript) for PDF output. Pure standard-library Python other
 import csv
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -95,6 +96,51 @@ def ps_escape(text):
     return ascii_clean(text).replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
 
 
+def jpeg_size(data):
+    """Return (width, height) from a JPEG's SOF marker, or None."""
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2):
+            h, w = int.from_bytes(data[i + 5:i + 7], "big"), int.from_bytes(data[i + 7:i + 9], "big")
+            return w, h
+        if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    return None
+
+
+def attraction_photo_map():
+    """Read the site's own attraction -> local photo mapping from .eleventy.js."""
+    path = os.path.join(ROOT, ".eleventy.js")
+    if not os.path.exists(path):
+        return {}
+    text = open(path, encoding="utf-8").read()
+    marker = "const attractionImage = {"
+    start = text.find(marker)
+    if start < 0:
+        return {}
+    end = text.find("};", start)
+    block = text[start + len(marker):end]
+    return {m.group(1): m.group(2) for m in re.finditer(r'"([^"]+)"\s*:\s*"([^"]+)"', block)}
+
+
+ATTRACTION_PHOTOS = attraction_photo_map()
+
+
+def place_photo(place):
+    """A real local photo for this place, or None (never invent a photo)."""
+    for key in (place.get("name"), place.get("title")):
+        filename = ATTRACTION_PHOTOS.get(key) if key else None
+        if filename and os.path.exists(os.path.join(ROOT, "public", "images", filename)):
+            return filename
+    return None
+
+
 def wrap_text(text, width_chars):
     words = ascii_clean(text).split()
     lines, current = [], ""
@@ -120,6 +166,7 @@ class PDFBuilder:
 
     PAGE_W, PAGE_H = 595, 842
     LEFT, RIGHT, TOP, BOTTOM = 50, 545, 790, 62
+    IMAGES_DIR = os.path.join(ROOT, "public", "images")
 
     def __init__(self, footer=FOOTER):
         self.footer = footer
@@ -127,6 +174,7 @@ class PDFBuilder:
         self.ops = []
         self.page_no = 0
         self.y = self.TOP
+        self.images = {}
         self._start_page()
 
     def _start_page(self):
@@ -215,6 +263,81 @@ class PDFBuilder:
         self.ops.append("0 0 0 setrgbcolor")
         self.y = 612
 
+    def _prepared_jpeg(self, filename, target_w=800):
+        """A cached, downscaled copy of a local JPEG at phone-screen resolution."""
+        src = os.path.join(self.IMAGES_DIR, filename)
+        cache_dir = os.path.join(ROOT, "digital-products", ".image-cache")
+        os.makedirs(cache_dir, exist_ok=True)
+        out = os.path.join(cache_dir, f"{os.path.splitext(filename)[0]}-{target_w}.jpg")
+        if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(src):
+            return out
+        with open(src, "rb") as f:
+            data = f.read()
+        size = jpeg_size(data)
+        if not size:
+            return src
+        iw, ih = size
+        h = target_w * ih / iw
+        hexdata = data.hex()
+        ps = [
+            "%!PS-Adobe-3.0",
+            "/DeviceRGB setcolorspace",
+            f"/ImData {len(data)} string def",
+            "currentfile ImData readhexstring pop pop",
+            *[hexdata[i:i + 76] for i in range(0, len(hexdata), 76)],
+            "/Im { ImData } bind def",
+            f"0 0 translate {target_w} {h:.2f} scale",
+            f"<< /ImageType 1 /Width {iw} /Height {ih} /BitsPerComponent 8 "
+            f"/ImageMatrix [{iw} 0 0 -{ih} 0 {ih}] /Filter /DCTDecode /DataSource Im >> image",
+            "showpage",
+            "%%EOF",
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            ps_path = os.path.join(tmp, "img.ps")
+            with open(ps_path, "w", encoding="ascii") as f:
+                f.write("\n".join(ps) + "\n")
+            result = subprocess.run(
+                ["gs", "-q", "-dNOPAUSE", "-dBATCH", "-sDEVICE=jpeg", "-dJPEGQ=78",
+                 "-r72", f"-sOutputFile={out}", ps_path],
+                capture_output=True, text=True,
+            )
+        return out if result.returncode == 0 and os.path.exists(out) else src
+
+    def photo(self, filename, height=96, width=None, caption=None, indent=0):
+        """Embed a real local JPEG (DCTDecode pass-through, no invented images).
+
+        No-op when the file is missing: we never substitute an invented image.
+        """
+        if not filename:
+            return
+        path = self._prepared_jpeg(filename)
+        if not os.path.exists(path):
+            return
+        with open(path, "rb") as f:
+            data = f.read()
+        size = jpeg_size(data)
+        if not size:
+            return
+        iw, ih = size
+        w = width or (self.RIGHT - self.LEFT - indent)
+        self.ensure(height + (14 if caption else 6))
+        if filename not in self.images:
+            self.images[filename] = ("Im%d" % (len(self.images) + 1), data, iw, ih)
+        name, _, iw, ih = self.images[filename]
+        x, y = self.LEFT + indent, self.y - height
+        self.ops.append("gsave")
+        self.ops.append(f"{x} {y} translate {w} {height} scale")
+        self.ops.append("/DeviceRGB setcolorspace")
+        self.ops.append(
+            f"<< /ImageType 1 /Width {iw} /Height {ih} /BitsPerComponent 8 "
+            f"/ImageMatrix [{iw} 0 0 -{ih} 0 {ih}] /Filter /DCTDecode /DataSource {name} >> image"
+        )
+        self.ops.append("grestore")
+        self.y -= height + 4
+        if caption:
+            self.line(caption, size=7.5, color=(0.45, 0.45, 0.45), lead=1.2)
+        self.y -= 4
+
     def divider(self):
         self.ensure(10)
         self.ops.append(f"0.85 0.87 0.88 setrgbcolor {self.LEFT} {self.y:.1f} moveto {self.RIGHT} {self.y:.1f} lineto 0.8 setlinewidth stroke 0 0 0 setrgbcolor")
@@ -227,6 +350,12 @@ class PDFBuilder:
             "%%Pages: %d" % len(self.pages),
             "<< /PageSize [%d %d] >> setpagedevice" % (self.PAGE_W, self.PAGE_H),
         ]
+        for name, data, iw, ih in self.images.values():
+            chunks.append(f"/{name}Data {len(data)} string def")
+            chunks.append(f"currentfile {name}Data readhexstring pop pop")
+            hexdata = data.hex()
+            chunks.extend(hexdata[i:i + 76] for i in range(0, len(hexdata), 76))
+            chunks.append(f"/{name} {{ {name}Data }} bind def")
         for ops in self.pages:
             chunks.extend(ops)
             chunks.append("showpage")
@@ -238,7 +367,7 @@ class PDFBuilder:
             with open(ps_path, "w", encoding="ascii", errors="replace") as f:
                 f.write(ps)
             result = subprocess.run(
-                ["ps2pdf", "-dPDFSETTINGS=/prepress", ps_path, path],
+                ["ps2pdf", "-dPDFSETTINGS=/ebook", ps_path, path],
                 capture_output=True, text=True,
             )
             if result.returncode != 0:
@@ -327,6 +456,7 @@ def build_free_map_pdf():
         "20 favourite places across Stone Town, the beaches and the interior - with one-tap Google Maps links and a 3-day starter route.",
         kicker="FREE EDITION  |  SPICE & SAIL ZANZIBAR",
     )
+    pdf.photo("zanzibar-beach-palm-trees-thatched-huts.jpg", height=140)
     pdf.para("Edition: December 2026. Compiled by the Spice & Sail team in Mbuzini, Zanzibar.", size=9, color=(0.35, 0.35, 0.35))
     pdf.h2("How to use this map")
     pdf.bullet("Tap any 'Open in Google Maps' link on your phone to open the place in the Google Maps app, then save it to a list called Zanzibar.")
@@ -341,7 +471,8 @@ def build_free_map_pdf():
             continue
         pdf.ensure(58)
         pdf.h3(f"{i}. {place['name']} - {place['zone']} ({place['category']})")
-        pdf.para(short(place.get("meta_description") or place.get("description") or "", 190), size=9.5, width=95, gap=1)
+        pdf.photo(place_photo(place), height=76)
+        pdf.para(place.get("meta_description") or place.get("description") or "", size=9.5, width=95, gap=1)
         pdf.link("Open in Google Maps", maps_url(place), size=9, indent=10)
         pdf.space(3)
     pdf.space(10)
@@ -374,7 +505,7 @@ def build_free_map_pdf():
     pdf.bullet("Private airport transfers: from $18 sedan (1-3 passengers) / $35 van (4-6 passengers) to Stone Town.")
     pdf.para("Full details, inclusions and live rates are published on spiceandsail.com. Message us on WhatsApp to check availability before you pay.", size=9.5, gap=2)
     pdf.h2("Want all 56 places?")
-    pdf.para("The Zanzibar Interactive Map Pack ($19) includes all 56 places from our island directory, six zone-by-zone Google Maps CSV sheets, 3-, 5- and 7-day route lists, transfer prices and 12 months of updates.", size=10)
+    pdf.para("The Zanzibar Interactive Map Pack ($9) includes all 56 places from our island directory, six zone-by-zone Google Maps CSV sheets, 3-, 5- and 7-day route lists, transfer prices and 12 months of updates.", size=10)
     pdf.link("View the Map Pack", SITE + "/guides/zanzibar-map-pack/")
     pdf.link("Plan your trip with our team", SITE + "/custom-itinerary/")
     pdf.space(6)
@@ -419,6 +550,7 @@ def build_map_pack():
         "56 places across Unguja and Pemba, six zone-by-zone Google Maps link sheets, 3/5/7-day routes and published transfer prices.",
         kicker="SPICE & SAIL ZANZIBAR  |  EDITION DECEMBER 2026",
     )
+    pdf.photo("aerial-beach-zanzibar-turquoise-water.jpg", height=140)
     pdf.para("Thank you for supporting a locally owned Zanzibar operator. This pack is built from the same island directory our Mbuzini team uses to plan guest trips.", size=10)
     pdf.h2("What is in this pack")
     pdf.bullet("This PDF: all 56 places grouped into six planning zones, each with a clickable Google Maps search link.")
@@ -441,7 +573,8 @@ def build_map_pack():
         for place in places:
             pdf.ensure(60)
             pdf.h3(f"{place['name']}  ({place['category']})")
-            pdf.para(short(place.get("meta_description") or place.get("description") or "", 200), size=9.3, width=96, gap=1)
+            pdf.photo(place_photo(place), height=84)
+            pdf.para(place.get("description") or place.get("meta_description") or "", size=9.3, width=96, gap=1)
             pdf.link("Open in Google Maps", maps_url(place), size=8.8, indent=10)
             pdf.space(2)
 
@@ -664,6 +797,7 @@ def build_planning_kit():
         "A practical framework for planning a 3, 5 or 7-day Zanzibar trip, with editable worksheets, published rates and a Swahili phrasebook.",
         kicker="SPICE & SAIL ZANZIBAR  |  EDITION DECEMBER 2026",
     )
+    pdf.photo("sunset-boats-palm-trees-zanzibar.jpg", height=140)
     pdf.para("This kit is a set of planning worksheets and reference pages. It does not book anything for you - it helps you build a realistic plan, budget and packing list before you pay deposits.", size=10)
     pdf.h2("What is in this kit")
     pdf.bullet("This PDF: planning frameworks, seasons, a booking timeline, budget guidance, published rates and etiquette.")
@@ -829,6 +963,7 @@ def build_insider():
         "Your travel club pack: both digital products, a self-guided Stone Town walk, priority WhatsApp planning and a monthly Island Brief.",
         kicker="SPICE & SAIL ZANZIBAR  |  INSIDER CLUB",
     )
+    pdf.photo("stone-town-guided-walking-tour-zanzibar.jpg", height=140)
     pdf.para("Karibu! Thank you for joining Spice & Sail Insider. You are now part of a small club of travellers who plan Zanzibar with our Mbuzini team directly.", size=10.5)
     pdf.h2("What is included in your membership")
     pdf.bullet("Zanzibar Interactive Map Pack - all 56 places, six zone CSV link sheets, 3/5/7-day routes and transfer prices (in the zanzibar-map-pack folder).")
@@ -843,7 +978,7 @@ def build_insider():
     pdf.bullet("Fill in the Planning Kit itinerary and budget sheets as your plans firm up.")
     pdf.bullet("Use the Stone Town Self-Guided Walk on a morning when you want to explore at your own pace.")
     pdf.h2("Membership and renewals")
-    pdf.bullet("Monthly plan: $9 per month. Annual plan: $79 per year.")
+    pdf.bullet("Monthly plan: $5 per month. Annual plan: $39 per year.")
     pdf.bullet("Founding-member pricing stays locked while your membership remains active.")
     pdf.bullet("To cancel, message us on WhatsApp before your next renewal. Your membership stays active until the end of the period you have paid for.")
     pdf.h2("Contact")
@@ -863,6 +998,7 @@ def build_insider():
         "A half-day route through Stone Town's waterfront, alleys, markets and heritage sites - with Google Maps links and practical tips.",
         kicker="SPICE & SAIL INSIDER  |  STONE TOWN",
     )
+    pdf.photo("stone-town-cannons-sea-boat-tour.jpg", height=140)
     pdf.para("Allow 3-4 hours for the walking route, or a full day if you add a boat trip to Prison Island and Nakupenda sandbank. Start early to beat the heat and cruise-ship crowds.", size=10)
     pdf.h2("Before you start")
     pdf.bullet("Wear comfortable walking shoes - Stone Town's alleys are uneven coral stone.")
@@ -876,7 +1012,8 @@ def build_insider():
             continue
         pdf.ensure(64)
         pdf.h3(f"{i}. {place['name']} ({place['zone']})")
-        pdf.para(short(place.get("description") or place.get("meta_description") or "", 240), size=9.4, width=96, gap=1)
+        pdf.photo(place_photo(place), height=84)
+        pdf.para(place.get("description") or place.get("meta_description") or "", size=9.4, width=96, gap=1)
         pdf.link("Open in Google Maps", maps_url(place), size=8.8, indent=10)
         pdf.space(2)
     pdf.h2("Suggested half-day timing")
