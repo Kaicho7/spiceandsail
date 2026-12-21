@@ -25,13 +25,54 @@ og_image: "/images/aerial-beach-zanzibar-turquoise-water.jpg"
     <div class="container" style="position: relative; z-index: 1; max-width: 900px;">
       <span class="card-badge" style="background: var(--dct-gold, #D4AF37); color: #0C1A24;">Guides &amp; Digital Tools</span>
       <h1>Zanzibar Maps, Planning Kits &amp; Insider Club</h1>
-      <p style="font-size: 1.1rem; max-width: 720px;">Plan your own Zanzibar trip with the places, routes and worksheets our Mbuzini team uses — starting with a free Google Map, or upgrade to the full Map Pack, Planning Kit and Insider club.</p>
+      <p style="font-size: 1.1rem; max-width: 720px;">Plan your own Zanzibar trip with the places, routes and worksheets our Mbuzini team uses. Pick the right option in seconds — most guests start with the free map or the $15 bundle.</p>
       <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem;">
-        <a href="/guides/free-zanzibar-map/" class="btn btn-accent btn-lg">Get the free Zanzibar map</a>
-        <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! I have a question about your Zanzibar maps and planning tools.' | urlencode }}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg" data-sns-event="whatsapp_shop_click" data-sns-funnel="general" data-sns-label="Guides hub WhatsApp">Ask us on WhatsApp</a>
+        <a href="/guides/free-zanzibar-map/" class="btn btn-accent btn-lg" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Hub hero free map">Get the free map</a>
+        <a href="#products" class="btn btn-secondary btn-lg" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Hub hero browse products">See products &amp; prices</a>
       </div>
+      <p style="margin-top: 0.85rem; font-size: 0.88rem; color: rgba(255,255,255,0.84);">No card details on this website. Secure DPO/Pesapal link sent by WhatsApp or email.</p>
+      <nav aria-label="Guide sections" style="margin-top: 1rem; display:flex; flex-wrap:wrap; gap:0.45rem 0.9rem; font-size:0.88rem;">
+        <a href="#choose" style="color:rgba(255,255,255,0.92); text-decoration:underline;">Choose in 10 seconds</a>
+        <a href="#products" style="color:rgba(255,255,255,0.92); text-decoration:underline;">Products</a>
+        <a href="#how-it-works" style="color:rgba(255,255,255,0.92); text-decoration:underline;">How it works</a>
+        <a href="#b2b" style="color:rgba(255,255,255,0.92); text-decoration:underline;">For hotels</a>
+        <a href="#faq" style="color:rgba(255,255,255,0.92); text-decoration:underline;">FAQ</a>
+      </nav>
     </div>
   </header>
+
+  <section class="section" id="choose" style="padding-bottom: 0;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 1.25rem;">
+        <p class="section-kicker">Choose in 10 seconds</p>
+        <h2 class="section-title">What do you need?</h2>
+        <p class="section-description">One clear starting point — no account, no card form on this website.</p>
+      </div>
+      <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; padding: 0;">
+        <a class="card reveal" href="/guides/free-zanzibar-map/" style="text-decoration:none; color:inherit;" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Choose free map">
+          <div class="card-content" style="padding:1.1rem;">
+            <span class="card-badge badge-package">Free</span>
+            <h3 class="card-title" style="font-size:1.1rem; margin-top:0.35rem;">Just want a map</h3>
+            <p class="card-description" style="margin-bottom:0;">20 places + Google Maps links. Download now.</p>
+          </div>
+        </a>
+        <a class="card reveal" href="/guides/zanzibar-explorer-bundle/" style="text-decoration:none; color:inherit; border:2px solid var(--dct-gold, #D4AF37);" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Choose bundle">
+          <div class="card-content" style="padding:1.1rem;">
+            <span class="card-badge" style="background:var(--dct-gold,#D4AF37); color:#0C1A24;">Best value · $15</span>
+            <h3 class="card-title" style="font-size:1.1rem; margin-top:0.35rem;">Plan the whole trip</h3>
+            <p class="card-description" style="margin-bottom:0;">Map Pack + Planning Kit together. Save $6.</p>
+          </div>
+        </a>
+        <a class="card reveal" href="#products" style="text-decoration:none; color:inherit;" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Choose compare">
+          <div class="card-content" style="padding:1.1rem;">
+            <span class="card-badge badge-marine">Compare</span>
+            <h3 class="card-title" style="font-size:1.1rem; margin-top:0.35rem;">I want one specific tool</h3>
+            <p class="card-description" style="margin-bottom:0;">See Map Pack, Planning Kit and Insider side by side.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <section class="section">
     <div class="container">
@@ -43,33 +84,34 @@ og_image: "/images/aerial-beach-zanzibar-turquoise-water.jpg"
             <p style="margin: 0; color: var(--wood-soft); line-height: 1.65;">A printable one-page PDF with 20 of our favourite places across Stone Town, the beaches and the interior — each with a one-tap Google Maps link. No payment needed.</p>
           </div>
           <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-            <a href="/guides/free-zanzibar-map/" class="btn btn-primary">Get the free map</a>
-            <a href="{{ freeMap.pdfPath }}" class="btn btn-outline" download>Download PDF</a>
+            <a href="/guides/free-zanzibar-map/" class="btn btn-primary" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Hub free map details">Get the free map</a>
+            <a href="{{ freeMap.pdfPath }}" class="btn btn-outline" download data-sns-event="file_download" data-sns-funnel="shop" data-sns-label="Hub free map pdf">Download PDF (free)</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section section-alt" id="products">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">Paid Downloads &amp; Membership</span>
         <h2>Plan Faster, See More</h2>
-        <p class="section-subtitle">Every product is delivered manually by our team after payment — PDFs and CSV sheets you can keep and use offline. Order on WhatsApp and we send the payment link.</p>
+        <p class="section-subtitle">Delivered manually by our team after payment (PDF/CSV/ZIP). Order on WhatsApp, pay by secure link, receive within 2 hours (06:00–23:00 EAT).</p>
       </div>
       <div class="cards-grid">
         {% for product in digitalProducts.products %}
-        <article class="card reveal" style="display: flex; flex-direction: column;">
+        <article class="card reveal" style="display: flex; flex-direction: column;{% if product.id == 'DIG-03' %} border: 2px solid var(--dct-gold, #D4AF37); box-shadow: 0 8px 24px rgba(12,26,36,0.08);{% endif %}">
           <div class="card-image" style="aspect-ratio: 16/10; overflow: hidden;">
             <img src="{{ product.image }}" alt="{{ product.imageAlt }}" loading="lazy">
           </div>
           <div class="card-content" style="padding: 1.35rem; display: flex; flex-direction: column; flex: 1;">
             <span class="card-badge {% if product.id == 'DIG-01' %}badge-marine{% elif product.id == 'DIG-02' %}badge-cultural{% elif product.id == 'DIG-03' %}badge-package{% else %}badge-safari{% endif %}">
-              {% if product.id == 'DIG-01' %}Interactive Map Pack{% elif product.id == 'DIG-02' %}Planning Kit{% elif product.id == 'DIG-03' %}Bundle · Save $9{% else %}Membership{% endif %}
+              {% if product.id == 'DIG-01' %}Interactive Map Pack{% elif product.id == 'DIG-02' %}Planning Kit{% elif product.id == 'DIG-03' %}Best value · Save $6{% else %}Membership{% endif %}
             </span>
             <h3 class="card-title" style="margin-bottom: 0.5rem;"><a href="/guides/{{ product.slug }}/">{{ product.name }}</a></h3>
-            <p style="color: var(--wood-soft); line-height: 1.6; margin-bottom: 1rem;">{{ product.tagline }}</p>
+            <p style="color: var(--wood-soft); line-height: 1.6; margin-bottom: 0.6rem;">{{ product.tagline }}</p>
+            <p style="margin: 0 0 0.9rem; font-size: 0.84rem; color: var(--muted);"><strong style="color:var(--wood);">Best for:</strong> {% if product.id == 'DIG-01' %}navigating places on the ground.{% elif product.id == 'DIG-02' %}planning days, budget and packing.{% elif product.id == 'DIG-03' %}most travellers — map + planning in one.{% else %}ongoing local help before and during your trip.{% endif %}</p>
             <ul style="list-style: none; padding: 0; margin: 0 0 1.25rem; font-size: 0.9rem; color: var(--wood-soft); line-height: 1.55;">
               {% for item in product.includes %}
               {% if loop.index <= 3 %}<li style="padding-left: 1.15rem; position: relative; margin-bottom: 0.4rem;"><span aria-hidden="true" style="position: absolute; left: 0; color: var(--palm-text); font-weight: 700;">✓</span>{{ item }}</li>{% endif %}
@@ -83,8 +125,8 @@ og_image: "/images/aerial-beach-zanzibar-turquoise-water.jpg"
                 {% if product.annualPrice %}<span style="display: block; font-size: 0.8rem; color: var(--muted);">or {{ product.annualPriceDisplay }}</span>{% endif %}
               </div>
               <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                <a href="/guides/{{ product.slug }}/" class="btn btn-outline btn-sm">Details</a>
-                <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ ('Jambo Spice & Sail! I would like to order the ' + product.name + ' (' + product.priceDisplay + '). Please send the payment link.') | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-sns-event="whatsapp_shop_click" data-sns-funnel="general" data-sns-label="Hub order {{ product.slug }}">Order</a>
+                <a href="/guides/{{ product.slug }}/" class="btn btn-outline btn-sm" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Hub details {{ product.slug }}">View details</a>
+                <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ ('Jambo Spice & Sail! I would like to order the ' + product.name + ' (' + product.priceDisplay + '). Please send the payment link.') | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-sns-event="whatsapp_shop_click" data-sns-funnel="shop" data-sns-label="Hub order {{ product.slug }}">Order on WhatsApp</a>
               </div>
             </div>
           </div>
@@ -97,7 +139,7 @@ og_image: "/images/aerial-beach-zanzibar-turquoise-water.jpg"
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="b2b">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">For Hotels, Villas &amp; Guesthouses</span>
@@ -117,7 +159,7 @@ og_image: "/images/aerial-beach-zanzibar-turquoise-water.jpg"
           <div style="background: #f6fafb; border-radius: 10px; padding: 1.25rem;">
             <h3 style="margin-top: 0; font-size: 1.15rem;">Put your property on the map</h3>
             <p style="color: var(--wood-soft); line-height: 1.6;">We build the guest map around your property, your logo and the places your guests ask about most. Tell us your location, room count and how you want to share it.</p>
-            <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! I would like a quote for the Custom Guest Map for my hotel or villa.' | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary" data-sns-event="whatsapp_shop_click" data-sns-funnel="general" data-sns-label="B2B guest map">Request a B2B quote</a>
+            <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! I would like a quote for the Custom Guest Map for my hotel or villa.' | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary" data-sns-event="whatsapp_shop_click" data-sns-funnel="shop" data-sns-label="B2B guest map">Request a B2B quote</a>
             <p style="font-size: 0.85rem; color: var(--muted); margin: 0.75rem 0 0;">Already a partner hotel? Mention your property name and we will check your existing package.</p>
           </div>
         </div>
@@ -125,11 +167,12 @@ og_image: "/images/aerial-beach-zanzibar-turquoise-water.jpg"
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section section-alt" id="how-it-works">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">How It Works</span>
         <h2>WhatsApp-First Ordering &amp; Delivery</h2>
+        <p class="section-subtitle">Three simple steps. No account, no card form on this website.</p>
       </div>
       <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
         <article class="card reveal"><div class="card-content" style="padding: 1.35rem;">
@@ -152,7 +195,7 @@ og_image: "/images/aerial-beach-zanzibar-turquoise-water.jpg"
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="faq">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">Questions</span>

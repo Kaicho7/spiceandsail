@@ -24,13 +24,15 @@ og_image: "/images/zanzibar-beach-palm-trees-thatched-huts.jpg"
   <header class="page-header" style="position: relative; isolation: isolate; overflow: hidden; text-align: left;">
     <img class="page-header-bg-image" src="{{ 'zanzibar-beach-palm-trees-thatched-huts.jpg' | cdnFile }}" alt="{{ 'zanzibar-beach-palm-trees-thatched-huts.jpg' | canonicalAlt }}" loading="eager" fetchpriority="high" style="opacity: 0.34;">
     <div class="container" style="position: relative; z-index: 1; max-width: 900px;">
+      <p style="margin:0 0 0.65rem;"><a href="/guides/" style="color:rgba(255,255,255,0.88); text-decoration:underline; font-size:0.92rem;">← All guides &amp; tools</a></p>
       <span class="card-badge" style="background: var(--dct-gold, #D4AF37); color: #0C1A24;">Free Download · No Payment</span>
       <h1>Free Zanzibar Google Map (20 Places)</h1>
-      <p style="font-size: 1.1rem; max-width: 720px;">A printable one-page PDF with 20 of our favourite places across Stone Town, the beaches and the interior — each with a one-tap Google Maps link, zone notes and a 3-day starter route.</p>
+      <p style="font-size: 1.1rem; max-width: 720px;">A printable one-page PDF with 20 favourite places, one-tap Google Maps links and a 3-day starter route. Download instantly — no email required.</p>
       <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem;">
-        <a href="{{ freeMap.pdfPath }}" class="btn btn-accent btn-lg" download>Download the free map (PDF)</a>
-        <a href="#map-form" class="btn btn-secondary btn-lg">Email or WhatsApp it to me</a>
+        <a href="{{ freeMap.pdfPath }}" class="btn btn-accent btn-lg" download data-sns-event="file_download" data-sns-funnel="shop" data-sns-label="Free map hero download">Download free PDF now</a>
+        <a href="#map-form" class="btn btn-secondary btn-lg" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Free map jump to form">Send it to my email/WhatsApp</a>
       </div>
+      <p style="margin-top: 0.85rem; font-size: 0.88rem; color: rgba(255,255,255,0.84);">Want all 56 places? <a href="/guides/zanzibar-map-pack/" style="color:#fff; text-decoration:underline;">See the full Map Pack ($9)</a>.</p>
     </div>
   </header>
 
@@ -78,9 +80,9 @@ og_image: "/images/zanzibar-beach-palm-trees-thatched-huts.jpg"
         </div>
 
         <div id="map-form" class="card" style="padding: 1.5rem;">
-          <span class="card-badge badge-marine">Send it to me</span>
-          <h3 style="margin: 0.35rem 0 0.5rem; font-size: 1.3rem;">Email or WhatsApp me the free map</h3>
-          <p style="color: var(--wood-soft); line-height: 1.6; margin-bottom: 1rem;">Leave your details and our team will send the PDF within 2 hours during business hours (every day, 06:00–23:00 EAT). You can also just use the download button above.</p>
+          <span class="card-badge badge-marine">Option 2 · Takes 20 seconds</span>
+          <h3 style="margin: 0.35rem 0 0.5rem; font-size: 1.3rem;">Send the free map to me</h3>
+          <p style="color: var(--wood-soft); line-height: 1.6; margin-bottom: 1rem;">We’ll send the PDF by email or WhatsApp within 2 hours (06:00–23:00 EAT, every day). No payment, no spam.</p>
           <form class="free-map-form" name="free-map-request" method="POST" action="/api/lead">
             <div class="form-group" style="margin-bottom: 0.85rem;">
               <label for="map-name">Your name</label>
@@ -121,15 +123,15 @@ og_image: "/images/zanzibar-beach-palm-trees-thatched-huts.jpg"
             <p style="margin: 0; color: var(--wood-soft); line-height: 1.65;">The <a href="/guides/zanzibar-map-pack/">{{ mapPack.name }}</a> adds every attraction, dive centre, kite school and food stop from our directory, plus 3-, 5- and 7-day route lists and a transfer price cheat sheet. Or get both downloads in the <a href="/guides/zanzibar-explorer-bundle/">Explorer Bundle</a> for {{ (digitalProducts.products | findBySlug('zanzibar-explorer-bundle')).priceDisplay }}.</p>
           </div>
           <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-            <a href="/guides/zanzibar-map-pack/" class="btn btn-primary">See the Map Pack</a>
-            <a href="/guides/" class="btn btn-outline">All guides &amp; tools</a>
+            <a href="/guides/zanzibar-map-pack/" class="btn btn-primary" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Free map upsell map pack">See the Map Pack ($9)</a>
+            <a href="/guides/zanzibar-explorer-bundle/" class="btn btn-outline" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Free map upsell bundle">Get the Bundle ($15)</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section section-alt" id="faq">
     <div class="container" style="max-width: 820px;">
       <div class="section-header reveal">
         <span class="section-tag">Questions</span>

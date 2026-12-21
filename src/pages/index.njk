@@ -571,7 +571,7 @@ alternate_nl: "https://spiceandsail.com/nl/"
             <p class="card-description">20 of our favourite places across Stone Town, the beaches and the interior — with one-tap Google Maps links in a printable PDF.</p>
             <div class="card-footer">
               <span class="card-price">Free</span>
-              <a href="/guides/free-zanzibar-map/" class="btn btn-primary btn-sm">Get the map</a>
+              <a href="/guides/free-zanzibar-map/" class="btn btn-primary btn-sm" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Home free map">Get the free map</a>
             </div>
           </div>
         </article>
@@ -582,7 +582,7 @@ alternate_nl: "https://spiceandsail.com/nl/"
             <p class="card-description">All 56 places from our island directory, six zone-by-zone Google Maps link sheets, three route plans and a transfer price cheat sheet.</p>
             <div class="card-footer">
               <span class="card-price">{{ dpMap.priceDisplay }}</span>
-              <a href="/guides/zanzibar-map-pack/" class="btn btn-primary btn-sm">View Map Pack</a>
+              <a href="/guides/zanzibar-map-pack/" class="btn btn-primary btn-sm" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Home map pack">View Map Pack</a>
             </div>
           </div>
         </article>
@@ -593,7 +593,7 @@ alternate_nl: "https://spiceandsail.com/nl/"
             <p class="card-description">Editable itinerary planner, budget spreadsheet pre-loaded with published rates, packing checklist and Swahili phrasebook.</p>
             <div class="card-footer">
               <span class="card-price">{{ dpKit.priceDisplay }}</span>
-              <a href="/guides/zanzibar-planning-kit/" class="btn btn-primary btn-sm">View Planning Kit</a>
+              <a href="/guides/zanzibar-planning-kit/" class="btn btn-primary btn-sm" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Home planning kit">View Planning Kit</a>
             </div>
           </div>
         </article>
@@ -604,14 +604,14 @@ alternate_nl: "https://spiceandsail.com/nl/"
             <p class="card-description">Both digital products, a self-guided Stone Town walk, priority WhatsApp planning and a monthly island brief. {{ dpInsider.priceDisplay }} or {{ dpInsider.annualPriceDisplay }}.</p>
             <div class="card-footer">
               <span class="card-price">{{ dpInsider.priceDisplay }}</span>
-              <a href="/guides/insider/" class="btn btn-primary btn-sm">Join Insider</a>
+              <a href="/guides/insider/" class="btn btn-primary btn-sm" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Home insider">Join Insider</a>
             </div>
           </div>
         </article>
       </div>
       <p class="view-all reveal" style="text-align:center; margin-top:2rem;">
-        <a href="/guides/" class="btn btn-accent btn-lg">Browse all guides &amp; tools →</a>
-        <span style="display:block;margin-top:0.75rem;font-size:0.9rem;color:var(--wood-soft);">Or save {{ dpBundle.compareAt - dpBundle.price }} with the <a href="/guides/zanzibar-explorer-bundle/">{{ dpBundle.name }}</a> — {{ dpBundle.priceDisplay }} for both products.</span>
+        <a href="/guides/zanzibar-explorer-bundle/" class="btn btn-accent btn-lg" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Home bundle">Get the Bundle — {{ dpBundle.priceDisplay }} <span style="font-weight:400; opacity:0.9;">(save ${{ dpBundle.compareAt - dpBundle.price }})</span></a>
+        <span style="display:block;margin-top:0.75rem;font-size:0.9rem;color:var(--wood-soft);">Or <a href="/guides/" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Home browse guides">browse all guides &amp; tools</a> · start with the <a href="/guides/free-zanzibar-map/" data-sns-event="guide_cta_click" data-sns-funnel="shop" data-sns-label="Home free map secondary">free map</a>.</span>
       </p>
     </div>
   </section>
