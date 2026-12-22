@@ -790,6 +790,7 @@
         card.appendChild(h('div', { class: 'meta', text: d.message || t('pay_zero') }));
       }
       var actions = h('div', { class: 'sns3-actions' });
+      var notesList = null;
       (d.paymentLinks || []).forEach(function (lnk) {
         if (!lnk || !isSafePaymentUrl(lnk.url)) return;
         actions.appendChild(h('a', {
@@ -800,9 +801,16 @@
           text: (lnk.icon ? lnk.icon + ' ' : '') + (lnk.name || t('pay_btn')),
           onclick: function () { track('payment_link', { provider: lnk.provider || 'unknown', service: slug }); }
         }));
+        if (!notesList && Array.isArray(lnk.instructions) && lnk.instructions.length) {
+          notesList = h('ul', { class: 'meta', style: 'margin:0.65rem 0 0;padding-left:1.15rem;line-height:1.45' });
+          lnk.instructions.forEach(function (step) {
+            notesList.appendChild(h('li', { text: step }));
+          });
+        }
       });
       actions.appendChild(h('button', { class: 'sns3-btn sm ghost', type: 'button', text: '📩 ' + t('send_enquiry'), onclick: function () { leadForm(); } }));
       card.appendChild(actions);
+      if (notesList) card.appendChild(notesList);
       log.appendChild(h('div', { class: 'sns3-row bot' }, [h('div', { class: 'sns3-b', style: 'max-width:100%;width:100%;background:transparent;padding:0' }, [card])]));
       scrollDown();
       chips([

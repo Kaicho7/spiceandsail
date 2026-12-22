@@ -1201,57 +1201,148 @@
       ? 'Pay ' + paymentData.depositPercent + '% deposit (' + paymentData.depositAmount + ' USD) to confirm'
       : 'Zero deposit required — pay driver on arrival';
     
-    var linksHtml = links.map(function(link) {
-      var isManual = link.manual || false;
-      var primaryClass = link.primary ? ' primary' : '';
-      var supportsText = link.supports ? link.supports.join(', ') : '';
-      return '<button type="button" class="sns-payment-option' + primaryClass + '" data-url="' + (link.url || '') + '" data-manual="' + isManual + '" data-provider="' + link.provider + '">' +
-        '<span class="sns-payment-icon">' + (link.icon || '💳') + '</span>' +
-        '<div class="sns-payment-info">' +
-          '<strong class="sns-payment-name">' + link.name + '</strong>' +
-          '<span class="sns-payment-desc">' + link.description + '</span>' +
-          '<span class="sns-payment-supports">Supports: ' + supportsText + '</span>' +
-        '</div>' +
-        '<span class="sns-payment-arrow">→</span>' +
-      '</button>';
-    }).join('');
-    
-    modal.innerText = 
-      '<div class="sns-payment-backdrop" onclick="document.getElementById(\'sns-payment-modal\').remove()"></div>' +
-      '<div class="sns-payment-panel" role="document">' +
-        '<div class="sns-payment-header">' +
-          '<h3 id="payment-modal-title">Secure Payment Options</h3>' +
-          '<button class="sns-payment-close" onclick="document.getElementById(\'sns-payment-modal\').remove()" aria-label="Close">×</button>' +
-        '</div>' +
-        '<div class="sns-payment-body">' +
-          '<p class="sns-payment-deposit">' + depositText + '</p>' +
-          '<p class="sns-payment-total">Total: ' + paymentData.totalAmount + ' USD</p>' +
-          '<p class="sns-payment-service">' + paymentData.serviceName + '</p>' +
-          '<div class="sns-payment-options">' + linksHtml + '</div>' +
-          '<p class="sns-payment-note">You will be redirected to the provider\'s secure payment page. All payments are in USD. Mobile money payments are converted at current rates.</p>' +
-          '<p class="sns-payment-whatsapp-fallback">Prefer WhatsApp? <a href="https://wa.me/255707939265?text=' + encodeURIComponent('Jambo Spice & Sail! Please send me the payment link for my ' + paymentData.serviceName + ' booking (Ref: ' + paymentData.bookingRef + ').') + '" target="_blank" rel="noopener">💬 Message our team on WhatsApp</a> for a direct payment link.</p>' +
-        '</div>' +
-      '</div>';
-    
+    function isSafePaymentUrl(raw) {
+      if (!raw || typeof raw !== 'string') return false;
+      try {
+        var u = new URL(raw, window.location.origin);
+        return u.protocol === 'https:' || u.protocol === 'http:';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function closePaymentModal() {
+      modal.remove();
+      document.body.style.overflow = '';
+    }
+
+    var backdrop = document.createElement('div');
+    backdrop.className = 'sns-payment-backdrop';
+    backdrop.addEventListener('click', closePaymentModal);
+
+    var panel = document.createElement('div');
+    panel.className = 'sns-payment-panel';
+    panel.setAttribute('role', 'document');
+
+    var header = document.createElement('div');
+    header.className = 'sns-payment-header';
+    var titleEl = document.createElement('h3');
+    titleEl.id = 'payment-modal-title';
+    titleEl.textContent = 'Secure Payment Options';
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'sns-payment-close';
+    closeBtn.setAttribute('aria-label', 'Close');
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', closePaymentModal);
+    header.appendChild(titleEl);
+    header.appendChild(closeBtn);
+
+    var bodyEl = document.createElement('div');
+    bodyEl.className = 'sns-payment-body';
+
+    var depositEl = document.createElement('p');
+    depositEl.className = 'sns-payment-deposit';
+    depositEl.textContent = depositText;
+    bodyEl.appendChild(depositEl);
+
+    var totalEl = document.createElement('p');
+    totalEl.className = 'sns-payment-total';
+    totalEl.textContent = 'Total: ' + paymentData.totalAmount + ' USD';
+    bodyEl.appendChild(totalEl);
+
+    var serviceEl = document.createElement('p');
+    serviceEl.className = 'sns-payment-service';
+    serviceEl.textContent = paymentData.serviceName || '';
+    bodyEl.appendChild(serviceEl);
+
+    var optionsEl = document.createElement('div');
+    optionsEl.className = 'sns-payment-options';
+
+    (links || []).forEach(function (link) {
+      if (!link || !isSafePaymentUrl(link.url)) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sns-payment-option' + (link.primary ? ' primary' : '');
+
+      var iconEl = document.createElement('span');
+      iconEl.className = 'sns-payment-icon';
+      iconEl.textContent = link.icon || '💳';
+      btn.appendChild(iconEl);
+
+      var infoEl = document.createElement('div');
+      infoEl.className = 'sns-payment-info';
+      var nameEl = document.createElement('strong');
+      nameEl.className = 'sns-payment-name';
+      nameEl.textContent = link.name || '';
+      infoEl.appendChild(nameEl);
+
+      var descEl = document.createElement('span');
+      descEl.className = 'sns-payment-desc';
+      descEl.textContent = link.description || '';
+      infoEl.appendChild(descEl);
+
+      var supportsEl = document.createElement('span');
+      supportsEl.className = 'sns-payment-supports';
+      supportsEl.textContent = 'Supports: ' + (Array.isArray(link.supports) ? link.supports.join(', ') : '');
+      infoEl.appendChild(supportsEl);
+
+      if (Array.isArray(link.instructions) && link.instructions.length) {
+        var instrList = document.createElement('ul');
+        instrList.className = 'sns-payment-instructions';
+        link.instructions.forEach(function (step) {
+          var li = document.createElement('li');
+          li.textContent = step;
+          instrList.appendChild(li);
+        });
+        infoEl.appendChild(instrList);
+      }
+
+      btn.appendChild(infoEl);
+
+      var arrowEl = document.createElement('span');
+      arrowEl.className = 'sns-payment-arrow';
+      arrowEl.textContent = '→';
+      btn.appendChild(arrowEl);
+
+      btn.addEventListener('click', function () {
+        var openNewTab = Boolean(link.manual || link.hostedPage || link.provider === 'whatsapp');
+        if (openNewTab) {
+          window.open(link.url, '_blank', 'noopener,noreferrer');
+        } else {
+          window.location.href = link.url;
+        }
+        if (!link.hostedPage) closePaymentModal();
+      });
+
+      optionsEl.appendChild(btn);
+    });
+    bodyEl.appendChild(optionsEl);
+
+    var noteEl = document.createElement('p');
+    noteEl.className = 'sns-payment-note';
+    noteEl.textContent = 'You will be redirected to the provider\'s secure payment page. All payments are in USD. Mobile money payments are converted at current rates.';
+    bodyEl.appendChild(noteEl);
+
+    var waWrap = document.createElement('p');
+    waWrap.className = 'sns-payment-whatsapp-fallback';
+    waWrap.appendChild(document.createTextNode('Prefer WhatsApp? '));
+    var waAnchor = document.createElement('a');
+    waAnchor.href = 'https://wa.me/255707939265?text=' + encodeURIComponent('Jambo Spice & Sail! Please send me the payment link for my ' + (paymentData.serviceName || '') + ' booking (Ref: ' + (paymentData.bookingRef || '') + ').');
+    waAnchor.target = '_blank';
+    waAnchor.rel = 'noopener noreferrer';
+    waAnchor.textContent = '💬 Message our team on WhatsApp';
+    waWrap.appendChild(waAnchor);
+    waWrap.appendChild(document.createTextNode(' for a direct payment link.'));
+    bodyEl.appendChild(waWrap);
+
+    panel.appendChild(header);
+    panel.appendChild(bodyEl);
+    modal.appendChild(backdrop);
+    modal.appendChild(panel);
+
     document.body.appendChild(modal);
     document.body.style.overflow = 'hidden';
-    
-    // Add click handlers
-    modal.querySelectorAll('.sns-payment-option').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var url = btn.getAttribute('data-url');
-        var isManual = btn.getAttribute('data-manual') === 'true';
-        var provider = btn.getAttribute('data-provider');
-        
-        if (isManual || provider === 'whatsapp') {
-          window.open(url, '_blank', 'noopener,noreferrer');
-        } else {
-          window.location.href = url;
-        }
-        modal.remove();
-        document.body.style.overflow = '';
-      });
-    });
   }
 
   /* Export to global scope */

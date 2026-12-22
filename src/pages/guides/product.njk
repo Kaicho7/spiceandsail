@@ -38,7 +38,7 @@ eleventyComputed:
         <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ waOrder | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg" data-sns-event="whatsapp_shop_click" data-sns-funnel="shop" data-sns-label="Product hero order {{ product.slug }}">Order on WhatsApp — {{ product.priceDisplay }}</a>
         <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ waQuestion | urlencode }}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg" data-sns-event="whatsapp_shop_click" data-sns-funnel="shop" data-sns-label="Product question {{ product.slug }}">Ask a question</a>
       </div>
-      <p style="margin-top: 0.85rem; font-size: 0.88rem; color: rgba(255,255,255,0.84); max-width: 720px;">No card details on this website. We send a secure DPO/Pesapal link, then deliver within 2 hours (06:00–23:00 EAT).</p>
+      <p style="margin-top: 0.85rem; font-size: 0.88rem; color: rgba(255,255,255,0.84); max-width: 720px;">No card details on this website. We send a secure Pesapal link (USD, ~3.5% processing surcharge applies), then deliver within 2 hours (06:00–23:00 EAT).</p>
       <nav aria-label="On this page" style="margin-top: 1rem; display:flex; flex-wrap:wrap; gap:0.45rem 0.9rem; font-size:0.88rem;">
         <a href="#whats-included" style="color:rgba(255,255,255,0.92); text-decoration:underline;">What's included</a>
         <a href="#how-it-works" style="color:rgba(255,255,255,0.92); text-decoration:underline;">How ordering works</a>
@@ -187,7 +187,7 @@ eleventyComputed:
         <div class="booking-card">
           <div class="price">{{ product.priceDisplay }}{% if product.compareAt %} <span style="font-size: 0.95rem; font-weight: 500; opacity: 0.7; text-decoration: line-through;">{{ product.compareAtDisplay }}</span>{% endif %}</div>
           <h3>Order {{ product.shortName }}</h3>
-          <p style="opacity: 0.8; margin-bottom: 1.25rem;">Message us on WhatsApp to confirm your order and receive a secure DPO or Pesapal payment link. Files are sent within 2 hours during business hours (06:00–23:00 EAT).</p>
+          <p style="opacity: 0.8; margin-bottom: 1.25rem;">Message us on WhatsApp to confirm your order and receive our secure Pesapal payment link (USD, ~3.5% processing surcharge applies). Files are sent within 2 hours during business hours (06:00–23:00 EAT).</p>
           <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ waOrder | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-sns-event="whatsapp_shop_click" data-sns-funnel="shop" data-sns-label="Sidebar order {{ product.slug }}">Order on WhatsApp</a>
           <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ waQuestion | urlencode }}" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top:0.6rem; width:100%; text-align:center;" data-sns-event="whatsapp_shop_click" data-sns-funnel="shop" data-sns-label="Sidebar question {{ product.slug }}">Ask a question first</a>
           <p class="note" style="margin-top:0.9rem;">✓ No card details on this site • Pesapal (via authorized partner <strong>The King Tours And Safaris</strong> while our merchant account completes onboarding) • Delivered within 2 hours (06:00–23:00 EAT)</p>

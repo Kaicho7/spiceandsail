@@ -55,6 +55,42 @@ function getDepositConfig(svc) {
   return { percent: 0, label: 'Zero advance deposit — pay on arrival' };
 }
 
+/** Detect static Pesapal hosted PaymentPage links (which ignore query params) */
+function isHostedPesapalPage(rawUrl) {
+  try {
+    const parsed = new URL(String(rawUrl || '').trim());
+    return parsed.hostname.toLowerCase() === 'store.pesapal.com';
+  } catch (e) {
+    return false;
+  }
+}
+
+function getHostedPesapalSurcharge(rawUrl) {
+  const raw = process.env.PESAPAL_SURCHARGE_PERCENT;
+  if (raw !== undefined && raw !== '') {
+    const n = parseFloat(raw);
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  }
+  return String(rawUrl || '').includes('kingstoursonlinepaymentlink') ? 3.5 : 0;
+}
+
+function buildHostedPesapalInstructions(amount, serviceName, bookingRef, surchargePercent, partnerName) {
+  const steps = [
+    'Select currency: USD',
+    `Enter exact amount: $${amount} USD`,
+    `Enter in Description: Spice & Sail: ${serviceName} (Ref: ${bookingRef})`,
+  ];
+  if (surchargePercent > 0) {
+    const grossUp = (amount * (100 / (100 - surchargePercent))).toFixed(2);
+    steps.push(`Note: Pesapal applies a ~${surchargePercent}% card/mobile-money processing surcharge at checkout (approx. $${grossUp} USD total if passed through).`);
+  }
+  if (partnerName) {
+    steps.push(`Authorized partner merchant: Checkout temporarily displays ${partnerName} while our Phima East Africa Limited merchant account completes onboarding.`);
+  }
+  steps.push('After paying, reply on WhatsApp with your confirmation screenshot so we can issue your Spice & Sail receipt.');
+  return steps;
+}
+
 /** Build payment links for ALL local providers */
 function buildPaymentLinks(quote, svc, depositConfig, adults, children, bookingRef) {
   const depositAmount = depositConfig.percent > 0 ? Math.round(quote.totalLow * (depositConfig.percent / 100)) : 0;
@@ -141,17 +177,35 @@ function buildPaymentLinks(quote, svc, depositConfig, adults, children, bookingR
   
   // 4. Optional hosted DPO / Pesapal / Custom merchant payment page URLs (no secret tokens)
   if (process.env.PESAPAL_PAYMENT_URL) {
+    const pesapalBase = process.env.PESAPAL_PAYMENT_URL.trim();
+    const hostedPage = isHostedPesapalPage(pesapalBase);
+    const amt = depositAmount > 0 ? depositAmount : totalAmount;
+    const surchargePercent = hostedPage ? getHostedPesapalSurcharge(pesapalBase) : 0;
+    const partnerName = hostedPage
+      ? (process.env.PESAPAL_PARTNER_NAME || (pesapalBase.includes('kingstoursonlinepaymentlink') ? 'The King Tours And Safaris (Jambiani, Zanzibar)' : '')).trim()
+      : '';
+    const instructions = hostedPage
+      ? buildHostedPesapalInstructions(amt, svc.name, bookingRef, surchargePercent, partnerName)
+      : undefined;
+
     paymentLinks.push({
       provider: 'pesapal',
       name: 'Pesapal Card & Mobile Money',
-      description: 'Pay deposit securely via Visa, Mastercard, M-Pesa, Airtel Money, or Tigo Pesa',
+      description: hostedPage
+        ? `Pay $${amt} USD on Pesapal (enter amount & Ref ${bookingRef} manually${surchargePercent > 0 ? `; ~${surchargePercent}% processing surcharge applies` : ''})`
+        : 'Pay deposit securely via Visa, Mastercard, M-Pesa, Airtel Money, or Tigo Pesa',
       icon: '💳',
       primary: paymentLinks.length === 0,
+      hostedPage,
+      currency: 'USD',
+      amount: amt,
+      reference: bookingRef,
+      surchargePercent: hostedPage ? surchargePercent : undefined,
+      instructions,
       generateUrl: async () => {
-        const base = process.env.PESAPAL_PAYMENT_URL.trim();
-        const sep = base.includes('?') ? '&' : '?';
-        const amt = depositAmount > 0 ? depositAmount : totalAmount;
-        return `${base}${sep}amount=${encodeURIComponent(amt)}&currency=USD&reference=${encodeURIComponent(bookingRef)}&description=${encodeURIComponent('Spice & Sail: ' + svc.name)}`;
+        if (hostedPage) return pesapalBase;
+        const sep = pesapalBase.includes('?') ? '&' : '?';
+        return `${pesapalBase}${sep}amount=${encodeURIComponent(amt)}&currency=USD&reference=${encodeURIComponent(bookingRef)}&description=${encodeURIComponent('Spice & Sail: ' + svc.name)}`;
       },
       supports: ['Visa', 'Mastercard', 'M-Pesa', 'Airtel Money', 'Tigo Pesa'],
     });
@@ -324,6 +378,16 @@ exports.handler = async function (event) {
         url,
         supports: link.supports,
         manual: link.manual || false,
+        ...(link.hostedPage ? {
+          hostedPage: true,
+          currency: link.currency,
+          amount: link.amount,
+          reference: link.reference,
+          surchargePercent: link.surchargePercent,
+        } : {}),
+        ...(Array.isArray(link.instructions) && link.instructions.length > 0 ? {
+          instructions: link.instructions,
+        } : {}),
       });
     }
 
@@ -390,3 +454,4 @@ exports.handler = async function (event) {
 
 exports.getDepositConfig = getDepositConfig;
 exports.buildPaymentLinks = buildPaymentLinks;
+exports.isHostedPesapalPage = isHostedPesapalPage;

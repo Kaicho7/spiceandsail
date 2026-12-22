@@ -398,8 +398,11 @@ async function handleStaffDecision(opts) {
     const onlineUrl = onlineLink && onlineLink.generateUrl ? await onlineLink.generateUrl() : null;
 
     if (depCfg.percent > 0 && depAmount > 0) {
+      const instructionLines = onlineLink && Array.isArray(onlineLink.instructions) && onlineLink.instructions.length > 0
+        ? '\n' + onlineLink.instructions.map(function (step) { return '• ' + step; }).join('\n')
+        : '';
       paymentLine = '\nDeposit to lock slot: ' + depCfg.percent + '% ($' + depAmount + ' USD of $' + finalAmount + ' USD).' +
-        (onlineUrl ? '\nPay securely here: ' + onlineUrl : '\nOur team will share your local M-Pesa / card / bank link right here if needed.');
+        (onlineUrl ? '\nPay securely here: ' + onlineUrl + instructionLines : '\nOur team will share your local M-Pesa / card / bank link right here if needed.');
     } else {
       paymentLine = '\n' + (depCfg.label || 'Zero advance deposit — pay driver on arrival.');
     }

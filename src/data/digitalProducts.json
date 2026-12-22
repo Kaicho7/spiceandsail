@@ -1,7 +1,7 @@
 {
   "currency": "USD",
   "updated": "2026-12-21",
-  "paymentNote": "Secure online payments (card or mobile money) are processed via Pesapal. While our dedicated Spice & Sail Zanzibar (Phima East Africa Limited) merchant account completes onboarding, our official payment link displays our authorized local processing partner, The King Tours And Safaris (Jambiani, Zanzibar). No card details are entered on this website.",
+  "paymentNote": "Secure online payments (card or mobile money) are processed via Pesapal in USD (~3.5% processing surcharge applies at checkout). While our dedicated Spice & Sail Zanzibar (Phima East Africa Limited) merchant account completes onboarding, our official payment link displays our authorized local processing partner, The King Tours And Safaris (Jambiani, Zanzibar). Enter the exact quoted amount and product/booking reference in the Description field, then send your confirmation screenshot on WhatsApp. No card details are entered on this website.",
   "paymentLink": "https://store.pesapal.com/kingstoursonlinepaymentlink",
   "paymentPartnerName": "The King Tours And Safaris (Jambiani, Zanzibar)",
   "deliveryNote": "Files are delivered by email or WhatsApp within 2 hours during business hours (every day, 06:00–23:00 EAT).",

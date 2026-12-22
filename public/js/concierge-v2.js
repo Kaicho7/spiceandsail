@@ -748,14 +748,19 @@
     if (options) {
       options.innerHTML = data.paymentLinks.map(function(link) {
         var isManual = link.manual || false;
+        var isHosted = Boolean(link.hostedPage);
         var primaryClass = link.primary ? ' primary' : '';
         var supports = link.supports ? link.supports.join(', ') : '';
-        return '<button type="button" class="sns-payment-option' + primaryClass + '" data-url="' + escHtml(link.url || '') + '" data-manual="' + escHtml(isManual) + '" data-provider="' + escHtml(link.provider) + '">' +
+        var instrHtml = Array.isArray(link.instructions) && link.instructions.length
+          ? '<ul class="sns-payment-instructions">' + link.instructions.map(function(s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ul>'
+          : '';
+        return '<button type="button" class="sns-payment-option' + primaryClass + '" data-url="' + escHtml(link.url || '') + '" data-manual="' + escHtml(isManual) + '" data-hosted="' + escHtml(isHosted) + '" data-provider="' + escHtml(link.provider) + '">' +
           '<span class="sns-payment-icon">' + escHtml(link.icon || '💳') + '</span>' +
           '<div class="sns-payment-info">' +
             '<strong class="sns-payment-name">' + escHtml(link.name) + '</strong>' +
             '<span class="sns-payment-desc">' + escHtml(link.description) + '</span>' +
             '<span class="sns-payment-supports">Supports: ' + escHtml(supports) + '</span>' +
+            instrHtml +
           '</div>' +
           '<span class="sns-payment-arrow">→</span>' +
         '</button>';
@@ -765,10 +770,13 @@
         btn.addEventListener('click', function() {
           var url = this.getAttribute('data-url');
           var isManual = this.getAttribute('data-manual') === 'true';
-          if (isManual) { window.open(url, '_blank', 'noopener,noreferrer'); }
+          var isHosted = this.getAttribute('data-hosted') === 'true';
+          if (isManual || isHosted) { window.open(url, '_blank', 'noopener,noreferrer'); }
           else { window.location.href = url; }
-          modal.hidden = true;
-          document.body.style.overflow = '';
+          if (!isHosted) {
+            modal.hidden = true;
+            document.body.style.overflow = '';
+          }
         });
       });
     }
