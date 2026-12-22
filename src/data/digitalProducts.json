@@ -1,7 +1,9 @@
 {
   "currency": "USD",
   "updated": "2026-12-21",
-  "paymentNote": "We send a secure payment link (DPO or Pesapal — card or mobile money) on WhatsApp or email. No card details are entered on this website.",
+  "paymentNote": "Secure online payments (card or mobile money) are processed via Pesapal. While our dedicated Spice & Sail Zanzibar (Phima East Africa Limited) merchant account completes onboarding, our official payment link displays our authorized local processing partner, The King Tours And Safaris (Jambiani, Zanzibar). No card details are entered on this website.",
+  "paymentLink": "https://store.pesapal.com/kingstoursonlinepaymentlink",
+  "paymentPartnerName": "The King Tours And Safaris (Jambiani, Zanzibar)",
   "deliveryNote": "Files are delivered by email or WhatsApp within 2 hours during business hours (every day, 06:00–23:00 EAT).",
   "products": [
     {
@@ -47,7 +49,7 @@
         ],
         [
           "How is the Map Pack delivered?",
-          "After you confirm on WhatsApp and pay through the secure DPO or Pesapal payment link, we send the PDF and CSV files by email or WhatsApp within 2 hours during business hours (every day, 06:00-23:00 EAT)."
+          "After you confirm on WhatsApp, pay via our secure Pesapal link (Visa, Mastercard or mobile money). While our dedicated Phima East Africa Limited merchant account completes onboarding, the checkout page temporarily displays our authorized Zanzibar processing partner, The King Tours And Safaris. Reply with your confirmation screenshot and we send your files within 2 hours (every day, 06:00–23:00 EAT)."
         ],
         [
           "Do the Google Maps links work offline?",
@@ -107,7 +109,7 @@
         ],
         [
           "How is the Planning Kit delivered?",
-          "After you confirm on WhatsApp and pay through the secure DPO or Pesapal payment link, we send the PDF and CSV files by email or WhatsApp within 2 hours during business hours (every day, 06:00-23:00 EAT)."
+          "After you confirm on WhatsApp, pay via our secure Pesapal link (Visa, Mastercard or mobile money). While our dedicated Phima East Africa Limited merchant account completes onboarding, the checkout page temporarily displays our authorized Zanzibar processing partner, The King Tours And Safaris. Reply with your confirmation screenshot and we send your files within 2 hours (every day, 06:00–23:00 EAT)."
         ],
         [
           "Are updates included?",
@@ -152,7 +154,7 @@
         ],
         [
           "How is the bundle delivered?",
-          "After you confirm on WhatsApp and pay through the secure DPO or Pesapal payment link, we send the bundle by email or WhatsApp within 2 hours during business hours (every day, 06:00-23:00 EAT)."
+          "After you confirm on WhatsApp, pay via our secure Pesapal link (Visa, Mastercard or mobile money). While our dedicated Phima East Africa Limited merchant account completes onboarding, the checkout page temporarily displays our authorized Zanzibar processing partner, The King Tours And Safaris. Reply with your confirmation screenshot and we send the bundle within 2 hours (every day, 06:00–23:00 EAT)."
         ],
         [
           "Can I buy the Map Pack or Planning Kit on its own?",
@@ -198,7 +200,7 @@
       "faqs": [
         [
           "How do I join Spice & Sail Insider?",
-          "Message us on WhatsApp to choose the monthly ($5/month) or annual ($39/year) plan. We send a secure DPO or Pesapal payment link, then deliver your welcome pack by email or WhatsApp within 2 hours during business hours."
+          "Message us on WhatsApp to choose the monthly ($5/month) or annual ($39/year) plan. We confirm your rate and share our secure Pesapal link (temporarily processed via our authorized partner merchant, The King Tours And Safaris, while our Phima East Africa Limited account completes onboarding), then deliver your welcome pack within 2 hours during business hours."
         ],
         [
           "What is included in the Insider membership?",

@@ -136,15 +136,18 @@ eleventyComputed:
               <p style="margin: 0.4rem 0 0; color: var(--wood-soft); line-height: 1.55; font-size: 0.92rem;">Tell us which product you want and the best email or WhatsApp number for delivery. We confirm the price and what is included.</p>
             </div>
             <div style="background: #f6fafb; border-radius: 10px; padding: 1rem;">
-              <strong style="color: var(--wood);">2. Pay through a secure link</strong>
-              <p style="margin: 0.4rem 0 0; color: var(--wood-soft); line-height: 1.55; font-size: 0.92rem;">We send a DPO or Pesapal payment link that accepts card or mobile money. No card details are entered on this website.</p>
+              <strong style="color: var(--wood);">2. Pay through our secure Pesapal link</strong>
+              <p style="margin: 0.4rem 0 0; color: var(--wood-soft); line-height: 1.55; font-size: 0.92rem;">Pay by card or mobile money. Checkout temporarily shows our authorized partner, <strong>The King Tours And Safaris</strong>, while our Phima East Africa Limited account completes onboarding.</p>
             </div>
             <div style="background: #f6fafb; border-radius: 10px; padding: 1rem;">
               <strong style="color: var(--wood);">3. Receive your files</strong>
-              <p style="margin: 0.4rem 0 0; color: var(--wood-soft); line-height: 1.55; font-size: 0.92rem;">We send your PDFs, CSVs or ZIP by email or WhatsApp within 2 hours during business hours (every day, 06:00–23:00 EAT).</p>
+              <p style="margin: 0.4rem 0 0; color: var(--wood-soft); line-height: 1.55; font-size: 0.92rem;">Reply with your confirmation and we send your PDFs, Excel/Sheets workbooks, CSVs or ZIP within 2 hours during business hours (every day, 06:00–23:00 EAT).</p>
             </div>
           </div>
-          <p style="font-size: 0.9rem; color: var(--wood-soft);">{{ digitalProducts.paymentNote }} {{ digitalProducts.deliveryNote }}</p>
+          <div style="background: #fbf4e4; border: 1px solid #dccdb6; border-left: 4px solid #c39a52; border-radius: 0 8px 8px 0; padding: 0.85rem 1rem; font-size: 0.88rem; color: var(--wood-soft); line-height: 1.55;">
+            <strong style="color: var(--wood);">Transparent Partner-Merchant Notice:</strong> {{ digitalProducts.paymentNote }} {{ digitalProducts.deliveryNote }}
+            {% if digitalProducts.paymentLink %}<br><a href="{{ digitalProducts.paymentLink }}" target="_blank" rel="noopener noreferrer" style="color: #114f56; font-weight: 700;">Open Official Pesapal Payment Link ↗</a>{% endif %}
+          </div>
         </section>
 
         <section class="tour-section" id="faq">
@@ -187,7 +190,7 @@ eleventyComputed:
           <p style="opacity: 0.8; margin-bottom: 1.25rem;">Message us on WhatsApp to confirm your order and receive a secure DPO or Pesapal payment link. Files are sent within 2 hours during business hours (06:00–23:00 EAT).</p>
           <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ waOrder | urlencode }}" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-sns-event="whatsapp_shop_click" data-sns-funnel="shop" data-sns-label="Sidebar order {{ product.slug }}">Order on WhatsApp</a>
           <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ waQuestion | urlencode }}" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top:0.6rem; width:100%; text-align:center;" data-sns-event="whatsapp_shop_click" data-sns-funnel="shop" data-sns-label="Sidebar question {{ product.slug }}">Ask a question first</a>
-          <p class="note" style="margin-top:0.9rem;">✓ No card details on this site • DPO / Pesapal link • Delivered within 2 hours (06:00–23:00 EAT)</p>
+          <p class="note" style="margin-top:0.9rem;">✓ No card details on this site • Pesapal (via authorized partner <strong>The King Tours And Safaris</strong> while our merchant account completes onboarding) • Delivered within 2 hours (06:00–23:00 EAT)</p>
         </div>
         <div class="info-card">
           <h3>Product details</h3>

@@ -570,7 +570,7 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
     return {
       message: '**Payment Methods & Deposit Policy:**\n\n' +
         '• **Airport & Hotel Transfers**: Zero advance deposit — reserve with peace of mind and pay your private driver on arrival (USD cash or card).\n' +
-        '• **Sea Tours & Boat Charters (Safari Blue, Mnemba, Prison Island + Nakupenda, Catamaran)**: 20% advance deposit via a secure DPO or Pesapal payment link our team sends on WhatsApp (Visa/Mastercard) to lock in your boat captain, fuel, and morning fresh seafood market procurement. The remaining 80% balance is paid on the day of the tour.\n' +
+        '• **Sea Tours & Boat Charters (Safari Blue, Mnemba, Prison Island + Nakupenda, Catamaran)**: 20% advance deposit via our secure Pesapal payment link sent on WhatsApp (Visa/Mastercard/mobile money) to lock in your boat captain, fuel, and morning fresh seafood market procurement. *Note: While our dedicated Phima East Africa Limited merchant account completes onboarding, checkout temporarily displays our authorized Zanzibar partner merchant, **The King Tours And Safaris**.* The remaining 80% balance is paid on the day of the tour.\n' +
         '• **Fly-in Safaris (Serengeti, Nyerere)**: 30% advance deposit to secure non-refundable scheduled domestic airline seats and TANAPA national park entry permits.\n' +
         '• **Other Experiences (Horse swimming, Quad safari, Cenotes, etc.)**: 20% deposit locks specialist guides and equipment.\n' +
         '• **Multi-Day Packages**: 30% deposit secures your complete itinerary — balance before departure.\n' +
@@ -822,7 +822,7 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
       message: '**Reserve Your Zanzibar Experience**\n\n' +
         'Our transparent booking process:\n' +
         '1. **Airport & Hotel Transfers**: Zero advance deposit — reserve with peace of mind and pay your driver on arrival.\n' +
-        '2. **Sea Tours & Boat Charters (Safari Blue, Mnemba, Nakupenda, Catamaran)**: 20% confirmation deposit via a DPO or Pesapal payment link sent on WhatsApp (Visa/Mastercard) to secure your boat captain, fuel, and morning fresh seafood procurement. Balance paid on tour day.\n' +
+        '2. **Sea Tours & Boat Charters (Safari Blue, Mnemba, Nakupenda, Catamaran)**: 20% confirmation deposit via our secure Pesapal payment link sent on WhatsApp (Visa/Mastercard/mobile money; temporarily processed via authorized partner merchant **The King Tours And Safaris** while our dedicated Phima East Africa Limited account completes onboarding). Balance paid on tour day.\n' +
         '3. **Fly-in Safaris**: 30% advance deposit to lock domestic flights and TANAPA national park permits.\n' +
         '4. **Other Experiences (Horse swimming, Quad safari, Cenotes, etc.)**: 20% deposit to lock specialist guides and equipment.\n' +
         '5. **Multi-Day Packages**: 30% deposit secures your complete itinerary — balance before departure.\n' +
