@@ -17,7 +17,7 @@
         <div class="card" style="padding:1.25rem;"><strong>Board</strong><br>{{boardHtml}}</div>
         <div class="card" style="padding:1.25rem;"><strong>Area</strong><br>{{zoneHtml}}, Zanzibar</div>
         <div class="card" style="padding:1.25rem;"><strong>Rating</strong><br>{{starHtml}}</div>
-        <div class="card" style="padding:1.25rem;"><strong>Booking</strong><br>{{rateStatusHtml}}</div>
+        <div class="card" style="padding:1.25rem;"><strong>{{fourthCardLabelHtml}}</strong><br>{{rateStatusHtml}}</div>
       </div>
 
       <h2>Why stay at {{hotelNameHtml}}</h2>
@@ -37,11 +37,7 @@
       <h2>Frequently asked questions</h2>
       {{faqHtml}}
 
-      <div class="card" style="padding:1.5rem;margin-top:2rem;">
-        <h2 style="margin-top:0;">Ready to check dates?</h2>
-        <p>Send your dates and room preference. We confirm availability, the direct rate and the transfer in one reply.</p>
-        {{bookingButton}}
-      </div>
+      {{bottomCtaHtml}}
     </div>
   </section>
   <script type="application/ld+json">{{schemaJson}}</script>

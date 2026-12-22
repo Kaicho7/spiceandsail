@@ -71,33 +71,34 @@ PARTNER_TRANSFER_URLS = {
     "lux-marijani-zanzibar": "/transfers/hotel-lux-marijani/",
 }
 
-# GSC hotel-name queries with impressions but 0 clicks: the title/description
-# must answer the branded query with a concrete value hook (rates, transfer, tours).
+# GSC hotel-name queries with impressions but 0 clicks: hotel presence exists
+# primarily to convert guests staying there into airport transfers, excursions,
+# fly-in safaris, car/scooter hire & digital guides (accommodation referral is last).
 HOTEL_TITLE_OVERRIDES = {
-    "spice-island-hotel-resort": "Spice Island Hotel & Resort: $45 Transfer",
-    "azanzi-beach-hotel": "Azanzi Beach Hotel: Rates & Transfers",
-    "spice-palace-hotel": "Spice Palace Hotel: Rates & Transfers",
-    "oxygen-paje": "Oxygen Paje: Rates, Transfer & Tours",
-    "hakuna-matata-beach-lodge": "Hakuna Matata Lodge Bububu: Rates",
-    "house-of-spices": "House of Spices Zanzibar: Rates",
-    "hodi-hodi-zanzibar": "Hodi Hodi Zanzibar: Rates & Transfers",
-    "breezes-beach-club-spa": "Breezes Beach Club & Spa: Rates & Transfers",
-    "fun-beach-resort": "Fun Beach Resort Jambiani: Rates & Tours",
-    "fundu-lagoon": "Fundu Lagoon Pemba: Rates & Transfers",
-    "emerson-spice": "Emerson Spice Hotel: Rates & Transfers",
+    "spice-island-hotel-resort": "Spice Island Hotel: $45 Transfer & Tours",
+    "azanzi-beach-hotel": "Azanzi Beach Hotel: Transfers & Tours",
+    "spice-palace-hotel": "Spice Palace Hotel: $18 Transfer & Tours",
+    "oxygen-paje": "Oxygen Paje: $45 Transfer, Tours & Hire",
+    "hakuna-matata-beach-lodge": "Hakuna Matata Bububu: Transfers & Tours",
+    "house-of-spices": "House of Spices: $18 Transfer & Tours",
+    "hodi-hodi-zanzibar": "Hodi Hodi Zanzibar: Transfers & Mnemba",
+    "breezes-beach-club-spa": "Breezes Beach Club: Transfers & Tours",
+    "fun-beach-resort": "Fun Beach Resort: Transfers & Tours",
+    "fundu-lagoon": "Fundu Lagoon Pemba: Transfers & Tours",
+    "emerson-spice": "Emerson Spice: $18 Transfer & Tours",
 }
 HOTEL_DESCRIPTION_OVERRIDES = {
-    "spice-island-hotel-resort": "Spice Island Hotel & Resort, Jambiani: direct rates, private airport transfer from $45 and nearby Zanzibar tours. WhatsApp booking with Spice & Sail.",
-    "azanzi-beach-hotel": "Azanzi Beach Hotel, Matemwe: direct rates, private ZNZ airport transfer and nearby snorkeling tours. Book on WhatsApp with Spice & Sail.",
-    "spice-palace-hotel": "Spice Palace Hotel, Stone Town: direct rates, airport transfer from $18 and Stone Town walking tours. Book on WhatsApp with Spice & Sail.",
-    "oxygen-paje": "Oxygen Paje, Zanzibar: direct rates, private airport transfer from $45 and Paje kite-surfing and snorkeling tours. Book on WhatsApp with Spice & Sail.",
-    "hakuna-matata-beach-lodge": "Hakuna Matata Beach Lodge, Bububu: direct rates, private airport transfer and nearby Stone Town tours. Book on WhatsApp with Spice & Sail.",
-    "house-of-spices": "House of Spices, Stone Town: direct rates, airport transfer from $18 and spice-farm tours. Book on WhatsApp with Spice & Sail.",
-    "hodi-hodi-zanzibar": "Hodi Hodi Zanzibar, Matemwe/Kigomani: direct rates, private ZNZ airport transfer and Mnemba snorkeling tours. Book on WhatsApp with Spice & Sail.",
-    "breezes-beach-club-spa": "Breezes Beach Club & Spa, Bwejuu/Dongwe: direct rates, private ZNZ airport transfer and east-coast tours. Book on WhatsApp with Spice & Sail.",
-    "fun-beach-resort": "Fun Beach Resort, Jambiani: direct rates, private ZNZ airport transfer and south-east coast tours. Book on WhatsApp with Spice & Sail.",
-    "fundu-lagoon": "Fundu Lagoon, Pemba Island: direct rates, transfer coordination and Pemba dive/island tours. Book on WhatsApp with Spice & Sail.",
-    "emerson-spice": "Emerson Spice Hotel, Stone Town: direct rates, ZNZ airport transfer from $18 and Stone Town walking & spice tours. Book on WhatsApp with Spice & Sail.",
+    "spice-island-hotel-resort": "Staying at Spice Island Hotel, Jambiani? Book ZNZ airport transfers ($45), excursions, fly-in safaris ($495+), car hire & Zanzibar guides.",
+    "azanzi-beach-hotel": "Staying at Azanzi Beach Hotel, Matemwe? Book ZNZ airport transfers, Mnemba snorkeling, fly-in safaris ($495+), car hire & Zanzibar guides.",
+    "spice-palace-hotel": "Staying at Spice Palace Hotel, Stone Town? Book ZNZ airport transfers ($18), walking tours, fly-in safaris ($495+), car hire & guides.",
+    "oxygen-paje": "Staying at Oxygen Paje, Zanzibar? Book ZNZ airport transfers ($45), east-coast tours, fly-in safaris ($495+), car/scooter hire & guides.",
+    "hakuna-matata-beach-lodge": "Staying at Hakuna Matata Lodge, Bububu? Book ZNZ airport transfers, Stone Town tours, fly-in safaris ($495+), car hire & guides.",
+    "house-of-spices": "Staying at House of Spices, Stone Town? Book ZNZ airport transfers ($18), spice & walking tours, fly-in safaris ($495+) & car hire.",
+    "hodi-hodi-zanzibar": "Staying at Hodi Hodi Zanzibar, Matemwe? Book ZNZ airport transfers, Mnemba snorkeling, fly-in safaris ($495+), car hire & guides.",
+    "breezes-beach-club-spa": "Staying at Breezes Beach Club, Bwejuu? Book ZNZ airport transfers, east-coast excursions, fly-in safaris ($495+), car hire & guides.",
+    "fun-beach-resort": "Staying at Fun Beach Resort, Jambiani? Book ZNZ airport transfers, south-east coast tours, fly-in safaris ($495+), car hire & guides.",
+    "fundu-lagoon": "Staying at Fundu Lagoon, Pemba? Book Zanzibar/Pemba transfers, diving & reef tours, fly-in safaris ($495+) & planning guides.",
+    "emerson-spice": "Staying at Emerson Spice, Stone Town? Book ZNZ airport transfers ($18), walking & spice tours, fly-in safaris ($495+) & car hire.",
 }
 PARTNER_CROSS_LINKS = [
     ("The One Resort Zanzibar", "/hotels/the-one-resort-zanzibar/", "Makunduchi · From $136"),
@@ -642,7 +643,12 @@ def hotel_nearby_tours_html(name, zone, limit=4):
     return (
         f'<h3 style="margin-top:1.5rem;">Tours and excursions from {esc(name)}</h3>'
         f'<p style="margin:0.5rem 0 0.75rem;">Popular day trips and excursions departing from or near {esc(zone or "this area")}:</p>'
-        "<ul" + ">" + "".join(items) + "</ul>"
+        "<ul>" + "".join(items) + "</ul>"
+        '<p style="margin:0.75rem 0 0;font-size:0.95rem;"><strong>More for your stay:</strong> '
+        '<a href="/safaris/">Fly-in safaris ($495+)</a> &middot; '
+        '<a href="/self-drive/">Car &amp; scooter hire ($20+/day)</a> &middot; '
+        '<a href="/experiences/">Private experiences</a> &middot; '
+        '<a href="/guides/">Map &amp; planning guides</a></p>'
     )
 
 
@@ -810,6 +816,62 @@ for h in hotels_build:
     nearby_tours_html = hotel_nearby_tours_html(name, _hz or "Zanzibar") if is_indexable else ""
     transfer_url = PARTNER_TRANSFER_URLS.get(slug) or PARTNER_TRANSFER_URLS.get(rate_slug) or "/transfers/#transfer-calculator"
     transfer_label = f"Book ZNZ Airport Transfer to {name}" if (slug in PARTNER_TRANSFER_URLS or rate_slug in PARTNER_TRANSFER_URLS) else "See airport transfer rates"
+    if is_partner:
+        wa_msg = urllib.parse.quote(f"Hi Spice & Sail! I would like to book {name} for 2 guests.")
+        if booking_slug:
+            booking_button = (
+                f'<button type="button" class="btn btn-primary" data-sns-booking-open '
+                f'data-service-slug="{esc(booking_slug)}" data-hotel-slug="{esc(rate_slug)}" '
+                f'data-hotel-name="{esc(name)}">Check availability</button>'
+            )
+        else:
+            booking_button = (
+                f'<a class="btn btn-primary" href="https://wa.me/{WHATSAPP}?text={wa_msg}" '
+                f'rel="noopener" data-sns-wa>Request a quote</a>'
+            )
+        price_line = (
+            f'<p style="margin:1rem 0 0;font-size:1rem;color:#ffd9a0;">From '
+            f'<span class="price-amount">${from_rate}</span> per room per night</p>'
+            if from_rate is not None
+            else '<p style="margin:1rem 0 0;font-size:1rem;color:#ffd9a0;">Rates on request — send your dates for a direct quote.</p>'
+        )
+        fourth_card_label = "Booking"
+        fourth_card_value = status_text
+        bottom_cta_html = (
+            '<div class="card" style="padding:1.5rem;margin-top:2rem;">'
+            '<h2 style="margin-top:0;">Ready to check dates?</h2>'
+            '<p>Send your dates and room preference. We confirm availability, the direct rate and the transfer in one reply.</p>'
+            f'{booking_button}'
+            '</div>'
+        )
+    else:
+        wa_msg = urllib.parse.quote(
+            f"Hi Spice & Sail! I'm staying at {name} and would like to book airport transfers, excursions, a safari or car hire."
+        )
+        booking_button = (
+            f'<a class="btn btn-primary" href="{esc(transfer_url)}">Book Airport Transfer</a>'
+        )
+        price_line = (
+            '<p style="margin:1rem 0 0;font-size:0.98rem;color:#ffd9a0;">'
+            'Fixed ZNZ transfers (0% deposit) &middot; Excursions &middot; Fly-in safaris ($495+) &middot; Car &amp; scooter hire ($20+/day) &middot; Guides'
+            '</p>'
+        )
+        fourth_card_label = "Guest Services"
+        fourth_card_value = "Transfers, Tours & Safaris"
+        bottom_cta_html = (
+            '<div class="card" style="padding:1.5rem;margin-top:2rem;">'
+            f'<h2 style="margin-top:0;">Staying at {esc(name)}?</h2>'
+            '<p>Book fixed-price ZNZ airport transfers (0% deposit), marine &amp; spice tours, fly-in Tanzania safaris ($495+), self-drive car &amp; scooter hire ($20+/day), or our Zanzibar planning guides.</p>'
+            '<div style="display:flex;gap:.65rem;flex-wrap:wrap;margin:.75rem 0;">'
+            f'<a class="btn btn-primary" href="{esc(transfer_url)}">Book Airport Transfer</a>'
+            '<a class="btn btn-secondary" href="/tours/">Excursions &amp; Tours</a>'
+            '<a class="btn btn-secondary" href="/safaris/">Fly-in Safaris ($495+)</a>'
+            '<a class="btn btn-secondary" href="/self-drive/">Car &amp; Scooter Hire</a>'
+            '<a class="btn btn-secondary" href="/guides/">Map &amp; Guides</a>'
+            '</div>'
+            f'<p style="margin:.5rem 0 0;font-size:.88rem;opacity:.8;">Already need help with accommodation too? <a href="https://wa.me/{WHATSAPP}?text={wa_msg}" rel="noopener" data-sns-wa>Ask our team on WhatsApp</a>.</p>'
+            '</div>'
+        )
     partner_cross_sell = ""
     if not is_partner:
         links_html = "".join(
@@ -831,7 +893,9 @@ for h in hotels_build:
         "categoryHtml": esc(h.get("category") or "Hotel"),
         "boardHtml": esc(public.get("board") or h.get("board") or "Board basis confirmed on request"),
         "starHtml": esc((research or {}).get("starRating") or h.get("star_rating") or "Boutique"),
-        "rateStatusHtml": esc(status_text),
+        "fourthCardLabelHtml": esc(fourth_card_label),
+        "rateStatusHtml": esc(fourth_card_value),
+        "bottomCtaHtml": bottom_cta_html,
         "ledeHtml": esc(truncate(lede_source, 240)),
         "descriptionHtml": esc(desc),
         "whyList": why_list(research, h),
