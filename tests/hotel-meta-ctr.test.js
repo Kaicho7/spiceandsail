@@ -16,6 +16,11 @@ const CTR_TARGETS = {
   'oxygen-paje': 'Oxygen Paje',
   'hakuna-matata-beach-lodge': 'Hakuna Matata Lodge',
   'house-of-spices': 'House of Spices',
+  'hodi-hodi-zanzibar': 'Hodi Hodi Zanzibar',
+  'breezes-beach-club-spa': 'Breezes Beach Club & Spa',
+  'fun-beach-resort': 'Fun Beach Resort',
+  'fundu-lagoon': 'Fundu Lagoon',
+  'emerson-spice': 'Emerson Spice Hotel',
 };
 
 test('hotel-name CTR targets have intent-matched titles and descriptions', () => {

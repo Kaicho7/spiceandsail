@@ -80,6 +80,11 @@ HOTEL_TITLE_OVERRIDES = {
     "oxygen-paje": "Oxygen Paje: Rates, Transfer & Tours",
     "hakuna-matata-beach-lodge": "Hakuna Matata Lodge Bububu: Rates",
     "house-of-spices": "House of Spices Zanzibar: Rates",
+    "hodi-hodi-zanzibar": "Hodi Hodi Zanzibar: Rates & Transfers",
+    "breezes-beach-club-spa": "Breezes Beach Club & Spa: Rates & Transfers",
+    "fun-beach-resort": "Fun Beach Resort Jambiani: Rates & Tours",
+    "fundu-lagoon": "Fundu Lagoon Pemba: Rates & Transfers",
+    "emerson-spice": "Emerson Spice Hotel: Rates & Transfers",
 }
 HOTEL_DESCRIPTION_OVERRIDES = {
     "spice-island-hotel-resort": "Spice Island Hotel & Resort, Jambiani: direct rates, private airport transfer from $45 and nearby Zanzibar tours. WhatsApp booking with Spice & Sail.",
@@ -88,6 +93,11 @@ HOTEL_DESCRIPTION_OVERRIDES = {
     "oxygen-paje": "Oxygen Paje, Zanzibar: direct rates, private airport transfer from $45 and Paje kite-surfing and snorkeling tours. Book on WhatsApp with Spice & Sail.",
     "hakuna-matata-beach-lodge": "Hakuna Matata Beach Lodge, Bububu: direct rates, private airport transfer and nearby Stone Town tours. Book on WhatsApp with Spice & Sail.",
     "house-of-spices": "House of Spices, Stone Town: direct rates, airport transfer from $18 and spice-farm tours. Book on WhatsApp with Spice & Sail.",
+    "hodi-hodi-zanzibar": "Hodi Hodi Zanzibar, Matemwe/Kigomani: direct rates, private ZNZ airport transfer and Mnemba snorkeling tours. Book on WhatsApp with Spice & Sail.",
+    "breezes-beach-club-spa": "Breezes Beach Club & Spa, Bwejuu/Dongwe: direct rates, private ZNZ airport transfer and east-coast tours. Book on WhatsApp with Spice & Sail.",
+    "fun-beach-resort": "Fun Beach Resort, Jambiani: direct rates, private ZNZ airport transfer and south-east coast tours. Book on WhatsApp with Spice & Sail.",
+    "fundu-lagoon": "Fundu Lagoon, Pemba Island: direct rates, transfer coordination and Pemba dive/island tours. Book on WhatsApp with Spice & Sail.",
+    "emerson-spice": "Emerson Spice Hotel, Stone Town: direct rates, ZNZ airport transfer from $18 and Stone Town walking & spice tours. Book on WhatsApp with Spice & Sail.",
 }
 PARTNER_CROSS_LINKS = [
     ("The One Resort Zanzibar", "/hotels/the-one-resort-zanzibar/", "Makunduchi · From $136"),
