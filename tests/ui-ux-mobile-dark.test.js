@@ -115,4 +115,12 @@ test('ui-ux: tour and safari pricing tables sit in scrollable wrappers on mobile
     }
   }
   assert.deepEqual(unwrapped, [], 'tables outside a horizontal-scroll wrapper are clipped on mobile');
+  const misplacedHints = [];
+  for (const file of [...files, 'src/pages/compare-tours.njk']) {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    for (const match of src.matchAll(/<div[^>]*class="[^"]*(?:table-responsive|table-wrapper|budget-table-wrap|safari-table-wrap)[^"]*"[^>]*>[\s\S]*?<\/div>/g)) {
+      if (match[0].includes('table-scroll-hint')) misplacedHints.push(file);
+    }
+  }
+  assert.deepEqual(misplacedHints, [], 'table-scroll-hint must sit above the scroll container so it does not scroll off-screen');
 });
