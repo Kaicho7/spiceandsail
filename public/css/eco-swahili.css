@@ -118,7 +118,7 @@ button,input,select,textarea{max-width:100%}
 [dir="rtl"] .skip-link{left:auto;right:-9999px}
 [dir="rtl"] .skip-link:focus{left:auto;right:8px}
 .sns-nowrap{white-space:nowrap}
-.budget-table-wrap,.table-wrapper,.table-responsive{width:100%;max-width:100%;overflow-x:auto}
+.budget-table-wrap,.table-wrapper,.table-responsive{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
 
 .swahili-kicker{display:inline-flex;flex-direction:column;gap:.12rem;margin:0 0 .5rem;color:var(--palm-text)}
 .swahili-kicker strong{font:italic 600 clamp(1.15rem,1.7vw,1.45rem)/1.1 var(--font-display)}
@@ -1765,6 +1765,12 @@ section[style*="color: #fff" i] h2,section[style*="color:#fff" i] h2,section[sty
 .compare-tours-page .comparison-table {
   min-width: 900px;
 }
+.mobile-scroll-table {
+  min-width: 640px;
+}
+.budget-breakdown-table {
+  min-width: 500px;
+}
 .safaris-page .safari-table-wrap {
   overflow-x: auto;
   overscroll-behavior-inline: contain;
@@ -1806,6 +1812,11 @@ section[style*="color: #fff" i] h2,section[style*="color:#fff" i] h2,section[sty
 }
 .safari-table td strong {
   color: var(--wood);
+}
+@media (max-width: 480px) {
+  .budget-calculator-page #results {
+    padding: 1rem !important;
+  }
 }
 @media (max-width: 768px) {
   .table-scroll-hint {

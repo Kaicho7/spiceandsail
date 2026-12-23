@@ -6,7 +6,7 @@ permalink: /budget-calculator/index.html
 {% include "seo.njk" %}
 {% include "header.njk" %}
 
-<main class="" id="main-content">
+<main class="budget-calculator-page" id="main-content">
   <header class="page-header">
     <h1>Spice &amp; Sail Zanzibar Budget Calculator</h1>
     <p class="page-meta">Estimate your total Zanzibar trip cost using live Spice &amp; Sail catalogue rates — including per-vehicle airport transfers, Green/Shoulder season savings, mandatory ZIC insurance, and exact deposit-due-now vs pay-on-arrival totals.</p>
@@ -80,7 +80,9 @@ permalink: /budget-calculator/index.html
 
       <div id="results" style="display:none;background:#fff;border:2px solid #003853;border-radius:12px;padding:2rem;">
         <h2 style="margin-top:0;">Your Itemized Zanzibar Budget</h2>
-        <table style="width:100%;border-collapse:collapse;">
+        <div class="table-responsive" role="region" tabindex="0" aria-label="Itemized budget; scroll horizontally for more columns">
+<p class="table-scroll-hint" aria-hidden="true">Swipe horizontally to see the full itemized budget.</p>
+<table class="budget-breakdown-table" style="width:100%;border-collapse:collapse;">
           <tbody id="breakdown"></tbody>
           <tfoot>
             <tr style="border-top:2px solid #003853;font-weight:700;font-size:1.1rem;">
@@ -105,6 +107,7 @@ permalink: /budget-calculator/index.html
             </tr>
           </tfoot>
         </table>
+        </div>
         <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
           <a id="wa-quote-link" href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Send This Itemized Plan to WhatsApp →</a>
           <a href="/pricing/" class="btn btn-secondary btn-sm">Full Published Rate Card</a>

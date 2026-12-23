@@ -101,6 +101,10 @@ test('ui-ux: tour and safari pricing tables sit in scrollable wrappers on mobile
     ...fs.readdirSync(path.join(ROOT, 'src/pages/tours')).filter((f) => f.endsWith('.njk')).map((f) => `src/pages/tours/${f}`),
     ...fs.readdirSync(path.join(ROOT, 'src/pages/blog')).filter((f) => /^(safari|zanzibar-2-day).*\.njk$/.test(f)).map((f) => `src/pages/blog/${f}`),
     'src/pages/safaris.njk',
+    'src/pages/budget-calculator.njk',
+    'src/pages/blog/swahili-phrasebook-zanzibar.njk',
+    'src/pages/blog/zanzibar-malaria-health-guide-2026.njk',
+    'src/pages/blog/zanzibar-visa-guide-2026.njk',
   ];
   const unwrapped = [];
   for (const file of files) {
