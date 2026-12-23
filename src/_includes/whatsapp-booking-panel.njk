@@ -1,5 +1,7 @@
 {% set wp_slug = booking_slug or page.fileSlug %}
 {% set wp_svc = (conciergeCat.services | default([]) | findBySlug(wp_slug)) %}
+{% set wp_max_guests = (wp_svc and wp_svc.pricing and wp_svc.pricing.maxGuests) or 50 %}
+{% set wp_is_fly_in_safari = booking_kind == "safari" or (wp_svc and wp_svc.category == "SAF") %}
 <section class="sns-wa-booking-panel" aria-labelledby="sns-wa-booking-title">
   <div class="sns-wa-booking-heading">
     <div>
@@ -17,8 +19,8 @@
     </div>
     <div class="sns-wa-booking-field">
       <label for="sns-booking-guests-{{ page.fileSlug }}">Guests</label>
-      <input id="sns-booking-guests-{{ page.fileSlug }}" name="guests" type="number" min="1" max="50" step="1" value="2" inputmode="numeric" required aria-describedby="sns-booking-guests-help">
-      <small id="sns-booking-guests-help">Enter your exact group size (1–50). For larger groups, add details in the concierge notes.</small>
+      <input id="sns-booking-guests-{{ page.fileSlug }}" name="guests" type="number" min="1" max="{{ wp_max_guests }}" step="1" value="2" inputmode="numeric" required aria-describedby="sns-booking-guests-help">
+      <small id="sns-booking-guests-help">Enter your exact group size (1–{{ wp_max_guests }}).{% if wp_max_guests < 50 %} This service is capped at {{ wp_max_guests }} guests per booking; for larger groups, message us on WhatsApp.{% else %} For larger groups, add details in the concierge notes.{% endif %}</small>
     </div>
     <button class="sns-wa-booking-submit" type="submit">{% if booking_kind == "transfer" %}Reserve transfer, pay driver on arrival{% else %}Request final tour confirmation{% endif %}<span class="sns-nowrap">&nbsp;<span aria-hidden="true">→</span></span></button>
   </form>
@@ -31,7 +33,7 @@
   {% endif %}
   <ul class="sns-trust-compact" style="margin:0.75rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem 1.15rem;font-size:0.8rem;color:var(--wood-soft);font-weight:600;">
     <li>✓ Marine fees included where stated</li>
-    <li>✓ <a href="/cancellation/" style="color:inherit;text-decoration:underline;">Free cancellation &gt;24h</a></li>
+    <li>✓ <a href="/cancellation/" style="color:inherit;text-decoration:underline;">{% if wp_is_fly_in_safari %}Fly-in safari cancellation terms{% else %}Free cancellation &gt;24h{% endif %}</a></li>
     <li>✓ Human confirmation from Mbuzini</li>
     <li>✓ Weather refund or priority reschedule for marine trips</li>
   </ul>

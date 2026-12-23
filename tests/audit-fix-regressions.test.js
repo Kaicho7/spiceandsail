@@ -102,6 +102,30 @@ test('audit: retired blog slugs redirect to built canonical pages', () => {
   }
 });
 
+test('audit: no-trailing-slash redirects cover legacy visa and fishing URLs', () => {
+  const rules = read(path.join(ROOT, '_redirects')).split('\n').map((line) => line.trim().split(/\s+/));
+  const pairs = {
+    '/blog/zanzibar-visa-guide-2025': '/blog/zanzibar-visa-guide-2026/',
+    '/experiences/deep-sea-fishing/': '/blog/zanzibar-deep-sea-fishing-guide/',
+    '/experiences/deep-sea-fishing': '/blog/zanzibar-deep-sea-fishing-guide/',
+  };
+  for (const [source, canonical] of Object.entries(pairs)) {
+    assert.ok(rules.some((parts) => parts[0] === source && parts[1] === canonical && parts[2] === '301'),
+      'missing redirect ' + source + ' -> ' + canonical);
+    assert.ok(fs.existsSync(built(canonical.replace(/^\//, '') + 'index.html')), canonical + ' must resolve');
+  }
+});
+
+test('audit: pricing table labels non-person bases from the catalogue', () => {
+  const html = read(built('pricing/index.html'));
+  assert.match(html, /\$850–\$1,950<\/strong> per boat/);
+  assert.match(html, /\$120–\$120<\/strong> per quad/);
+  assert.match(html, /\$180–\$260<\/strong> per night/);
+  assert.ok(!html.includes('$850–$1,950</strong> per person'));
+  const llms = read(built('llms.txt'));
+  assert.match(llms, /Private Luxury Catamaran Charter \(experience\): \$850–\$1,950 per boat/);
+});
+
 test('audit: localized homepages have imagery and the trusted reviews component', () => {
   for (const lang of ['it', 'de', 'fr', 'pl', 'ar', 'ru']) {
     const html = read(built(lang + '/index.html'));

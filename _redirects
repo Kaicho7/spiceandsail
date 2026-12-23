@@ -111,6 +111,9 @@
 /blog/zanzibar-packing-guide/   /packing-guide/  301
 /blog/zanzibar-vs-mainland-safari-guide/   /blog/safari-from-zanzibar-guide/  301
 /blog/zanzibar-visa-guide-2025/   /blog/zanzibar-visa-guide-2026/  301
+/blog/zanzibar-visa-guide-2025    /blog/zanzibar-visa-guide-2026/  301
+/experiences/deep-sea-fishing/    /blog/zanzibar-deep-sea-fishing-guide/  301
+/experiences/deep-sea-fishing     /blog/zanzibar-deep-sea-fishing-guide/  301
 
 # Retired Netlify function endpoints (GSC 404s) -> Cloudflare Pages API
 /.netlify/functions/quote /api/quote 301

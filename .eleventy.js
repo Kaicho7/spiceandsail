@@ -179,12 +179,27 @@ module.exports = function(eleventyConfig) {
   function catService(slug) {
     return (conciergeCatalogue.services || []).find(s => s.slug === slug) || null;
   }
+  function catBasisLabel(basis) {
+    const labels = {
+      per_person: "per person",
+      per_vehicle: "per vehicle",
+      per_vehicle_per_day: "per vehicle/day",
+      per_scooter_per_day: "per scooter/day",
+      per_boat: "per boat",
+      per_quad: "per quad",
+      per_night: "per night",
+      per_group: "per group",
+      per_room_per_night: "per room/night"
+    };
+    return labels[basis] || "per person";
+  }
+  eleventyConfig.addFilter("catBasisLabel", catBasisLabel);
   eleventyConfig.addFilter("catPrice", (slug) => {
     const svc = catService(slug);
     if (!svc) return "Our team will confirm the price.";
     const p = svc.pricing || {};
     if (p.basis === "on_request" || p.min == null || p.max == null) return "Our team will confirm the price.";
-    return p.display + " " + (p.basis === "per_person" ? "per person" : "per vehicle") + " (published rate — our team confirms your tier and pickup)";
+    return p.display + " " + catBasisLabel(p.basis) + " (published rate — our team confirms your tier and pickup)";
   });
   eleventyConfig.addShortcode("catPrice", (slug) => {
     const svc = catService(slug);
@@ -267,10 +282,10 @@ module.exports = function(eleventyConfig) {
       
       // Return HTML with tooltip
       const escapedTip = p.tieredDisplay.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-      return `<span class="price-tiered" tabindex="0" data-tooltip="${escapedTip}">${display} <span class="price-basis">${p.basis === 'per_person' ? 'per person' : 'per vehicle'}</span></span>`;
+      return `<span class="price-tiered" tabindex="0" data-tooltip="${escapedTip}">${display} <span class="price-basis">${catBasisLabel(p.basis)}</span></span>`;
     }
     
-    return p.display + " " + (p.basis === "per_person" ? "per person" : "per vehicle") + " (published rate — our team confirms your tier and pickup)";
+    return p.display + " " + catBasisLabel(p.basis) + " (published rate — our team confirms your tier and pickup)";
   });
   // Sanitize internal fields from services JSON for public rendering
   eleventyConfig.addFilter("sanitizeServices", (services) => {
@@ -297,10 +312,10 @@ module.exports = function(eleventyConfig) {
           }, Infinity);
       if (lowest !== Infinity) {
         const escapedTip = p.tieredDisplay.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-        return `<span class="price-short" tabindex="0" data-tooltip="${escapedTip}">From $${lowest} <span class="price-basis">${p.basis === 'per_person' ? 'per person' : 'per vehicle'}</span></span>`;
+        return `<span class="price-short" tabindex="0" data-tooltip="${escapedTip}">From $${lowest} <span class="price-basis">${catBasisLabel(p.basis)}</span></span>`;
       }
     }
-    return p.display + " " + (p.basis === "per_person" ? "per person" : "per vehicle");
+    return p.display + " " + catBasisLabel(p.basis);
   });
 
   // Return raw tieredDisplay string for custom rendering (e.g., pricing tables)

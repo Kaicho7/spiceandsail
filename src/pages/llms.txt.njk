@@ -26,7 +26,7 @@ eleventyExcludeFromCollections: true
 
 ## Published Rate Ranges (USD)
 {% for svc in conciergeCat.services %}
-- {{ svc.name }} ({{ svc.type }}): {{ svc.pricing.display }}{% if svc.duration %} | {{ svc.duration }}{% endif %}{% if svc.pricing.depositPercent > 0 %} | {{ svc.pricing.depositPercent }}% deposit{% else %} | 0% deposit{% endif %}
+- {{ svc.name }} ({{ svc.type }}): {{ svc.pricing.display }} {{ svc.pricing.basis | catBasisLabel }}{% if svc.duration %} | {{ svc.duration }}{% endif %}{% if svc.pricing.depositPercent > 0 %} | {{ svc.pricing.depositPercent }}% deposit{% else %} | 0% deposit{% endif %}
 {%- endfor %}
 
 Rates are per-person, per-vehicle, or per-day as labelled in `/api/catalogue`. Park, marine and infrastructure fees are listed on each service page. Children's rates and group sizes are confirmed by our team.

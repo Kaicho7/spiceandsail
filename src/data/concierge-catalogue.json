@@ -1543,6 +1543,7 @@
       "duration": "4\u20136 hours",
       "pricing": {
         "basis": "per_boat",
+        "maxGuests": 6,
         "min": 850,
         "max": 1950,
         "display": "$850\u2013$1,950",

@@ -81,7 +81,7 @@ author_role: "Founder & Zanzibar guide"
             <tr>
               <td><a href="/experiences/{{ svc.slug }}/">{{ svc.name }}</a></td>
               <td>{{ svc.duration }}</td>
-              <td><strong>{{ svc.pricing.display }}</strong> {% if svc.pricing.basis == 'per_group' %}per boat{% else %}per person{% endif %}</td>
+              <td><strong>{{ svc.pricing.display }}</strong> {{ svc.pricing.basis | catBasisLabel }}</td>
               <td>{{ svc.pricing.depositPercent }}%</td>
               <td><a href="/experiences/{{ svc.slug }}/">View &amp; book</a></td>
             </tr>
