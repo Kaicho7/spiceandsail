@@ -6,7 +6,7 @@ permalink: /compare-tours/index.html
 {% include "seo.njk" %}
 {% include "header.njk" %}
 
-<main class="" id="main-content">
+<main class="compare-tours-page" id="main-content">
   <header class="page-header">
     <h1>Compare Zanzibar Tours</h1>
     <p class="page-meta">Side-by-side comparison of all Spice & Sail tours. Filter by category, price, and duration to find your perfect excursion.</p>
@@ -14,7 +14,8 @@ permalink: /compare-tours/index.html
 
   <section class="section">
     <div class="container">
-      <div class="table-responsive" style="overflow-x:auto;">
+      <p class="table-scroll-hint" aria-hidden="true">Swipe horizontally to see all comparison columns.</p>
+      <div class="table-responsive" role="region" tabindex="0" aria-label="Compare Zanzibar tours; scroll horizontally for more columns">
         <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.9rem;">
           <thead>
             <tr style="background:#003853;color:#fff;">

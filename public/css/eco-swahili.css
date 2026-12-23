@@ -1759,12 +1759,27 @@ section[style*="color: #fff" i] h2,section[style*="color:#fff" i] h2,section[sty
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
-.safari-table-wrap {
+.table-scroll-hint {
+  display: none;
+}
+.compare-tours-page .comparison-table {
+  min-width: 900px;
+}
+.safaris-page .safari-table-wrap {
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
   background: var(--card);
   border-radius: 12px;
   box-shadow: var(--shadow-sm);
   border: 1px solid var(--border);
+}
+.safaris-page .safari-table {
+  width: 100%;
+  min-width: 860px;
+}
+.safaris-page .safari-table:has(thead th:nth-child(9)) {
+  min-width: 1150px;
 }
 .safari-table {
   width: 100%;
@@ -1791,6 +1806,16 @@ section[style*="color: #fff" i] h2,section[style*="color:#fff" i] h2,section[sty
 }
 .safari-table td strong {
   color: var(--wood);
+}
+@media (max-width: 768px) {
+  .table-scroll-hint {
+    display: block;
+    margin: 0 0 .55rem;
+    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
 }
 
 /* ==========================================================================
