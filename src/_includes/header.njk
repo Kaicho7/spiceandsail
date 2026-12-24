@@ -96,6 +96,13 @@
 
 <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <div class="nav-menu" id="navMenu">
+        <div class="nav-search sns-search" id="sns-search-nav">
+          <div class="sns-search-box">
+            <span class="sns-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+            <input type="search" class="sns-search-input" placeholder="Search tours, transfers, hotels…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sns-search-nav-dropdown" aria-label="Search tours, transfers, hotels and destinations">
+          </div>
+          <div class="sns-search-dropdown" id="sns-search-nav-dropdown" hidden></div>
+        </div>
         <ul class="nav-list">
           <li class="nav-item has-dropdown">
             <a href="{{ 'tours' | navUrl(lang) }}" class="nav-link dropdown-toggle">{{ "nav_tours" | t(lang) }} <span class="dropdown-arrow" aria-hidden="true">⌄</span></a>

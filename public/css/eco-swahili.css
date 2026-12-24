@@ -2245,3 +2245,44 @@ section[style*="color: #fff" i] h2,section[style*="color:#fff" i] h2,section[sty
 @media (min-width: 1000px) {
   .header-search { display: block; }
 }
+
+/* ============ Mobile nav drawer search ============ */
+.nav-search {
+  position: relative;
+  margin: 0 0 var(--space-2);
+}
+.nav-search .sns-search-box { box-shadow: none; }
+@media (min-width: 1025px) {
+  .nav-search { display: none; }
+}
+
+/* ============ Tours secondary filters ============ */
+.tour-filters-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0 1rem;
+}
+.tour-filter-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dct-text-muted);
+}
+.filter-chip {
+  border: 1px solid var(--dct-border);
+  background: var(--dct-ivory);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dct-text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.filter-chip:hover { border-color: var(--dct-gold); }
+.filter-chip.active {
+  background: var(--dct-ocean);
+  border-color: var(--dct-ocean);
+  color: var(--dct-white);
+}

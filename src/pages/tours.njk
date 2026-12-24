@@ -19,6 +19,18 @@ permalink: "/tours/index.html"
       <button class="filter-btn" data-filter="SAF">Safari Day Trips</button>
       <button class="filter-btn" data-filter="PKG">Packages</button>
     </nav>
+    <div class="tour-filters-secondary" aria-label="Refine by budget and duration">
+      <span class="tour-filter-label">Budget:</span>
+      <button class="filter-chip active" data-budget="all">All</button>
+      <button class="filter-chip" data-budget="u50">Under $50</button>
+      <button class="filter-chip" data-budget="50-100">$50–$100</button>
+      <button class="filter-chip" data-budget="100+">$100+</button>
+      <span class="tour-filter-label" style="margin-left:.8rem;">Duration:</span>
+      <button class="filter-chip active" data-duration="all">All</button>
+      <button class="filter-chip" data-duration="half">Half day</button>
+      <button class="filter-chip" data-duration="full">Full day</button>
+      <button class="filter-chip" data-duration="multi">Multi-day</button>
+    </div>
   </header>
 
   {% set serviceSlug = "" %}
@@ -57,7 +69,19 @@ permalink: "/tours/index.html"
       {% set depositAmount = tour.slug | catDepositAmount %}
       {% set isMarine = tour.slug | catIsMarine %}
       {% set isTransfer = tour.slug | catIsTransfer %}
-      <article class="card tour-card reveal" data-category="{{ tour.category }}">
+      {% set budgetBand = 'unknown' %}
+      {% if svc and svc.pricing and svc.pricing.min is defined %}
+        {% if svc.pricing.min < 50 %}{% set budgetBand = 'u50' %}
+        {% elif svc.pricing.min <= 100 %}{% set budgetBand = '50-100' %}
+        {% else %}{% set budgetBand = '100+' %}{% endif %}
+      {% endif %}
+      {% set durationBand = 'any' %}
+      {% if svc and svc.duration %}
+        {% if 'days' in (svc.duration | lower) or 'nights' in (svc.duration | lower) %}{% set durationBand = 'multi' %}
+        {% elif 'half' in (svc.duration | lower) %}{% set durationBand = 'half' %}
+        {% else %}{% set durationBand = 'full' %}{% endif %}
+      {% endif %}
+      <article class="card tour-card reveal" data-category="{{ tour.category }}" data-budget="{{ budgetBand }}" data-duration="{{ durationBand }}">
         <div class="card-image">
           {% set imgFile = __slugMap[tour.slug] or __slugMap[tour.seo_slug] or "default-tour-hero.jpg" %}
           <img src="{{ imgFile | cdnFile }}" alt="{{ imgFile | canonicalAlt(tour.title) }}" class="tour-card-image" width="800" height="500" sizes="(max-width: 700px) 92vw, (max-width: 1024px) 46vw, 380px" decoding="async" loading="{% if loop.index <= 2 %}eager{% else %}lazy{% endif %}"{% if loop.first %} fetchpriority="high"{% endif %}>
@@ -197,4 +221,5 @@ permalink: "/tours/index.html"
   </script>
 </main>
 
+<script src="/js/tour-filters.js?v={{ assetVersion }}" defer></script>
 {% include "footer.njk" %}
