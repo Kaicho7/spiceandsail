@@ -14,6 +14,7 @@ set -euo pipefail
 
 # Explicit paths for a minimal cron environment.
 NODE=/home/efatha/.nvm/versions/node/v24.20.0/bin/node
+NPM=/usr/bin/npm
 PYTHON=/usr/bin/python3
 GIT=/usr/bin/git
 ROOT=/home/efatha/spiceandsail
@@ -72,17 +73,35 @@ PY
 # 2. Compare with committed snapshot.
 if cmp -s _gsc_last3months.json _gsc_last3months.new.json; then
   rm -f _gsc_last3months.new.json
-  echo "no data change; nothing to commit/push"
-  exit 0
+  echo "no data change; checking for site changes to commit"
+else
+  # 3. Swap snapshot, regenerate reports.
+  mv _gsc_last3months.new.json _gsc_last3months.json
+  "$NODE" scripts/gsc-pricing-gap.js
+  "$NODE" scripts/internal-link-audit.js
 fi
 
-# 3. Swap snapshot, regenerate reports.
-mv _gsc_last3months.new.json _gsc_last3months.json
-"$NODE" scripts/gsc-pricing-gap.js
-"$NODE" scripts/internal-link-audit.js
-
-# 4. Commit + push (only the data/report files).
-"$GIT" add _gsc_last3months.json docs/gsc-pricing-gaps.md docs/internal-link-plan.md
-"$GIT" commit -m "chore(seo): refresh GSC snapshot + regenerate pricing-gap/internal-link reports $(date '+%F')" || true
+# 4. Commit + push.
+#    - If the working tree also holds site changes, verify them (build +
+#      tests) first; only include them when the full pipeline passes. If
+#      verification fails, the site changes stay uncommitted for review and
+#      only the data/report files ship.
+EXTRA_CHANGES=$("$GIT" status --porcelain | grep -vE "\.gsc-export\.lock" | grep -vE "^ M (docs/gsc-pricing-gaps.md|docs/internal-link-plan.md)$" | grep -vE "^ M _gsc_last3months.json$" || true)
+if [ -n "$EXTRA_CHANGES" ]; then
+  echo "site changes present; running build + tests:"
+  if "$NPM" run build >>"$LOG" 2>&1 && "$NPM" test >>"$LOG" 2>&1; then
+    echo "build/tests OK; committing all changes"
+    "$GIT" add -A
+    "$GIT" commit -m "chore(seo): refresh GSC snapshot + regenerate reports; sync site changes $(date '+%F')" || true
+  else
+    echo "WARN: build/tests failed — committing data/reports only; site changes left uncommitted:"
+    echo "$EXTRA_CHANGES" | head -20
+    "$GIT" add _gsc_last3months.json docs/gsc-pricing-gaps.md docs/internal-link-plan.md
+    "$GIT" commit -m "chore(seo): refresh GSC snapshot + regenerate reports $(date '+%F')" || true
+  fi
+else
+  "$GIT" add _gsc_last3months.json docs/gsc-pricing-gaps.md docs/internal-link-plan.md
+  "$GIT" commit -m "chore(seo): refresh GSC snapshot + regenerate reports $(date '+%F')" || true
+fi
 "$GIT" push origin master
 echo "pushed updated GSC reports"
