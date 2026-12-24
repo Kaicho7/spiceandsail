@@ -48,11 +48,11 @@ permalink: /budget-calculator/index.html
           <div>
             <label for="transferZone" style="display:block;font-weight:600;margin-bottom:0.25rem;">Return ZNZ Airport Transfer</label>
             <select id="transferZone" style="width:100%;padding:0.5rem;border:1px solid #cbd5e1;border-radius:6px;">
-              <option value="stonetown">Stone Town ($18 sedan / $35 van each way)</option>
-              <option value="fumba">Fumba ($30 sedan / $45 van each way)</option>
-              <option value="matemwe">Matemwe / Kiwengwa ($40 sedan / $50 van)</option>
-              <option value="nungwi" selected>Nungwi / Kendwa / Paje / Jambiani ($45 / $50)</option>
-              <option value="kizimkazi">Kizimkazi / Michamvi ($50 each way)</option>
+              <option value="stonetown">Stone Town ($28 sedan / $45 van each way)</option>
+              <option value="fumba">Fumba ($38 sedan / $55 van each way)</option>
+              <option value="matemwe">Matemwe / Kiwengwa ($52 sedan / $65 van)</option>
+              <option value="nungwi" selected>Nungwi / Kendwa ($58 / $68) · Paje / Jambiani ($55 / $70)</option>
+              <option value="kizimkazi">Kizimkazi / Michamvi ($62 sedan / $75 van each way)</option>
               <option value="none">No airport transfer needed ($0)</option>
             </select>
           </div>
@@ -120,7 +120,7 @@ permalink: /budget-calculator/index.html
     <div class="container" style="max-width: 860px;">
       <div style="background: #f8fafc; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8e0;">
         <h2 style="margin-top: 0; font-size: 1.45rem; color: #0f172a;">How Zanzibar Trip Costs &amp; Fair Deposits Work in 2026</h2>
-        <p style="color: #475569; line-height: 1.7;">Daily Zanzibar expenses vary mainly by coastal area, hotel standard, and whether you book excursions privately or share boats. Couples or families sharing private <a href="/zanzibar-airport-transfer/">ZNZ airport transfers</a> ($18–$50 per vehicle) and bundling <a href="/packages/">multi-day packages</a> immediately cut per-person transport costs.</p>
+        <p style="color: #475569; line-height: 1.7;">Daily Zanzibar expenses vary mainly by coastal area, hotel standard, and whether you book excursions privately or share boats. Couples or families sharing private <a href="/zanzibar-airport-transfer/">ZNZ airport transfers</a> ($28–$75 per vehicle) and bundling <a href="/packages/">multi-day packages</a> immediately cut per-person transport costs.</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.25rem 0;">
           <div style="background: #fff; padding: 1rem 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0;">
             <strong style="color: #003853;">Government Fees to Budget</strong>
@@ -134,7 +134,7 @@ permalink: /budget-calculator/index.html
         <h3 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 0.5rem;">Quick Budgeting Rules</h3>
         <ul style="color: #475569; line-height: 1.7; padding-left: 1.25rem; margin: 0;">
           <li><strong>USD cash rule:</strong> Carry clean USD bills printed in <strong>2013 or newer</strong> for local cash payments, visas, and balances; Tanzanian Shillings (TZS) work best at markets and local cafes (<a href="/blog/zanzibar-currency-guide/">currency guide</a>).</li>
-          <li><strong>Per-vehicle transfer savings:</strong> Airport transfers are charged per car, not per seat—so 4–6 guests split the $35–$50 van rate evenly.</li>
+          <li><strong>Per-vehicle transfer savings:</strong> Airport transfers are charged per car, not per seat—so 4–6 guests split the $45–$75 van rate evenly.</li>
           <li><strong>Direct vs OTA benchmarks:</strong> Booking <a href="/tours/safari-blue/">Safari Blue ($85–$150 pp)</a> and <a href="/tours/mnemba-snorkeling/">Mnemba snorkeling ($75–$155 pp)</a> directly avoids 20–30% marketplace markups.</li>
         </ul>
       </div>
@@ -160,11 +160,11 @@ const tierCosts = {
 };
 
 const transferRates = {
-  stonetown: { sedan: 18, van: 35, label: 'ZNZ ↔ Stone Town' },
-  fumba: { sedan: 30, van: 45, label: 'ZNZ ↔ Fumba' },
-  matemwe: { sedan: 40, van: 50, label: 'ZNZ ↔ Matemwe/Kiwengwa' },
-  nungwi: { sedan: 45, van: 50, label: 'ZNZ ↔ Nungwi/Kendwa/Paje/Jambiani' },
-  kizimkazi: { sedan: 50, van: 50, label: 'ZNZ ↔ Kizimkazi/Michamvi' },
+  stonetown: { sedan: 28, van: 45, label: 'ZNZ ↔ Stone Town' },
+  fumba: { sedan: 38, van: 55, label: 'ZNZ ↔ Fumba' },
+  matemwe: { sedan: 52, van: 65, label: 'ZNZ ↔ Matemwe/Kiwengwa' },
+  nungwi: { sedan: 55, van: 70, label: 'ZNZ ↔ Nungwi/Kendwa/Paje/Jambiani' },
+  kizimkazi: { sedan: 62, van: 75, label: 'ZNZ ↔ Kizimkazi/Michamvi' },
   none: { sedan: 0, van: 0, label: 'None' }
 };
 
@@ -173,11 +173,11 @@ const activityCatalog = {
   stonetown: { name: 'Stone Town Walk', adult: 35, child: 20, dep: 0, type: 'day' },
   spice: { name: 'Spice Farm Tour', adult: 40, child: 25, dep: 0, type: 'day' },
   safariblue: { name: 'Safari Blue', adult: 95, child: 50, dep: 0.2, type: 'day' },
-  mnemba: { name: 'Mnemba Snorkeling', adult: 85, child: 50, dep: 0.2, type: 'day' },
-  prison: { name: 'Prison Island + Nakupenda', adult: 85, child: 55, dep: 0.2, type: 'day' },
+  mnemba: { name: 'Mnemba Snorkeling', adult: 85, child: 60, dep: 0.2, type: 'day' },
+  prison: { name: 'Prison Island + Nakupenda', adult: 125, child: 80, dep: 0.2, type: 'day' },
   jozani: { name: 'Jozani Forest', adult: 50, child: 40, dep: 0, type: 'day' },
   sunset: { name: 'Sunset Dhow Cruise', adult: 30, child: 20, dep: 0.2, type: 'day' },
-  caves: { name: 'Maalum & Kuza Caves', adult: 80, child: 50, dep: 0.2, type: 'day' },
+  caves: { name: 'Maalum & Kuza Caves', adult: 80, child: 20, dep: 0.2, type: 'day' },
   mikumi: { name: 'Mikumi Day Safari', adult: 495, child: 200, dep: 0.3, type: 'safari' }
 };
 

@@ -501,7 +501,7 @@ def svg_island_map():
   <circle cx="354" cy="56" r="5.5" fill="#114F56" stroke="#fff" stroke-width="1.5"/>
   <rect x="378" y="36" width="160" height="32" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#114F56" stroke-width="1"/>
   <text x="388" y="50" font-family="Liberation Sans,sans-serif" font-size="9" font-weight="bold" fill="#114F56">Nungwi (North Tip)</text>
-  <text x="388" y="61" font-family="Liberation Sans,sans-serif" font-size="7.2" fill="#5E4C3F">60–75 min • $45 sedan • No extreme tide</text>
+  <text x="388" y="61" font-family="Liberation Sans,sans-serif" font-size="7.2" fill="#5E4C3F">70–90 min • $58 sedan • No extreme tide</text>
   <line x1="360" y1="56" x2="378" y2="52" stroke="#114F56" stroke-width="1"/>
 
   <!-- Kendwa -->
@@ -514,7 +514,7 @@ def svg_island_map():
   <!-- Mnemba Atoll -->
   <rect x="466" y="92" width="150" height="32" rx="6" fill="#E4F0EF" stroke="#114F56" stroke-width="1"/>
   <text x="476" y="106" font-family="Liberation Sans,sans-serif" font-size="8.5" font-weight="bold" fill="#0D3637">Matemwe &amp; Mnemba Atoll</text>
-  <text x="476" y="117" font-family="Liberation Sans,sans-serif" font-size="7" fill="#5E4C3F">55–70 min • $40 sedan • Top reef</text>
+  <text x="476" y="117" font-family="Liberation Sans,sans-serif" font-size="7" fill="#5E4C3F">60–75 min • $52 sedan • Top reef</text>
   <line x1="442" y1="108" x2="466" y2="108" stroke="#114F56" stroke-width="1"/>
 
   <!-- Kiwengwa / Pongwe -->
@@ -528,7 +528,7 @@ def svg_island_map():
   <circle cx="282" cy="248" r="6.5" fill="#0D3637" stroke="#D4AF37" stroke-width="2"/>
   <rect x="86" y="232" width="144" height="44" rx="6" fill="#0D3637"/>
   <text x="97" y="247" font-family="Liberation Sans,sans-serif" font-size="9" font-weight="bold" fill="#FFFFFF">Stone Town (UNESCO)</text>
-  <text x="97" y="259" font-family="Liberation Sans,sans-serif" font-size="7.2" fill="#E4D2A4">15–25 min • $18 sedan from ZNZ</text>
+  <text x="97" y="259" font-family="Liberation Sans,sans-serif" font-size="7.2" fill="#E4D2A4">10–20 min • $28 sedan from ZNZ</text>
   <text x="97" y="270" font-family="Liberation Sans,sans-serif" font-size="6.8" fill="#DCE7E6">+ Prison Island &amp; Nakupenda boats</text>
   <line x1="230" y1="248" x2="275" y2="248" stroke="#0D3637" stroke-width="1.2"/>
 
@@ -541,21 +541,21 @@ def svg_island_map():
   <circle cx="442" cy="296" r="5.5" fill="#B4532E" stroke="#fff" stroke-width="1.5"/>
   <rect x="478" y="294" width="160" height="33" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#B4532E" stroke-width="1"/>
   <text x="488" y="308" font-family="Liberation Sans,sans-serif" font-size="8.8" font-weight="bold" fill="#B4532E">Paje, Jambiani &amp; Michamvi</text>
-  <text x="488" y="320" font-family="Liberation Sans,sans-serif" font-size="7" fill="#5E4C3F">60–75 min • $45 sedan • Kite &amp; caves</text>
+  <text x="488" y="320" font-family="Liberation Sans,sans-serif" font-size="7" fill="#5E4C3F">55–70 min • $55 sedan • Kite &amp; caves</text>
   <line x1="448" y1="298" x2="478" y2="306" stroke="#B4532E" stroke-width="1"/>
 
   <!-- Fumba / Menai Bay -->
   <circle cx="322" cy="332" r="5" fill="#8A6220" stroke="#fff" stroke-width="1.5"/>
   <rect x="132" y="358" width="148" height="32" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#8A6220" stroke-width="1"/>
   <text x="142" y="372" font-family="Liberation Sans,sans-serif" font-size="8.5" font-weight="bold" fill="#8A6220">Fumba &amp; Menai Bay</text>
-  <text x="142" y="383" font-family="Liberation Sans,sans-serif" font-size="7" fill="#5E4C3F">25–35 min • $30 • Safari Blue launch</text>
+  <text x="142" y="383" font-family="Liberation Sans,sans-serif" font-size="7" fill="#5E4C3F">25–35 min • $38 • Safari Blue launch</text>
   <line x1="280" y1="368" x2="318" y2="338" stroke="#8A6220" stroke-width="1"/>
 
   <!-- Kizimkazi -->
   <circle cx="388" cy="384" r="5" fill="#8A6220" stroke="#fff" stroke-width="1.5"/>
   <rect x="444" y="382" width="154" height="30" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#8A6220" stroke-width="1"/>
   <text x="454" y="395" font-family="Liberation Sans,sans-serif" font-size="8.5" font-weight="bold" fill="#8A6220">Kizimkazi (South Coast)</text>
-  <text x="454" y="406" font-family="Liberation Sans,sans-serif" font-size="7" fill="#5E4C3F">65–85 min • $50 • Salaam Cave &amp; quiet</text>
+  <text x="454" y="406" font-family="Liberation Sans,sans-serif" font-size="7" fill="#5E4C3F">70–100 min • $62 • Salaam Cave &amp; quiet</text>
   <line x1="394" y1="386" x2="444" y2="394" stroke="#8A6220" stroke-width="1"/>
 
   <!-- Compass Rose -->
@@ -1718,7 +1718,7 @@ def build_stone_town_walk_html(out_html):
 {boat_html}
 <div class="callout clay" style="margin-top:10px;">
   <h4>Prefer a Licensed Local Historian?</h4>
-  Our published <b>Stone Town Walking Tour</b> starts at <b>$35 pp</b> (group) or <b>$60–$90 pp</b> (private). Our <b>Prison Island + Nakupenda Sandbank</b> boat day is <b>$85–$95 pp</b> with snorkeling &amp; seafood lunch. Check live availability with zero obligation on WhatsApp.
+  Our published <b>Stone Town Walking Tour</b> starts at <b>$35 pp</b> (group) or <b>$60–$90 pp</b> (private). Our <b>Prison Island + Nakupenda Sandbank</b> boat day is <b>$105–$165 pp</b> with snorkeling &amp; seafood lunch. Check live availability with zero obligation on WhatsApp.
 </div>
 """
         + back_cover_html(
@@ -1809,14 +1809,14 @@ def build_csvs_and_workbooks():
         ("Accommodation", "Hotel / villa per night", 140, 7, "Y", "Per hotel", "Example mid-range rate — edit to your quote"),
         ("Fees & Insurance", "Hotel infrastructure tax (per night)", 4, 7, "Y", "At hotel", "$2 (3-star) to $5 (5-star) per night"),
         ("Fees & Insurance", "Zanzibar Inbound Insurance (adult)", 44, 2, "Y", "Mandatory", "inbound.visitzanzibar.go.tz ($22 child)"),
-        ("Airport Transfers", "ZNZ Airport -> Stone Town (sedan)", 18, 1, "Y", "0% deposit", "Up to 3 passengers"),
-        ("Airport Transfers", "ZNZ Airport -> Nungwi / Kendwa (van)", 50, 1, "Y", "0% deposit", "Up to 6 passengers"),
+        ("Airport Transfers", "ZNZ Airport -> Stone Town (sedan)", 28, 1, "Y", "0% deposit", "Up to 3 passengers"),
+        ("Airport Transfers", "ZNZ Airport -> Nungwi / Kendwa (van)", 68, 1, "Y", "0% deposit", "Up to 6 passengers"),
         ("Tours & Excursions", "Stone Town walking tour (group)", 35, 2, "Y", "0% deposit", "From $35-$90 pp"),
         ("Tours & Excursions", "Spice farm tour (walking)", 40, 2, "Y", "0% deposit", "From $40-$75 pp"),
         ("Tours & Excursions", "Jozani Forest & red colobus walk", 50, 2, "Y", "0% deposit", "From $50 pp group"),
         ("Tours & Excursions", "Safari Blue dhow day", 85, 2, "Y", "20% deposit", "From $85 pp; Menai Bay fee INCLUDED"),
         ("Tours & Excursions", "Mnemba Atoll snorkeling", 75, 2, "Y", "20% deposit", "From $75 pp; check if marine fee included"),
-        ("Tours & Excursions", "Prison Island + Nakupenda sandbank", 85, 2, "N", "20% deposit", "Optional extra; set Y to include"),
+        ("Tours & Excursions", "Prison Island + Nakupenda sandbank", 105, 2, "N", "20% deposit", "From $105 pp; optional extra"),
         ("Tours & Excursions", "Sunset dhow cruise (shared)", 30, 2, "Y", "20% deposit", "From $30 pp"),
         ("Fees & Insurance", "Mnemba marine fee (non-EAC adult)", 25, 2, "N", "Check quote", "Default N to prevent double-counting"),
         ("Fees & Insurance", "Menai Bay marine fee (non-EAC adult)", 10, 2, "N", "Incl. above", "Default N — already inside Safari Blue"),
@@ -1828,10 +1828,10 @@ def build_csvs_and_workbooks():
     write_csv(os.path.join(kit_dir, "zanzibar-trip-budget-planner.csv"), b_headers, b_rows)
 
     it_rows = [
-        ["Day 1", "", "Stone Town", "Arrive ZNZ ($18 sedan). Check-in & rest.", "Old Fort, House of Wonders, Palace Museum.", "Emerson Spice sunset + Forodhani Market.", "14:00", "Transfer $18"],
+        ["Day 1", "", "Stone Town", "Arrive ZNZ ($28 sedan). Check-in & rest.", "Old Fort, House of Wonders, Palace Museum.", "Emerson Spice sunset + Forodhani Market.", "14:00", "Transfer $28"],
         ["Day 2", "", "Stone Town", "Darajani Market & Spice Farm tour.", "Prison Island + Nakupenda sandbank boat.", "Dinner at Lukmaan.", "08:30", "Tours ~$125 pp"],
         ["Day 3", "", "Fumba", "Safari Blue full-day dhow in Menai Bay.", "Sandbank swim, snorkel & seafood lunch.", "Relax / prep for north coast.", "08:00", "Safari Blue $85 pp"],
-        ["Day 4", "", "Nungwi", "Transfer to Nungwi ($50). Beach time.", "Baraka or Mnarani turtle sanctuary.", "Sunset dhow cruise.", "09:30", "Transfer $50 + $30"],
+        ["Day 4", "", "Nungwi", "Transfer to Nungwi ($58). Beach time.", "Baraka or Mnarani turtle sanctuary.", "Sunset dhow cruise.", "09:30", "Transfer $58 + $30"],
         ["Day 5", "", "Nungwi", "Early Mnemba Atoll snorkeling.", "Kendwa Beach afternoon.", "Beachfront seafood grill.", "07:30", "Mnemba $75 pp"],
         ["Day 6", "", "Paje", "Jozani Forest red colobus walk.", "Kuza Cave swim & Seaweed Center.", "Paje Beach walk.", "09:00", "Jozani $50 + Kuza"],
         ["Day 7", "", "Paje", "Slow beach morning / Maalum Cave.", "The Rock Restaurant (check tide).", "Private Beach Movie Night or pack.", "Flexible", "Buffer day"],

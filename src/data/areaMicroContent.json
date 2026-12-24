@@ -21,8 +21,8 @@
         "vibe": "High-energy, social, sunset parties, dhow-building heritage"
       },
       "transport": {
-        "fromAirport": { "timeMin": 60, "timeMax": 75, "taxiUsd": 45, "sharedMinibusUsd": 8 },
-        "fromStoneTown": { "timeMin": 60, "timeMax": 70, "taxiUsd": 40, "daladalaRoute": "403 (Stone Town → Nungwi)", "daladalaUsd": 2 },
+        "fromAirport": { "timeMin": 60, "timeMax": 75, "taxiUsd": 58, "sharedMinibusUsd": 8 },
+        "fromStoneTown": { "timeMin": 60, "timeMax": 70, "taxiUsd": 60, "daladalaRoute": "403 (Stone Town → Nungwi)", "daladalaUsd": 2 },
         "local": { "bikeRentalUsdDay": 5, "bajajUsdKm": 1, "walkable": "Village center yes; beaches require transport" }
       },
       "practical": {
@@ -61,8 +61,8 @@
         "vibe": "Relaxed, wide white-sand beach, all-tide swimming, famous full moon parties"
       },
       "transport": {
-        "fromAirport": { "timeMin": 60, "timeMax": 75, "taxiUsd": 45, "sharedMinibusUsd": 8 },
-        "fromStoneTown": { "timeMin": 60, "timeMax": 70, "taxiUsd": 40, "daladalaRoute": "403", "daladalaUsd": 2 },
+        "fromAirport": { "timeMin": 60, "timeMax": 75, "taxiUsd": 58, "sharedMinibusUsd": 8 },
+        "fromStoneTown": { "timeMin": 60, "timeMax": 70, "taxiUsd": 60, "daladalaRoute": "403", "daladalaUsd": 2 },
         "local": { "bikeRentalUsdDay": 5, "walkable": "Beach walkable end-to-end; village center compact" }
       },
       "practical": {
@@ -98,8 +98,8 @@
         "vibe": "Quiet, kite-surfing hub, Mnemba Atoll gateway, long tidal walks"
       },
       "transport": {
-        "fromAirport": { "timeMin": 50, "timeMax": 60, "taxiUsd": 40, "sharedMinibusUsd": 7 },
-        "fromStoneTown": { "timeMin": 55, "timeMax": 65, "taxiUsd": 35, "daladalaRoute": "402 (Stone Town → Matemwe)", "daladalaUsd": 2 },
+        "fromAirport": { "timeMin": 50, "timeMax": 60, "taxiUsd": 52, "sharedMinibusUsd": 7 },
+        "fromStoneTown": { "timeMin": 55, "timeMax": 65, "taxiUsd": 52, "daladalaRoute": "402 (Stone Town → Matemwe)", "daladalaUsd": 2 },
         "local": { "bikeRentalUsdDay": 5, "bajajUsdKm": 1 }
       },
       "practical": {
@@ -135,8 +135,8 @@
         "vibe": "Long resort strip, all-inclusive dominance, wide beach, kite schools"
       },
       "transport": {
-        "fromAirport": { "timeMin": 45, "timeMax": 55, "taxiUsd": 40, "sharedMinibusUsd": 7 },
-        "fromStoneTown": { "timeMin": 50, "timeMax": 60, "taxiUsd": 35, "daladalaRoute": "402", "daladalaUsd": 2 },
+        "fromAirport": { "timeMin": 45, "timeMax": 55, "taxiUsd": 52, "sharedMinibusUsd": 7 },
+        "fromStoneTown": { "timeMin": 50, "timeMax": 60, "taxiUsd": 52, "daladalaRoute": "402", "daladalaUsd": 2 },
         "local": { "bikeRentalUsdDay": 5, "resortShuttles": "Most hotels run shuttles to Kiwengwa/Pongwe" }
       },
       "practical": {
@@ -173,8 +173,8 @@
         "vibe": "Kite capital, laid-back, strong expat/digital nomad community, yoga retreats"
       },
       "transport": {
-        "fromAirport": { "timeMin": 55, "timeMax": 65, "taxiUsd": 45, "sharedMinibusUsd": 8 },
-        "fromStoneTown": { "timeMin": 55, "timeMax": 65, "taxiUsd": 40, "daladalaRoute": "404 (Stone Town → Paje/Jambiani)", "daladalaUsd": 2 },
+        "fromAirport": { "timeMin": 55, "timeMax": 65, "taxiUsd": 55, "sharedMinibusUsd": 8 },
+        "fromStoneTown": { "timeMin": 55, "timeMax": 65, "taxiUsd": 55, "daladalaRoute": "404 (Stone Town → Paje/Jambiani)", "daladalaUsd": 2 },
         "local": { "bikeRentalUsdDay": 4, "bajajUsdKm": 1, "kiteSchoolShuttles": "Most schools offer pickup" }
       },
       "practical": {
@@ -212,8 +212,8 @@
         "vibe": "Authentic fishing village, quieter than Paje, strong Swahili culture, seaweed farming"
       },
       "transport": {
-        "fromAirport": { "timeMin": 55, "timeMax": 65, "taxiUsd": 45, "sharedMinibusUsd": 8 },
-        "fromStoneTown": { "timeMin": 55, "timeMax": 65, "taxiUsd": 40, "daladalaRoute": "404", "daladalaUsd": 2 },
+        "fromAirport": { "timeMin": 55, "timeMax": 65, "taxiUsd": 55, "sharedMinibusUsd": 8 },
+        "fromStoneTown": { "timeMin": 55, "timeMax": 65, "taxiUsd": 55, "daladalaRoute": "404", "daladalaUsd": 2 },
         "local": { "bikeRentalUsdDay": 4, "bajajUsdKm": 1, "walkable": "Village center walkable; beach requires bike" }
       },
       "practical": {
@@ -250,8 +250,8 @@
         "vibe": "Exclusive, low-density, high-end resorts, pristine beach, wellness-focused"
       },
       "transport": {
-        "fromAirport": { "timeMin": 60, "timeMax": 70, "taxiUsd": 50, "sharedMinibusUsd": 8 },
-        "fromStoneTown": { "timeMin": 60, "timeMax": 70, "taxiUsd": 45, "daladalaRoute": "404 (to Jambiani) then bajaj", "daladalaUsd": 2 },
+        "fromAirport": { "timeMin": 60, "timeMax": 70, "taxiUsd": 55, "sharedMinibusUsd": 8 },
+        "fromStoneTown": { "timeMin": 60, "timeMax": 70, "taxiUsd": 55, "daladalaRoute": "404 (to Jambiani) then bajaj", "daladalaUsd": 2 },
         "local": { "bikeRentalUsdDay": 5, "resortShuttles": "Most high-end resorts provide" }
       },
       "practical": {
@@ -287,8 +287,8 @@
         "vibe": "Chwaka Bay lagoon, calm water, stunning sunsets, bioluminescent plankton (seasonal)"
       },
       "transport": {
-        "fromAirport": { "timeMin": 50, "timeMax": 60, "taxiUsd": 45, "sharedMinibusUsd": 8 },
-        "fromStoneTown": { "timeMin": 45, "timeMax": 55, "taxiUsd": 40, "daladalaRoute": "404 (to Pingwe) then bajaj", "daladalaUsd": 2 },
+        "fromAirport": { "timeMin": 50, "timeMax": 60, "taxiUsd": 62, "sharedMinibusUsd": 8 },
+        "fromStoneTown": { "timeMin": 45, "timeMax": 55, "taxiUsd": 62, "daladalaRoute": "404 (to Pingwe) then bajaj", "daladalaUsd": 2 },
         "local": { "bikeRentalUsdDay": 5, "bajajUsdKm": 1 }
       },
       "practical": {
@@ -325,8 +325,8 @@
         "vibe": "Secluded, reef-protected swimming lagoon, high-end boutique, very quiet"
       },
       "transport": {
-        "fromAirport": { "timeMin": 45, "timeMax": 55, "taxiUsd": 40, "sharedMinibusUsd": 7 },
-        "fromStoneTown": { "timeMin": 50, "timeMax": 60, "taxiUsd": 35, "daladalaRoute": "402 (to Kiwengwa) then bajaj", "daladalaUsd": 2 },
+        "fromAirport": { "timeMin": 45, "timeMax": 55, "taxiUsd": 52, "sharedMinibusUsd": 7 },
+        "fromStoneTown": { "timeMin": 50, "timeMax": 60, "taxiUsd": 52, "daladalaRoute": "402 (to Kiwengwa) then bajaj", "daladalaUsd": 2 },
         "local": { "bikeRentalUsdDay": 5, "walkable": "Small area; beach walkable" }
       },
       "practical": {
@@ -361,8 +361,8 @@
         "vibe": "Historic fishing village, dawn dolphin tours, 12th-century mosque, authentic Swahili coast"
       },
       "transport": {
-        "fromAirport": { "timeMin": 65, "timeMax": 75, "taxiUsd": 50, "sharedMinibusUsd": 8 },
-        "fromStoneTown": { "timeMin": 55, "timeMax": 65, "taxiUsd": 45, "daladalaRoute": "309 (Stone Town → Kizimkazi)", "daladalaUsd": 2 },
+        "fromAirport": { "timeMin": 65, "timeMax": 75, "taxiUsd": 62, "sharedMinibusUsd": 8 },
+        "fromStoneTown": { "timeMin": 55, "timeMax": 65, "taxiUsd": 62, "daladalaRoute": "309 (Stone Town → Kizimkazi)", "daladalaUsd": 2 },
         "local": { "bikeRentalUsdDay": 5, "bajajUsdKm": 1, "walkable": "Village compact" }
       },
       "practical": {
@@ -398,8 +398,8 @@
         "vibe": "Conservation hub, Menai Bay Conservation Area, Safari Blue departure, mangroves"
       },
       "transport": {
-        "fromAirport": { "timeMin": 40, "timeMax": 50, "taxiUsd": 30, "sharedMinibusUsd": 6 },
-        "fromStoneTown": { "timeMin": 30, "timeMax": 40, "taxiUsd": 25, "daladalaRoute": "309 (Stone Town → Fumba)", "daladalaUsd": 1.5 },
+        "fromAirport": { "timeMin": 40, "timeMax": 50, "taxiUsd": 38, "sharedMinibusUsd": 6 },
+        "fromStoneTown": { "timeMin": 30, "timeMax": 40, "taxiUsd": 38, "daladalaRoute": "309 (Stone Town → Fumba)", "daladalaUsd": 1.5 },
         "local": { "bikeRentalUsdDay": 5, "boatTransfers": "To sandbanks/reefs arranged by operators" }
       },
       "practical": {
@@ -434,7 +434,7 @@
         "vibe": "Living UNESCO city, labyrinthine alleys, Swahili-Arab-Indian-European fusion, round-the-clock energy"
       },
       "transport": {
-        "fromAirport": { "timeMin": 15, "timeMax": 25, "taxiUsd": 18, "sharedMinibusUsd": 3 },
+        "fromAirport": { "timeMin": 15, "timeMax": 25, "taxiUsd": 28, "sharedMinibusUsd": 3 },
         "fromStoneTown": { "timeMin": 0, "timeMax": 0, "taxiUsd": 0, "walkable": "Entire UNESCO zone walkable" },
         "local": { "walkable": "Yes — entire Stone Town", "bajajUsdKm": 1, "bikeRentalUsdDay": "Not recommended (narrow alleys)" }
       },

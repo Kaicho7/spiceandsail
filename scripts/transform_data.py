@@ -74,7 +74,7 @@ SEO_SLUG_MAP = {
 # Detailed descriptions for each tour
 TOUR_DETAILS = {
     'CUL-01': {
-        'meta_description': 'Book Stone Town walking tour with a licensed Zanzibar guide. Explore UNESCO-listed architecture, markets, museums, and Sultan Ahmed Said\'s legacy. From $13 per person.',
+        'meta_description': 'Book Stone Town walking tour with a licensed Zanzibar guide. Explore UNESCO-listed architecture, markets, museums, and Sultan Ahmed Said\'s legacy. From $35 per person.',
         'overview': 'Walk through the heart of Zanzibar\'s UNESCO World Heritage site with a licensed local guide. Discover 200 years of history — from the Sultan\'s palace to the bustling-forbidden market scene, the House of Wonders, and the Old Fort.',
         'what_to_expect': [
             '2–4 hour guided walk led by a Zanzibar-licensed guide',
@@ -93,7 +93,7 @@ TOUR_DETAILS = {
         ],
     },
     'CUL-02': {
-        'meta_description': 'Book Zanzibar spice farm tour with expert guide. Taste cloves, cinnamon, vanilla, and cardamom. Learn the island\'s spice trade history. From $15 per person.',
+        'meta_description': 'Book Zanzibar spice farm tour with expert guide. Taste cloves, cinnamon, vanilla, and cardamom. Learn the island\'s spice trade history. From $40 per person.',
         'overview': 'Journey into Zanzibar\'s lush interior to a working spice farm. Your guide will explain the history of the spice trade — how Zanzibar became the "Spice Island" — while you taste fresh nutmeg, cloves, cinnamon, and cardamom straight from the source.',
         'what_to_expect': [
             '3–4 hour farm tour with a local expert guide',
@@ -111,7 +111,7 @@ TOUR_DETAILS = {
         ],
     },
     'CUL-03': {
-        'meta_description': 'Experience Zanzibar village life with a community tour. Visit seaweed farms, craft workshops, and traditional households. From $15 per person.',
+        'meta_description': 'Experience Zanzibar village life with a community tour. Visit seaweed farms, craft workshops, and traditional households. From $30 per person.',
         'overview': 'Go beyond the tourist trail to a local village in Kizimbani, Jambiani, or the southeast coast. Meet families, learn about seaweed farming, traditional crafts, and daily life in rural Zanzibar.',
         'what_to_expect': [
             '2–4 hour guided village visit',
@@ -129,7 +129,7 @@ TOUR_DETAILS = {
         ],
     },
     'CUL-04': {
-        'meta_description': 'Book combined Stone Town + Spice Farm + Prison Island tour. Full-day itinerary with licensed guide, transport, and entry fees. From $50 per person.',
+        'meta_description': 'Book combined Stone Town + Spice Farm + Prison Island tour. Full-day itinerary with licensed guide, transport, and entry fees. From $75 per person.',
         'overview': 'Maximize your day with the most popular Zanzibar combination tour. Start with a Stone Town walking tour, then head to a spice farm for lunch, and finish with a boat trip to Prison Island for giant tortoises and snorkeling.',
         'what_to_expect': [
             'Morning: Stone Town walking tour with licensed guide (2 hours)',
@@ -147,7 +147,7 @@ TOUR_DETAILS = {
         ],
     },
     'MAR-01': {
-        'meta_description': 'Book Safari Blue Zanzibar — Menai Bay dhow day trip with snorkeling, sandbank lunch, and marine conservation fee included. From $45 per person.',
+        'meta_description': 'Book Safari Blue Zanzibar — Menai Bay dhow day trip with snorkeling, sandbank lunch, and marine conservation fee included. From $85 per person.',
         'overview': 'Zanzibar\'s most famous dhow excursion: cruise to the Menai Bay Conservation Area, snorkel over vibrant coral reefs, feast on a seafood barbecue on a private sandbank, and visit Kwale Island. Operated by the original Safari Blue since 1990.',
         'what_to_expect': [
             'Full-day dhow sailing trip (7–9 hours)',
@@ -167,7 +167,7 @@ TOUR_DETAILS = {
         ],
     },
     'MAR-02': {
-        'meta_description': 'Book Mnemba Atoll snorkeling tour. Swim with sea turtles, explore coral gardens, and enjoy fresh fruit on the boat. From $50 per person.',
+        'meta_description': 'Book Mnemba Atoll snorkeling tour. Swim with sea turtles, explore coral gardens, and enjoy fresh fruit on the boat. From $75 per person.',
         'overview': 'Snorkel the pristine waters of Mnemba Atoll, Zanzibar\'s premier marine conservation area. Spot green sea turtles, observe colorful fish over healthy coral reefs, and enjoy fruit and water on a traditional dhow.',
         'what_to_expect': [
             '3–6 hour boat trip to Mnemba Atoll marine reserve',
@@ -187,7 +187,7 @@ TOUR_DETAILS = {
         ],
     },
     'MAR-03': {
-        'meta_description': 'Book Prison Island + Nakupenda sandbank tour. Visit giant Aldabra tortoises and snorkel the coral reef. From $42 per person.',
+        'meta_description': 'Book Prison Island + Nakupenda sandbank tour. Visit giant Aldabra tortoises and snorkel the coral reef. From $105 per person.',
         'overview': 'A classic Zanzibar half-day or full-day excursion: take a short boat ride to Changuu (Prison Island) to meet the resident giant Aldabra tortoises, then cruise to Nakupenda sandbank for snorkeling over coral gardens.',
         'what_to_expect': [
             'Boat transfer from Stone Town (20 minutes)',
@@ -206,7 +206,7 @@ TOUR_DETAILS = {
         ],
     },
     'MAR-04': {
-        'meta_description': 'Book Nakupenda sandbank only tour from Stone Town. Swim in turquoise waters and snorkel the coral reef. From $45 per person.',
+        'meta_description': 'Book Nakupenda sandbank only tour from Stone Town. Swim in turquoise waters and snorkel the coral reef. From $85 per person.',
         'overview': 'A relaxed half-day trip to Nakupenda sandbank — Zanzibar\'s most famous white-sand strip that emerges at low tide. Perfect for swimming, sunbathing, and snorkeling right off the beach.',
         'what_to_expect': [
             'Boat transfer from Stone Town (30 minutes)',
@@ -224,7 +224,7 @@ TOUR_DETAILS = {
         ],
     },
     'MAR-05': {
-        'meta_description': 'Book Chumbe Island Coral Park day tour. Limited to 14 guests. Snorkel pristine reefs with a marine biologist. From $115 per person.',
+        'meta_description': 'Book Chumbe Island Coral Park day tour. Limited to 14 guests. Snorkel pristine reefs with a marine biologist. From $110 per person.',
         'overview': 'Visit the world\'s first private marine conservation park. Chumbe Island limits visitors to just 14 per day to protect its fragile coral ecosystem. Snorkel guided by a marine biologist, learn about coral restoration, and support conservation.',
         'what_to_expect': [
             'Full-day trip from Mbweni (south of Stone Town)',
@@ -244,7 +244,7 @@ TOUR_DETAILS = {
         ],
     },
     'MAR-06': {
-        'meta_description': 'Book sunset dhow cruise in Zanzibar. Sail the Indian Ocean at golden hour, enjoy drinks and fresh fruit. From $10 per person (group) or $85 private.',
+        'meta_description': 'Book sunset dhow cruise in Zanzibar. Sail the Indian Ocean at golden hour, enjoy drinks and fresh fruit. From $30 per person (shared) or $45 private (4–6 guests).',
         'overview': 'End your day with a traditional dhow sailing cruise along Zanzibar\'s coastline. Watch the sun dip into the Indian Ocean, sip refreshing drinks, and enjoy fresh fruit on deck as the sky turns gold and purple.',
         'what_to_expect': [
             '2–3 hour sunset cruise on a traditional wooden dhow',
@@ -263,7 +263,7 @@ TOUR_DETAILS = {
         ],
     },
     'MAR-07': {
-        'meta_description': 'Book Kizimkazi dolphin tour (responsibly). We only partner with operators who follow ethical dolphin-watching guidelines. From $35 per person.',
+        'meta_description': 'Book Kizimkazi dolphin tour (responsibly). We only partner with operators who follow ethical dolphin-watching guidelines. From $60 per person.',
         'overview': 'Kizimkazi on Zanzibar\'s southeast coast is the only place in East Africa where you can see wild bottlenose dolphins in their natural habitat. We only work with operators certified by the Zanzibar Marine Conservation Society.',
         'what_to_expect': [
             'Early morning departure (dolphins most active at dawn, 6–9 AM)',
@@ -282,7 +282,7 @@ TOUR_DETAILS = {
         ],
     },
     'NAT-01': {
-        'meta_description': 'Book Jozani Forest tour — see rare red colobus monkeys and explore Zanzibar\'s only national park. From $12 per person.',
+        'meta_description': 'Book Jozani Forest tour — see rare red colobus monkeys and explore Zanzibar\'s only national park. From $50 per person.',
         'overview': 'Venture into Jozani Chwaka Bay National Park, Zanzibar\'s only national park. Walk guided forest trails to see the endangered rare red colobus monkey (endemic to Zanzibar), plus blue monkeys, bushbabies, and over 200 bird species.',
         'what_to_expect': [
             '2–4 hour guided walk through mangrove and coastal forest',
@@ -320,7 +320,7 @@ TOUR_DETAILS = {
         ],
     },
     'SAF-01': {
-        'meta_description': 'Book Mikumi or Nyerere (Selous) day safari from Zanzibar. Fly-in game drives with licensed guide. From $400 per person.',
+        'meta_description': 'Book Mikumi or Nyerere (Selous) day safari from Zanzibar. Fly-in game drives with licensed guide. From $495 per person.',
         'overview': 'Escape to mainland Tanzania for a thrilling day safari. Fly from Zanzibar to either Mikumi National Park (famous for the "S" curve of the river) or Nyerere National Park (formerly Selous Game Reserve, vast wetlands and wildlife). Return the same evening.',
         'what_to_expect': [
             'Morning flight from Zanzibar to Mwanza or Dar es Salaam (chartered, 1.5 hours)',
@@ -339,7 +339,7 @@ TOUR_DETAILS = {
         ],
     },
     'SAF-02': {
-        'meta_description': 'Book 3-day Serengeti fly-in safari from Zanzibar. Luxury tented camp, full board, all park fees included. From $900 per person.',
+        'meta_description': 'Book 3-day Serengeti fly-in safari from Zanzibar. Luxury tented camp, full board, all park fees included. From $2,100 per person.',
         'overview': 'Experience the legendary Serengeti on a 3-day fly-in safari. Stay at a luxury tented camp inside the park, enjoy full-board dining, and witness the Great Migration (seasonal) or resident wildlife year-round.',
         'what_to_expect': [
             'Day 1: Flight Zanzibar → Seronera, transfer to luxury tented camp, afternoon game drive',

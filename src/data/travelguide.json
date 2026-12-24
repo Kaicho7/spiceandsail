@@ -53,14 +53,14 @@
     "ferry_dar_es_salaam": "$35-65 (90min-2hr)",
     "domestic_flight": "$40-100",
     "airport_transfer": "$28-75 (Spice and Sail fixed rates)",
-    "stone_town_to_nungwi_taxi": "$50",
+    "stone_town_to_nungwi_taxi": "$60–$72 (private sedan/van)",
     "zanzibus_shuttle": "$5-8",
-    "spice_tour": "$15-80",
-    "safari_blue_tour": "$45-160 (full-day boat trip)",
-    "prison_island_tour": "$42-145",
-    "dhow_sunset_cruise": "$10-85",
+    "spice_tour": "$40-75",
+    "safari_blue_tour": "$85–$150 (full-day boat trip)",
+    "prison_island_tour": "$105-165",
+    "dhow_sunset_cruise": "$30-95",
     "kite_surfing_lessons": "$50-100/day",
-    "snorkeling_tours": "$50-150/person",
+    "snorkeling_tours": "$75-155/person",
     "travel_insurance_safetywing": "$1.50/day",
     "esim_airalo": "$5.50 for 1GB, $20 for 10GB"
   },
@@ -85,7 +85,7 @@
     "getting_around": {
       "dala_dala": "$1 - local minibus, authentic but confusing",
       "zanzibus": "$5-8 - Stone Town to Nungwi/Kendwa/Paje/Jambiani",
-      "taxi": "$20-25/hour or flat rates ($50 Stone Town to Nungwi)",
+      "taxi": "$20-25/hour or flat rates ($60 sedan / $72 van Stone Town to Nungwi)",
       "car_rental": "Possible but driving is chaotic, left-side driving",
       "stone_town_walking": "Best for short distances"
     }
@@ -141,7 +141,7 @@
     },
     {
       "question": "Do I need a visa for Zanzibar?",
-      "answer": "Most nationalities require a Tanzania visa (which covers Zanzibar) valid for 90 days. Apply online via the official e-visa system at https://visa.immigration.go.tz/. Your passport must be valid for at least 6 months from departure. Zanzibar also requires mandatory inbound travel insurance \u2014 apply at https://inbound.visitzanzibar.go.tz/"
+      "answer": "Most nationalities require a Tanzania visa (which covers Zanzibar) valid for 90 days. Apply online via the official e-visa system at https://visa.immigration.go.tz/. Your passport must be valid for at least 6 months from departure. Zanzibar also requires mandatory inbound travel insurance — apply at https://inbound.visitzanzibar.go.tz/"
     },
     {
       "question": "What is the best time to visit Zanzibar?",
@@ -153,7 +153,7 @@
     },
     {
       "question": "What currency is used in Zanzibar?",
-      "answer": "The official currency is the Tanzanian Shilling (TZS). USD is widely accepted in tourist areas. Small local payments are easier in shillings \u2014 carry cash. ATMs are available in main towns and tourist areas."
+      "answer": "The official currency is the Tanzanian Shilling (TZS). USD is widely accepted in tourist areas. Small local payments are easier in shillings — carry cash. ATMs are available in main towns and tourist areas."
     },
     {
       "question": "Do I need malaria tablets for Zanzibar?",
@@ -185,7 +185,7 @@
     },
     {
       "question": "What should LGBTQ+ travelers know about laws in Zanzibar and Tanzania?",
-      "answer": "Same-sex sexual acts remain criminalized under both Tanzanian mainland and Zanzibar laws. While tourist resorts focus on guest privacy and hospitality, all travelers\u2014including LGBTQ+ couples\u2014should exercise caution and avoid public displays of affection in public spaces across Zanzibar and mainland Tanzania."
+      "answer": "Same-sex sexual acts remain criminalized under both Tanzanian mainland and Zanzibar laws. While tourist resorts focus on guest privacy and hospitality, all travelers—including LGBTQ+ couples—should exercise caution and avoid public displays of affection in public spaces across Zanzibar and mainland Tanzania."
     },
     {
       "question": "How do you say thank you in Zanzibar, and is red or camouflage clothing allowed?",
@@ -199,9 +199,9 @@
   "booking_advice": [
     "Book flights 3-6 months ahead for peak season (June-October)",
     "Reserve accommodations early during peak season (July-August)",
-    "Book ferry tickets through official Azam Marine booths only \u2014 avoid unofficial sellers",
+    "Book ferry tickets through official Azam Marine booths only — avoid unofficial sellers",
     "Book safari-and-beach packages together for better rates",
-    "Shop around for safari operators \u2014 quotes vary significantly",
+    "Shop around for safari operators — quotes vary significantly",
     "Use SafetyWing travel insurance ($1.50/day) for comprehensive coverage",
     "Get Zanzibar mandatory inbound travel insurance before arrival",
     "Apply for e-visa online in advance via https://visa.immigration.go.tz/",
