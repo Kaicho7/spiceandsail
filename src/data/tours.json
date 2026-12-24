@@ -100,8 +100,9 @@
     "price": {
       "min": 30,
       "max": 50,
-      "basis": "per person; floor priced from partner rate (Animation team partner rate: $41 total small group)",
-      "display": "$30–$50"
+      "basis": "per_person",
+      "display": "$30–$50",
+      "tieredDisplay": null
     },
     "includes": [
       "Village walk, seaweed/craft visit, local lunch",
@@ -143,8 +144,9 @@
     "price": {
       "min": 75,
       "max": 165,
-      "basis": "per person (2 guests minimum); licensed guide, all entrance fees and private boat transfer included",
-      "display": "$75–$165"
+      "basis": "per_person",
+      "display": "$75–$165",
+      "tieredDisplay": null
     },
     "includes": [
       "Guide, transport, entry fees vary by package"
@@ -235,10 +237,10 @@
     "location": "Matemwe / Nungwi / Kendwa → Mnemba Atoll",
     "price": {
       "min": 75,
-      "max": 95,
+      "max": 155,
       "basis": "per_person",
-      "display": "$75–$95",
-      "tieredDisplay": "Shared small-group (max 8): $45 pp + $25 marine fee • Kendwa departure: $55 pp incl fees • Private 2 guests: $85–95 pp (includes $25 marine fee) • Premium private: $105–115 pp"
+      "display": "$75–$155",
+      "tieredDisplay": "Shared boat, 2–3 guests: $85 pp (Matemwe) / $95 pp (Nungwi) • Shared boat, 4–10 guests: $75 pp • Private boat, 2 guests: $90 pp (no transfer or lunch) / $110 pp (with lunch) / $155 pp (with transfers & lunch) • Private boat, 3–6 guests (with transfers & lunch): $115 pp"
     },
     "includes": [
       "Boat, snorkel gear, fruit/water, guide",
@@ -248,7 +250,7 @@
     "source_quality": "35-operator competitive benchmark + Nov 2026 independent scan",
     "source_files": "Zanzibar Star Tours $40 shared incl fees / $90 private 2 pax; Mnemba Island Tours $60 private; Tulia Zanzibar $100 pp private incl $25 fee; Azur $105-115",
     "category": "MAR",
-    "meta_description": "Mnemba Atoll snorkeling. Shared small-group from $75 pp (all-inclusive, marine fee included). Private 2-guest $95-110 pp (includes $25 marine fee).",
+    "meta_description": "Mnemba Atoll snorkeling shared from $75 pp (marine fee included) or private boat from $90 pp without transfer/lunch, $110 pp with lunch, $155 pp with transfers and lunch.",
     "overview": "Snorkel the pristine waters of Mnemba Atoll, Zanzibar's premier marine conservation area. Spot green sea turtles, observe colorful fish over healthy coral reefs, and enjoy fruit and water on a traditional dhow.",
     "what_to_expect": [
       "3–6 hour boat trip to Mnemba Atoll marine reserve",
@@ -280,11 +282,11 @@
     "duration": "Half day to 6 hours",
     "location": "Stone Town → Changuu → Nakupenda",
     "price": {
-      "min": 85,
-      "max": 95,
+      "min": 105,
+      "max": 165,
       "basis": "per_person",
-      "display": "$85–$95",
-      "tieredDisplay": "2 guests: $95 pp (includes $23 entrance, boat, lunch) • 3–6 guests: $85 pp (all-in)"
+      "display": "$105–$165",
+      "tieredDisplay": "Shared boat, 2–15 guests: $125 pp with lunch / $105 pp no lunch • Private boat, 2 guests: $165 pp (lunch & transfers included) • Private boat, 3–4 guests: $135 pp • Private boat, 5–6 guests: $115 pp"
     },
     "includes": [
       "Boat, guide, entry",
@@ -294,7 +296,7 @@
     "source_quality": "Competitor price + 2026 market range",
     "source_files": "ZTrans (40 + 15 USD); 2026 market guides",
     "category": "MAR",
-    "meta_description": "Prison Island & Nakupenda sandbank. All-in from $85 per person; private 2-guest $95 pp includes entrance, transport & lunch.",
+    "meta_description": "Prison Island & Nakupenda sandbank from $105 pp shared, or private boat from $165 pp (2 guests) with lunch, transfers, entrance and fees included.",
     "overview": "A classic Zanzibar half-day or full-day excursion: take a short boat ride to Changuu (Prison Island) to meet the resident giant Aldabra tortoises, then cruise to Nakupenda sandbank for snorkeling over coral gardens.",
     "what_to_expect": [
       "Boat transfer from Stone Town (20 minutes)",
@@ -325,11 +327,11 @@
     "duration": "Half day",
     "location": "Stone Town / Nakupenda",
     "price": {
-      "min": 75,
-      "max": 85,
-      "basis": "per person",
-      "display": "$75–$85",
-      "tieredDisplay": "2 guests: $145 pp • 3 guests: $125 pp • 4–6 guests: $115 pp"
+      "min": 85,
+      "max": 115,
+      "basis": "per_person",
+      "display": "$85–$115",
+      "tieredDisplay": "Private boat, 2 guests: $115 pp • Private boat, 3–4 guests: $95 pp • Private boat, 5–6 guests: $85 pp (all-in: boat, hotel transfers, seafood lunch & fees)"
     },
     "includes": [
       "Fresh seafood & seasonal fruit lunch on sandbank included"
@@ -338,7 +340,7 @@
     "source_quality": "2026 market range",
     "source_files": "2026 market guides",
     "category": "MAR",
-    "meta_description": "Book Nakupenda sandbank only tour from Stone Town. Swim in turquoise waters and snorkel the coral reef. From $115 per person.",
+    "meta_description": "Book private Nakupenda sandbank only from Stone Town. Private boat, hotel transfers, seafood lunch and fees included. From $85 per person ($115 pp for 2).",
     "overview": "A relaxed half-day trip to Nakupenda sandbank — Zanzibar's most famous white-sand strip that emerges at low tide. Perfect for swimming, sunbathing, and snorkeling right off the beach.",
     "what_to_expect": [
       "Boat transfer from Stone Town (30 minutes)",
@@ -370,8 +372,9 @@
     "price": {
       "min": 110,
       "max": 115,
-      "basis": "per person; marine sanctuary day pass, boat transfer, guided snorkel and lunch included",
-      "display": "$110–$115"
+      "basis": "per_person",
+      "display": "$110–$115",
+      "tieredDisplay": null
     },
     "includes": [
       "Boat, marine-biology guide, snorkeling, lunch, day room"
@@ -549,8 +552,9 @@
     "price": {
       "min": 25,
       "max": 130,
-      "basis": "per person ($25 entry & local guide; $65–$85 with private island transfer)",
-      "display": "$25–$130"
+      "basis": "per_person",
+      "display": "$25–$130",
+      "tieredDisplay": null
     },
     "includes": [
       "Cave swim, village/seaweed visit (optional Swahili lunch available locally)"
@@ -592,8 +596,9 @@
     "price": {
       "min": 495,
       "max": 550,
-      "basis": "per person",
-      "display": "$495–$550"
+      "basis": "per_person",
+      "display": "$495–$550",
+      "tieredDisplay": null
     },
     "includes": [
       "Flights, game drive, park fees, lunch"
@@ -635,8 +640,9 @@
     "price": {
       "min": 2100,
       "max": 2500,
-      "basis": "per person ($900–$1,200 tented camp; $1,800–$2,500 luxury lodge with return flights & game drives)",
-      "display": "$2,100–$2,500"
+      "basis": "per_person",
+      "display": "$2,100–$2,500",
+      "tieredDisplay": null
     },
     "includes": [
       "Flights, park fees, 4x4, guide, full board"
@@ -678,7 +684,7 @@
     "price": {
       "min": 185,
       "max": 260,
-      "basis": "per person",
+      "basis": "per_person",
       "display": "$185–$260",
       "tieredDisplay": "3-day package: $185–$260 pp (includes transfers, Safari Blue, Stone Town tour, spice farm)"
     },
@@ -731,8 +737,9 @@
     "price": {
       "min": 390,
       "max": 750,
-      "basis": "per person ($390–$550 boat / shared flight; $650–$750 overnight beach lodge package)",
-      "display": "$390–$750"
+      "basis": "per_person",
+      "display": "$390–$750",
+      "tieredDisplay": null
     },
     "includes": [
       "Return flights or speedboat, 4x4 game drive, Wami River boat safari, park fees, lunch"
@@ -772,10 +779,11 @@
     "duration": "2 days / 1 night",
     "location": "Zanzibar → Selous / Nyerere National Park → Zanzibar",
     "price": {
-      "min": 670,
-      "max": 1100,
-      "basis": "per person ($670 shared 4x4 & safari lodge; $700 private 4x4; $950–$1,100 luxury river lodge)",
-      "display": "$670–$1,100"
+      "min": 780,
+      "max": 1150,
+      "basis": "per_person",
+      "display": "$780–$1,150",
+      "tieredDisplay": "Shared 4x4 & safari lodge: $780 pp • Private 4x4 family jeep: $950 pp • Child (under 11): $700 • Luxury river lodge: $1,050–$1,150 pp"
     },
     "includes": [
       "Return domestic flights, all 4x4 game drives, sunset Rufiji River boat safari, park conservation fees, full-board accommodation, lunch and water"
@@ -784,7 +792,7 @@
     "source_quality": "Authentic 2026 Selous fly-in package verified with licensed Tanzanian operators",
     "source_files": "Zanzibar_Master_Venture_Plan.md; TANAPA Nyerere National Park rates; Dec 2026 Selous Safari Lodge quote",
     "category": "SAF",
-    "meta_description": "Book 2-day Selous (Nyerere) fly-in safari from Zanzibar. Rufiji River boat safari, 4x4 big game drives, tented camp stay, all flights included. From $670/person.",
+    "meta_description": "Book 2-day Selous (Nyerere) fly-in safari from Zanzibar. Shared from $780 pp, private 4x4 family jeep from $950 pp, child under 11 $700. Flights, park fees and lodge included.",
     "overview": "The Selous Game Reserve (now Nyerere National Park) is one of the largest protected wilderness areas on Earth and home to Africa’s greatest concentrations of elephants, lions, buffaloes, and rare African wild dogs. Reached in a 45-minute flight from Zanzibar, this 2-day expedition combines classic 4x4 wildlife drives with an extraordinary boat safari along the wide Rufiji River, where hippos and crocodiles crowd the channels under golden sunsets.",
     "what_to_expect": [
       "Scenic 45-minute light aircraft flight from Zanzibar (ZNZ) straight into the heart of Selous (Mtemere Airstrip)",

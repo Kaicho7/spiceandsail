@@ -109,8 +109,8 @@ test('Payment link supports hosted Pesapal/DPO URLs and returns zeroDeposit for 
     assert.strictEqual(seaRes.statusCode, 200);
     const seaBody = JSON.parse(seaRes.body);
     assert.strictEqual(seaBody.depositPercent, 20);
-    assert.strictEqual(seaBody.depositAmount, 38); // 20% of $190
-    assert.ok(seaBody.paymentLinks.some(l => l.provider === 'pesapal' && l.url.includes('amount=38')));
+    assert.strictEqual(seaBody.depositAmount, 42); // 20% of 2 x $105 no-lunch shared rate ($210)
+    assert.ok(seaBody.paymentLinks.some(l => l.provider === 'pesapal' && l.url.includes('amount=42')));
 
     const trRes = await payHandler({
       httpMethod: 'POST',

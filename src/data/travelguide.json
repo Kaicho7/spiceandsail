@@ -52,7 +52,7 @@
   "key_prices": {
     "ferry_dar_es_salaam": "$35-65 (90min-2hr)",
     "domestic_flight": "$40-100",
-    "airport_transfer": "$35-60 (Spice and Sail fixed rates)",
+    "airport_transfer": "$28-75 (Spice and Sail fixed rates)",
     "stone_town_to_nungwi_taxi": "$50",
     "zanzibus_shuttle": "$5-8",
     "spice_tour": "$15-80",
@@ -141,7 +141,7 @@
     },
     {
       "question": "Do I need a visa for Zanzibar?",
-      "answer": "Most nationalities require a Tanzania visa (which covers Zanzibar) valid for 90 days. Apply online via the official e-visa system at https://visa.immigration.go.tz/. Your passport must be valid for at least 6 months from departure. Zanzibar also requires mandatory inbound travel insurance — apply at https://inbound.visitzanzibar.go.tz/"
+      "answer": "Most nationalities require a Tanzania visa (which covers Zanzibar) valid for 90 days. Apply online via the official e-visa system at https://visa.immigration.go.tz/. Your passport must be valid for at least 6 months from departure. Zanzibar also requires mandatory inbound travel insurance \u2014 apply at https://inbound.visitzanzibar.go.tz/"
     },
     {
       "question": "What is the best time to visit Zanzibar?",
@@ -153,7 +153,7 @@
     },
     {
       "question": "What currency is used in Zanzibar?",
-      "answer": "The official currency is the Tanzanian Shilling (TZS). USD is widely accepted in tourist areas. Small local payments are easier in shillings — carry cash. ATMs are available in main towns and tourist areas."
+      "answer": "The official currency is the Tanzanian Shilling (TZS). USD is widely accepted in tourist areas. Small local payments are easier in shillings \u2014 carry cash. ATMs are available in main towns and tourist areas."
     },
     {
       "question": "Do I need malaria tablets for Zanzibar?",
@@ -161,15 +161,15 @@
     },
     {
       "question": "How do I get around Zanzibar?",
-      "answer": "In Stone Town, walking is the best option for short distances. For longer distances, use Zanzibus shuttles ($5-8), shared taxis (dala dalas at $1), or private taxis ($20-25/hour). Car rental is possible but driving is chaotic. Arrange airport transfers in advance using our published private-vehicle rates: $18 sedan Stone Town, $45 sedan Paje/Jambiani/Nungwi, $50 van (4-6 guests), or your accommodation. Our published rates are per private vehicle. See the transfers page for full rate details."
+      "answer": "In Stone Town, walking is the best option for short distances. For longer distances, use Zanzibus shuttles ($5-8), shared taxis (dala dalas at $1), or private taxis ($20-25/hour). Car rental is possible but driving is chaotic. Arrange airport transfers in advance using our published private-vehicle rates: $28 sedan / $45 van to Stone Town, $55 sedan / $70 van to Paje/Jambiani, $58 sedan / $68 van to Nungwi/Kendwa, $52 sedan / $65 van to Matemwe, and $62 sedan / $75 van to Kizimkazi, or your accommodation. Our published rates are per private vehicle. See the transfers page for full rate details."
     },
     {
       "question": "What are the best excursions and must-see experiences in Zanzibar?",
-      "answer": "Top must-see Zanzibar excursions are a Stone Town UNESCO walking tour ($35-$90 pp), a full-day Menai Bay / Safari Blue dhow trip ($85-$150 pp), Mnemba Atoll snorkeling ($75-$95 pp), a Kidichi/Kizimbani spice farm tour ($40-$75 pp), and Jozani Forest red colobus monkey walk ($50-$95 pp). Compare all published rates and inclusions on /tours/ or /compare-tours/."
+      "answer": "Top must-see Zanzibar excursions are a Stone Town UNESCO walking tour ($35-$90 pp), a full-day Menai Bay / Safari Blue dhow trip ($85-$150 pp), Mnemba Atoll snorkeling ($75-$155 pp), a Kidichi/Kizimbani spice farm tour ($40-$75 pp), and Jozani Forest red colobus monkey walk ($50-$95 pp). Compare all published rates and inclusions on /tours/ or /compare-tours/."
     },
     {
       "question": "How much does it cost to swim with sea turtles in Zanzibar?",
-      "answer": "Entry to community-run tidal sea turtle sanctuaries such as Baraka Natural Aquarium in Nungwi costs $10 per person per experience (swimming, feeding, or sanctuary visit), while Salaam Cave in Kizimkazi and Mnarani Pond also operate rescue lagoons with local admission fees. In the wild, snorkeling at Mnemba Atoll ($75-$95 pp including the $25 marine fee) regularly offers natural green sea turtle sightings without touching or feeding."
+      "answer": "Entry to community-run tidal sea turtle sanctuaries such as Baraka Natural Aquarium in Nungwi costs $10 per person per experience (swimming, feeding, or sanctuary visit), while Salaam Cave in Kizimkazi and Mnarani Pond also operate rescue lagoons with local admission fees. In the wild, snorkeling at Mnemba Atoll ($75-$155 pp including the $25 marine fee) regularly offers natural green sea turtle sightings without touching or feeding."
     },
     {
       "question": "Is $10 a good tip in Zanzibar, and how much should you tip?",
@@ -177,7 +177,7 @@
     },
     {
       "question": "Is Zanzibar very expensive, and is eating out expensive?",
-      "answer": "Zanzibar fits budgets from $75-$130/day (guesthouses, Swahili cafes and Forodhani street food at $3-$10/meal) to $160-$320/day for 3- to 4-star beachfront hotels and seafood dinners ($15-$35 per person), and $380-$850+/day for 5-star resorts and fly-in safaris. Private airport transfers start at $18 per sedan to Stone Town."
+      "answer": "Zanzibar fits budgets from $75-$130/day (guesthouses, Swahili cafes and Forodhani street food at $3-$10/meal) to $160-$320/day for 3- to 4-star beachfront hotels and seafood dinners ($15-$35 per person), and $380-$850+/day for 5-star resorts and fly-in safaris. Private airport transfers start at $28 per sedan to Stone Town ($45 by van)."
     },
     {
       "question": "Can you kiss in public, drink alcohol, or wear beachwear in Zanzibar towns?",
@@ -185,7 +185,7 @@
     },
     {
       "question": "What should LGBTQ+ travelers know about laws in Zanzibar and Tanzania?",
-      "answer": "Same-sex sexual acts remain criminalized under both Tanzanian mainland and Zanzibar laws. While tourist resorts focus on guest privacy and hospitality, all travelers—including LGBTQ+ couples—should exercise caution and avoid public displays of affection in public spaces across Zanzibar and mainland Tanzania."
+      "answer": "Same-sex sexual acts remain criminalized under both Tanzanian mainland and Zanzibar laws. While tourist resorts focus on guest privacy and hospitality, all travelers\u2014including LGBTQ+ couples\u2014should exercise caution and avoid public displays of affection in public spaces across Zanzibar and mainland Tanzania."
     },
     {
       "question": "How do you say thank you in Zanzibar, and is red or camouflage clothing allowed?",
@@ -199,9 +199,9 @@
   "booking_advice": [
     "Book flights 3-6 months ahead for peak season (June-October)",
     "Reserve accommodations early during peak season (July-August)",
-    "Book ferry tickets through official Azam Marine booths only — avoid unofficial sellers",
+    "Book ferry tickets through official Azam Marine booths only \u2014 avoid unofficial sellers",
     "Book safari-and-beach packages together for better rates",
-    "Shop around for safari operators — quotes vary significantly",
+    "Shop around for safari operators \u2014 quotes vary significantly",
     "Use SafetyWing travel insurance ($1.50/day) for comprehensive coverage",
     "Get Zanzibar mandatory inbound travel insurance before arrival",
     "Apply for e-visa online in advance via https://visa.immigration.go.tz/",

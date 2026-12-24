@@ -16,6 +16,7 @@ const { getGlobalStore, createStore, setGlobalStore } = require('../concierge/st
 const { generateReference } = require('../concierge/reference');
 const { hmacSha256Hex, timingSafeEqual, randomBytesHex } = require('../concierge/webcrypto');
 const { getService, CONFIG } = require('../concierge/catalogue');
+const { checkCustomQuote, minimumProfitableAmount } = require('../concierge/pricing');
 const { runConciergeTurn } = require('./chat');
 const { getDepositConfig, buildPaymentLinks } = require('./payment-link');
 const { forwardInboundToChatwoot } = require('./chatwoot-bridge');
@@ -267,6 +268,9 @@ function buildApprovalBrief(approval) {
     prof.tourMode ? 'Preference: ' + prof.tourMode : null,
     prof.dietary ? 'Dietary: ' + prof.dietary : null,
     approval.quote && approval.quote.totalLow ? 'Catalogue quote: $' + approval.quote.totalLow + ' USD' : null,
+    approval.quote && approval.quote.totalLow && !String(approval.quote.serviceSlug || '').startsWith('hotel:')
+      ? 'Protected floor: $' + minimumProfitableAmount(approval.quote.totalLow, approval.activeSlug).amount + ' USD (min ' + (CONFIG.minMarginPercent || 15) + '% margin; below this needs OVERRIDE)'
+      : null,
     approval.depositConfig && approval.depositConfig.percent > 0
       ? 'Deposit rule: ' + approval.depositConfig.percent + '% ($' + Math.round((approval.quote ? approval.quote.totalLow : 0) * (approval.depositConfig.percent / 100)) + ' USD)'
       : null,
@@ -275,6 +279,7 @@ function buildApprovalBrief(approval) {
     '',
     'Tap a button or reply:',
     'QUOTE ' + approval.approvalId + ' <USD> [note]',
+    'OVERRIDE ' + approval.approvalId + ' <USD> [reason]',
   ].filter(Boolean);
   return lines.join('\n');
 }
@@ -307,7 +312,7 @@ function parseStaffDecision(buttonId, textBody) {
   }
 
   const txt = String(textBody || '').trim();
-  const cmdMatch = /^(APPROVE|HOLD|DECLINE|QUOTE)\s+(WA-[A-Z0-9]+)(?:\s+(\d+(?:\.\d+)?))?(?:\s+([\s\S]+))?$/i.exec(txt);
+  const cmdMatch = /^(APPROVE|HOLD|DECLINE|QUOTE|OVERRIDE)\s+(WA-[A-Z0-9]+)(?:\s+(\d+(?:\.\d+)?))?(?:\s+([\s\S]+))?$/i.exec(txt);
   if (cmdMatch) {
     const action = cmdMatch[1].toLowerCase();
     const amount = cmdMatch[3] ? Number(cmdMatch[3]) : null;
@@ -379,8 +384,25 @@ async function handleStaffDecision(opts) {
   // Approve or Quote override
   const ref = await generateReference(store);
   const prof = approval.profile || {};
-  const finalAmount = decision.customAmountUsd || (approval.quote && approval.quote.totalLow) || null;
   const svc = approval.activeSlug ? getService(approval.activeSlug) : null;
+  const guardQuote = (approval.quote && approval.quote.totalLow && !String(approval.quote.serviceSlug || '').startsWith('hotel:'))
+    ? approval.quote
+    : null;
+  if (decision.customAmountUsd && guardQuote) {
+    const check = checkCustomQuote(approval.activeSlug, decision.customAmountUsd, guardQuote);
+    if (check.belowFloor && decision.action !== 'override') {
+      const warning = '⛔ ' + decision.approvalId + ' custom quote $' + decision.customAmountUsd +
+        ' is below the protected floor $' + check.floor + ' (published $' + guardQuote.totalLow +
+        ', min ' + check.minMarginPercent + '% margin). Reply OVERRIDE ' + decision.approvalId + ' ' +
+        decision.customAmountUsd + ' <reason> to authorise an owner override.';
+      await sendWhatsAppText(cfg, senderDigits, warning, outboundLog);
+      return { ok: false, reason: 'below_margin_floor', floor: check.floor };
+    }
+    if (check.belowFloor && decision.action === 'override') {
+      decision.note = '[owner margin override below $' + check.floor + '] ' + (decision.note || '');
+    }
+  }
+  const finalAmount = decision.customAmountUsd || (approval.quote && approval.quote.totalLow) || null;
   const depCfg = approval.depositConfig || (svc ? getDepositConfig(svc) : { percent: 0, label: 'Confirmed by our team' });
 
   let paymentLine = '';

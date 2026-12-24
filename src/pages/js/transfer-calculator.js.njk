@@ -6,6 +6,7 @@ eleventyExcludeFromCollections: true
     const pickupEl = document.getElementById('calc-pickup');
     const destEl = document.getElementById('calc-dest');
     const paxEl = document.getElementById('calc-pax');
+    const childSeatsEl = document.getElementById('calc-child-seats');
     const dateEl = document.getElementById('calc-date');
     const flightEl = document.getElementById('calc-flight');
     const fareDisplayEl = document.getElementById('calc-fare-display');
@@ -49,6 +50,7 @@ eleventyExcludeFromCollections: true
       let slug = option ? (option.getAttribute('data-slug') || '') : '';
       const zone = option ? (option.getAttribute('data-zone') || 'Destination') : 'Destination';
       const passengers = paxEl ? Math.max(1, Math.min(50, parseInt(paxEl.value, 10) || 1)) : 2;
+      const childSeats = childSeatsEl ? Math.max(0, Math.min(10, parseInt(childSeatsEl.value, 10) || 0)) : 0;
       const date = dateEl ? dateEl.value : '';
       const flight = flightEl ? flightEl.value.trim().slice(0, 80) : '';
       const driverLanguage = document.getElementById('calc-driver-lang');
@@ -63,6 +65,7 @@ eleventyExcludeFromCollections: true
         slug: slug,
         zone: zone,
         passengers: passengers,
+        childSeats: childSeats,
         date: date,
         flight: flight,
         language: language,
@@ -87,6 +90,7 @@ eleventyExcludeFromCollections: true
         '• Destination: ' + route.zone + '\n' +
         '• Preferred date: ' + (route.date || 'To be confirmed') + '\n' +
         '• Guests: ' + route.passengers + '\n' +
+        (route.childSeats > 0 ? '• Child seats/boosters (ages 2–8): ' + route.childSeats + ' ($10 each)\n' : '') +
         '• Verified catalogue result: ' + fareLabel + '\n' +
         'Please confirm availability, the appropriate vehicle and the final quote.' +
         languageNote;
@@ -111,7 +115,7 @@ eleventyExcludeFromCollections: true
       if (routeSummaryEl) {
         const note = reasons && reasons.length ? ' — ' + reasons.join(' ') : '';
         routeSummaryEl.textContent = route.pickup + ' → ' + route.zone + ' • ' +
-          route.passengers + ' guest(s) • ' + (route.date || 'Date to be confirmed') +
+          route.passengers + ' guest(s)' + (route.childSeats ? ', ' + route.childSeats + ' child seat(s)/booster(s)' : '') + ' • ' + (route.date || 'Date to be confirmed') +
           ' • ' + fareLabel + note + ' Our team confirms the final rate.';
       }
       updateWhatsAppFallback(route, fareLabel);
@@ -120,7 +124,7 @@ eleventyExcludeFromCollections: true
     function updateCalculator() {
       if (!destEl || !paxEl) return;
       const route = currentRoute();
-      const quoteKey = [route.slug, route.pickup, route.passengers, route.date].join('|');
+      const quoteKey = [route.slug, route.pickup, route.passengers, route.childSeats, route.date].join('|');
 
       if (!route.supported) {
         quoteRequestId++;
@@ -158,6 +162,7 @@ eleventyExcludeFromCollections: true
           serviceSlug: route.slug,
           adults: route.passengers,
           children: 0,
+          childSeats: route.childSeats || 0,
           date: route.date || null
         })
       }).then(function (response) {
@@ -210,6 +215,7 @@ eleventyExcludeFromCollections: true
         const notes = [
           'Destination: ' + route.zone,
           route.flight ? 'Flight number: ' + route.flight : '',
+          route.childSeats ? 'Child seats/boosters requested: ' + route.childSeats + ' ($10 each, ages 2–8)' : '',
           route.language !== 'English' ? 'Driver language requested: ' + route.language + ' (team to confirm availability and any extra cost)' : ''
         ].filter(Boolean).join('\n');
         const options = {
@@ -241,6 +247,7 @@ eleventyExcludeFromCollections: true
     if (pickupEl) pickupEl.addEventListener('change', updateCalculator);
     if (destEl) destEl.addEventListener('change', updateCalculator);
     if (paxEl) paxEl.addEventListener('input', updateCalculator);
+    if (childSeatsEl) childSeatsEl.addEventListener('input', updateCalculator);
     if (dateEl) dateEl.addEventListener('change', updateCalculator);
     if (flightEl) flightEl.addEventListener('input', updateCalculator);
     const driverLanguageEl = document.getElementById('calc-driver-lang');

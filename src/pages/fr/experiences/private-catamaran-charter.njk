@@ -1,6 +1,6 @@
 ---
 title: "Location Catamaran Privé Zanzibar"
-description: "Catamaran privé au départ de Nungwi : demi-journée 850 $, journée 1 400 $, coucher du soleil 1 950 $ par bateau (jusqu’à 6 pers.). Acompte 20 %."
+description: "Catamaran privé au départ de Nungwi : demi-journée 1 150 $, journée 1 750 $, coucher du soleil 2 050 $ par bateau (jusqu’à 6 pers. enfants compris). Acompte 50 % non remboursable ; météo : report uniquement."
 permalink: "/fr/experiences/private-catamaran-charter/"
 tour_slug: "private-catamaran-charter"
 lang: fr
@@ -18,11 +18,11 @@ alternate_it: "https://spiceandsail.com/it/esperienze/private-catamaran-charter/
       <img src="{{ 'dhow-sail-nungwi-beach-zanzibar.jpg' | cdnFile }}" alt="{{ 'dhow-sail-nungwi-beach-zanzibar.jpg' | canonicalAlt }}" class="tour-hero-image" loading="eager">
       <span class="card-badge badge-marine">Charte Privée</span>
       <h1>Location Catamaran Privé à Zanzibar</h1>
-      <p class="tour-meta">2–6 heures (selon option) · Nungwi / côte nord-ouest · jusqu’à 6 pers.</p>
+      <p class="tour-meta">4–6 heures (selon option) · Nungwi / côte nord-ouest · jusqu’à 6 pers. enfants compris</p>
       <div class="tour-price-box">
         <span class="price-label">À partir de</span>
         <span class="price-amount">{% catPrice "private-catamaran-charter" %}</span>
-        <span class="price-note">par bateau • {{ svc.pricing.depositPercent }}% acompte</span>
+        <span class="price-note">par bateau • {{ svc.pricing.depositPercent }}% d’acompte non remboursable</span>
       </div>
       <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
         <button type="button" data-sns-booking-open data-service-slug="private-catamaran-charter" class="btn btn-primary btn-lg">Vérifier et réserver</button>
@@ -37,18 +37,21 @@ alternate_it: "https://spiceandsail.com/it/esperienze/private-catamaran-charter/
     <div class="tour-main">
       <section class="tour-section">
         <h2>Aperçu</h2>
-        <p>Privatisez un catamaran au départ de la côte nord de Zanzibar pour votre groupe (jusqu’à 6 passagers) avec capitaine, équipage, matériel de snorkeling, déjeuner fruits de mer et carburant inclus.</p><p>Tarifs publiés par bateau : <strong>Demi-journée (4h) 850 $</strong> · <strong>Journée (6h) 1 400 $</strong> · <strong>Croisière coucher du soleil (2h) 1 950 $</strong>.</p>
+        <p>Privatisez un catamaran au départ de la côte nord de Zanzibar pour une demi-journée, une journée complète ou une sortie au coucher du soleil. Le bateau est réservé à votre groupe (jusqu’à 6 passagers, enfants compris) avec capitaine, équipage, matériel de snorkeling, déjeuner fruits de mer et carburant inclus dans les tarifs publiés.</p>
+        <p>Tarifs publiés par bateau (jusqu’à 6 passagers, enfants compris) : <strong>Demi-journée (4h) 1 150 $</strong> · <strong>Journée complète (6h) 1 750 $</strong> · <strong>Coucher du soleil (2h) 2 050 $</strong>.</p>
       </section>
 
       <section class="tour-section">
         <div style="background:#f0f9ff;border-left:4px solid #005f8a;border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;">
           <h2 style="margin-top:0;">En un coup d’œil</h2>
           <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
-            <li><strong>Durée:</strong> {{ svc.duration }}.</li>
-            <li><strong>Lieu:</strong> {{ svc.location }}.</li>
-            <li><strong>Tarif publié:</strong> {{ svc.pricing.tieredDisplay }}.</li>
-            <li><strong>Acompte:</strong> {{ svc.pricing.depositPercent }}%.</li>
-            <li><strong>Idéal pour:</strong> Couples, familles et petits groupes souhaitant une journée privée en mer.</li>
+            <li><strong>Durée :</strong> {{ svc.duration }}.</li>
+            <li><strong>Lieu :</strong> {{ svc.location }}.</li>
+            <li><strong>Tarif publié :</strong> {{ svc.pricing.tieredDisplay }}.</li>
+            <li><strong>Acompte :</strong> {{ svc.pricing.depositPercent }}% d’acompte non remboursable confirme le bateau ; solde dû 48 heures avant le départ.</li>
+            <li><strong>Météo :</strong> si le capitaine ou l’autorité maritime annule pour raisons de sécurité, la sortie est reportée à une autre date sûre uniquement — aucun remboursement en espèces.</li>
+            <li><strong>Paiement :</strong> 5 % de supplément si le solde est réglé par carte directement auprès du prestataire ; les liens de paiement hébergés passent par Pesapal via le partenaire autorisé The King Tours And Safaris (environ 3,5 % au paiement).</li>
+            <li><strong>Idéal pour :</strong> couples, familles et petits groupes souhaitant une journée privée en mer avec équipage, matériel de snorkeling et repas inclus.</li>
           </ul>
         </div>
       </section>
@@ -59,22 +62,53 @@ alternate_it: "https://spiceandsail.com/it/esperienze/private-catamaran-charter/
           <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
             <thead><tr><th style="text-align:left;">Option</th><th style="text-align:left;">Tarif catalogue</th><th style="text-align:left;">Acompte</th></tr></thead>
             <tbody>
-              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Location Catamaran Privé Zanzibar</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}%</td></tr>
+              <tr><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;"><strong>Options publiées</strong></td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.tieredDisplay }}</td><td style="padding:0.7rem;border-bottom:1px solid #e2e8ed;">{{ svc.pricing.depositPercent }}% non remboursable</td></tr>
             </tbody>
           </table>
         </div>
+        <p style="font-size:0.9rem;color:#64748b;margin-top:0.75rem;">Les tarifs proviennent de notre catalogue de services publié à Zanzibar. Notre équipe confirme l’option exacte, le créneau et le tarif final sur WhatsApp avant tout paiement.</p>
       </section>
 
       <section class="tour-section">
         <h2>Choisir votre formule</h2>
-        <ul style="line-height:1.8;"><li><strong>Demi-journée (850 $, 4h) :</strong> navigation côtière et arrêt snorkeling.</li><li><strong>Journée complète (1 400 $, 6h) :</strong> croisière étendue avec déjeuner fruits de mer à bord.</li><li><strong>Coucher du soleil (1 950 $, 2h) :</strong> sortie privée haut de gamme en fin d’après-midi.</li></ul>
+        <ul style="line-height:1.8;"><li><strong>Demi-journée (1 150 $, 4h) :</strong> arrêt snorkeling et navigation côtière, idéal pour familles et groupes mixtes.</li><li><strong>Journée complète (1 750 $, 6h) :</strong> sortie prolongée avec temps de snorkeling et déjeuner fruits de mer à bord.</li><li><strong>Coucher du soleil (2 050 $, 2h) :</strong> sortie privée premium en fin d’après-midi pour couples et petits groupes.</li><li><strong>Taille du groupe :</strong> jusqu’à 6 passagers par bateau, enfants compris ; pour un groupe plus grand, écrivez-nous sur WhatsApp.</li></ul>
       </section>
+
+      <section class="tour-section">
+        <h2>Meilleure période et conditions</h2>
+        <p><strong>Météo :</strong> les sorties dépendent de la météo. Si le capitaine ou l’autorité maritime annule pour raisons de sécurité, la sortie est reportée à une autre date sûre uniquement — l’acompte de 50 % n’est pas remboursable et aucun remboursement en espèces n’est émis.</p>
+        <p><strong>Saison :</strong> les meilleures conditions de navigation sont généralement de juin à octobre et de décembre à mars. La saison verte et la basse saison peuvent être agréables mais la météo est plus variable.</p>
+      </section>
+
+      <section class="tour-section">
+        <h2>S’y rendre</h2>
+        <p>Les départs se font depuis le secteur Nungwi/côte nord-ouest. La prise en charge et le retour à l’hôtel dans le secteur Nungwi/Kiwengwa sont inclus dans le tarif publié ; les autres secteurs sont confirmés sur WhatsApp. Voir les <a href="/fr/transferts/">transferts à Zanzibar</a>.</p>
+      </section>
+
+      {% if svc.includes and svc.includes.length %}
+      <section class="tour-section">
+        <h2>Inclus</h2>
+        <ul class="includes-list">
+          {% for item in svc.includes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if svc.importantNotes and svc.importantNotes.length %}
+      <section class="tour-section">
+        <h2>Notes importantes</h2>
+        <ul class="notes-list">
+          {% for item in svc.importantNotes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
 
       <section class="tour-section faq-section">
         <h2>Questions fréquentes</h2>
         <div class="tour-faq">
-          <details class="tour-faq-item" open><summary class="tour-faq-summary">Combien de passagers peuvent embarquer ?</summary><div class="tour-faq-answer">Jusqu’à 6 passagers par bateau aux tarifs catalogue (850 $ à 1 950 $ par bateau), équipage et carburant inclus. Acompte 20 %.</div></details>
-          <details class="tour-faq-item"><summary class="tour-faq-summary">Que se passe-t-il si la mer est agitée ?</summary><div class="tour-faq-answer">La sortie est reportée ou intégralement remboursée grâce à notre garantie météo.</div></details>
+          <details class="tour-faq-item" open><summary class="tour-faq-summary">Combien de passagers peuvent embarquer ?</summary><div class="tour-faq-answer">Les tarifs publiés (1 150 $ à 2 050 $ par bateau) couvrent jusqu’à 6 passagers, enfants compris, avec équipage et carburant. L’acompte est de 50 % et n’est pas remboursable.</div></details>
+          <details class="tour-faq-item"><summary class="tour-faq-summary">Que se passe-t-il si la mer est agitée ?</summary><div class="tour-faq-answer">Si le capitaine ou l’autorité maritime annule pour raisons de sécurité, la sortie est reportée à une autre date sûre (report uniquement). L’acompte de 50 % reste non remboursable et aucun remboursement en espèces n’est émis.</div></details>
+          <details class="tour-faq-item"><summary class="tour-faq-summary">Comment payer ?</summary><div class="tour-faq-answer">L’acompte de 50 % confirme le bateau ; le solde est dû 48 heures avant le départ. Un supplément de 5 % s’applique si le solde est réglé par carte directement auprès du prestataire. Les liens de paiement hébergés passent par Pesapal via le partenaire autorisé The King Tours And Safaris (environ 3,5 % au paiement).</div></details>
         </div>
       </section>
 
@@ -88,9 +122,10 @@ alternate_it: "https://spiceandsail.com/it/esperienze/private-catamaran-charter/
       <div class="booking-card">
         <div class="price">{% catPrice "private-catamaran-charter" %} <span style="font-size: 0.85rem; font-weight: 500; opacity: 0.85;">par bateau</span></div>
         <h3>Prêt à réserver ?</h3>
-        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Envoyez-nous vos dates et la taille de votre groupe. Notre équipe confirme la disponibilité et le tarif fixe avant tout paiement.</p>
+        <p style="opacity: 0.8; margin-bottom: 1.25rem;">Envoyez-nous la date souhaitée et la taille de votre groupe. Nous confirmons la disponibilité, le créneau et le tarif publié exact avant que vous ne versiez l’acompte.</p>
         <button type="button" data-sns-booking-open data-service-slug="private-catamaran-charter" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 0.75rem;">Vérifier la disponibilité</button>
         <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ 'Jambo Spice & Sail! Location Catamaran Privé Zanzibar' | urlencode }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">WhatsApp: {{ site.contact.whatsapp_display }}</a>
+        <p class="note">✓ Tarif catalogue publié • {{ svc.pricing.depositPercent }}% d’acompte non remboursable • La météo reporte la sortie à une autre date sûre • Support WhatsApp avant et pendant votre séjour</p>
       </div>
     </aside>
   </div>
@@ -108,7 +143,7 @@ alternate_it: "https://spiceandsail.com/it/esperienze/private-catamaran-charter/
       "name": "Combien de passagers peuvent embarquer ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Jusqu’à 6 passagers par bateau aux tarifs catalogue (850 $ à 1 950 $ par bateau), équipage et carburant inclus. Acompte 20 %."
+        "text": "Les tarifs publiés (1 150 $ à 2 050 $ par bateau) couvrent jusqu’à 6 passagers, enfants compris, avec équipage et carburant. L’acompte est de 50 % et n’est pas remboursable."
       }
     },
     {
@@ -116,7 +151,15 @@ alternate_it: "https://spiceandsail.com/it/esperienze/private-catamaran-charter/
       "name": "Que se passe-t-il si la mer est agitée ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La sortie est reportée ou intégralement remboursée grâce à notre garantie météo."
+        "text": "Si le capitaine ou l’autorité maritime annule pour raisons de sécurité, la sortie est reportée à une autre date sûre (report uniquement). L’acompte de 50 % reste non remboursable et aucun remboursement en espèces n’est émis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment payer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L’acompte de 50 % confirme le bateau ; le solde est dû 48 heures avant le départ. Un supplément de 5 % s’applique si le solde est réglé par carte directement auprès du prestataire. Les liens de paiement hébergés passent par Pesapal via le partenaire autorisé The King Tours And Safaris (environ 3,5 % au paiement)."
       }
     }
   ]

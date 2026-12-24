@@ -44,7 +44,7 @@
       welcome2: 'No payment is taken in this chat. We only use what you share to answer your request ([privacy notice](/privacy/)).',
       plan: 'Plan my trip', browse: 'Browse tours', transfer: 'Airport transfer', ask: 'Ask a question',
       q_dates: 'When are you travelling?', q_dates_unsure: 'Not sure yet',
-      q_who: 'Who is travelling?', adults: 'Adults', children: 'Children (6–14)',
+      q_who: 'Who is travelling?', adults: 'Adults', children: 'Children (6–14)', child_ages_ph: 'Children ages (optional, e.g. 6, 2)',
       q_interest: 'What do you enjoy? Pick any.', q_area: 'Where are you staying?',
       area_stone: 'Stone Town', area_north: 'Nungwi / Kendwa', area_east: 'Paje / Jambiani',
       area_ne: 'Kiwengwa / Matemwe', area_unsure: 'Not decided',
@@ -85,7 +85,7 @@
       welcome2: 'In questa chat non si effettuano pagamenti. Usiamo solo ciò che condividi per rispondere ([informativa privacy](/privacy/)).',
       plan: 'Pianifica il viaggio', browse: 'Vedi i tour', transfer: 'Transfer aeroporto', ask: 'Fai una domanda',
       q_dates: 'Quando viaggi?', q_dates_unsure: 'Non so ancora',
-      q_who: 'Chi viaggia?', adults: 'Adulti', children: 'Bambini (6–14)',
+      q_who: 'Chi viaggia?', adults: 'Adulti', children: 'Bambini (6–14)', child_ages_ph: 'Età bambini (facoltativo, es. 6, 2)',
       q_interest: 'Cosa ti piace? Scegli pure più opzioni.', q_area: 'Dove alloggi?',
       area_stone: 'Stone Town', area_north: 'Nungwi / Kendwa', area_east: 'Paje / Jambiani',
       area_ne: 'Kiwengwa / Matemwe', area_unsure: 'Non deciso',
@@ -122,7 +122,7 @@
       welcome2: 'In diesem Chat wird nichts bezahlt. Wir verwenden Ihre Angaben nur zur Bearbeitung Ihrer Anfrage ([Datenschutz](/privacy/)).',
       plan: 'Reise planen', browse: 'Touren ansehen', transfer: 'Flughafentransfer', ask: 'Frage stellen',
       q_dates: 'Wann reisen Sie?', q_dates_unsure: 'Noch unklar',
-      q_who: 'Wer reist mit?', adults: 'Erwachsene', children: 'Kinder (6–14)',
+      q_who: 'Wer reist mit?', adults: 'Erwachsene', children: 'Kinder (6–14)', child_ages_ph: 'Alter der Kinder (optional, z. B. 6, 2)',
       q_interest: 'Was gefällt Ihnen? Mehrfachauswahl möglich.', q_area: 'Wo übernachten Sie?',
       area_stone: 'Stone Town', area_north: 'Nungwi / Kendwa', area_east: 'Paje / Jambiani',
       area_ne: 'Kiwengwa / Matemwe', area_unsure: 'Noch offen',
@@ -159,7 +159,7 @@
       welcome2: 'Aucun paiement dans ce chat. Nous utilisons vos réponses uniquement pour traiter votre demande ([confidentialité](/privacy/)).',
       plan: 'Planifier mon voyage', browse: 'Voir les tours', transfer: 'Transfert aéroport', ask: 'Poser une question',
       q_dates: 'Quand voyagez-vous ?', q_dates_unsure: 'Pas encore sûr',
-      q_who: 'Qui voyage ?', adults: 'Adultes', children: 'Enfants (6–14)',
+      q_who: 'Qui voyage ?', adults: 'Adultes', children: 'Enfants (6–14)', child_ages_ph: 'Âges des enfants (facultatif, ex. 6, 2)',
       q_interest: "Qu'aimez-vous ? Plusieurs choix possibles.", q_area: 'Où séjournez-vous ?',
       area_stone: 'Stone Town', area_north: 'Nungwi / Kendwa', area_east: 'Paje / Jambiani',
       area_ne: 'Kiwengwa / Matemwe', area_unsure: 'Pas décidé',
@@ -196,7 +196,7 @@
       welcome2: 'Na czacie nie pobieramy płatności. Podane dane służą wyłącznie do odpowiedzi na zapytanie ([polityka prywatności](/privacy/)).',
       plan: 'Zaplanuj wyjazd', browse: 'Zobacz wycieczki', transfer: 'Transfer z lotniska', ask: 'Zadaj pytanie',
       q_dates: 'Kiedy podróżujesz?', q_dates_unsure: 'Jeszcze nie wiem',
-      q_who: 'Kto podróżuje?', adults: 'Dorośli', children: 'Dzieci (6–14)',
+      q_who: 'Kto podróżuje?', adults: 'Dorośli', children: 'Dzieci (6–14)', child_ages_ph: 'Wiek dzieci (opcjonalnie, np. 6, 2)',
       q_interest: 'Co Cię interesuje? Wybierz dowolnie.', q_area: 'Gdzie się zatrzymujesz?',
       area_stone: 'Stone Town', area_north: 'Nungwi / Kendwa', area_east: 'Paje / Jambiani',
       area_ne: 'Kiwengwa / Matemwe', area_unsure: 'Jeszcze nie zdecydowano',
@@ -233,7 +233,7 @@
       welcome2: 'لا يتم تحصيل أي مدفوعات في هذه الدردشة. نستخدم بياناتك فقط للرد على طلبك ([سياسة الخصوصية](/privacy/)).',
       plan: 'خطط لرحلتي', browse: 'تصفح الرحلات', transfer: 'توصيل المطار', ask: 'اطرح سؤالاً',
       q_dates: 'متى تسافر؟', q_dates_unsure: 'لست متأكداً بعد',
-      q_who: 'من المسافرون؟', adults: 'البالغون', children: 'الأطفال (6–14)',
+      q_who: 'من المسافرون؟', adults: 'البالغون', children: 'الأطفال (6–14)', child_ages_ph: 'أعمار الأطفال (اختياري، مثال 6، 2)',
       q_interest: 'ماذا تفضل؟ يمكنك اختيار أكثر من خيار.', q_area: 'أين تقيم؟',
       area_stone: 'ستون تاون', area_north: 'نونغوي / كيندوا', area_east: 'باجي / جامبياني',
       area_ne: 'كيوينغوا / ماتيموي', area_unsure: 'لم أقرر بعد',
@@ -270,7 +270,7 @@
       welcome2: 'В этом чате оплата не принимается. Ваши данные используются только для ответа на запрос ([политика конфиденциальности](/privacy/)).',
       plan: 'Спланировать поездку', browse: 'Смотреть туры', transfer: 'Трансфер из аэропорта', ask: 'Задать вопрос',
       q_dates: 'Когда вы путешествуете?', q_dates_unsure: 'Пока не определились',
-      q_who: 'Кто едет?', adults: 'Взрослые', children: 'Дети (6–14)',
+      q_who: 'Кто едет?', adults: 'Взрослые', children: 'Дети (6–14)', child_ages_ph: 'Возраст детей (необязательно, напр. 6, 2)',
       q_interest: 'Что вам интересно? Выберите любые пункты.', q_area: 'Где вы остановитесь?',
       area_stone: 'Стоун-Таун', area_north: 'Нунгви / Кендва', area_east: 'Падже / Джамбиани',
       area_ne: 'Кивенгва / Матемве', area_unsure: 'Пока не решили',
@@ -320,7 +320,7 @@
     open: false, busy: false, ready: false,
     session: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
     serverProfile: {}, // returned by /chat, sent back verbatim
-    guests: { adults: 2, children: 0 },
+    guests: { adults: 2, children: 0, childAgesText: '' },
     nights: 3, rooms: 1, days: 3,
     dateISO: null, interests: [], pickupZone: null, pickupLabel: null, extraNotes: '', name: '',
     selected: [],       // service/hotel slugs the guest showed interest in
@@ -395,6 +395,20 @@
   }
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  function parseChildAges(text) {
+    var parts = String(text || '').split(/[^0-9]+/);
+    var ages = [];
+    for (var i = 0; i < parts.length && ages.length < 20; i++) {
+      if (!parts[i]) continue;
+      var n = parseInt(parts[i], 10);
+      if (n >= 0 && n <= 17) ages.push(n);
+    }
+    return ages;
+  }
+  function guestChildFields() {
+    var ages = parseChildAges(state.guests.childAgesText);
+    return ages.length ? { childAges: ages, children: ages.length } : {};
+  }
   function todayISO() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
   function prettyDate(iso) {
     if (!iso) return '';
@@ -737,8 +751,8 @@
     var isHotel = slug.indexOf('hotel:') === 0;
     var isRental = svc && svc.type === 'rental';
     var payload = isHotel
-      ? { serviceSlugs: [slug], adults: state.guests.adults, children: state.guests.children, date: state.dateISO || null, nights: state.nights, rooms: state.rooms }
-      : { serviceSlug: slug, adults: state.guests.adults, children: state.guests.children, date: state.dateISO || null, pickupZone: state.pickupZone || null, nights: isRental ? state.days : undefined };
+      ? Object.assign({ serviceSlugs: [slug], adults: state.guests.adults, children: state.guests.children, date: state.dateISO || null, nights: state.nights, rooms: state.rooms }, guestChildFields())
+      : Object.assign({ serviceSlug: slug, adults: state.guests.adults, children: state.guests.children, date: state.dateISO || null, pickupZone: state.pickupZone || null, nights: isRental ? state.days : undefined }, guestChildFields());
     post(CFG.quote, payload, 12000).then(function (r) {
       typing(false);
       if (!r.ok || !r.json) { botSays(t('err_net')); chips([{ label: 'WhatsApp', run: function () { handoff(); } }]); return; }
@@ -766,13 +780,13 @@
   function showPaymentOptions(slug) {
     if (!slug || slug.indexOf('hotel:') === 0) { leadForm(); return; }
     typing(true); clearChips();
-    post(CFG.paymentLink, {
+    post(CFG.paymentLink, Object.assign({
       serviceSlug: slug,
       adults: state.guests.adults,
       children: state.guests.children,
       date: state.dateISO || null,
       pickupZone: state.pickupZone || null
-    }, 12000).then(function (r) {
+    }, guestChildFields()), 12000).then(function (r) {
       typing(false);
       if (!r.ok || !r.json) {
         botSays(t('err_net'));
@@ -824,7 +838,7 @@
     if (!state.selected.length) return;
     userBubble(t('bundle_quote'));
     typing(true); clearChips();
-    post(CFG.quote, {
+    post(CFG.quote, Object.assign({
       serviceSlugs: state.selected.slice(0, 8),
       adults: state.guests.adults,
       children: state.guests.children,
@@ -832,7 +846,7 @@
       pickupZone: state.pickupZone || null,
       nights: state.nights,
       rooms: state.rooms
-    }, 12000).then(function (r) {
+    }, guestChildFields()), 12000).then(function (r) {
       typing(false);
       if (!r.ok || !r.json) { botSays(t('err_net')); chips([{ label: 'WhatsApp', run: function () { handoff(); } }]); return; }
       var q = r.json;
@@ -882,9 +896,16 @@
 
     // edit guests/nights/days/date and re-quote
     var date = h('input', { type: 'date', min: todayISO(), value: state.dateISO || '', 'aria-label': t('date') });
+    var childAgesInput = h('input', { type: 'text', maxlength: '40', value: state.guests.childAgesText || '', placeholder: t('child_ages_ph'), 'aria-label': t('child_ages_ph'), style: 'min-width:150px;max-width:210px' });
+    childAgesInput.addEventListener('input', function () {
+      state.guests.childAgesText = childAgesInput.value;
+      var ages = parseChildAges(childAgesInput.value);
+      if (ages.length) state.guests.children = Math.min(20, ages.length);
+    });
     var ctrlRow = [
       h('span', { text: t('adults') + ':' }), stepper(function () { return state.guests.adults; }, function (v) { state.guests.adults = v; }, 1, 50),
-      h('span', { text: t('children') + ':' }), stepper(function () { return state.guests.children; }, function (v) { state.guests.children = v; }, 0, 20)
+      h('span', { text: t('children') + ':' }), stepper(function () { return state.guests.children; }, function (v) { state.guests.children = v; }, 0, 20),
+      childAgesInput
     ];
     if (isHotel) {
       ctrlRow.push(h('span', { text: t('nights') + ':' }), stepper(function () { return state.nights; }, function (v) { state.nights = v; }, 1, 30));
@@ -1163,6 +1184,7 @@
     state.history.push({ role: 'user', content: text });
     var profile = Object.assign({}, state.serverProfile, {
       adults: state.guests.adults, children: state.guests.children || undefined,
+      childAges: parseChildAges(state.guests.childAgesText).length ? parseChildAges(state.guests.childAgesText) : undefined,
       dates: state.dateISO || state.serverProfile.dates,
       dateISO: state.dateISO || state.serverProfile.dateISO,
       pickupZone: state.pickupZone || state.serverProfile.pickupZone,

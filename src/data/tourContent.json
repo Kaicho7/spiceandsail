@@ -285,7 +285,7 @@
       ],
       [
         "How much does the Mnemba Atoll snorkeling tour cost?",
-        "Shared-boat rates are $85 per person for 2–3 guests from Matemwe or $95 per person from Nungwi, and $75 per person for groups of 4 or more. Children are $50; a private boat upgrade is +$120 per group. The price includes the $25 Mnemba marine conservation fee, boat and crew, snorkel gear and life jackets, fruit and water. Pickup supplements are Stone Town +$60 per vehicle and east/south +$75–$85 round trip."
+        "Published shared-boat rates are $85 per person for 2–3 guests from Matemwe or $95 per person from Nungwi, and $75 per person for 4–10 guests. Private boats start at $90 per person for 2 guests (no transfer or lunch), $110 per person with lunch, or $155 per person with transfers and lunch; private 3–6 guests with transfers and lunch are $115 per person. Children aged 6–14 are $60; under-6s are free for the boat seat (marine fee may still apply). The shared price includes the $25 Mnemba marine conservation fee, boat and crew, snorkel gear and life jackets, fruit and water. Pickup supplements are Stone Town +$60 per vehicle and east/south +$85–$115 round trip."
       ],
       [
         "What is included in the Mnemba Atoll snorkeling trip?",
@@ -341,7 +341,7 @@
       ],
       [
         "How much does the Prison Island and Nakupenda tour cost?",
-        "Published rates are $95 per person for 2 guests and $85 per person for 3–6 guests, with a child rate of $55 and a 20% advance deposit. The rate includes the Prison Island entrance fee ($23), Nakupenda sandbank fee ($10), boat, guide, snorkeling gear and seafood-and-fruit lunch. Pickup supplements are north/east/south +$60–$80 per vehicle round trip; Stone Town has no supplement."
+        "Published shared-boat rates are $125 per person with lunch or $105 per person without lunch (2–15 guests). Private boats are $165 per person for 2 guests (including Stone Town hotel transfers and lunch), $135 per person for 3–4 guests and $115 per person for 5–6 guests. Children aged 6–14 are $80; under-6s are free for the boat seat (marine fees may still apply). A 20% advance deposit (from $21) applies. Rates include the Prison Island entrance fee ($23), Nakupenda sandbank fee ($10), boat, guide, snorkel gear and seafood-and-fruit lunch where the with-lunch or private option is selected. Pickup supplements are north/east/south +$60–$80 per vehicle round trip; Stone Town has no supplement."
       ],
       [
         "What is included in the Prison Island and Nakupenda tour?",
@@ -397,7 +397,7 @@
       ],
       [
         "How much does the Nakupenda sandbank tour cost?",
-        "Shared-boat rates are $85 per person for 2–3 guests and $75 per person for 4–6 guests, with a child rate of $15. A private boat upgrade is +$100 per group and a 20% advance deposit applies. The rate includes the boat transfer from Stone Town, sandbank time and the listed seafood and fruit lunch. North/east/south pickup carries a +$60–$80 per vehicle round-trip supplement; Stone Town has none."
+        "Nakupenda sandbank only is private boat only — there is no shared-boat service. Published private rates are $115 per person for 2 guests, $95 per person for 3–4 guests and $85 per person for 5–6 guests, all-in (private boat, Stone Town hotel transfers, seafood and fruit lunch, marine fees and snorkel gear). Children aged 6–14 are $65; under-6s are free for the boat seat (marine fees may still apply). A 20% advance deposit (from $17) applies. North/east/south hotel pickups may carry a supplement confirmed before booking."
       ],
       [
         "What is included in the Nakupenda sandbank tour?",
@@ -847,7 +847,7 @@
     "faqs": [
       [
         "How much does the Selous (Nyerere) 2-day fly-in safari cost?",
-        "The published rate is $670–$1,100 per person, with a child rate of $530 and a 30% advance deposit ($201 per person at the $670 rate). It includes return domestic flights from Zanzibar, all 4x4 game drives, the sunset Rufiji River boat safari, TANAPA conservation fees, full-board tented-camp accommodation, lunch and water."
+        "The published rate is $780–$1,150 per person: shared 4x4 and safari lodge $780, private 4x4 family jeep $950, luxury river lodge $1,050–$1,150. Children under 11 are $700. A 30% advance deposit (from $234 at the $780 rate) secures flights and permits; the balance is due on departure day, and a 5% surcharge applies only if the balance is paid by card directly to the supplier. It includes return domestic flights from Zanzibar, all 4x4 game drives, the sunset Rufiji River boat safari, TANAPA conservation fees, full-board tented-camp accommodation, lunch and water."
       ],
       [
         "What is the 2-day Selous safari itinerary?",
@@ -1222,7 +1222,7 @@
     "goodToKnow": [
       "Rate is indicative for 2 adults sharing; children/family room setup confirmed before payment.",
       "Hotel tax and insurance levies are paid separately on arrival.",
-      "Safari Blue is weather/sea-condition dependent; the Captain's Weather Guarantee applies."
+      "Safari Blue is weather/sea-condition dependent; the standard sea-tour weather guarantee applies (100% refund or priority reschedule if unsafe)."
     ],
     "faqs": [
       [
@@ -1243,7 +1243,7 @@
       ],
       [
         "What happens if Safari Blue is cancelled due to weather?",
-        "Under the Captain's Weather Guarantee, unsafe marine conditions result in a 100% refund or free priority reschedule for the affected sea excursion."
+        "Under our standard sea-tour weather guarantee, unsafe marine conditions result in a 100% refund or priority reschedule for the affected standard sea excursion."
       ]
     ]
   },
@@ -1256,7 +1256,7 @@
     "goodToKnow": [
       "Rate is indicative for 2 adults sharing; confirm dates/room type before payment.",
       "Hotel tax and insurance levies are paid separately on arrival.",
-      "Boat trips depend on weather and sea conditions; the Captain's Weather Guarantee applies."
+      "Boat trips depend on weather and sea conditions; standard sea tours follow our 100% refund or priority reschedule weather guarantee."
     ],
     "faqs": [
       [
@@ -1455,21 +1455,22 @@
     "heading": "Private catamaran charter from Zanzibar's north coast",
     "paragraphs": [
       "A private luxury catamaran charter gives your group a private boat, crew and flexible sea day from Zanzibar's north coast. Choose a half-day, full-day or sunset sail.",
-      "Published rates are per boat (up to 6 passengers): $850 half day (4 hrs), $1,400 full day (6 hrs), or $1,950 sunset sail (2 hrs). A 20% deposit confirms the charter."
+      "Published rates are per boat (minimum 2, up to 6 passengers including children): $1,150 half day (4 hrs), $1,750 full day (6 hrs), or $2,050 sunset sail (2 hrs). A 50% non-refundable deposit confirms the charter; the balance is due 48 hours before departure."
     ],
     "goodToKnow": [
-      "Price is per boat for up to 6 passengers, not per person.",
+      "Price is per boat for up to 6 passengers including children, not per person.",
       "Captain, crew, snorkel gear, seafood lunch and fuel are included in the published charter rate.",
-      "Weather dependent — rough seas may require rescheduling under the weather guarantee."
+      "A 50% non-refundable deposit confirms the boat; the balance is due 48 hours before departure. A 5% card surcharge applies only if the balance is paid by card directly to the supplier.",
+      "Weather dependent — unsafe weather moves the charter to another safe date only (reschedule only, no cash refund)."
     ],
     "faqs": [
       [
         "How much is a private catamaran charter in Zanzibar?",
-        "Published rates are $850 per boat for a half day (4 hrs), $1,400 for a full day (6 hrs), or $1,950 for a sunset sail (2 hrs), for up to 6 passengers. A 20% deposit confirms the booking."
+        "Published rates are $1,150 per boat for a half day (4 hrs), $1,750 for a full day (6 hrs), or $2,050 for a sunset sail (2 hrs), for up to 6 passengers including children. A 50% non-refundable deposit confirms the booking; the balance is due 48 hours before departure."
       ],
       [
         "How many people can join the private catamaran?",
-        "The published charter rate covers up to 6 passengers per catamaran. Ask us on WhatsApp if your group is larger."
+        "The published charter rate covers up to 6 passengers per catamaran, including children. Ask us on WhatsApp if your group is larger."
       ],
       [
         "What is included in the catamaran charter?",
@@ -1481,7 +1482,7 @@
       ],
       [
         "What happens in bad weather?",
-        "Charters are weather dependent. If sea conditions are unsafe, we reschedule or apply the appropriate weather/cancellation terms confirmed at booking."
+        "Charters are weather dependent. If the captain or Zanzibar Maritime Authority cancels for safety, the charter is rescheduled to another safe date only — the 50% deposit is non-refundable and no cash refund is issued."
       ]
     ]
   },

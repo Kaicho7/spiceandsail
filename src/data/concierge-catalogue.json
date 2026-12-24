@@ -13,15 +13,20 @@
       "landTours": 0,
       "seaTours": 20,
       "multiDaySafaris": 30,
-      "description": "0% advance deposit for private transfers and land walking tours (pay on arrival). 20% advance deposit for sea excursions, sandbanks, and boat charters to secure private vessel captains, fuel, and fresh morning seafood catering. 30% advance deposit for fly-in safaris to secure non-refundable flight seats and park permits. Marine park fees (Mnemba $25 per adult non-EAC, included in quoted prices for EAC residents).",
+      "description": "0% advance deposit for private transfers and land walking tours (pay on arrival). 20% advance deposit for standard sea excursions, sandbanks and small boat trips to secure the captain, fuel and morning seafood. 50% non-refundable advance deposit for private catamaran charters (weather moves the charter to another safe date; no cash refund). 30% advance deposit for fly-in safaris to secure non-refundable flight seats and park permits. Marine park fees (Mnemba $25 per adult non-EAC) are included where stated.",
       "cancellation": {
         "freeNoticeHoursSea": 24,
         "freeNoticeHoursLand": 12,
-        "weatherGuarantee": "100% full refund or free priority reschedule in case of adverse marine weather or maritime authority advisories."
-      }
+        "weatherGuarantee": "Standard sea excursions (Safari Blue, Mnemba, Prison Island + Nakupenda, sunset dhow, dolphin tours): 100% full refund or free priority reschedule if the Zanzibar Maritime Authority or marine weather makes sailing unsafe. Private catamaran charters: reschedule only \u2014 the 50% deposit is non-refundable.",
+        "catamaranDepositRefundable": false,
+        "catamaranWeatherPolicy": "Reschedule only to the next safe weather window; the 50% deposit is non-refundable.",
+        "flyInBalanceCardSurchargePercent": 5,
+        "flyInCancellation": "85% refund 7+ days before departure; 50% refund 3\u20136 days; non-refundable under 72 hours."
+      },
+      "privateCatamaranCharters": 50
     },
     "largeGroupThreshold": 8,
-    "replyWindow": "within 2 hours during business hours (Every day, 06:00–23:00 EAT)",
+    "replyWindow": "usually within 2 hours during business hours (Every day, 06:00\u201323:00 EAT); same-day urgent requests are prioritised",
     "businessHours": {
       "days": [
         0,
@@ -35,7 +40,7 @@
       "start": 6,
       "end": 23,
       "tz": "Africa/Dar_es_Salaam",
-      "description": "WhatsApp and office support every day, 06:00–23:00 EAT; replies within two hours during business hours."
+      "description": "WhatsApp and office support every day, 06:00\u201323:00 EAT; we aim to reply within two hours during business hours."
     },
     "privacyNoticeVersion": "1.0",
     "childPricing": "on_request",
@@ -58,15 +63,28 @@
         "safariDiscount": 0.1
       }
     ],
-    "childPolicy": "Ages 6\u201314 at the published child rate on excursions; under 6 free except marine park fees.",
+    "childPolicy": "Ages 6\u201314 at the published child rate on excursions where listed; children under 6 free on most day tours except mandatory marine park fees. Children count as seats/passengers on every transfer and a child seat or booster ($10 each) must be reserved where required. Fly-in safari child rate applies to under-11s unless our team confirms otherwise.",
     "sharedMinGuests": 6,
     "whyBookDirect": [
-      "0% deposit on airport transfers & land tours; 20% deposit on sea charters",
+      "0% deposit on airport transfers & land tours; 20% on standard sea excursions; 30% on fly-in safaris; 50% non-refundable deposit on private catamaran charters",
       "Zanzibari team handles booking, pickup & support with licensed local captains",
-      "Transparent pricing — marine conservation fees included upfront",
+      "Transparent pricing \u2014 marine conservation fees included upfront where stated",
       "Free itinerary customization",
       "Direct WhatsApp support before and during your trip"
-    ]
+    ],
+    "catamaranDepositPercent": 50,
+    "minMarginPercent": 15,
+    "transferChildSeatFee": 10,
+    "transferChildSeatAgeMax": 8,
+    "transferChildSeatMinAge": 2,
+    "transferAirportWaitingMinutes": 60,
+    "paymentPolicy": {
+      "onlineCardDetailsCollected": false,
+      "hostedPaymentPartner": "The King Tours And Safaris (Pesapal) while Phima East Africa Limited merchant onboarding completes",
+      "hostedPaymentSurchargePercent": 3.5,
+      "flyInBalanceCardSurchargePercent": 5,
+      "note": "No card details are collected on this website. Payment links are sent on WhatsApp by our team; hosted Pesapal checkout currently displays authorised partner merchant The King Tours And Safaris and adds about 3.5%. Fly-in safari balances paid by card directly to the supplier carry a 5% surcharge."
+    }
   },
   "hotels": [
     {
@@ -536,14 +554,14 @@
       "pricing": {
         "basis": "per_person",
         "min": 75,
-        "max": 95,
-        "display": "$75\u2013$95",
-        "tieredDisplay": "Shared boat 2-3 guests: $85 pp (Matemwe) / $95 pp (Nungwi) | 4+ guests: $75 pp | Private boat upgrade: +$120/group",
-        "basisNote": "All-inclusive: marine conservation fee ($25), boat, guide, gear, fruit and drinks included. No hidden fees.",
+        "max": 155,
+        "display": "$75\u2013$155",
+        "tieredDisplay": "Shared boat, 2\u20133 guests: $85 pp (Matemwe) / $95 pp (Nungwi) \u2022 Shared boat, 4\u201310 guests: $75 pp \u2022 Private boat, 2 guests: $90 pp (no transfer or lunch) / $110 pp (with lunch) / $155 pp (with transfers & lunch) \u2022 Private boat, 3\u20136 guests (with transfers & lunch): $115 pp",
+        "basisNote": "Supplier net $130 without transfer/lunch and $170 with lunch; actual private quotes $140\u2013$180 were near cost. Published private starts at $90 pp ($180 for 2, no transfer/lunch), $110 pp ($220 for 2, with lunch) and $155 pp ($310 with transfers & lunch) to protect margin. Shared $75\u2013$95 pp with $25 marine fee included.",
         "sourceQuality": "Published 2025-26 operator benchmark (market study); legacy partner rate lists (2026 re-typed)",
         "sourceFiles": "Zanzibar Star Tours, Mnemba Island Tours, Tulia Zanzibar, Azur Zanzibar Tours, snorkelingzanzibar.com",
         "verified": true,
-        "childRate": 50,
+        "childRate": 60,
         "childSource": "Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026), Table 6",
         "viatorAnchor": 85,
         "depositPercent": 20,
@@ -556,15 +574,17 @@
         "Snorkel gear & safety life jackets",
         "Fresh tropical fruit platter & mineral water",
         "Certified marine guide",
-        "Official Mnemba marine conservation fee ($25/adult included)"
+        "Official Mnemba marine conservation fee ($25/adult included)",
+        "Seafood lunch and/or hotel transfers only where the selected private option states"
       ],
       "importantNotes": [
         "Marine conservation fee: $25 for non-EAC adults (included in our price)",
+        "Shared and private boats are priced separately \u2014 shared rates are per person; private options state whether lunch and transfers are included",
+        "Private without transfer/lunch starts at $90 pp; with lunch $110 pp; with transfers & lunch $155 pp (2 guests)",
         "Best condition: June\u2013October and December\u2013March",
         "Avoid \"guaranteed dolphin\" claims \u2014 these are unethical and often illegal",
-        "Weather dependent; trips may be rescheduled in rough seas",
-        "Marine conservation fee: $25/person (Mnemba Special Area, MIMCA) - INCLUDED in listed price. No surprise cash demands.",
-        "Shared boat is the standard SKU. Private boat upgrade: +$120/group. Distant pickup: Stone Town +$60/vehicle, East/South +$75-85/vehicle (round trip)."
+        "Weather dependent; standard sea-excursion weather policy applies (reschedule or refund).",
+        "Shared boat: 2\u20133 guests $85 pp Matemwe / $95 pp Nungwi; 4\u201310 guests $75 pp. Distant pickup supplements confirmed before booking."
       ],
       "whatToExpect": [
         "3\u20136 hour boat trip to Mnemba Atoll marine reserve",
@@ -598,33 +618,37 @@
       "duration": "Half day to 6 hours",
       "pricing": {
         "basis": "per_person",
-        "min": 85,
-        "max": 95,
-        "display": "$85\u2013$95",
-        "tieredDisplay": "2 guests: $95 pp (includes $23 entrance, boat, lunch) \u2022 3\u20136 guests: $85 pp (all-in)",
-        "basisNote": "per person all-in; 2 guests $95 pp, 3\u20136 guests $85 pp; includes $23 Changuu entrance and $10 Nakupenda sandbank fee; benchmark typical $88",
+        "min": 105,
+        "max": 165,
+        "display": "$105\u2013$165",
+        "tieredDisplay": "Shared boat, 2\u201315 guests: $125 pp with lunch / $105 pp no lunch \u2022 Private boat, 2 guests: $165 pp (lunch & transfers included) \u2022 Private boat, 3\u20134 guests: $135 pp \u2022 Private boat, 5\u20136 guests: $115 pp",
+        "basisNote": "Supplier quotes: shared $150\u2013$170/group; private $190 (no lunch) to $300 (7 Jan peak, lunch/transfers); 7 Jan cost ~$285. Published private 2-guest $165 pp ($330) covers peak cost with margin; shared from $105 pp no lunch / $125 with lunch. Changuu entrance $23 and Nakupenda fee $10 included where stated.",
         "sourceQuality": "Published 2025-26 operator benchmark (market study); legacy partner rate lists (2026 re-typed)",
         "sourceFiles": "Tulia Zanzibar, Tripadvisor operator listing, Viator/GetYourGuide shared options",
         "verified": true,
-        "childRate": 55,
+        "childRate": 80,
         "childSource": "Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026), Table 6",
         "viatorAnchor": 110,
         "depositPercent": 20,
-        "depositAmount": 17,
+        "depositAmount": 21,
         "savingsVsViator": 25,
         "savingsPercent": 23
       },
       "includes": [
-        "Boat, guide, entry",
-        "Fresh seafood & seasonal fruit lunch on sandbank included"
+        "Boat (shared or private as quoted)",
+        "Licensed local guide",
+        "Changuu (Prison Island) entrance fee ($23)",
+        "Nakupenda sandbank fee ($10)",
+        "Seafood & seasonal fruit lunch where 'with lunch' option selected",
+        "Snorkel gear"
       ],
       "importantNotes": [
-        "Peak season (June\u2013October) gets crowded \u2014 book early morning for fewer people",
+        "Shared and private boats are priced separately \u2014 tell us which you prefer",
+        "Peak season (June\u2013October and late December) gets crowded \u2014 book early morning",
         "Bring reef-safe sunscreen and a hat",
-        "Lunch at Nakupenda is typically a simple seafood grill \u2014 add $10\u201315 if desired",
-        "Prison Island entry $23 and Nakupenda sandbank fee $10 are included in the quoted all-in rate.",
-        "Island + marine conservation fees: $15-23/person (Changuu entrance + marine conservation) - included in listed price. No hidden fees.",
-        "Pickup supplement: North/East/South +$60-80/vehicle (round trip). Stone Town: no supplement (local launch)."
+        "Private 2-guest rate includes Stone Town hotel transfers and seafood lunch; remote north/east/south pickups may carry a supplement confirmed before booking.",
+        "Prison Island entry $23 and Nakupenda sandbank fee $10 are included in the quoted rate.",
+        "Lunch is included on the 'with lunch' shared option and all private options; the lower shared rate is boat, guide, entry and fees only."
       ],
       "whatToExpect": [
         "Boat transfer from Stone Town (20 minutes)",
@@ -657,29 +681,35 @@
       "duration": "Half day",
       "pricing": {
         "basis": "per_person",
-        "min": 75,
-        "max": 85,
-        "display": "$75\u2013$85",
-        "tieredDisplay": "Shared boat 2-3 guests: $85 pp | 4-6 guests: $75 pp | Private boat: +$100/group",
-        "basisNote": "All-inclusive: marine reserve fee ($10), boat, guide, seafood BBQ lunch. No hidden fees.",
+        "min": 85,
+        "max": 115,
+        "display": "$85\u2013$115",
+        "tieredDisplay": "Private boat, 2 guests: $115 pp \u2022 Private boat, 3\u20134 guests: $95 pp \u2022 Private boat, 5\u20136 guests: $85 pp (all-in: boat, hotel transfers, seafood lunch & fees)",
+        "basisNote": "Private boat only \u2014 the operator confirmed there is no shared Nakupenda-only service. Supplier/coordinator private quote $190 for 2 incl. transport, boat, lunch & fees; published 2-guest rate $230 ($115 pp) protects a margin. 3\u20134 guests $95 pp; 5\u20136 guests $85 pp.",
         "sourceQuality": "Easy Travel official published group-size tiers + top-operator benchmark",
         "sourceFiles": "Easy Travel & Tours rate card",
         "verified": true,
         "viatorAnchor": 155,
         "depositPercent": 20,
-        "depositAmount": 15,
+        "depositAmount": 17,
         "savingsVsViator": 40,
         "savingsPercent": 26,
-        "childRate": 15
+        "childRate": 65
       },
       "includes": [
-        "Fresh seafood & seasonal fruit lunch on sandbank included"
+        "Private boat & captain",
+        "Stone Town hotel transfers",
+        "Fresh seafood & seasonal fruit lunch",
+        "Nakupenda sandbank & marine fees",
+        "Snorkel gear, water & soft drinks"
       ],
       "importantNotes": [
+        "Private boat only \u2014 there is no shared-boat service for Nakupenda sandbank only",
         "Best at low tide \u2014 timing depends on tides, not departure time",
         "Bring your own towel or rent one on-site ($3)",
         "Very popular with cruise ship passengers \u2014 book early morning for quiet",
-        "Pickup supplement: North/East/South +$60-80/vehicle (round trip). Stone Town: no supplement (local launch)."
+        "Remote north/east/south hotel pickups may carry a supplement; confirmed before booking.",
+        "Drone photo/video add-on on request: $50 per 30 min or $160 full day (operator-confirmed cost + margin)."
       ],
       "whatToExpect": [
         "Boat transfer from Stone Town (30 minutes)",
@@ -688,7 +718,7 @@
         "Seafood lunch on the sand (optional upgrade)",
         "Fresh fruit, water, and soft drinks included"
       ],
-      "description": "A relaxed half-day trip to Nakupenda sandbank \u2014 Zanzibar's most famous white-sand strip that emerges at low tide. Perfect for swimming, sunbathing, and snorkeling right off the beach.",
+      "description": "A relaxed private half-day trip to Nakupenda sandbank \u2014 Zanzibar's most famous white-sand strip that emerges at low tide. Swimming, snorkeling and a fresh seafood lunch, with private boat and Stone Town hotel transfers included.",
       "meetingPoint": "Stone Town waterfront \u2014 Forodhani Gardens pier",
       "interests": [
         "ocean",
@@ -824,9 +854,7 @@
       "type": "tour",
       "category": "MAR",
       "location": "Kizimkazi",
-      "zones": [
-        "kizimkazi"
-      ],
+      "zones": ["kizimkazi", "stone-town", "nungwi", "kendwa", "matemwe", "kiwengwa"],
       "duration": "3\u20134 hours",
       "pricing": {
         "basis": "per_person",
@@ -1544,33 +1572,38 @@
       "pricing": {
         "basis": "per_boat",
         "maxGuests": 6,
-        "min": 850,
-        "max": 1950,
-        "display": "$850\u2013$1,950",
-        "tieredDisplay": "Half day (4 hrs): $850 per boat \u2022 Full day (6 hrs): $1,400 per boat \u2022 Sunset sail (2 hrs): $1,950 per boat",
-        "basisNote": "per boat (up to 6 passengers); includes captain, crew, snorkel gear, seafood lunch, beverages, and fuel; anchored at Tulia Zanzibar published rates",
+        "min": 1150,
+        "max": 2050,
+        "display": "$1,150\u2013$2,050",
+        "tieredDisplay": "Half day (4 hrs): $1,150 per boat \u2022 Full day (6 hrs): $1,750 per boat \u2022 Sunset sail (2 hrs): $2,050 per boat",
+        "basisNote": "Per boat (up to 6 passengers). Supplier net $1,500 for the actual 27 Dec full-day charter; published full day $1,750 protects a $250 margin (~14%). Actual guest quote $1,775 ($355 pp \u00d7 5). 50% non-refundable deposit; weather reschedules only; balance due 48h before departure; 5% card surcharge if balance paid by card to supplier.",
         "sourceQuality": "Tulia Zanzibar published rates + top-operator benchmark",
         "sourceFiles": "Tulia Zanzibar rate card",
         "verified": true,
         "viatorAnchor": 1200,
-        "depositPercent": 20,
-        "depositAmount": 170,
+        "depositPercent": 50,
+        "depositAmount": 575,
         "savingsVsViator": 350,
-        "savingsPercent": 29
+        "savingsPercent": 29,
+        "depositRefundable": false,
+        "weatherPolicy": "reschedule_only",
+        "balanceDueHours": 48
       },
       "includes": [
         "Traditional luxury catamaran, captain & crew",
         "Snorkel gear & safety life jackets",
         "Seafood lunch & premium beverages",
         "Snorkeling stop at coral reef",
-        "Hotel pickup & drop-off (Nungwi/Kiwengwa area)"
+        "Hotel pickup & drop-off (Nungwi/Kiwengwa area)",
+        "Fuel"
       ],
       "importantNotes": [
-        "Weather dependent \u2014 trips may be rescheduled if seas are rough",
-        "Bring reef-safe sunscreen, hat, and camera",
-        "Private charters available at higher end of price range",
-        "Minimum 2 passengers; maximum 6 per catamaran",
-        "No entry fee - charter only."
+        "Per boat, up to 6 passengers \u2014 children count toward the 6-guest limit",
+        "50% non-refundable deposit required to confirm; balance due 48 hours before departure",
+        "Weather: if the captain or maritime authority cancels for safety, the charter is rescheduled to another safe date only \u2014 no cash refund and the deposit remains non-refundable",
+        "5% card surcharge applies if the balance is paid by card directly to the supplier; our team confirms accepted payment methods",
+        "Payment link is processed by authorised partner The King Tours And Safaris while Phima East Africa Limited completes merchant onboarding; Pesapal adds ~3.5% at checkout",
+        "Minimum 2 passengers; maximum 6 per catamaran"
       ],
       "whatToExpect": [
         "4\u20136 hour private catamaran sailing cruise",
@@ -1710,27 +1743,35 @@
       "duration": "2 days / 1 night",
       "pricing": {
         "basis": "per_person",
-        "min": 670,
-        "max": 1100,
-        "display": "$670\u2013$1,100",
-        "basisNote": "per person ($670 shared 4x4 & safari lodge; $700 private 4x4; $950\u2013$1,100 luxury river lodge)",
+        "min": 780,
+        "max": 1150,
+        "display": "$780\u2013$1,150",
+        "basisNote": "Dec 2026 actual: initial private family proposal $2,380 ($780\u00d72 + $650 child + $170 vehicle), negotiated $2,090 with $650 deposit (31.1%); supplier bids $1,910\u2013$2,660. Published private $950 pp + $700 child = $2,600 for 2 adults + 1 child, protecting ~$510 margin. Shared from $780 pp. 5% card surcharge applies only when balance is paid by card to supplier.",
         "sourceQuality": "Authentic 2026 Selous fly-in package verified with licensed Tanzanian operators",
         "sourceFiles": "Zanzibar_Master_Venture_Plan.md; TANAPA Nyerere National Park rates; Dec 2026 Selous Safari Lodge quote",
         "verified": true,
         "viatorAnchor": 950,
         "depositPercent": 30,
-        "depositAmount": 201,
+        "depositAmount": 234,
         "savingsVsViator": 280,
         "savingsPercent": 29,
-        "childRate": 530
+        "childRate": 700,
+        "tieredDisplay": "Shared 4x4 & safari lodge: $780 pp \u2022 Private 4x4 family jeep: $950 pp \u2022 Child (under 11): $700 \u2022 Luxury river lodge: $1,050\u2013$1,150 pp"
       },
       "includes": [
-        "Return domestic flights, all 4x4 game drives, sunset Rufiji River boat safari, park conservation fees, full-board accommodation, lunch and water"
+        "Return domestic flights (Zanzibar \u21c4 Nyerere/Selous airstrip)",
+        "All 4x4 game drives",
+        "Sunset Rufiji River boat safari",
+        "TANAPA park conservation fees",
+        "Full-board accommodation, lunch and water"
       ],
       "importantNotes": [
         "Soft luggage only (maximum 15 kg / 33 lbs per person due to bush plane cargo limitations)",
         "All TANAPA park conservation and concession fees are included \u2014 zero hidden on-site costs",
-        "Professional licensed Tanzanian driver-guide in open-sided 4x4 safari cruiser",
+        "Professional licensed Tanzanian driver-guide in 4x4 safari cruiser",
+        "Child rate applies to under-11s unless our team confirms otherwise",
+        "30% deposit secures flights and permits; balance is due on departure day unless paid by card directly to the supplier, where a 5% card surcharge applies",
+        "Private 4x4 family jeep rate $950 pp; shared 4x4 from $780 pp; luxury river lodge $1,050\u2013$1,150 pp",
         "Best travel months: June to October (peak dry season) and December to March"
       ],
       "whatToExpect": [
@@ -1740,7 +1781,7 @@
         "Overnight full-board stay in a comfortable riverside tented camp with hot meals, en-suite bathroom, and ambient wilderness sounds",
         "Early morning sunrise game drive during peak predator hunting hours before your return flight to Zanzibar"
       ],
-      "description": "Fly directly from Zanzibar to Selous (Nyerere) for a 2-day safari: 4x4 game drives, sunset Rufiji River boat cruise, and luxury tented camp accommodation.",
+      "description": "Fly directly from Zanzibar to Selous (Nyerere) for a 2-day safari: 4x4 game drives, sunset Rufiji River boat cruise, and tented camp stay \u2014 shared from $780 pp or private 4x4 from $950 pp.",
       "meetingPoint": "Abeid Amani Karume International Airport (ZNZ) \u2014 hotel transfer included",
       "interests": [
         "safari",
@@ -1924,24 +1965,24 @@
       "duration": "10\u201320 minutes",
       "pricing": {
         "basis": "per_vehicle",
-        "min": 18,
-        "max": 18,
-        "display": "$18 sedan / $35 van",
-        "tieredDisplay": "$18 sedan (1\u20133 pax) \u2022 $35 van (4\u20136 pax)",
-        "basisNote": "per private vehicle, fuel and driver included; market benchmark: Taxi Trip Zanzibar $15; launch card v2 $20",
+        "min": 28,
+        "max": 28,
+        "display": "$28 sedan / $45 van",
+        "tieredDisplay": "$28 sedan (1\u20133 pax) \u2022 $45 van (4\u20136 pax)",
+        "basisNote": "Supplier cost ~50,000 TZS (~$20+) one-way; published $28 sedan protects margin above the old at-cost $18\u2013$22 quote. Per private vehicle, fuel & driver included; child seat/booster $10 each; 60 min airport waiting included.",
         "vehicleCapacity": 3,
         "vehicles": [
           {
             "label": "Sedan (1\u20133 guests)",
             "maxPax": 3,
-            "min": 18,
-            "max": 18
+            "min": 28,
+            "max": 28
           },
           {
             "label": "Van (4\u20136 guests)",
             "maxPax": 6,
-            "min": 35,
-            "max": 35
+            "min": 45,
+            "max": 45
           }
         ],
         "sourceQuality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
@@ -1954,8 +1995,9 @@
         "savingsPercent": 49
       },
       "includes": [
-        "Meet & greet, flight tracking, waiting, water, luggage help",
-        "Fuel and driver included \u2014 no night surcharge"
+        "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+        "Fuel and driver included \u2014 no night surcharge",
+        "Child seat or booster available on request ($10 each) \u2014 children count as seats"
       ],
       "importantNotes": [],
       "whatToExpect": [],
@@ -1978,24 +2020,24 @@
       "duration": "25\u201335 minutes",
       "pricing": {
         "basis": "per_vehicle",
-        "min": 30,
-        "max": 30,
-        "display": "$30 sedan / $45 van",
-        "tieredDisplay": "$30 sedan (1\u20133 pax) \u2022 $45 van (4\u20136 pax)",
-        "basisNote": "per private vehicle, fuel and driver included; market benchmark: Launch card v2 $30; transfer listings ~$27",
+        "min": 38,
+        "max": 38,
+        "display": "$38 sedan / $55 van",
+        "tieredDisplay": "$38 sedan (1\u20133 pax) \u2022 $55 van (4\u20136 pax)",
+        "basisNote": "Supplier/benchmark costs plus airport waiting and flight tracking; $38 sedan / $55 van protects margin. Per private vehicle, fuel & driver included; child seat/booster $10 each; 60 min airport waiting included.",
         "vehicleCapacity": 3,
         "vehicles": [
           {
             "label": "Sedan (1\u20133 guests)",
             "maxPax": 3,
-            "min": 30,
-            "max": 30
+            "min": 38,
+            "max": 38
           },
           {
             "label": "Van (4\u20136 guests)",
             "maxPax": 6,
-            "min": 45,
-            "max": 45
+            "min": 55,
+            "max": 55
           }
         ],
         "sourceQuality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
@@ -2008,8 +2050,9 @@
         "savingsPercent": 40
       },
       "includes": [
-        "Meet & greet, flight tracking, waiting, water, luggage help",
-        "Fuel and driver included \u2014 no night surcharge"
+        "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+        "Fuel and driver included \u2014 no night surcharge",
+        "Child seat or booster available on request ($10 each) \u2014 children count as seats"
       ],
       "importantNotes": [],
       "whatToExpect": [],
@@ -2032,24 +2075,24 @@
       "duration": "70\u201390 minutes",
       "pricing": {
         "basis": "per_vehicle",
-        "min": 45,
-        "max": 45,
-        "display": "$45 sedan / $50 van",
-        "tieredDisplay": "$45 sedan (1\u20133 pax) \u2022 $50 van (4\u20136 pax)",
-        "basisNote": "per private vehicle, fuel and driver included; market benchmark: Taxi Trip $40 sedan / partner van $50; launch card v2 $50/$50",
+        "min": 58,
+        "max": 58,
+        "display": "$58 sedan / $68 van",
+        "tieredDisplay": "$58 sedan (1\u20133 pax) \u2022 $68 van (4\u20136 pax)",
+        "basisNote": "Training booking SP-2026-949053 had supplier cost ~$35\u2013$44 and was sold at $45; $58 sedan / $68 van keeps a positive margin. Children count as seats; van required for 4+. Per private vehicle, fuel & driver included; child seat/booster $10 each; 60 min airport waiting included.",
         "vehicleCapacity": 3,
         "vehicles": [
           {
             "label": "Sedan (1\u20133 guests)",
             "maxPax": 3,
-            "min": 45,
-            "max": 45
+            "min": 58,
+            "max": 58
           },
           {
             "label": "Van (4\u20136 guests)",
             "maxPax": 6,
-            "min": 50,
-            "max": 50
+            "min": 68,
+            "max": 68
           }
         ],
         "sourceQuality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
@@ -2062,8 +2105,9 @@
         "savingsPercent": 40
       },
       "includes": [
-        "Meet & greet, flight tracking, waiting, water, luggage help",
-        "Fuel and driver included \u2014 no night surcharge"
+        "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+        "Fuel and driver included \u2014 no night surcharge",
+        "Child seat or booster available on request ($10 each) \u2014 children count as seats"
       ],
       "importantNotes": [],
       "whatToExpect": [],
@@ -2086,24 +2130,24 @@
       "duration": "55\u201370 minutes",
       "pricing": {
         "basis": "per_vehicle",
-        "min": 45,
-        "max": 45,
-        "display": "$45 sedan / $50 van",
-        "tieredDisplay": "$45 sedan (1\u20133 pax) \u2022 $50 van (4\u20136 pax)",
-        "basisNote": "per private vehicle, fuel and driver included; market benchmark: Taxi Trip $40 / partner van $50; launch card v2 $50/$50",
+        "min": 55,
+        "max": 55,
+        "display": "$55 sedan / $70 van",
+        "tieredDisplay": "$55 sedan (1\u20133 pax) \u2022 $70 van (4\u20136 pax)",
+        "basisNote": "Cover supplier cost plus 60-minute airport waiting and margin. Per private vehicle, fuel & driver included; child seat/booster $10 each; 60 min airport waiting included.",
         "vehicleCapacity": 3,
         "vehicles": [
           {
             "label": "Sedan (1\u20133 guests)",
             "maxPax": 3,
-            "min": 45,
-            "max": 45
+            "min": 55,
+            "max": 55
           },
           {
             "label": "Van (4\u20136 guests)",
             "maxPax": 6,
-            "min": 50,
-            "max": 50
+            "min": 70,
+            "max": 70
           }
         ],
         "sourceQuality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
@@ -2116,8 +2160,9 @@
         "savingsPercent": 36
       },
       "includes": [
-        "Meet & greet, flight tracking, waiting, water, luggage help",
-        "Fuel and driver included \u2014 no night surcharge"
+        "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+        "Fuel and driver included \u2014 no night surcharge",
+        "Child seat or booster available on request ($10 each) \u2014 children count as seats"
       ],
       "importantNotes": [],
       "whatToExpect": [],
@@ -2140,24 +2185,24 @@
       "duration": "50\u201370 minutes",
       "pricing": {
         "basis": "per_vehicle",
-        "min": 40,
-        "max": 40,
-        "display": "$40 sedan / $50 van",
-        "tieredDisplay": "$40 sedan (1\u20133 pax) \u2022 $50 van (4\u20136 pax)",
-        "basisNote": "per private vehicle, fuel and driver included; market benchmark: ReiseTaxi $29.9 anchor; launch card v2 $45/$65",
+        "min": 52,
+        "max": 52,
+        "display": "$52 sedan / $65 van",
+        "tieredDisplay": "$52 sedan (1\u20133 pax) \u2022 $65 van (4\u20136 pax)",
+        "basisNote": "Cover supplier cost plus airport waiting and margin. Per private vehicle, fuel & driver included; child seat/booster $10 each; 60 min airport waiting included.",
         "vehicleCapacity": 3,
         "vehicles": [
           {
             "label": "Sedan (1\u20133 guests)",
             "maxPax": 3,
-            "min": 40,
-            "max": 40
+            "min": 52,
+            "max": 52
           },
           {
             "label": "Van (4\u20136 guests)",
             "maxPax": 6,
-            "min": 50,
-            "max": 50
+            "min": 65,
+            "max": 65
           }
         ],
         "sourceQuality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
@@ -2170,8 +2215,9 @@
         "savingsPercent": 38
       },
       "includes": [
-        "Meet & greet, flight tracking, waiting, water, luggage help",
-        "Fuel and driver included \u2014 no night surcharge"
+        "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+        "Fuel and driver included \u2014 no night surcharge",
+        "Child seat or booster available on request ($10 each) \u2014 children count as seats"
       ],
       "importantNotes": [],
       "whatToExpect": [],
@@ -2194,24 +2240,24 @@
       "duration": "70\u2013100 minutes",
       "pricing": {
         "basis": "per_vehicle",
-        "min": 50,
-        "max": 50,
-        "display": "$50 sedan / $50 van",
-        "tieredDisplay": "$50 sedan (1\u20133 pax) \u2022 $50 van (4\u20136 pax)",
-        "basisNote": "per private vehicle, fuel and driver included; market benchmark: Taxi Trip $50; launch card v2 $55/$75",
+        "min": 62,
+        "max": 62,
+        "display": "$62 sedan / $75 van",
+        "tieredDisplay": "$62 sedan (1\u20133 pax) \u2022 $75 van (4\u20136 pax)",
+        "basisNote": "Longest south-coast run; supplier cost plus margin. Per private vehicle, fuel & driver included; child seat/booster $10 each; 60 min airport waiting included.",
         "vehicleCapacity": 3,
         "vehicles": [
           {
             "label": "Sedan (1\u20133 guests)",
             "maxPax": 3,
-            "min": 50,
-            "max": 50
+            "min": 62,
+            "max": 62
           },
           {
             "label": "Van (4\u20136 guests)",
             "maxPax": 6,
-            "min": 50,
-            "max": 50
+            "min": 75,
+            "max": 75
           }
         ],
         "sourceQuality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
@@ -2224,8 +2270,9 @@
         "savingsPercent": 38
       },
       "includes": [
-        "Meet & greet, flight tracking, waiting, water, luggage help",
-        "Fuel and driver included \u2014 no night surcharge"
+        "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+        "Fuel and driver included \u2014 no night surcharge",
+        "Child seat or booster available on request ($10 each) \u2014 children count as seats"
       ],
       "importantNotes": [],
       "whatToExpect": [],
@@ -2248,24 +2295,24 @@
       "duration": "75\u201395 minutes",
       "pricing": {
         "basis": "per_vehicle",
-        "min": 50,
-        "max": 50,
-        "display": "$50 sedan / $50 van",
-        "tieredDisplay": "$50 sedan (1\u20133 pax) \u2022 $50 van (4\u20136 pax)",
-        "basisNote": "per private vehicle, fuel and driver included; market benchmark: Transfer benchmark $45\u201360; launch card v2 $50/$50",
+        "min": 60,
+        "max": 60,
+        "display": "$60 sedan / $72 van",
+        "tieredDisplay": "$60 sedan (1\u20133 pax) \u2022 $72 van (4\u20136 pax)",
+        "basisNote": "Point-to-point cross-island run; supplier cost plus margin. Per private vehicle, fuel & driver included; child seat/booster $10 each; 60 min airport waiting included.",
         "vehicleCapacity": 3,
         "vehicles": [
           {
             "label": "Sedan (1\u20133 guests)",
             "maxPax": 3,
-            "min": 50,
-            "max": 50
+            "min": 60,
+            "max": 60
           },
           {
             "label": "Van (4\u20136 guests)",
             "maxPax": 6,
-            "min": 50,
-            "max": 50
+            "min": 72,
+            "max": 72
           }
         ],
         "sourceQuality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
@@ -2278,8 +2325,9 @@
         "savingsPercent": 29
       },
       "includes": [
-        "Meet & greet, flight tracking, waiting, water, luggage help",
-        "Fuel and driver included \u2014 no night surcharge"
+        "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+        "Fuel and driver included \u2014 no night surcharge",
+        "Child seat or booster available on request ($10 each) \u2014 children count as seats"
       ],
       "importantNotes": [],
       "whatToExpect": [],
@@ -2302,24 +2350,24 @@
       "duration": "8 hours",
       "pricing": {
         "basis": "per_vehicle",
-        "min": 100,
-        "max": 100,
-        "display": "$100 sedan / $150 van",
-        "tieredDisplay": "$100 sedan (1\u20133 pax) \u2022 $150 van (4\u20136 pax)",
-        "basisNote": "per private vehicle, fuel and driver included; market benchmark: Market $50\u2013150; launch card v2 $110/$160",
+        "min": 130,
+        "max": 130,
+        "display": "$130 sedan / $180 van",
+        "tieredDisplay": "$130 sedan (1\u20133 pax) \u2022 $180 van (4\u20136 pax)",
+        "basisNote": "8 hours / 150 km incl. fuel; supplier cost plus margin. Per private vehicle, fuel & driver included; child seat/booster $10 each; 60 min airport waiting included.",
         "vehicleCapacity": 3,
         "vehicles": [
           {
             "label": "Sedan (1\u20133 guests)",
             "maxPax": 3,
-            "min": 100,
-            "max": 100
+            "min": 130,
+            "max": 130
           },
           {
             "label": "Van (4\u20136 guests)",
             "maxPax": 6,
-            "min": 150,
-            "max": 150
+            "min": 180,
+            "max": 180
           }
         ],
         "sourceQuality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
@@ -2332,8 +2380,9 @@
         "savingsPercent": 44
       },
       "includes": [
-        "Meet & greet, flight tracking, waiting, water, luggage help",
-        "Fuel and driver included \u2014 no night surcharge"
+        "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+        "Fuel and driver included \u2014 no night surcharge",
+        "Child seat or booster available on request ($10 each) \u2014 children count as seats"
       ],
       "importantNotes": [],
       "whatToExpect": [],

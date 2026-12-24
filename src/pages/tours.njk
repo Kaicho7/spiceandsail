@@ -1,6 +1,6 @@
 ---
 title: "Zanzibar Tours & Excursions ($25–$150) | Spice & Sail"
-description: "Published Zanzibar excursion prices: Safari Blue $85–$150, Mnemba snorkel $75–$95, Prison Island $85–$95, Stone Town $35–$90. Book direct on WhatsApp."
+description: "Published Zanzibar excursion prices: Safari Blue $85–$150, Mnemba snorkel $75–$155, Prison Island $105–$165, Stone Town $35–$90. Book direct on WhatsApp."
 permalink: "/tours/index.html"
 ---
 {% include "seo.njk" %}
@@ -29,18 +29,18 @@ permalink: "/tours/index.html"
   <section class="section section-alt" id="quick-answer">
     <div class="container">
       <h2>Zanzibar tours: the short answer</h2>
-      <p>Spice and Sail publishes verified rates per person: <a href="/tours/stone-town-walking-tour/">Stone Town walking tour</a> $35–$90, <a href="/tours/prison-island-nakupenda/">Prison Island &amp; Nakupenda tour</a> $85–$95, <a href="/tours/safari-blue/">Safari Blue tour</a> $85–$150, <a href="/tours/sunset-dhow-cruise/">Sunset dhow cruise</a> $30–$95, <a href="/tours/spice-farm/">Spice farm tour</a> $40–$75, <a href="/tours/kizimkazi-dolphin-tour/">Kizimkazi dolphin tour</a> $60–$140, <a href="/tours/jozani-forest/">Jozani Forest tour</a> $50–$95, <a href="/tours/kuza-cave-seaweed/">Kuza Cave and seaweed farm</a> $25–$130, and <a href="/tours/mnemba-snorkeling/">Mnemba snorkelling</a> $75–$95. Durations, pickup areas, fees and child rates are listed on each service page and confirmed in your quote.</p>
+      <p>Spice and Sail publishes verified rates per person: <a href="/tours/stone-town-walking-tour/">Stone Town walking tour</a> $35–$90, <a href="/tours/prison-island-nakupenda/">Prison Island &amp; Nakupenda tour</a> $105–$165, <a href="/tours/safari-blue/">Safari Blue tour</a> $85–$150, <a href="/tours/sunset-dhow-cruise/">Sunset dhow cruise</a> $30–$95, <a href="/tours/spice-farm/">Spice farm tour</a> $40–$75, <a href="/tours/kizimkazi-dolphin-tour/">Kizimkazi dolphin tour</a> $60–$140, <a href="/tours/jozani-forest/">Jozani Forest tour</a> $50–$95, <a href="/tours/kuza-cave-seaweed/">Kuza Cave and seaweed farm</a> $25–$130, and <a href="/tours/mnemba-snorkeling/">Mnemba snorkelling</a> $75–$155. Durations, pickup areas, fees and child rates are listed on each service page and confirmed in your quote.</p>
       <div class="table-responsive" style="overflow-x:auto;">
         <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:0.92rem;">
           <thead><tr><th>Tour</th><th>Published rate (per person)</th><th>Note</th></tr></thead><tbody>
 <tr><td><a href="/tours/stone-town-walking-tour/">Stone Town walking tour</a></td><td>$35–$90</td><td>On foot, 2–4 hours</td></tr>
-<tr><td><a href="/tours/prison-island-nakupenda/">Prison Island + Nakupenda tour</a></td><td>$85–$95</td><td>Tortoises + sandbank snorkel &amp; lunch</td></tr>
+<tr><td><a href="/tours/prison-island-nakupenda/">Prison Island + Nakupenda tour</a></td><td>$105–$165</td><td>Tortoises + sandbank snorkel &amp; lunch</td></tr>
 <tr><td><a href="/tours/safari-blue/">Safari Blue tour</a></td><td>$85–$150</td><td>Full boat day in Menai Bay</td></tr>
 <tr><td><a href="/tours/sunset-dhow-cruise/">Sunset dhow cruise</a></td><td>$30–$95</td><td>Nungwi, Kendwa or Stone Town</td></tr>
 <tr><td><a href="/tours/spice-farm/">Spice farm tour</a></td><td>$40–$75</td><td>Sensory farm visit near Stone Town</td></tr>
 <tr><td><a href="/tours/kizimkazi-dolphin-tour/">Kizimkazi dolphin tour</a></td><td>$60–$140</td><td>Certified ethical boat operators</td></tr>
 <tr><td><a href="/tours/jozani-forest/">Jozani Forest tour</a></td><td>$50–$95</td><td>Park fee listed per service</td></tr>
-<tr><td><a href="/tours/mnemba-snorkeling/">Mnemba snorkelling</a></td><td>$75–$95</td><td>Motorised boat, all-inclusive published rate</td></tr>
+<tr><td><a href="/tours/mnemba-snorkeling/">Mnemba snorkelling</a></td><td>$75–$155</td><td>Motorised boat, all-inclusive published rate</td></tr>
 <tr><td><a href="/tours/kuza-cave-seaweed/">Kuza Cave + seaweed farm</a></td><td>$25–$130</td><td>Cultural visit in Jambiani</td></tr>
 </tbody>
         </table>
@@ -62,7 +62,7 @@ permalink: "/tours/index.html"
           {% set imgFile = __slugMap[tour.slug] or __slugMap[tour.seo_slug] or "default-tour-hero.jpg" %}
           <img src="{{ imgFile | cdnFile }}" alt="{{ imgFile | canonicalAlt(tour.title) }}" class="tour-card-image" width="800" height="500" sizes="(max-width: 700px) 92vw, (max-width: 1024px) 46vw, 380px" decoding="async" loading="{% if loop.index <= 2 %}eager{% else %}lazy{% endif %}"{% if loop.first %} fetchpriority="high"{% endif %}>
           {% if isMarine %}
-          <span class="sns-weather-badge" aria-label="100% Weather Guarantee"><span class="sns-weather-badge__icon" aria-hidden="true">🌤️</span>Weather Guarantee</span>
+          <span class="sns-weather-badge" aria-label="Weather policy: full deposit refund or priority reschedule"><span class="sns-weather-badge__icon" aria-hidden="true">🌤️</span>Weather Guarantee</span>
           {% endif %}
         </div>
         <div class="card-content">

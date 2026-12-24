@@ -20,22 +20,36 @@
     <div class="sns-wa-booking-field">
       <label for="sns-booking-guests-{{ page.fileSlug }}">Guests</label>
       <input id="sns-booking-guests-{{ page.fileSlug }}" name="guests" type="number" min="1" max="{{ wp_max_guests }}" step="1" value="2" inputmode="numeric" required aria-describedby="sns-booking-guests-help">
-      <small id="sns-booking-guests-help">Enter your exact group size (1–{{ wp_max_guests }}).{% if wp_max_guests < 50 %} This service is capped at {{ wp_max_guests }} guests per booking; for larger groups, message us on WhatsApp.{% else %} For larger groups, add details in the concierge notes.{% endif %}</small>
+      <small id="sns-booking-guests-help">Enter your exact group size (1–{{ wp_max_guests }}).{% if wp_svc and wp_svc.type == "transfer" %} Children count as passengers; add ages and child seat/booster needs ($10 each) in the notes.{% endif %}{% if wp_max_guests < 50 %} This service is capped at {{ wp_max_guests }} guests per booking (children included); for larger groups, message us on WhatsApp.{% else %} For larger groups, add details in the concierge notes.{% endif %}</small>
     </div>
     <button class="sns-wa-booking-submit" type="submit">{% if booking_kind == "transfer" %}Reserve transfer, pay driver on arrival{% else %}Request final tour confirmation{% endif %}<span class="sns-nowrap">&nbsp;<span aria-hidden="true">→</span></span></button>
   </form>
   {% if wp_svc and wp_svc.pricing %}
+  {% set wp_nonrefundable = wp_svc.pricing.depositRefundable == false or wp_svc.pricing.weatherPolicy == "reschedule_only" %}
   <div class="sns-payment-summary">
-    <div><strong>Due now:</strong> {% if wp_svc.pricing.depositPercent > 0 %}{{ wp_svc.pricing.depositPercent }}% deposit{% if wp_svc.pricing.depositAmount %} (from ${{ wp_svc.pricing.depositAmount }}){% endif %} only after Mbuzini desk confirmation{% else %}$0 advance deposit (0% upfront){% endif %}</div>
-    <div><strong>Due on {% if booking_kind == "transfer" %}arrival{% else %}tour day{% endif %}:</strong> {% if wp_svc.pricing.depositPercent > 0 %}Remaining balance on arrival or via secure payment link{% else %}Full confirmed rate paid directly on {% if booking_kind == "transfer" %}arrival{% else %}the day{% endif %}{% endif %}</div>
+    <div><strong>Due now:</strong> {% if wp_svc.pricing.depositPercent > 0 %}{{ wp_svc.pricing.depositPercent }}% {% if wp_nonrefundable %}non-refundable {% endif %}deposit{% if wp_svc.pricing.depositAmount %} (from ${{ wp_svc.pricing.depositAmount }}){% endif %} only after Mbuzini desk confirmation{% else %}$0 advance deposit (0% upfront){% endif %}</div>
+    <div><strong>Due on {% if booking_kind == "transfer" %}arrival{% else %}tour day{% endif %}:</strong> {% if wp_svc.pricing.depositPercent > 0 %}{% if wp_svc.pricing.balanceDueHours %}Balance due {{ wp_svc.pricing.balanceDueHours }}h before departure or via secure payment link{% else %}Remaining balance on arrival or via secure payment link{% endif %}{% else %}Full confirmed rate paid directly on {% if booking_kind == "transfer" %}arrival{% else %}the day{% endif %}{% endif %}</div>
     <div><strong>Accepted payment methods:</strong> USD cash, EUR, TZS, or card payment link on confirmation</div>
   </div>
   {% endif %}
   <ul class="sns-trust-compact" style="margin:0.75rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem 1.15rem;font-size:0.8rem;color:var(--wood-soft);font-weight:600;">
     <li>✓ Marine fees included where stated</li>
-    <li>✓ <a href="/cancellation/" style="color:inherit;text-decoration:underline;">{% if wp_is_fly_in_safari %}Fly-in safari cancellation terms{% else %}Free cancellation &gt;24h{% endif %}</a></li>
+    {% if wp_svc and wp_svc.pricing and (wp_svc.pricing.depositRefundable == false or wp_svc.pricing.weatherPolicy == "reschedule_only") %}
+    <li>✓ <a href="/cancellation/" style="color:inherit;text-decoration:underline;">50% non-refundable deposit — weather reschedules only</a></li>
+    {% elif wp_is_fly_in_safari %}
+    <li>✓ <a href="/cancellation/" style="color:inherit;text-decoration:underline;">Fly-in safari cancellation terms (85% / 50% / non-refundable &lt;72h)</a></li>
+    {% else %}
+    <li>✓ <a href="/cancellation/" style="color:inherit;text-decoration:underline;">Free cancellation &gt;24h (sea) / &gt;12h (land &amp; transfers)</a></li>
+    {% endif %}
     <li>✓ Human confirmation from Mbuzini</li>
-    <li>✓ Weather refund or priority reschedule for marine trips</li>
+    {% if wp_svc and wp_svc.type == "transfer" %}
+    <li>✓ Sedan 1–3 guests / van 4–6 • child seat/booster $10 each</li>
+    <li>✓ 60-minute airport waiting &amp; flight tracking</li>
+    {% elif wp_svc and wp_svc.pricing and (wp_svc.pricing.depositRefundable == false or wp_svc.pricing.weatherPolicy == "reschedule_only") %}
+    <li>✓ Weather moves the charter to another safe date (reschedule only)</li>
+    {% else %}
+    <li>✓ Weather refund or priority reschedule for standard sea trips</li>
+    {% endif %}
   </ul>
   <p class="sns-wa-booking-note">Next, the concierge checks the verified catalogue range. You can add your hotel, pickup details and contact information, then receive an enquiry reference before WhatsApp handoff. No booking is confirmed until our team replies.</p>
   {% else %}

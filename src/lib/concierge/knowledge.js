@@ -79,12 +79,12 @@ function areaGuideReply(text) {
 function ferryFlightsLogisticsReply() {
   const tr = (travelguide.transportation && travelguide.transportation.getting_there) || {};
   const ferry = getService('airport-transfer-znz-to-stone-town');
-  const ferryRate = ferry && ferry.pricing ? ferry.pricing.display : '$18 sedan / $35 van';
+  const ferryRate = ferry && ferry.pricing ? ferry.pricing.display : '$28 sedan / $45 van';
   return {
     message: '**Getting Between Dar es Salaam, Tanzania Mainland & Zanzibar:**\n\n' +
       '• **Azam Marine / Fast Ferry (Dar es Salaam ↔ Stone Town):** ~90–120 minutes crossing (~$35–$65 pp). **Tip:** Buy tickets only at official Azam Marine booths or portals, not street touts.\n' +
       '• **Ferry Port Pickup:** Our driver meets you right outside the Stone Town Ferry Terminal gate with a nameboard — private transfers to Stone Town (' + ferryRate + ') or straight to your beach resort with **zero advance deposit**.\n' +
-      '• **Domestic Flights (Dar / Arusha / Kilimanjaro JRO / Serengeti / Mikumi / Nyerere):** Arrive at **Abeid Amani Karume International Airport (ZNZ)**. We track your flight automatically with 60 minutes complimentary waiting time.\n' +
+      '• **Domestic Flights (Dar / Arusha / Kilimanjaro JRO / Serengeti / Mikumi / Nyerere):** Arrive at **Abeid Amani Karume International Airport (ZNZ)**. We track your flight and include 60 minutes of airport waiting time.\n' +
       '• **Mainland Safari Connections:** Fly directly from ZNZ to **Mikumi**, **Nyerere (Selous)**, **Saadani** (15-min flight/boat), or **Serengeti** with all game drives and TANAPA park fees arranged.',
     quickReplies: ['Airport transfers', 'Safaris & Great Migration', 'Stone Town tour', '💬 WhatsApp'],
     requestContact: false,
@@ -211,7 +211,7 @@ function trustCredentialsReply() {
       '• **Registered Local Operator:** Operated by **' + company + '** (Registration No. **' + regNo + '**), headquartered at **' + location + '**.\n' +
       '• **Private Fleet:** Air-conditioned sedans (1–3 guests), **Toyota Alphard / Noah** minivans (4–6 guests), HiAce commuter vans (up to 10 guests) and Coaster mini-coaches (up to 25 guests) for larger groups, with live flight tracking and 60 minutes free airport wait.\n' +
       '• **Licensed Marine & Safari Partners:** Qualified local boat captains, TANAPA-compliant 4x4 safari vehicles, and English/multilingual guides.\n' +
-      '• **Transparent Deposit & Refunds:** **0% deposit** on airport transfers and land walking tours (pay on arrival); **20% deposit** on sea charters; **30% deposit** on fly-in safaris & packages. Protected by our [Cancellation Policy](/cancellation/) (free cancellation more than 24 hours before pickup; specific within-24-hours terms apply) and **100% Captain\'s Weather Guarantee**.\n\n' +
+      '• **Transparent Deposit & Refunds:** **0% deposit** on airport transfers and land walking tours (pay on arrival); **20% deposit** on standard sea tours; **50% non-refundable deposit** on private catamaran charters (weather reschedules only); **30% deposit** on fly-in safaris & packages. Standard sea tours are covered by our [Cancellation Policy](/cancellation/) (free cancellation more than 24 hours before pickup; specific within-24-hours terms apply) and 100% weather refund or priority reschedule; catamaran charters are reschedule-only.\n\n' +
       'Need live vehicle, boat, or Nakupenda setup photos sent right away? Tap [💬 Request Media Kit on WhatsApp](' + waUrl + ') or read more on [About Us](/about/).',
     quickReplies: ['Payment methods', 'Cancellation policy', 'Get a quote', '💬 Open WhatsApp'],
     requestContact: false,

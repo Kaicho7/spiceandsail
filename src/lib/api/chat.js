@@ -569,12 +569,13 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
   if (intent === 'payments') {
     return {
       message: '**Payment Methods & Deposit Policy:**\n\n' +
-        '• **Airport & Hotel Transfers**: Zero advance deposit — reserve with peace of mind and pay your private driver on arrival (USD cash or card).\n' +
-        '• **Sea Tours & Boat Charters (Safari Blue, Mnemba, Prison Island + Nakupenda, Catamaran)**: 20% advance deposit via our secure Pesapal payment link sent on WhatsApp (Visa/Mastercard/mobile money) to lock in your boat captain, fuel, and morning fresh seafood market procurement. *Note: While our dedicated Phima East Africa Limited merchant account completes onboarding, checkout temporarily displays our authorized Zanzibar partner merchant, **The King Tours And Safaris**.* The remaining 80% balance is paid on the day of the tour.\n' +
-        '• **Fly-in Safaris (Serengeti, Nyerere)**: 30% advance deposit to secure non-refundable scheduled domestic airline seats and TANAPA national park entry permits.\n' +
+        '• **Airport & Hotel Transfers**: Zero advance deposit — reserve and pay your private driver on arrival (USD cash, EUR, TZS or card). Sedan covers 1–3 guests, van 4–6; children count as seats and a child seat/booster is $10 each where required.\n' +
+        '• **Standard Sea Tours (Safari Blue, Mnemba, Prison Island + Nakupenda, Nakupenda, sunset dhow, dolphin tours)**: 20% advance deposit via a secure payment link sent on WhatsApp to lock in your boat captain, fuel and morning seafood. Balance on the day. Hosted card links are processed through Pesapal; while Phima East Africa Limited onboarding completes, checkout temporarily displays our authorised partner merchant **The King Tours And Safaris** (~3.5% processing surcharge applies). No card details are collected on this website.\n' +
+        '• **Private Catamaran Charters**: 50% non-refundable advance deposit to confirm the boat; weather reschedules the charter to another safe date only (no cash refund). Balance due 48 hours before departure; 5% surcharge if the balance is paid by card directly to the supplier.\n' +
+        '• **Fly-in Safaris (Serengeti, Nyerere)**: 30% advance deposit to secure non-refundable scheduled domestic airline seats and TANAPA national park permits. Balance paid by card directly to the supplier carries a 5% surcharge.\n' +
         '• **Other Experiences (Horse swimming, Quad safari, Cenotes, etc.)**: 20% deposit locks specialist guides and equipment.\n' +
         '• **Multi-Day Packages**: 30% deposit secures your complete itinerary — balance before departure.\n' +
-        '• **Captain\'s Weather Guarantee**: If sea conditions or weather prevent sailing, you receive an immediate **100% full refund** or priority rescheduling!' + hoursNote,
+        '• **Weather Guarantee**: Standard sea excursions get a 100% refund or priority reschedule if the Zanzibar Maritime Authority or marine weather makes sailing unsafe. Private catamaran charters are reschedule-only.' + hoursNote,
       quickReplies: ['Cancellation policy', 'Plan my trip', 'Book an experience'],
       requestContact: false,
     };
@@ -585,10 +586,10 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
     return {
       message: '**Cancellation & Weather Policy:**\n\n' +
         '• **Transfers & Land Walking Tours**: 100% free cancellation up to 12 hours before pickup.\n' +
-        '• **Sea Tours & Boat Charters (Safari Blue, Mnemba, Prison Island)**: 100% free cancellation up to **24 hours before pickup** with a full refund of your deposit. Within 24 hours, the 20% deposit is retained to cover pre-paid boat captain bookings, fuel, and fresh seafood market procurement.\n' +
-        '• **Captain\'s Weather Guarantee**: In the event of adverse sea conditions, swells, or weather advisories from the Zanzibar Maritime Authority, we offer an immediate **100% full refund** or complimentary rescheduling.\n' +
-        '• **Fly-in Safaris**: Governed by scheduled domestic airline cancellation and TANAPA national park rules.\n\n' +
-        'Our team manages all adjustments swiftly on WhatsApp: ' + BUSINESS_WHATSAPP_DISPLAY + '.' + hoursNote,
+        '• **Standard Sea Tours (Safari Blue, Mnemba, Prison Island + Nakupenda, Nakupenda, dhow, dolphin tours)**: 100% free cancellation up to **24 hours before pickup** with a full refund of your 20% deposit. Within 24 hours, the deposit is retained to cover pre-booked boat captain, fuel and seafood procurement.\n' +
+        '• **Private Catamaran Charters**: The 50% deposit is non-refundable. If weather or marine conditions prevent sailing, we move the charter to another safe date (reschedule only, no cash refund); balance is due 48 hours before departure.\n' +
+        '• **Fly-in Safaris**: 85% refund 7+ days before departure; 50% refund 3–6 days; non-refundable under 72 hours, subject to airline and TANAPA rules.\n' +
+        '• **Weather Guarantee**: On standard sea excursions, if the Zanzibar Maritime Authority or marine weather makes sailing unsafe, choose a 100% full refund or priority reschedule. Catamaran charters are reschedule-only.' + hoursNote,
       quickReplies: ['Plan my trip', 'Payment methods', 'Book an experience'],
       requestContact: false,
     };
@@ -684,9 +685,9 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
             : '(zero advance deposit — pay on arrival)';
         } else if (depositPercent === 20) {
           if (svc.type === 'experience') {
-            depositNotice = '(20% advance deposit via a secure DPO / Pesapal / AzamPay / ClickPesa payment link locks specialist guides & equipment)';
+            depositNotice = '(20% advance deposit via a secure Pesapal payment link sent on WhatsApp locks specialist guides & equipment)';
           } else if (svc.category === 'MAR') {
-            depositNotice = '(20% advance deposit via a secure DPO / Pesapal / AzamPay / ClickPesa payment link locks boat captain & fresh seafood lunch, backed by our 100% Weather Guarantee)';
+            depositNotice = '(20% advance deposit via a secure Pesapal payment link sent on WhatsApp locks boat captain & fresh seafood; standard sea-tour weather policy gives a full refund or free reschedule if sailing is unsafe)';
           } else if (svc.type === 'rental') {
             depositNotice = '(20% advance deposit holds your vehicle & prepares your temporary Zanzibar driving permit)';
           } else {
@@ -696,10 +697,12 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
           if (svc.type === 'package') {
             depositNotice = '(30% advance deposit secures your complete itinerary — balance before departure)';
           } else if (svc.category === 'SAF') {
-            depositNotice = '(30% advance deposit locks scheduled domestic flights & TANAPA permits)';
+            depositNotice = '(30% advance deposit locks scheduled domestic flights & TANAPA permits; 5% surcharge only if the balance is paid by card to the supplier)';
           } else {
             depositNotice = '(30% advance deposit to confirm)';
           }
+        } else if (depositPercent === 50 && svc.pricing.depositRefundable === false) {
+          depositNotice = '(50% non-refundable advance deposit confirms the private catamaran; weather reschedules only — no cash refund; balance due 48h before departure)';
         } else {
           depositNotice = `(${depositPercent}% advance deposit to confirm)`;
         }
@@ -738,7 +741,7 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
             '• **Includes:** ' + inc + '\n' +
             (profile.dietary ? '• **Dietary Preference:** ' + profile.dietary + ' noted (no extra charge)\n' : '') +
             '\n' +
-            (profile.children ? '• **Family:** ' + profile.children + ' child' + (profile.children > 1 ? 'ren' : '') + ' — child pricing is confirmed by our team (share ages if under 6).\n\n' : '') +
+            (profile.children ? '• **Family:** ' + profile.children + ' child' + (profile.children > 1 ? 'ren' : '') + ' — child pricing is 6–14 at the published child rate where listed; under-6s are free on most day tours except mandatory marine fees (fly-in safari child rate applies to under-11s). Share ages and any child seat/booster need ($10 each) on transfers.\n\n' : '') +
             'Hold your date directly with our local operations team via WhatsApp ' + depositNotice + ':' +
             intakePrompt + '\n\n' +
             '[💬 Chat on WhatsApp to Confirm & Reserve](' + waUrl + ')',
@@ -821,12 +824,13 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
     return {
       message: '**Reserve Your Zanzibar Experience**\n\n' +
         'Our transparent booking process:\n' +
-        '1. **Airport & Hotel Transfers**: Zero advance deposit — reserve with peace of mind and pay your driver on arrival.\n' +
-        '2. **Sea Tours & Boat Charters (Safari Blue, Mnemba, Nakupenda, Catamaran)**: 20% confirmation deposit via our secure Pesapal payment link sent on WhatsApp (Visa/Mastercard/mobile money; temporarily processed via authorized partner merchant **The King Tours And Safaris** while our dedicated Phima East Africa Limited account completes onboarding). Balance paid on tour day.\n' +
-        '3. **Fly-in Safaris**: 30% advance deposit to lock domestic flights and TANAPA national park permits.\n' +
-        '4. **Other Experiences (Horse swimming, Quad safari, Cenotes, etc.)**: 20% deposit to lock specialist guides and equipment.\n' +
-        '5. **Multi-Day Packages**: 30% deposit secures your complete itinerary — balance before departure.\n' +
-        '6. **Captain\'s Weather Guarantee**: 100% full refund or priority reschedule if weather/sea conditions prevent sailing.\n\n' +
+        '1. **Airport & Hotel Transfers**: Zero advance deposit — reserve and pay your driver on arrival (sedan 1–3 guests, van 4–6; children count as seats; child seat/booster $10 each where required).\n' +
+        '2. **Standard Sea Tours (Safari Blue, Mnemba, Prison Island + Nakupenda, Nakupenda, dhow, dolphin tours)**: 20% confirmation deposit via a secure payment link sent on WhatsApp (hosted card links use Pesapal; temporarily displays authorised partner merchant **The King Tours And Safaris** while our Phima East Africa Limited account completes onboarding, ~3.5% processing surcharge). Balance paid on tour day.\n' +
+        '3. **Private Catamaran Charters**: 50% non-refundable deposit confirms the boat; weather reschedules only. Balance due 48 hours before departure; 5% surcharge if the balance is paid by card directly to the supplier.\n' +
+        '4. **Fly-in Safaris**: 30% advance deposit to lock domestic flights and TANAPA park permits; 5% surcharge applies only if the balance is paid by card to the supplier.\n' +
+        '5. **Other Experiences (Horse swimming, Quad safari, Cenotes, etc.)**: 20% deposit to lock specialist guides and equipment.\n' +
+        '6. **Multi-Day Packages**: 30% deposit secures your complete itinerary — balance before departure.\n' +
+        '7. **Weather Guarantee**: Standard sea excursions get a 100% refund or priority reschedule if weather/marine conditions prevent sailing; catamaran charters are reschedule-only.\n\n' +
         '[💬 Open WhatsApp to Reserve (' + svcName + ')](' + waUrl + ')',
       quickReplies: ['💬 Open WhatsApp', 'View all tours', 'Airport transfers', 'Travel info'],
       requestContact: false,
@@ -864,7 +868,7 @@ function buildDeterministicReply(intent, text, profile, turnCount) {
     const transfers = catalogue.services.filter(function (s) { return s.type === 'transfer'; });
     const list = transfers.map(function (t) { return '• **' + t.name + '** — ' + t.pricing.display + ' ' + unitLabel(t); }).join('\n');
     return {
-      message: '**Airport Transfers**\n\n' + list + '\n\nAll transfers include meet & greet, flight tracking, and private vehicle (up to 4 guests). Zero advance deposit — pay on arrival. Our team confirms your booking.' + hoursNote,
+      message: '**Airport Transfers**\n\n' + list + '\n\nAll transfers include meet & greet, flight tracking, 60-minute airport waiting and air-conditioned private vehicles: sedan for 1–3 guests, van for 4–6 guests (children count as seats). Zero advance deposit — pay on arrival. Child seat/booster $10 each where required. Our team confirms your booking.' + hoursNote,
       quickReplies: transfers.slice(0, 3).map(function (service) {
         return service.name + ' (' + ((service.pricing && service.pricing.display) || 'price on request') + ')';
       }).concat(['Larger group?']),

@@ -7,16 +7,17 @@
     "route": "Abeid Amani Karume International Airport \u2192 Stone Town",
     "duration": "10\u201320 min",
     "price": {
-      "min": 18,
-      "max": 18,
+      "min": 28,
+      "max": 28,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$18 sedan / $35 van"
+      "display": "$28 sedan / $45 van"
     },
-    "price_display": "$18 sedan / $35 van",
+    "price_display": "$28 sedan / $45 van",
     "image": "toyota-alphard-vip-minivan-zanzibar.jpg",
     "includes": [
-      "Meet & greet, flight tracking, waiting, water, luggage help",
-      "Fuel and driver included \u2014 no night surcharge"
+      "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+      "Fuel and driver included \u2014 no night surcharge",
+      "Child seat or booster available on request ($10 each) \u2014 children count as seats"
     ],
     "source_quality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
     "source_files": "Taxi Trip Zanzibar $15; launch card v2 $20",
@@ -30,16 +31,17 @@
     "route": "ZNZ \u2192 Fumba (Safari Blue departure)",
     "duration": "25\u201335 min",
     "price": {
-      "min": 30,
-      "max": 30,
+      "min": 38,
+      "max": 38,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$30 sedan / $45 van"
+      "display": "$38 sedan / $55 van"
     },
-    "price_display": "$30 sedan / $45 van",
+    "price_display": "$38 sedan / $55 van",
     "image": "white-nissan-elgrand-van-parked-gravel.jpg",
     "includes": [
-      "Meet & greet, flight tracking, waiting, water, luggage help",
-      "Fuel and driver included \u2014 no night surcharge"
+      "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+      "Fuel and driver included \u2014 no night surcharge",
+      "Child seat or booster available on request ($10 each) \u2014 children count as seats"
     ],
     "source_quality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
     "source_files": "Launch card v2 $30; transfer listings ~$27",
@@ -53,16 +55,17 @@
     "route": "ZNZ \u2192 Nungwi/Kendwa",
     "duration": "70\u201390 min",
     "price": {
-      "min": 45,
-      "max": 45,
+      "min": 58,
+      "max": 58,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$45 sedan / $50 van"
+      "display": "$58 sedan / $68 van"
     },
-    "price_display": "$45 sedan / $50 van",
+    "price_display": "$58 sedan / $68 van",
     "image": "white-minivan-zanzibar-transfer-vehicle.jpg",
     "includes": [
-      "Meet & greet, flight tracking, waiting, water, luggage help",
-      "Fuel and driver included \u2014 no night surcharge"
+      "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+      "Fuel and driver included \u2014 no night surcharge",
+      "Child seat or booster available on request ($10 each) \u2014 children count as seats"
     ],
     "source_quality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
     "source_files": "Taxi Trip $40 sedan / partner van $50; launch card v2 $50/$50",
@@ -76,16 +79,17 @@
     "route": "ZNZ \u2192 Paje/Jambiani/Bwejuu",
     "duration": "55\u201370 min",
     "price": {
-      "min": 45,
-      "max": 45,
+      "min": 55,
+      "max": 55,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$45 sedan / $50 van"
+      "display": "$55 sedan / $70 van"
     },
-    "price_display": "$45 sedan / $50 van",
+    "price_display": "$55 sedan / $70 van",
     "image": "white-minivan-parked-under-canopy.jpg",
     "includes": [
-      "Meet & greet, flight tracking, waiting, water, luggage help",
-      "Fuel and driver included \u2014 no night surcharge"
+      "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+      "Fuel and driver included \u2014 no night surcharge",
+      "Child seat or booster available on request ($10 each) \u2014 children count as seats"
     ],
     "source_quality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
     "source_files": "Taxi Trip $40 / partner van $50; launch card v2 $50/$50",
@@ -99,16 +103,17 @@
     "route": "ZNZ \u2192 Matemwe / Uroa / Kiwengwa / Pongwe",
     "duration": "50\u201370 min",
     "price": {
-      "min": 40,
-      "max": 40,
+      "min": 52,
+      "max": 52,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$40 sedan / $50 van"
+      "display": "$52 sedan / $65 van"
     },
-    "price_display": "$40 sedan / $50 van",
+    "price_display": "$52 sedan / $65 van",
     "image": "silver-private-hire-minivan-parked-outside.jpg",
     "includes": [
-      "Meet & greet, flight tracking, waiting, water, luggage help",
-      "Fuel and driver included \u2014 no night surcharge"
+      "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+      "Fuel and driver included \u2014 no night surcharge",
+      "Child seat or booster available on request ($10 each) \u2014 children count as seats"
     ],
     "source_quality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
     "source_files": "ReiseTaxi $29.9 anchor; launch card v2 $45/$65",
@@ -122,16 +127,17 @@
     "route": "ZNZ \u2192 Kizimkazi / Makunduchi / Michamvi",
     "duration": "70\u2013100 min",
     "price": {
-      "min": 50,
-      "max": 50,
+      "min": 62,
+      "max": 62,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$50 sedan / $50 van"
+      "display": "$62 sedan / $75 van"
     },
-    "price_display": "$50 sedan / $50 van",
+    "price_display": "$62 sedan / $75 van",
     "image": "white-van-beach-zanzibar-sand-ocean.jpg",
     "includes": [
-      "Meet & greet, flight tracking, waiting, water, luggage help",
-      "Fuel and driver included \u2014 no night surcharge"
+      "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+      "Fuel and driver included \u2014 no night surcharge",
+      "Child seat or booster available on request ($10 each) \u2014 children count as seats"
     ],
     "source_quality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
     "source_files": "Taxi Trip $50; launch card v2 $55/$75",
@@ -145,16 +151,17 @@
     "route": "Stone Town \u2192 Nungwi/Kendwa",
     "duration": "75\u201395 min",
     "price": {
-      "min": 50,
-      "max": 50,
+      "min": 60,
+      "max": 60,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$50 sedan / $50 van"
+      "display": "$60 sedan / $72 van"
     },
-    "price_display": "$50 sedan / $50 van",
+    "price_display": "$60 sedan / $72 van",
     "image": "toyota-hiace-commuter-minivan-zanzibar.jpg",
     "includes": [
-      "Meet & greet, flight tracking, waiting, water, luggage help",
-      "Fuel and driver included \u2014 no night surcharge"
+      "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+      "Fuel and driver included \u2014 no night surcharge",
+      "Child seat or booster available on request ($10 each) \u2014 children count as seats"
     ],
     "source_quality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
     "source_files": "Transfer benchmark $45\u201360; launch card v2 $50/$50",
@@ -168,16 +175,17 @@
     "route": "Zanzibar island-wide, 8 hours incl. 150 km",
     "duration": "8 hours",
     "price": {
-      "min": 100,
-      "max": 100,
+      "min": 130,
+      "max": 130,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$100 sedan / $150 van"
+      "display": "$130 sedan / $180 van"
     },
-    "price_display": "$100 sedan / $150 van",
+    "price_display": "$130 sedan / $180 van",
     "image": "toyota-alphard-vip-minivan-zanzibar.jpg",
     "includes": [
-      "Meet & greet, flight tracking, waiting, water, luggage help",
-      "Fuel and driver included \u2014 no night surcharge"
+      "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
+      "Fuel and driver included \u2014 no night surcharge",
+      "Child seat or booster available on request ($10 each) \u2014 children count as seats"
     ],
     "source_quality": "Published operator rate cards + Zanzibar Launch Operating Model & Rate Card v2 (18 Nov 2026)",
     "source_files": "Market $50\u2013150; launch card v2 $110/$160",

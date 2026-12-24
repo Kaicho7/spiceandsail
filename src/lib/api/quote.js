@@ -40,6 +40,12 @@ exports.handler = async function (event) {
         onRequest: onRequest,
         basis: p.basis || null,
         depositPercent: p.depositPercent || 0,
+        depositAmount: p.depositAmount || 0,
+        depositRefundable: p.depositRefundable !== false,
+        weatherPolicy: p.weatherPolicy || null,
+        maxGuests: p.maxGuests != null ? p.maxGuests : null,
+        childRate: p.childRate != null ? p.childRate : null,
+        vehicles: Array.isArray(p.vehicles) ? p.vehicles : null,
         tieredDisplay: p.tieredDisplay || null,
         includes: s.includes || [],
       };
@@ -120,6 +126,11 @@ exports.handler = async function (event) {
       nights: body.nights || null,
       rooms: body.rooms || null,
       roomType: body.roomType || null,
+      days: body.days || null,
+      childAges: Array.isArray(body.childAges) ? body.childAges : null,
+      childSeats: body.childSeats,
+      option: body.option || body.mode || null,
+      duration: body.duration || null,
     });
     return { statusCode: 200, headers: headers, body: JSON.stringify(result) };
   }
@@ -133,10 +144,14 @@ exports.handler = async function (event) {
     serviceSlug: body.serviceSlug,
     adults: body.adults || 2,
     children: body.children || 0,
+    childAges: Array.isArray(body.childAges) ? body.childAges : null,
+    childSeats: body.childSeats,
     date: body.date || null,
     pickupZone: body.pickupZone || null,
     nights: body.nights || null,
     days: body.days || null,
+    option: body.option || body.mode || null,
+    duration: body.duration || null,
   });
 
   return { statusCode: 200, headers: headers, body: JSON.stringify(result) };

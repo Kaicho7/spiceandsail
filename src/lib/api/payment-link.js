@@ -24,8 +24,13 @@ async function payloadHash(body) {
     serviceSlug: body.serviceSlug,
     adults: body.adults,
     children: body.children,
+    childAges: Array.isArray(body.childAges) ? body.childAges : null,
+    childSeats: body.childSeats,
     date: body.date,
     pickupZone: body.pickupZone,
+    option: body.option || body.mode || null,
+    duration: body.duration || null,
+    days: body.days || null,
   });
   return (await sha256Hex(key)).slice(0, 16);
 }
@@ -34,25 +39,65 @@ function generateReference() {
   return 'PAY-' + Date.now().toString(36).toUpperCase() + '-' + randomBytesHex(4).toUpperCase();
 }
 
-/** Determine deposit config from service */
+/** Determine deposit config from the catalogue's authoritative pricing rules */
 function getDepositConfig(svc) {
-  if (!svc) return { percent: 0, label: 'No deposit required' };
-  
+  if (!svc) return { percent: 0, refundable: true, label: 'No deposit required' };
+
+  const p = svc.pricing || {};
+  const cataloguePercent = typeof p.depositPercent === 'number' ? p.depositPercent : null;
+
+  if (cataloguePercent === 0) {
+    if (svc.type === 'transfer') {
+      return { percent: 0, refundable: true, label: 'Zero advance deposit — pay driver on arrival (USD, EUR, TZS cash or card)' };
+    }
+    return { percent: 0, refundable: true, label: 'Zero advance deposit — pay on arrival' };
+  }
+  if (cataloguePercent === 50 || (cataloguePercent == null && svc.slug === 'private-catamaran-charter')) {
+    return {
+      percent: 50,
+      refundable: false,
+      weatherPolicy: 'reschedule_only',
+      label: '50% non-refundable deposit locks your private catamaran; weather reschedules only (no cash refund)',
+    };
+  }
+  if (cataloguePercent === 30) {
+    if (svc.category === 'SAF' || (svc.slug.includes('safari') && !svc.slug.includes('safari-blue'))) {
+      return { percent: 30, refundable: true, label: '30% deposit locks domestic flights & TANAPA park permits (5% surcharge if balance is paid by card to the supplier)' };
+    }
+    return { percent: 30, refundable: true, label: '30% deposit secures your package — balance before departure' };
+  }
+  if (cataloguePercent === 20) {
+    if (svc.slug === 'private-beach-movie-night') {
+      return { percent: 20, refundable: true, label: '20% deposit confirms your private movie night setup' };
+    }
+    if (svc.category === 'MAR') {
+      return { percent: 20, refundable: true, label: '20% deposit locks boat captain, fuel & fresh seafood procurement' };
+    }
+    if (svc.type === 'rental') {
+      return { percent: 20, refundable: true, label: '20% advance deposit holds your vehicle & prepares your temporary Zanzibar driving permit' };
+    }
+    return { percent: 20, refundable: true, label: '20% deposit locks specialist guides & equipment' };
+  }
+  if (cataloguePercent != null) {
+    return { percent: cataloguePercent, refundable: p.depositRefundable !== false, label: cataloguePercent + '% deposit to confirm your booking' };
+  }
+
+  // Fallback when a service has no catalogue deposit rule.
   const isSeaTour = ['safari-blue', 'mnemba-snorkeling', 'prison-island-nakupenda', 'nakupenda-sandbank', 'kizimkazi-dolphin-tour', 'sunset-dhow-cruise', 'chumbe-island', 'stone-town-spice-prison-combo'].includes(svc.slug);
   const isSafari = svc.category === 'SAF' || (svc.slug.includes('safari') && !svc.slug.includes('safari-blue'));
   const isTransfer = svc.type === 'transfer';
   const isExperience = svc.type === 'experience';
   const isPackage = svc.type === 'package';
-  
-  if (isTransfer) return { percent: 0, label: 'Zero advance deposit — pay driver on arrival (USD, EUR, TZS cash or card)' };
-  if (isSafari) return { percent: 30, label: '30% deposit locks domestic flights & TANAPA park permits' };
+
+  if (isTransfer) return { percent: 0, refundable: true, label: 'Zero advance deposit — pay driver on arrival (USD, EUR, TZS cash or card)' };
+  if (isSafari) return { percent: 30, refundable: true, label: '30% deposit locks domestic flights & TANAPA park permits' };
   if (isExperience) {
-    if (svc.slug === 'private-beach-movie-night') return { percent: 20, label: '20% deposit confirms your private movie night setup' };
-    return { percent: 20, label: '20% deposit locks boat captain, fuel & fresh seafood procurement' };
+    if (svc.slug === 'private-beach-movie-night') return { percent: 20, refundable: true, label: '20% deposit confirms your private movie night setup' };
+    return { percent: 20, refundable: true, label: '20% deposit locks specialist guides & equipment' };
   }
-  if (isSeaTour) return { percent: 20, label: '20% deposit locks boat captain, fuel & fresh seafood procurement' };
-  if (isPackage) return { percent: 30, label: '30% deposit secures your package — balance before departure' };
-  return { percent: 0, label: 'Zero advance deposit — pay on arrival' };
+  if (isSeaTour) return { percent: 20, refundable: true, label: '20% deposit locks boat captain, fuel & fresh seafood procurement' };
+  if (isPackage) return { percent: 30, refundable: true, label: '30% deposit secures your package — balance before departure' };
+  return { percent: 0, refundable: true, label: 'Zero advance deposit — pay on arrival' };
 }
 
 /** Detect static Pesapal hosted PaymentPage links (which ignore query params) */
@@ -292,8 +337,13 @@ exports.handler = async function (event) {
     serviceSlug: body.serviceSlug,
     adults: body.adults || 2,
     children: body.children || 0,
+    childAges: Array.isArray(body.childAges) ? body.childAges : null,
+    childSeats: body.childSeats,
     date: body.date || null,
     pickupZone: body.pickupZone || null,
+    option: body.option || body.mode || null,
+    duration: body.duration || null,
+    days: body.days || null,
   });
 
   const svc = catalogue.services?.find(s => s.slug === body.serviceSlug);

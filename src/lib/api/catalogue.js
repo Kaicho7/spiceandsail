@@ -57,7 +57,13 @@ exports.handler = async function (event) {
       max: s.pricing.max,
       display: s.pricing.display,
       tieredDisplay: s.pricing.tieredDisplay,
-      childRate: s.pricing.childRate
+      childRate: s.pricing.childRate,
+      maxGuests: s.pricing.maxGuests != null ? s.pricing.maxGuests : null,
+      depositPercent: s.pricing.depositPercent || 0,
+      depositAmount: s.pricing.depositAmount || 0,
+      depositRefundable: s.pricing.depositRefundable !== false,
+      weatherPolicy: s.pricing.weatherPolicy || null,
+      vehicles: Array.isArray(s.pricing.vehicles) ? s.pricing.vehicles : null
     } : null,
     includes: s.includes,
     importantNotes: s.importantNotes,
@@ -113,7 +119,13 @@ exports.handler = async function (event) {
         replyWindow: CONFIG.replyWindow,
         seasons: CONFIG.seasons,
         childPolicy: CONFIG.childPolicy,
-        sharedMinGuests: CONFIG.sharedMinGuests
+        sharedMinGuests: CONFIG.sharedMinGuests,
+        paymentPolicy: CONFIG.paymentPolicy,
+        catamaranDepositPercent: CONFIG.catamaranDepositPercent,
+        transferChildSeatFee: CONFIG.transferChildSeatFee,
+        transferChildSeatMinAge: CONFIG.transferChildSeatMinAge,
+        transferChildSeatAgeMax: CONFIG.transferChildSeatAgeMax,
+        transferAirportWaitingMinutes: CONFIG.transferAirportWaitingMinutes
       },
       version: catalogue.version
     })

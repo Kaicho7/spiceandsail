@@ -89,7 +89,7 @@ test('only contracted + Tier-1 hotels are indexable and in the sitemap', () => {
   // Tier-1 enrichment: zone airport-transfer pricing + nearby tours/cross-sell.
   const spiceIsland = fs.readFileSync(path.join(DIST, 'hotels', 'spice-island-hotel-resort', 'index.html'), 'utf8');
   assert.match(spiceIsland, /Private airport transfer from ZNZ Airport/, 'Tier-1 page must carry transfer module');
-  assert.match(spiceIsland, /\$45 sedan/, 'Tier-1 page must show catalogue transfer price');
+  assert.match(spiceIsland, /\$55 sedan/, 'Tier-1 page must show catalogue transfer price');
   assert.match(spiceIsland, /Tours and excursions from Spice Island/, 'Tier-1 page must list nearby tours');
   assert.match(spiceIsland, /Compare Official Contracted Partner Hotels/, 'room referral stays secondary cross-sell');
 

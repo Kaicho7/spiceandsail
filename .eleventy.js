@@ -245,7 +245,8 @@ module.exports = function(eleventyConfig) {
   // Public-only catalogue field access. Internal pricing fields never leave this whitelist.
   const CAT_PUBLIC_PRICING_FIELDS = new Set([
     "display", "tieredDisplay", "depositPercent", "depositAmount",
-    "weeklyRate", "monthlyRate", "permitFee", "insuranceIncluded", "fuelPolicy"
+    "weeklyRate", "monthlyRate", "permitFee", "insuranceIncluded", "fuelPolicy",
+    "maxGuests", "childRate", "depositRefundable", "weatherPolicy"
   ]);
   eleventyConfig.addFilter("catInfo", (slug, field) => {
     if (!CAT_PUBLIC_PRICING_FIELDS.has(field)) return "";
@@ -271,11 +272,11 @@ module.exports = function(eleventyConfig) {
       
       let display = '';
       if (shared) {
-        const match = shared.match(/\$(\d+)/);
+        const match = shared.match(/\$\s*([\d,]+)/);
         if (match) display += `From $${match[1]} (shared)`;
       }
       if (privateOption) {
-        const match = privateOption.match(/\$(\d+)/);
+        const match = privateOption.match(/\$\s*([\d,]+)/);
         if (match) display += (display ? ` / ` : '') + `From $${match[1]} (private)`;
       }
       if (!display) display = p.display;
@@ -290,9 +291,16 @@ module.exports = function(eleventyConfig) {
   // Sanitize internal fields from services JSON for public rendering
   eleventyConfig.addFilter("sanitizeServices", (services) => {
     if (!services) return services;
+    const stripTop = ["sourceFiles", "sourceQuality", "basisNote", "childSource", "ladderSource", "parkFeeSource", "viatorAnchor", "savingsVsViator", "savingsPercent"];
+    const stripPricing = ["sourceFiles", "sourceQuality", "basisNote", "childSource", "ladderSource", "parkFeeSource", "viatorAnchor", "savingsVsViator", "savingsPercent"];
     return services.map(s => {
-      const { sourceFiles, sourceQuality, basisNote, childSource, ladderSource, parkFeeSource, viatorAnchor, ...pub } = s;
-      return { ...pub, pricing: pub.pricing ? { ...pub.pricing, basisNote: undefined } : null };
+      const pub = { ...s };
+      for (const key of stripTop) delete pub[key];
+      if (pub.pricing) {
+        pub.pricing = { ...pub.pricing };
+        for (const key of stripPricing) delete pub.pricing[key];
+      }
+      return pub;
     });
   });
 
@@ -307,8 +315,8 @@ module.exports = function(eleventyConfig) {
       const lowest = typeof p.min === 'number'
         ? p.min
         : p.tieredDisplay.split(/[•|]/).reduce((min, t) => {
-            const match = t.match(/\$(\d+)/);
-            return match ? Math.min(min, parseInt(match[1])) : min;
+            const match = t.match(/\$\s*([\d,]+)/);
+            return match ? Math.min(min, parseInt(String(match[1]).replace(/,/g, ''), 10)) : min;
           }, Infinity);
       if (lowest !== Infinity) {
         const escapedTip = p.tieredDisplay.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
