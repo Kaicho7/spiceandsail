@@ -1999,3 +1999,157 @@ section[style*="color: #fff" i] h2,section[style*="color:#fff" i] h2,section[sty
     color: #f4d092 !important;
   }
 }
+
+/* ============ Site search (autocomplete) ============ */
+.sns-search {
+  position: relative;
+  max-width: 620px;
+  width: 100%;
+  margin: 1.25rem 0 0.25rem;
+  z-index: 40;
+}
+.sns-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--dct-white);
+  border: 1px solid var(--dct-border);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(12, 26, 36, 0.10);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.sns-search-box:focus-within {
+  border-color: var(--dct-ocean);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dct-ocean) 18%, transparent), 0 8px 24px rgba(12, 26, 36, 0.12);
+}
+.sns-search-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  margin-left: 1rem;
+  color: var(--dct-ocean);
+}
+.sns-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0.9rem 0.75rem 0.9rem 0.5rem;
+  font: inherit;
+  color: var(--dct-text);
+  outline: none;
+}
+.sns-search-input::placeholder { color: var(--dct-text-muted); }
+.sns-search-input::-webkit-search-cancel-button { display: none; }
+.sns-search-kbd {
+  flex: 0 0 auto;
+  margin-right: 0.9rem;
+  font-size: 0.72rem;
+  color: var(--dct-text-muted);
+  border: 1px solid var(--dct-border);
+  border-radius: 6px;
+  padding: 0.15rem 0.45rem;
+  background: var(--dct-ivory);
+}
+.sns-search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--dct-white);
+  border: 1px solid var(--dct-border);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(12, 26, 36, 0.16);
+  overflow: hidden auto;
+  max-height: min(70vh, 560px);
+  padding: 0.4rem;
+}
+.sns-search-dropdown[hidden] { display: none; }
+.sns-search-group {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dct-text-muted);
+  padding: 0.6rem 0.75rem 0.3rem;
+}
+.sns-search-option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  color: var(--dct-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.sns-search-option:hover,
+.sns-search-option.is-active {
+  background: var(--dct-offwhite);
+}
+.sns-search-option-label mark {
+  background: transparent;
+  color: var(--dct-spice-dark);
+  font-weight: 700;
+}
+.sns-search-option-meta {
+  flex: 0 1 auto;
+  font-size: 0.78rem;
+  color: var(--dct-text-muted);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 55%;
+}
+.sns-search-footer {
+  display: block;
+  padding: 0.65rem 0.75rem 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dct-ocean);
+  text-decoration: none;
+}
+.sns-search-footer:hover { text-decoration: underline; }
+.sns-search-empty { padding: 0.6rem 0.75rem 0.75rem; }
+.sns-search-empty-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dct-text-muted);
+  margin: 0 0 0.55rem;
+}
+.sns-search-empty p { margin: 0; font-size: 0.9rem; color: var(--dct-text-muted); }
+.sns-search-empty a { color: var(--dct-ocean); }
+.sns-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.sns-search-chip {
+  border: 1px solid var(--dct-border);
+  border-radius: 999px;
+  padding: 0.32rem 0.75rem;
+  font-size: 0.83rem;
+  color: var(--dct-text);
+  text-decoration: none;
+  background: var(--dct-ivory);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.sns-search-chip:hover {
+  background: var(--dct-gold-light);
+  border-color: var(--dct-gold);
+}
+@media (max-width: 640px) {
+  .sns-search-dropdown {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    top: auto;
+    bottom: 0.75rem;
+    max-height: 65vh;
+  }
+  .sns-search-kbd { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sns-search-box { transition: none; }
+}

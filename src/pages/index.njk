@@ -22,6 +22,14 @@ alternate_nl: "https://spiceandsail.com/nl/"
       <div class="hero-tagline reveal delay-1">{{ "hero_tagline" | t(lang) }}</div>
       <h1 class="reveal delay-2">Spice &amp; Sail Zanzibar: Tours, Transfers &amp; <span class="highlight">Island Experiences</span></h1>
       <p class="hero-subtitle reveal delay-3">{{ "hero_subtitle" | t(lang) }} <strong>{{ stats.total_tours }} tours, {{ stats.total_hotels }} curated hotels, {{ stats.total_attractions }} attractions.</strong></p>
+      <div class="sns-search reveal delay-3" id="sns-search">
+        <div class="sns-search-box">
+          <span class="sns-search-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <input type="search" class="sns-search-input" id="sns-search-input" placeholder="Search Safari Blue, airport transfer, Nungwi…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sns-search-dropdown" aria-label="Search tours, transfers, hotels and destinations">
+          <kbd class="sns-search-kbd">/</kbd>
+        </div>
+        <div class="sns-search-dropdown" id="sns-search-dropdown" hidden></div>
+      </div>
       <div class="hero-cta reveal delay-4">
         <a href="/tours/" class="btn btn-primary btn-lg">{{ "nav_all_tours" | t(lang) }}</a>
         <a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">{{ "btn_whatsapp_book" | t(lang) }}</a>
@@ -757,4 +765,5 @@ alternate_nl: "https://spiceandsail.com/nl/"
   </section>
 </main>
 
+<script src="/js/sns-search.js?v={{ assetVersion }}" defer></script>
 {% include "footer.njk" %}
