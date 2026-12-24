@@ -48,3 +48,4 @@ seo/CREDENTIALS-ACCESS.md
 
 # seo-research venv (local only)
 seo-research/.venv/
+.gsc-export.lock
