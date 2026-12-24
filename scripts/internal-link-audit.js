@@ -36,9 +36,7 @@ function main() {
   const byPage = new Map();
   for (const r of rows) {
     if (!r.page) continue;
-    if (!byPage.has(r.page)) {
-      byPage.set(r.page, { page: r.page, clicks: 0, impressions: 0, pos: [], queries: [] });
-    }
+    byPage.set(r.page, { page: r.page, clicks: 0, impressions: 0, pos: [], queries: [] });
     const p = byPage.get(r.page);
     p.clicks += r.clicks || 0;
     p.impressions += r.impressions || 0;

@@ -1,6 +1,6 @@
 # GSC Internal-Link Plan
 
-Generated from `_gsc_last3months.json` (311 query/URL rows).
+Generated from `_gsc_last3months.json` (2507 query/URL rows).
 
 Principle (from the SEO community consensus in the reviewed batch): the pages ranking 11–30 with impressions are the ones that move most when you point internal links at them from your strongest pages. Anchor text should read naturally and come from queries the target already ranks for.
 
@@ -8,101 +8,101 @@ Principle (from the SEO community consensus in the reviewed batch): the pages ra
 
 | Page | Avg position | Clicks | Impressions | Natural anchor |
 |---|---|---|---|---|
-| https://spiceandsail.com/hotels/spice-island-hotel-resort/ | 10.9 | 0 | 63 | spice island hotel and resort zanzibar |
-| https://spiceandsail.com/hotels/spice-palace-hotel/ | 10.1 | 0 | 41 | spice palace hotel stone town |
-| https://spiceandsail.com/attractions/zanzibar-horse-riding-nungwi/ | 12.3 | 0 | 18 | swimming with horses zanzibar |
-| https://spiceandsail.com/hotels/hakuna-matata-beach-lodge/ | 8.6 | 0 | 8 | hakuna matata beach lodge bububu |
-| https://spiceandsail.com/hotels/jambo-guest-house/ | 13.4 | 0 | 7 | jambo guest house zanzibar |
-| https://spiceandsail.com/hotels/mkeka-spice-lodge/ | 7.6 | 0 | 7 | mkeka spice lodge jambiani |
-| https://spiceandsail.com/hotels/oxygen-paje/ | 11.8 | 0 | 5 | oxygen paje |
-| https://spiceandsail.com/hotels/fruit-spice-wellness-resort/ | 5.8 | 0 | 5 | fruit and spice wellness resort zanzibar |
-| https://spiceandsail.com/hotels/shooting-star-lodge/ | 14.2 | 0 | 4 | shooting star boutique hotel zanzibar |
-| https://spiceandsail.com/hotels/aya-beach-bungalows/ | 9.3 | 0 | 3 | aya beach bungalows |
-| https://spiceandsail.com/hotels/house-of-spices/ | 7.7 | 0 | 3 | house of spices zanzibar |
-| https://spiceandsail.com/attractions/buccaneer-diving-jambiani/ | 9.0 | 0 | 2 | buccaneer diving |
-| https://spiceandsail.com/hotels/forodhani-park-hotel/ | 11.5 | 0 | 2 | forodhani park hotel |
-| https://spiceandsail.com/blog/zanzibar-marine-fees-explained/ | 6.0 | 0 | 2 | marine park fees |
-| https://spiceandsail.com/hotels/nungwi-house/ | 13.0 | 0 | 2 | nungwi house zanzibar |
+| https://spiceandsail.com/hotels/jambo-guest-house/ | 14.8 | 0 | 16 | jambo guest house zanzibar |
+| https://spiceandsail.com/blog/ | 5.7 | 0 | 10 | spiceandsail.com |
+| https://spiceandsail.com/contact/ | 2.7 | 0 | 10 | spiceandsail.com |
+| https://spiceandsail.com/tours/kuza-cave-seaweed/ | 14.9 | 0 | 9 | kuza cave seaweed farm 2 |
+| https://spiceandsail.com/about/ | 4.1 | 0 | 9 | spiceandsail.com |
+| https://spiceandsail.com/attractions/buccaneer-diving-jambiani/ | 9.7 | 0 | 6 | buccaneer diving |
+| https://spiceandsail.com/blog/responsible-tourism-zanzibar/ | 8.8 | 0 | 6 | spiceandsail.com |
+| https://spiceandsail.com/hotels/nungwi-house/ | 13.8 | 0 | 6 | nungwi house zanzibar |
+| https://spiceandsail.com/blog/zanzibar-driving-permit-guide/ | 13.2 | 0 | 6 | zanzibar driving permit |
+| https://spiceandsail.com/terms/ | 13.3 | 0 | 6 | spiceandsail.com |
+| https://spiceandsail.com/hotels/breezes-beach-club-spa/ | 15.0 | 0 | 5 | breezes zanzibar |
+| https://spiceandsail.com/blog/zanzibar-itinerary-3-days/ | 6.0 | 0 | 4 | zanzibar itinerary 3 days |
+| https://spiceandsail.com/attractions/baraka-aquarium-main/ | 10.5 | 0 | 4 | baraka natural aquarium zanzibar |
+| https://spiceandsail.com/hotels/emerald-zanzibar-resort-spa/ | 8.5 | 0 | 4 | emerald zanzibar resort & spa |
+| https://spiceandsail.com/ar/contact/ | 14.0 | 0 | 4 | spiceandsail.com |
 
 ## Best link targets (positions 11–30 with impressions)
 
 | Page | Avg position | Impressions | Clicks | Natural anchor |
 |---|---|---|---|---|
-| https://spiceandsail.com/hotels/azanzi-beach-hotel/ | 17.2 | 31 | 1 | azanzi beach hotel zanzibar |
-| https://spiceandsail.com/hotels/africa-house-hotel/ | 24.9 | 19 | 0 | africa house hotel stone town zanzibar |
-| https://spiceandsail.com/attractions/zanzibar-horse-riding-nungwi/ | 12.3 | 18 | 0 | swimming with horses zanzibar |
-| https://spiceandsail.com/hotels/fundu-lagoon/ | 24.4 | 12 | 0 | fundu lagoon pemba island tanzania |
-| https://spiceandsail.com/hotels/doubletree-by-hilton-stone-town/ | 19.4 | 12 | 0 | doubletree by hilton stone town |
-| https://spiceandsail.com/hotels/hodi-hodi-zanzibar/ | 19.0 | 10 | 0 | hodi hodi zanzibar |
-| https://spiceandsail.com/hotels/chapwani-private-island/ | 28.1 | 10 | 0 | chapwani private island tanzania |
-| https://spiceandsail.com/tours/kuza-cave-seaweed/ | 15.8 | 8 | 0 | kuza cave seaweed farm 2 |
-| https://spiceandsail.com/hotels/jambo-guest-house/ | 13.4 | 7 | 0 | jambo guest house zanzibar |
-| https://spiceandsail.com/hotels/emerald-zanzibar-resort-spa/ | 15.8 | 6 | 0 | emerald zanzibar resort & spa |
-| https://spiceandsail.com/hotels/tulia-zanzibar-unique-beach-resort/ | 22.3 | 6 | 0 | tulia zanzibar booking |
-| https://spiceandsail.com/hotels/oxygen-paje/ | 11.8 | 5 | 0 | oxygen paje |
-| https://spiceandsail.com/hotels/white-paradise-zanzibar-resort/ | 24.4 | 5 | 0 | white paradise zanzibar hotel |
-| https://spiceandsail.com/hotels/fun-beach-resort/ | 15.1 | 5 | 0 | fun beach resort zanzibar |
-| https://spiceandsail.com/hotels/shooting-star-lodge/ | 14.2 | 4 | 0 | shooting star boutique hotel zanzibar |
-| https://spiceandsail.com/hotels/b4-beach-club/ | 31.5 | 3 | 0 | beach club paje |
-| https://spiceandsail.com/areas/chake-chake/ | 28.8 | 3 | 0 | chake chake pemba |
-| https://spiceandsail.com/hotels/mangrove-lodge/ | 20.5 | 3 | 0 | mangrove lodge zanzibar |
-| https://spiceandsail.com/attractions/scuba-do-zanzibar/ | 33.0 | 3 | 0 | scuba diving zanzibar |
-| https://spiceandsail.com/hotels/sunshine-marine-lodge/ | 16.3 | 3 | 0 | sunshine marine lodge zanzibar |
-| https://spiceandsail.com/hotels/the-island-pongwe-lodge/ | 17.5 | 3 | 0 | the island pongwe lodge |
-| https://spiceandsail.com/hotels/forodhani-park-hotel/ | 11.5 | 2 | 0 | forodhani park hotel |
-| https://spiceandsail.com/hotels/jafferji-beach-retreat/ | 22.0 | 2 | 0 | jafferji beach retreat |
-| https://spiceandsail.com/hotels/nungwi-house/ | 13.0 | 2 | 0 | nungwi house zanzibar |
-| https://spiceandsail.com/hotels/riu-palace-zanzibar/ | 25.0 | 2 | 0 | riu palace zanzibar |
-| https://spiceandsail.com/hotels/amaan-beach-bungalows/ | 31.0 | 2 | 0 | amaan bungalows zanzibar |
-| https://spiceandsail.com/hotels/breezes-beach-club-spa/ | 30.0 | 2 | 0 | breezes beach club & spa |
-| https://spiceandsail.com/hotels/miramont-retreat/ | 20.0 | 2 | 0 | miramont retreat zanzibar |
-| https://spiceandsail.com/attractions/stone-town-food-market/ | 34.5 | 2 | 0 | zanzibar food market |
-| https://spiceandsail.com/attractions/afro-divers-stone-town/ | 18.0 | 1 | 0 | afro divers |
+| https://spiceandsail.com/hotels/azanzi-beach-hotel/ | 17.0 | 82 | 0 | azanzi beach hotel |
+| https://spiceandsail.com/hotels/hodi-hodi-zanzibar/ | 17.8 | 16 | 0 | hodi hodi zanzibar |
+| https://spiceandsail.com/hotels/jambo-guest-house/ | 14.8 | 16 | 0 | jambo guest house zanzibar |
+| https://spiceandsail.com/tribes-culture/ | 31.0 | 10 | 0 | zanzibar tribes |
+| https://spiceandsail.com/tours/kuza-cave-seaweed/ | 14.9 | 9 | 0 | kuza cave seaweed farm 2 |
+| https://spiceandsail.com/hotels/zanzibar-queen-hotel/ | 22.9 | 9 | 0 | zanzibar queen hotel |
+| https://spiceandsail.com/hotels/passion-boutique-hotel/ | 19.3 | 7 | 0 | passion boutique hotel zanzibar |
+| https://spiceandsail.com/hotels/jafferji-beach-retreat/ | 20.5 | 6 | 0 | jafferji beach retreat |
+| https://spiceandsail.com/hotels/nungwi-house/ | 13.8 | 6 | 0 | nungwi house zanzibar |
+| https://spiceandsail.com/hotels/riu-palace-zanzibar/ | 17.5 | 6 | 0 | riu palace zanzibar |
+| https://spiceandsail.com/blog/zanzibar-driving-permit-guide/ | 13.2 | 6 | 0 | zanzibar driving permit |
+| https://spiceandsail.com/compare-tours/ | 16.2 | 6 | 0 | spiceandsail.com |
+| https://spiceandsail.com/terms/ | 13.3 | 6 | 0 | spiceandsail.com |
+| https://spiceandsail.com/hotels/breezes-beach-club-spa/ | 15.0 | 5 | 0 | breezes zanzibar |
+| https://spiceandsail.com/hotels/doubletree-by-hilton-stone-town/ | 26.0 | 5 | 0 | hilton zanzibar stone town |
+| https://spiceandsail.com/hotels/melia-zanzibar/ | 33.0 | 5 | 0 | melia zanzibar |
+| https://spiceandsail.com/blog/prison-island-vs-nakupenda/ | 17.4 | 5 | 0 | prison island and nakupenda beach |
+| https://spiceandsail.com/hotels/shooting-star-lodge/ | 25.2 | 5 | 0 | shooting star lodge zanzibar |
+| https://spiceandsail.com/hotels/fun-beach-resort/ | 19.3 | 4 | 0 | fun beach resort zanzibar |
+| https://spiceandsail.com/ar/contact/ | 14.0 | 4 | 0 | spiceandsail.com |
+| https://spiceandsail.com/blog/stone-town-forodhani-swahili-food/ | 13.5 | 4 | 0 | spiceandsail.com |
+| https://spiceandsail.com/thirty-six-hours/ | 24.3 | 4 | 0 | spiceandsail.com |
+| https://spiceandsail.com/blog/dar-es-salaam-to-zanzibar-ferry-guide/ | 34.3 | 3 | 0 | zanzibar to dar es salaam ferry |
+| https://spiceandsail.com/nl/tour/safari-blue/ | 28.3 | 3 | 0 | dag trip safari blue |
+| https://spiceandsail.com/hotels/drifters-zanzibar/ | 18.7 | 3 | 0 | drifters zanzibar |
+| https://spiceandsail.com/hotels/fundu-lagoon/ | 20.7 | 3 | 0 | pemba island fundu lagoon |
+| https://spiceandsail.com/experiences/ | 17.7 | 3 | 0 | spiceandsail.com |
+| https://spiceandsail.com/attractions/zanzibar-horse-riding-nungwi/ | 32.0 | 3 | 0 | zanzibar horse riding nungwi |
+| https://spiceandsail.com/attractions/mrembo-spa-traditional-services/ | 12.7 | 3 | 0 | mrembo spa |
+| https://spiceandsail.com/hotels/seasons-lodge-zanzibar/ | 16.7 | 3 | 0 | seasons lodge zanzibar |
 
 ## Suggested link pairs
 
 For each target, add 1–3 links from the strongest pages that are topically related (same tour family, area, or guide cluster). Max 3–5 new links per source page, spread through the body, never in headings/intro, and never linking a page to itself.
 
-- From **https://spiceandsail.com/hotels/shooting-star-lodge/** → to **https://spiceandsail.com/hotels/shooting-star-lodge/** (4 shared topic term(s)); anchor suggestion: *shooting star boutique hotel zanzibar*
-- From **https://spiceandsail.com/hotels/spice-palace-hotel/** → to **https://spiceandsail.com/hotels/africa-house-hotel/** (3 shared topic term(s)); anchor suggestion: *africa house hotel stone town zanzibar*
-- From **https://spiceandsail.com/attractions/zanzibar-horse-riding-nungwi/** → to **https://spiceandsail.com/attractions/zanzibar-horse-riding-nungwi/** (3 shared topic term(s)); anchor suggestion: *swimming with horses zanzibar*
+- From **https://spiceandsail.com/tours/kuza-cave-seaweed/** → to **https://spiceandsail.com/tours/kuza-cave-seaweed/** (4 shared topic term(s)); anchor suggestion: *kuza cave seaweed farm 2*
 - From **https://spiceandsail.com/hotels/jambo-guest-house/** → to **https://spiceandsail.com/hotels/jambo-guest-house/** (3 shared topic term(s)); anchor suggestion: *jambo guest house zanzibar*
-- From **https://spiceandsail.com/hotels/forodhani-park-hotel/** → to **https://spiceandsail.com/hotels/forodhani-park-hotel/** (3 shared topic term(s)); anchor suggestion: *forodhani park hotel*
-- From **https://spiceandsail.com/hotels/spice-palace-hotel/** → to **https://spiceandsail.com/hotels/doubletree-by-hilton-stone-town/** (2 shared topic term(s)); anchor suggestion: *doubletree by hilton stone town*
-- From **https://spiceandsail.com/hotels/oxygen-paje/** → to **https://spiceandsail.com/hotels/oxygen-paje/** (2 shared topic term(s)); anchor suggestion: *oxygen paje*
 - From **https://spiceandsail.com/hotels/nungwi-house/** → to **https://spiceandsail.com/hotels/nungwi-house/** (2 shared topic term(s)); anchor suggestion: *nungwi house zanzibar*
-- From **https://spiceandsail.com/hotels/spice-island-hotel-resort/** → to **https://spiceandsail.com/hotels/azanzi-beach-hotel/** (1 shared topic term(s)); anchor suggestion: *azanzi beach hotel zanzibar*
-- From **https://spiceandsail.com/hotels/spice-palace-hotel/** → to **https://spiceandsail.com/hotels/azanzi-beach-hotel/** (1 shared topic term(s)); anchor suggestion: *azanzi beach hotel zanzibar*
-- From **https://spiceandsail.com/hotels/hakuna-matata-beach-lodge/** → to **https://spiceandsail.com/hotels/azanzi-beach-hotel/** (1 shared topic term(s)); anchor suggestion: *azanzi beach hotel zanzibar*
-- From **https://spiceandsail.com/hotels/shooting-star-lodge/** → to **https://spiceandsail.com/hotels/azanzi-beach-hotel/** (1 shared topic term(s)); anchor suggestion: *azanzi beach hotel zanzibar*
-- From **https://spiceandsail.com/hotels/aya-beach-bungalows/** → to **https://spiceandsail.com/hotels/azanzi-beach-hotel/** (1 shared topic term(s)); anchor suggestion: *azanzi beach hotel zanzibar*
-- From **https://spiceandsail.com/hotels/forodhani-park-hotel/** → to **https://spiceandsail.com/hotels/azanzi-beach-hotel/** (1 shared topic term(s)); anchor suggestion: *azanzi beach hotel zanzibar*
-- From **https://spiceandsail.com/hotels/spice-island-hotel-resort/** → to **https://spiceandsail.com/hotels/africa-house-hotel/** (1 shared topic term(s)); anchor suggestion: *africa house hotel stone town zanzibar*
-- From **https://spiceandsail.com/hotels/jambo-guest-house/** → to **https://spiceandsail.com/hotels/africa-house-hotel/** (1 shared topic term(s)); anchor suggestion: *africa house hotel stone town zanzibar*
-- From **https://spiceandsail.com/hotels/shooting-star-lodge/** → to **https://spiceandsail.com/hotels/africa-house-hotel/** (1 shared topic term(s)); anchor suggestion: *africa house hotel stone town zanzibar*
-- From **https://spiceandsail.com/hotels/house-of-spices/** → to **https://spiceandsail.com/hotels/africa-house-hotel/** (1 shared topic term(s)); anchor suggestion: *africa house hotel stone town zanzibar*
-- From **https://spiceandsail.com/hotels/forodhani-park-hotel/** → to **https://spiceandsail.com/hotels/africa-house-hotel/** (1 shared topic term(s)); anchor suggestion: *africa house hotel stone town zanzibar*
-- From **https://spiceandsail.com/hotels/nungwi-house/** → to **https://spiceandsail.com/hotels/africa-house-hotel/** (1 shared topic term(s)); anchor suggestion: *africa house hotel stone town zanzibar*
-- From **https://spiceandsail.com/hotels/house-of-spices/** → to **https://spiceandsail.com/hotels/jambo-guest-house/** (1 shared topic term(s)); anchor suggestion: *jambo guest house zanzibar*
+- From **https://spiceandsail.com/blog/zanzibar-driving-permit-guide/** → to **https://spiceandsail.com/blog/zanzibar-driving-permit-guide/** (2 shared topic term(s)); anchor suggestion: *zanzibar driving permit*
 - From **https://spiceandsail.com/hotels/nungwi-house/** → to **https://spiceandsail.com/hotels/jambo-guest-house/** (1 shared topic term(s)); anchor suggestion: *jambo guest house zanzibar*
-- From **https://spiceandsail.com/hotels/spice-island-hotel-resort/** → to **https://spiceandsail.com/hotels/emerald-zanzibar-resort-spa/** (1 shared topic term(s)); anchor suggestion: *emerald zanzibar resort & spa*
-- From **https://spiceandsail.com/hotels/fruit-spice-wellness-resort/** → to **https://spiceandsail.com/hotels/emerald-zanzibar-resort-spa/** (1 shared topic term(s)); anchor suggestion: *emerald zanzibar resort & spa*
-- From **https://spiceandsail.com/hotels/spice-island-hotel-resort/** → to **https://spiceandsail.com/hotels/white-paradise-zanzibar-resort/** (1 shared topic term(s)); anchor suggestion: *white paradise zanzibar hotel*
-- From **https://spiceandsail.com/hotels/spice-palace-hotel/** → to **https://spiceandsail.com/hotels/white-paradise-zanzibar-resort/** (1 shared topic term(s)); anchor suggestion: *white paradise zanzibar hotel*
-- From **https://spiceandsail.com/hotels/shooting-star-lodge/** → to **https://spiceandsail.com/hotels/white-paradise-zanzibar-resort/** (1 shared topic term(s)); anchor suggestion: *white paradise zanzibar hotel*
-- From **https://spiceandsail.com/hotels/forodhani-park-hotel/** → to **https://spiceandsail.com/hotels/white-paradise-zanzibar-resort/** (1 shared topic term(s)); anchor suggestion: *white paradise zanzibar hotel*
-- From **https://spiceandsail.com/hotels/spice-island-hotel-resort/** → to **https://spiceandsail.com/hotels/fun-beach-resort/** (1 shared topic term(s)); anchor suggestion: *fun beach resort zanzibar*
-- From **https://spiceandsail.com/hotels/hakuna-matata-beach-lodge/** → to **https://spiceandsail.com/hotels/fun-beach-resort/** (1 shared topic term(s)); anchor suggestion: *fun beach resort zanzibar*
-- From **https://spiceandsail.com/hotels/fruit-spice-wellness-resort/** → to **https://spiceandsail.com/hotels/fun-beach-resort/** (1 shared topic term(s)); anchor suggestion: *fun beach resort zanzibar*
-- From **https://spiceandsail.com/hotels/aya-beach-bungalows/** → to **https://spiceandsail.com/hotels/fun-beach-resort/** (1 shared topic term(s)); anchor suggestion: *fun beach resort zanzibar*
-- From **https://spiceandsail.com/hotels/spice-island-hotel-resort/** → to **https://spiceandsail.com/hotels/shooting-star-lodge/** (1 shared topic term(s)); anchor suggestion: *shooting star boutique hotel zanzibar*
-- From **https://spiceandsail.com/hotels/spice-palace-hotel/** → to **https://spiceandsail.com/hotels/shooting-star-lodge/** (1 shared topic term(s)); anchor suggestion: *shooting star boutique hotel zanzibar*
-- From **https://spiceandsail.com/hotels/forodhani-park-hotel/** → to **https://spiceandsail.com/hotels/shooting-star-lodge/** (1 shared topic term(s)); anchor suggestion: *shooting star boutique hotel zanzibar*
-- From **https://spiceandsail.com/hotels/hakuna-matata-beach-lodge/** → to **https://spiceandsail.com/hotels/b4-beach-club/** (1 shared topic term(s)); anchor suggestion: *beach club paje*
-- From **https://spiceandsail.com/hotels/oxygen-paje/** → to **https://spiceandsail.com/hotels/b4-beach-club/** (1 shared topic term(s)); anchor suggestion: *beach club paje*
-- From **https://spiceandsail.com/hotels/aya-beach-bungalows/** → to **https://spiceandsail.com/hotels/b4-beach-club/** (1 shared topic term(s)); anchor suggestion: *beach club paje*
-- From **https://spiceandsail.com/hotels/hakuna-matata-beach-lodge/** → to **https://spiceandsail.com/hotels/mangrove-lodge/** (1 shared topic term(s)); anchor suggestion: *mangrove lodge zanzibar*
-- From **https://spiceandsail.com/hotels/mkeka-spice-lodge/** → to **https://spiceandsail.com/hotels/mangrove-lodge/** (1 shared topic term(s)); anchor suggestion: *mangrove lodge zanzibar*
+- From **https://spiceandsail.com/hotels/jambo-guest-house/** → to **https://spiceandsail.com/hotels/nungwi-house/** (1 shared topic term(s)); anchor suggestion: *nungwi house zanzibar*
+- From **https://spiceandsail.com/blog/** → to **https://spiceandsail.com/compare-tours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/contact/** → to **https://spiceandsail.com/compare-tours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/about/** → to **https://spiceandsail.com/compare-tours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/blog/responsible-tourism-zanzibar/** → to **https://spiceandsail.com/compare-tours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/terms/** → to **https://spiceandsail.com/compare-tours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/ar/contact/** → to **https://spiceandsail.com/compare-tours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/blog/** → to **https://spiceandsail.com/terms/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/contact/** → to **https://spiceandsail.com/terms/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/about/** → to **https://spiceandsail.com/terms/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/blog/responsible-tourism-zanzibar/** → to **https://spiceandsail.com/terms/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/terms/** → to **https://spiceandsail.com/terms/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/ar/contact/** → to **https://spiceandsail.com/terms/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/hotels/breezes-beach-club-spa/** → to **https://spiceandsail.com/hotels/breezes-beach-club-spa/** (1 shared topic term(s)); anchor suggestion: *breezes zanzibar*
+- From **https://spiceandsail.com/hotels/emerald-zanzibar-resort-spa/** → to **https://spiceandsail.com/hotels/fun-beach-resort/** (1 shared topic term(s)); anchor suggestion: *fun beach resort zanzibar*
+- From **https://spiceandsail.com/blog/** → to **https://spiceandsail.com/ar/contact/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/contact/** → to **https://spiceandsail.com/ar/contact/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/about/** → to **https://spiceandsail.com/ar/contact/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/blog/responsible-tourism-zanzibar/** → to **https://spiceandsail.com/ar/contact/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/terms/** → to **https://spiceandsail.com/ar/contact/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/ar/contact/** → to **https://spiceandsail.com/ar/contact/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/blog/** → to **https://spiceandsail.com/blog/stone-town-forodhani-swahili-food/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/contact/** → to **https://spiceandsail.com/blog/stone-town-forodhani-swahili-food/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/about/** → to **https://spiceandsail.com/blog/stone-town-forodhani-swahili-food/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/blog/responsible-tourism-zanzibar/** → to **https://spiceandsail.com/blog/stone-town-forodhani-swahili-food/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/terms/** → to **https://spiceandsail.com/blog/stone-town-forodhani-swahili-food/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/ar/contact/** → to **https://spiceandsail.com/blog/stone-town-forodhani-swahili-food/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/blog/** → to **https://spiceandsail.com/thirty-six-hours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/contact/** → to **https://spiceandsail.com/thirty-six-hours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/about/** → to **https://spiceandsail.com/thirty-six-hours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/blog/responsible-tourism-zanzibar/** → to **https://spiceandsail.com/thirty-six-hours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/terms/** → to **https://spiceandsail.com/thirty-six-hours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/ar/contact/** → to **https://spiceandsail.com/thirty-six-hours/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/blog/** → to **https://spiceandsail.com/experiences/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
+- From **https://spiceandsail.com/contact/** → to **https://spiceandsail.com/experiences/** (1 shared topic term(s)); anchor suggestion: *spiceandsail.com*
 
 ## Notes
 

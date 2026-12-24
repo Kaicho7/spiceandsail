@@ -47,7 +47,7 @@ function main() {
   // Group by landing page so the report shows page-level priorities.
   const byPage = new Map();
   for (const h of hits) {
-    const key = h.page || '(unknown)';
+    const key = h.page || '(search-wide: no landing page in export)';
     if (!byPage.has(key)) byPage.set(key, { page: key, queries: [] });
     byPage.get(key).queries.push(h);
   }
