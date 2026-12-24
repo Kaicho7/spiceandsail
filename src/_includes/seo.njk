@@ -15,6 +15,7 @@
 <title>{{ pageTitle | seoTitle }}</title>
 <meta name="description" content="{{ pageDesc | seoDesc }}">
 {% if site.verification and site.verification.bing %}<meta name="msvalidate.01" content="{{ site.verification.bing }}">{% endif %}
+{% if site.verification and site.verification.google %}<meta name="google-site-verification" content="{{ site.verification.google }}">{% endif %}
 {% if metaRobots or previewRobots %}<meta name="robots" content="{{ previewRobots or metaRobots }}">{% endif %}
 <link rel="canonical" href="{{ SITE_URL }}{{ page.url }}">
 {% if preload_image %}<link rel="preload" as="image" href="{{ preload_image | cdnFile }}" fetchpriority="high">{% endif %}

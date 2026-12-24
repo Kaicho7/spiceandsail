@@ -1,0 +1,745 @@
+keyword,cluster,impressions,clicks,position,ranking_url,normalized_ranking_url,target_url,status,priority,action
+zanzibar visa requirements,visa & entry,347,0,9.1,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P1,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+spiceandsail.com,brand,167,0,13.2,/custom-itinerary/,/custom-itinerary/,/,brand,P2,brand query spread across site — keep homepage canonical; monitor sitelinks
+spice island hotel & resort,hotels & stays,77,0,11.4,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,match,P1,optimize for page 2 -> 1 (title/FAQ/internal links)
+azanzi beach hotel,hotels & stays,66,0,16.0,/hotels/azanzi-beach-hotel/,/hotels/azanzi-beach-hotel/,/hotels/azanzi-beach-hotel/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+spice island hotel and resort,hotels & stays,51,0,9.8,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,match,P1,defend top-10 (refresh each quarter)
+spice palace hotel,hotels & stays,44,0,9.2,/hotels/spice-palace-hotel/,/hotels/spice-palace-hotel/,/hotels/spice-palace-hotel/,match,P1,defend top-10 (refresh each quarter)
+spice palace hotel zanzibar,hotels & stays,41,0,10.3,/hotels/spice-palace-hotel/,/hotels/spice-palace-hotel/,/hotels/spice-palace-hotel/,match,P1,optimize for page 2 -> 1 (title/FAQ/internal links)
+kuza cave,kuza cave,32,0,60.4,/attractions/kuza-cave/,/attractions/kuza-cave/,/attractions/kuza-cave/,match,P3,low visibility — content depth + internal links; review next cycle
+oxygen paje,other / informational,32,0,10.8,/hotels/oxygen-paje/,/hotels/oxygen-paje/,/hotels/oxygen-paje/,match,P1,optimize for page 2 -> 1 (title/FAQ/internal links)
+visa to zanzibar,visa & entry,29,0,25.7,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+visa zanzibar,visa & entry,27,0,31.3,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+chapwani private island,hotels & stays,24,0,33.2,/hotels/chapwani-private-island/,/hotels/chapwani-private-island/,/hotels/chapwani-private-island/,match,P3,low visibility — content depth + internal links; review next cycle
+hakuna matata beach lodge bububu,hotels & stays,23,0,8.3,/hotels/hakuna-matata-beach-lodge/,/hotels/hakuna-matata-beach-lodge/,/hotels/hakuna-matata-beach-lodge/,match,P1,defend top-10 (refresh each quarter)
+zanzibar horse club,other / informational,22,0,9.4,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,match,P1,defend top-10 (refresh each quarter)
+sansibar malaria,health & malaria (de),21,0,74.1,/health-safety/,/health-safety/,/de/gesundheit-sicherheit/,mismatch,P1,repoint: Google shows /health-safety/ -> target /de/gesundheit-sicherheit/
+zanzibar visa,visa & entry,20,0,41.0,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+malaria sansibar,health & malaria (de),19,0,82.7,/health-safety/,/health-safety/,/de/gesundheit-sicherheit/,mismatch,P1,repoint: Google shows /health-safety/ -> target /de/gesundheit-sicherheit/
+shaba boutique hotel,hotels & stays,18,0,56.5,/hotels/,/hotels/,/hotels/,gap-no-property-page,P2,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+opera hotel zanzibar,hotels & stays,16,0,46.2,/hotels/,/hotels/,/hotels/,gap-no-property-page,P2,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+shaba boutique hotel zanzibar,hotels & stays,16,0,53.5,/hotels/,/hotels/,/hotels/,gap-no-property-page,P2,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+jambo guest house zanzibar,hotels & stays,15,0,14.5,/hotels/jambo-guest-house/,/hotels/jambo-guest-house/,/hotels/jambo-guest-house/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar and malaria,health & malaria (en),15,0,78.7,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P1,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+pakllijst zanzibar,other / informational,13,0,65.4,/blog/zanzibar-packing-list-2025/,/packing-guide/,/packing-guide/,redirect,P2,redirect normalized -> /packing-guide/ (request indexing)
+rent a car kendwa,self-drive & car rental,13,0,87.5,/self-drive/,/self-drive/,/self-drive/,match,P3,low visibility — content depth + internal links; review next cycle
+فنادق زنجبار,hotels & stays,13,0,49.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+hodi hodi zanzibar,other / informational,12,0,19.2,/hotels/hodi-hodi-zanzibar/,/hotels/hodi-hodi-zanzibar/,/hotels/hodi-hodi-zanzibar/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+the one resort zanzibar,hotels & stays,12,0,36.6,/hotels/the-one-resort-zanzibar/,/hotels/the-one-resort-zanzibar/,/hotels/the-one-resort-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+africa house hotel stone town zanzibar,hotels & stays,11,0,25.1,/hotels/africa-house-hotel/,/hotels/africa-house-hotel/,/hotels/africa-house-hotel/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+house of spices zanzibar,other / informational,11,0,8.1,/hotels/house-of-spices/,/hotels/house-of-spices/,/hotels/house-of-spices/,match,P2,defend top-10 (refresh each quarter)
+kite center zanzibar,other / informational,11,0,58.1,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+spice island hotel zanzibar,hotels & stays,11,0,13.6,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+סטון טאון זנזיבר,other / informational,11,0,79.0,/areas/stone-town/,/areas/stone-town/,/areas/stone-town/,match,P3,low visibility — content depth + internal links; review next cycle
+africa house hotel zanzibar,hotels & stays,10,0,35.2,/hotels/africa-house-hotel/,/hotels/africa-house-hotel/,/hotels/africa-house-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+kuza cave seaweed farm 2,kuza cave tour,10,0,14.9,/tours/kuza-cave-seaweed/,/tours/kuza-cave-seaweed/,/tours/kuza-cave-seaweed/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+spice island zanzibar,other / informational,10,0,9.6,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,match,P2,defend top-10 (refresh each quarter)
+sunshine marine lodge,hotels & stays,10,0,27.2,/hotels/sunshine-marine-lodge/,/hotels/sunshine-marine-lodge/,/hotels/sunshine-marine-lodge/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+sunshine marine lodge zanzibar,hotels & stays,10,0,10.1,/hotels/sunshine-marine-lodge/,/hotels/sunshine-marine-lodge/,/hotels/sunshine-marine-lodge/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar airport transfers,airport transfer,10,0,86.1,/blog/zanzibar-airport-transfer-guide/,/blog/zanzibar-airport-transfer-cost-2026/,/zanzibar-airport-transfer/,mismatch,P1,repoint: Google shows /blog/zanzibar-airport-transfer-guide/ -> target /zanzibar-airport-transfer/
+zic assurance zanzibar,zic & insurance (localized),10,0,22.5,/fr/assurance-obligatoire-zanzibar/,/fr/assurance-obligatoire-zanzibar/,/fr/assurance-obligatoire-zanzibar/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+hotel near me,hotels & stays,9,0,15.8,/hotels/,/hotels/,/hotels/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+kiting zanzibar,other / informational,9,0,51.3,/attractions/zanzibar-pro-kiting/,/attractions/zanzibar-pro-kiting/,/attractions/zanzibar-pro-kiting/,match,P3,low visibility — content depth + internal links; review next cycle
+palace museum,other / informational,9,0,11.0,/attractions/palace-museum/,/attractions/palace-museum/,/attractions/palace-museum/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+prison island,prison island,9,0,10.0,/attractions/prison-island-changuu/,/attractions/prison-island-changuu/,/attractions/prison-island-changuu/,match,P2,defend top-10 (refresh each quarter)
+spice island resort zanzibar,hotels & stays,9,0,13.6,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar hotel,hotels & stays,9,0,60.6,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar lodges,hotels & stays,9,0,59.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar malaria,health & malaria (en),9,0,62.9,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P2,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+zanzibar queen hotel,hotels & stays,9,0,22.9,/hotels/zanzibar-queen-hotel/,/hotels/zanzibar-queen-hotel/,/hotels/zanzibar-queen-hotel/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+fundu lagoon,other / informational,8,0,15.5,/hotels/fundu-lagoon/,/hotels/fundu-lagoon/,/hotels/fundu-lagoon/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+kitesurf kiwengwa,other / informational,8,0,98.0,/areas/kiwengwa/,/areas/kiwengwa/,/areas/kiwengwa/,match,P3,low visibility — content depth + internal links; review next cycle
+sejur makunduchi,hotels & stays,8,0,53.8,/hotels/the-one-resort-zanzibar/,/hotels/the-one-resort-zanzibar/,/hotels/the-one-resort-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+unguja lodge,hotels & stays,8,0,56.2,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar sea safaris,safaris & mainland tours,8,0,56.0,/tours/saadani-national-park-safari/,/tours/saadani-national-park-safari/,/tours/saadani-national-park-safari/,match,P3,low visibility — content depth + internal links; review next cycle
+zic zanzibar,zic & insurance,8,0,68.0,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+amaan beach bungalows,hotels & stays,7,0,22.3,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+art hotel zanzibar,hotels & stays,7,0,25.4,/hotels/art-hotel-zanzibar/,/hotels/art-hotel-zanzibar/,/hotels/art-hotel-zanzibar/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+assicurazione zanzibar,other / informational,7,0,81.0,/it/assicurazione-obbligatoria-zanzibar/,/it/assicurazione-obbligatoria-zanzibar/,/it/assicurazione-obbligatoria-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+azanzi beach hotel zanzibar,hotels & stays,7,1,14.0,/hotels/azanzi-beach-hotel/,/hotels/azanzi-beach-hotel/,/hotels/azanzi-beach-hotel/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+emerald zanzibar,other / informational,7,0,32.4,/hotels/emerald-zanzibar-resort-spa/,/hotels/emerald-zanzibar-resort-spa/,/hotels/emerald-zanzibar-resort-spa/,match,P3,low visibility — content depth + internal links; review next cycle
+jafferji beach retreat,hotels & stays,7,0,23.6,/hotels/jafferji-beach-retreat/,/hotels/jafferji-beach-retreat/,/hotels/jafferji-beach-retreat/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+kite centre zanzibar,other / informational,7,0,43.7,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+konokono beach resort,hotels & stays,7,0,19.0,/hotels/konokono-beach-resort/,/hotels/konokono-beach-resort/,/hotels/konokono-beach-resort/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+spice island beach resort zanzibar,hotels & stays,7,0,9.9,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,match,P2,defend top-10 (refresh each quarter)
+tulia hotel zanzibar,hotels & stays,7,0,24.6,/hotels/tulia-zanzibar-unique-beach-resort/,/hotels/tulia-zanzibar-unique-beach-resort/,/hotels/tulia-zanzibar-unique-beach-resort/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+visa tanzania zanzibar,visa & entry,7,0,54.0,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+zanzibar airport transfer,airport transfer,7,0,77.2,/blog/zanzibar-airport-transfer-guide/,/blog/zanzibar-airport-transfer-cost-2026/,/zanzibar-airport-transfer/,mismatch,P2,repoint: Google shows /blog/zanzibar-airport-transfer-guide/ -> target /zanzibar-airport-transfer/
+all inclusive makunduchi,other / informational,6,0,22.0,/hotels/the-one-resort-zanzibar/,/hotels/the-one-resort-zanzibar/,/hotels/the-one-resort-zanzibar/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+aya beach bungalows,hotels & stays,6,0,16.0,/hotels/aya-beach-bungalows/,/hotels/aya-beach-bungalows/,/hotels/aya-beach-bungalows/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+buccaneer diving,other / informational,6,0,9.7,/attractions/buccaneer-diving-jambiani/,/attractions/buccaneer-diving-jambiani/,/attractions/buccaneer-diving-jambiani/,match,P2,defend top-10 (refresh each quarter)
+cheetah's rock,other / informational,6,0,76.7,/attractions/cheetahs-rock/,/attractions/cheetahs-rock/,/attractions/cheetahs-rock/,match,P3,low visibility — content depth + internal links; review next cycle
+hotels near unguja,hotels & stays,6,0,18.8,/hotels/,/hotels/,/hotels/,gap-no-property-page,P2,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+lodges in zanzibar,hotels & stays,6,0,59.7,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+nungwi,other / informational,6,0,79.7,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+nungwi house zanzibar,other / informational,6,0,13.8,/hotels/nungwi-house/,/hotels/nungwi-house/,/hotels/nungwi-house/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+nungwi zanzibar,other / informational,6,0,87.0,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+riu palace zanzibar,other / informational,6,0,17.5,/hotels/riu-palace-zanzibar/,/hotels/riu-palace-zanzibar/,/hotels/riu-palace-zanzibar/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+rumaisa hotel,hotels & stays,6,0,20.8,/hotels/rumaisa-hotel/,/hotels/rumaisa-hotel/,/hotels/rumaisa-hotel/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+shooting star lodge zanzibar,hotels & stays,6,0,24.2,/hotels/shooting-star-lodge/,/hotels/shooting-star-lodge/,/hotels/shooting-star-lodge/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+spice palace zanzibar,other / informational,6,0,9.3,/hotels/spice-palace-hotel/,/hotels/spice-palace-hotel/,/hotels/spice-palace-hotel/,match,P2,defend top-10 (refresh each quarter)
+tulia zanzibar,other / informational,6,0,29.0,/hotels/tulia-zanzibar-unique-beach-resort/,/hotels/tulia-zanzibar-unique-beach-resort/,/hotels/tulia-zanzibar-unique-beach-resort/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+ubezpieczenie do tanzanii,other / informational,6,0,25.3,/pl/obowiazkowe-ubezpieczenie-zanzibar/,/pl/obowiazkowe-ubezpieczenie-zanzibar/,/pl/obowiazkowe-ubezpieczenie-zanzibar/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+visa for zanzibar,visa & entry,6,0,55.7,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+white paradise zanzibar,other / informational,6,0,13.7,/hotels/white-paradise-zanzibar-resort/,/hotels/white-paradise-zanzibar-resort/,/hotels/white-paradise-zanzibar-resort/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+منتجعات زنجبار,other / informational,6,0,49.2,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+منتجعات في زنجبار,other / informational,6,0,45.8,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+bed and breakfast zanzibar,other / informational,5,0,26.6,/hotels/,/hotels/,/hotels/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+breezes beach club & spa,other / informational,5,0,17.8,/hotels/breezes-beach-club-spa/,/hotels/breezes-beach-club-spa/,/hotels/breezes-beach-club-spa/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+chapwani private island hotel,hotels & stays,5,0,51.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+hilton zanzibar stone town,other / informational,5,0,26.0,/hotels/doubletree-by-hilton-stone-town/,/hotels/doubletree-by-hilton-stone-town/,/hotels/doubletree-by-hilton-stone-town/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+maru maru hotel zanzibar,hotels & stays,5,0,46.2,/hotels/maru-maru-hotel/,/hotels/maru-maru-hotel/,/hotels/maru-maru-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+melia zanzibar,other / informational,5,0,33.0,/hotels/melia-zanzibar/,/hotels/melia-zanzibar/,/hotels/melia-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+mkeka spice lodge jambiani,hotels & stays,5,0,8.2,/hotels/mkeka-spice-lodge/,/hotels/mkeka-spice-lodge/,/hotels/mkeka-spice-lodge/,match,P2,defend top-10 (refresh each quarter)
+paje by night,other / informational,5,0,31.4,/hotels/paje-by-night/,/hotels/paje-by-night/,/hotels/paje-by-night/,match,P3,low visibility — content depth + internal links; review next cycle
+passion boutique hotel zanzibar,hotels & stays,5,0,24.4,/hotels/passion-boutique-hotel/,/hotels/passion-boutique-hotel/,/hotels/passion-boutique-hotel/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+seasons lodge zanzibar,hotels & stays,5,0,55.7,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+spice hotel zanzibar,hotels & stays,5,0,15.0,/hotels/spice-palace-hotel/,/hotels/spice-palace-hotel/,/hotels/spice-palace-hotel/,match,P2,optimize for page 2 -> 1 (title/FAQ/internal links)
+spice island hotel and resort zanzibar,hotels & stays,5,1,10.0,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,match,P2,defend top-10 (refresh each quarter)
+spice palace hotel stone town,hotels & stays,5,0,9.2,/hotels/spice-palace-hotel/,/hotels/spice-palace-hotel/,/hotels/spice-palace-hotel/,match,P2,defend top-10 (refresh each quarter)
+zanzibar hotels,hotels & stays,5,0,55.4,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar insurance,other / informational,5,0,76.6,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar medication,other / informational,5,0,69.2,/health-safety/,/health-safety/,/health-safety/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar prokite,other / informational,5,0,44.6,/attractions/zanzibar-pro-kiting/,/attractions/zanzibar-pro-kiting/,/attractions/zanzibar-pro-kiting/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar spice tour price,spice tours,5,0,75.7,/tours/,/tours/,/tours/spice-farm/,mismatch,P2,repoint: Google shows /tours/ -> target /tours/spice-farm/
+zanzibar tribe,other / informational,5,0,47.6,/tribes-culture/,/tribes-culture/,/tribes-culture/,match,P3,low visibility — content depth + internal links; review next cycle
+فنادق في زنجبار,hotels & stays,5,0,46.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+assicurazione obbligatoria zanzibar,other / informational,4,0,26.0,/it/salute-sicurezza/,/it/salute-sicurezza/,/it/salute-sicurezza/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+assurance obligatoire zanzibar site officiel,zic & insurance,4,0,93.5,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+assurance zanzibar site officiel,zic & insurance,4,0,64.5,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+baraka natural aquarium,other / informational,4,0,44.0,/attractions/baraka-aquarium-main/,/attractions/baraka-aquarium-main/,/attractions/baraka-aquarium-main/,match,P3,low visibility — content depth + internal links; review next cycle
+baraka natural aquarium zanzibar,other / informational,4,0,10.5,/attractions/baraka-aquarium-main/,/attractions/baraka-aquarium-main/,/attractions/baraka-aquarium-main/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+car rental kendwa,self-drive & car rental,4,0,88.5,/self-drive/,/self-drive/,/self-drive/,match,P3,low visibility — content depth + internal links; review next cycle
+dar es salaam to zanzibar ferry,other / informational,4,0,72.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+dar to zanzibar ferry,other / informational,4,0,29.8,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+emerald zanzibar resort & spa,hotels & stays,4,0,8.5,/hotels/emerald-zanzibar-resort-spa/,/hotels/emerald-zanzibar-resort-spa/,/hotels/emerald-zanzibar-resort-spa/,match,P3,defend top-10 (refresh each quarter)
+emerson spice hotel,hotels & stays,4,0,4.0,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,match,P3,defend top-10 (refresh each quarter)
+flame tree cottages nungwi,other / informational,4,0,64.5,/hotels/flame-tree-cottages/,/hotels/flame-tree-cottages/,/hotels/flame-tree-cottages/,match,P3,low visibility — content depth + internal links; review next cycle
+fruit & spice wellness resort zanzibar,hotels & stays,4,0,14.0,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+fun beach hotel,hotels & stays,4,0,12.5,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+fun beach resort zanzibar,hotels & stays,4,0,19.2,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+fundu lagoon pemba island,other / informational,4,0,57.2,/hotels/fundu-lagoon/,/hotels/fundu-lagoon/,/hotels/fundu-lagoon/,match,P3,low visibility — content depth + internal links; review next cycle
+hilton stone town,other / informational,4,0,17.2,/hotels/doubletree-by-hilton-stone-town/,/hotels/doubletree-by-hilton-stone-town/,/hotels/doubletree-by-hilton-stone-town/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+hotel cinnamon zanzibar,hotels & stays,4,0,60.2,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+indigo beach zanzibar,other / informational,4,0,12.5,/hotels/indigo-beach-zanzibar/,/hotels/indigo-beach-zanzibar/,/hotels/indigo-beach-zanzibar/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+konokono beach resort zanzibar,hotels & stays,4,0,23.8,/hotels/konokono-beach-resort/,/hotels/konokono-beach-resort/,/hotels/konokono-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+kuza cave zanzibar,kuza cave,4,0,60.8,/attractions/kuza-cave/,/attractions/kuza-cave/,/attractions/kuza-cave/,match,P3,low visibility — content depth + internal links; review next cycle
+mnana beach bungalows,hotels & stays,4,0,18.5,/hotels/mnana-beach-bungalows/,/hotels/mnana-beach-bungalows/,/hotels/mnana-beach-bungalows/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+prison island zanzibar,prison island,4,0,67.0,/attractions/prison-island-changuu/,/attractions/prison-island-changuu/,/attractions/prison-island-changuu/,match,P3,low visibility — content depth + internal links; review next cycle
+scuba do zanzibar,other / informational,4,0,7.0,/attractions/scuba-do-zanzibar/,/attractions/scuba-do-zanzibar/,/attractions/scuba-do-zanzibar/,match,P3,defend top-10 (refresh each quarter)
+spice farm,spice tours,4,0,25.3,/de/tour/spice-farm/,/de/tour/spice-farm/,/tours/spice-farm/,mismatch,P2,repoint: Google shows /de/tour/spice-farm/ -> target /tours/spice-farm/
+spice farm zanzibar,spice tours,4,0,53.0,/de/tour/spice-farm/,/de/tour/spice-farm/,/tours/spice-farm/,mismatch,P2,repoint: Google shows /de/tour/spice-farm/ -> target /tours/spice-farm/
+spice island hotel,hotels & stays,4,0,16.8,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+spice island hotel & resort zanzibar,hotels & stays,4,0,10.0,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,match,P3,defend top-10 (refresh each quarter)
+the island - pongwe lodge,hotels & stays,4,0,12.0,/hotels/the-island-pongwe-lodge/,/hotels/the-island-pongwe-lodge/,/hotels/the-island-pongwe-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+the island pongwe lodge,hotels & stays,4,0,12.8,/hotels/the-island-pongwe-lodge/,/hotels/the-island-pongwe-lodge/,/hotels/the-island-pongwe-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+visa for tanzania and zanzibar,visa & entry,4,0,35.0,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+visas zanzibar,visa & entry,4,0,86.8,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+zanzibar honeymoon packages,other / informational,4,0,75.8,/honeymoon-packages/,/honeymoon-packages/,/honeymoon-packages/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar hotel zanzibar,hotels & stays,4,0,51.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar rainy season,other / informational,4,0,71.0,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar taxi prices,taxi & transfers,4,0,29.3,/zanzibar-airport-transfer/,/zanzibar-airport-transfer/,/zanzibar-airport-transfer/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar tribes,other / informational,4,0,65.2,/tribes-culture/,/tribes-culture/,/tribes-culture/,match,P3,low visibility — content depth + internal links; review next cycle
+זנזיבר עם ילדים,other / informational,4,0,97.2,/family-travel/,/family-travel/,/family-travel/,match,P3,low visibility — content depth + internal links; review next cycle
+منتجع زنجبار,other / informational,4,0,48.8,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+assurance zanzibar,zic & insurance (localized),3,0,65.3,/fr/sante-securite/,/fr/sante-securite/,/fr/sante-securite/,match,P3,low visibility — content depth + internal links; review next cycle
+b4 beach club,other / informational,3,0,20.0,/hotels/b4-beach-club/,/hotels/b4-beach-club/,/hotels/b4-beach-club/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+car rental pwani mchangani,self-drive & car rental,3,0,98.7,/self-drive/,/self-drive/,/self-drive/,match,P3,low visibility — content depth + internal links; review next cycle
+chapwani private island resort,hotels & stays,3,0,57.5,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+chapwani private island tanzania,hotels & stays,3,0,45.3,/hotels/chapwani-private-island/,/hotels/chapwani-private-island/,/hotels/chapwani-private-island/,match,P3,low visibility — content depth + internal links; review next cycle
+dongwe ocean view,other / informational,3,0,12.0,/hotels/dongwe-ocean-view/,/hotels/dongwe-ocean-view/,/hotels/dongwe-ocean-view/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+emerson on hurumzi hotel stone town,hotels & stays,3,0,52.7,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,match,P3,low visibility — content depth + internal links; review next cycle
+emerson spice,other / informational,3,0,29.3,/hotels/emerson-spice/,/hotels/emerson-spice/,/hotels/emerson-spice/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+fruit and spice hotel zanzibar,hotels & stays,3,0,45.0,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,match,P3,low visibility — content depth + internal links; review next cycle
+fruit and spice wellness resort zanzibar,hotels & stays,3,0,18.0,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+hotel zanzibar,hotels & stays,3,0,68.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+hotels near me,hotels & stays,3,0,10.3,/hotels/,/hotels/,/hotels/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+kasha boutique hotel,hotels & stays,3,0,65.3,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+kasha boutique zanzibar,other / informational,3,0,65.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+kichanga lodge zanzibar,hotels & stays,3,0,39.7,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+kisiwa on the beach,other / informational,3,0,50.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+kite camp zanzibar,other / informational,3,0,75.7,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+krankenversicherung sansibar,health & malaria (de) (localized),3,0,94.7,/de/pflichtversicherung-zanzibar/,/de/pflichtversicherung-zanzibar/,/de/pflichtversicherung-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+malaria tanzania zanzibar,health & malaria (en),3,0,73.3,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P2,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+malaria zanzibar,health & malaria (en),3,0,75.0,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P2,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+matemwe retreat,hotels & stays,3,0,9.7,/hotels/matemwe-retreat/,/hotels/matemwe-retreat/,/hotels/matemwe-retreat/,match,P3,defend top-10 (refresh each quarter)
+mkeka spice lodge,hotels & stays,3,0,7.3,/hotels/mkeka-spice-lodge/,/hotels/mkeka-spice-lodge/,/hotels/mkeka-spice-lodge/,match,P3,defend top-10 (refresh each quarter)
+oxygen restaurant paje,other / informational,3,0,12.3,/hotels/oxygen-paje/,/hotels/oxygen-paje/,/hotels/oxygen-paje/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+pemba island fundu lagoon,other / informational,3,0,20.7,/hotels/fundu-lagoon/,/hotels/fundu-lagoon/,/hotels/fundu-lagoon/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+pongwe beach hotel,hotels & stays,3,0,8.7,/hotels/pongwe-beach-hotel/,/hotels/pongwe-beach-hotel/,/hotels/pongwe-beach-hotel/,match,P3,defend top-10 (refresh each quarter)
+promised land lodge zanzibar,hotels & stays,3,0,16.0,/hotels/promised-land-lodge/,/hotels/promised-land-lodge/,/hotels/promised-land-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+rainy season zanzibar,other / informational,3,0,75.7,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,match,P3,low visibility — content depth + internal links; review next cycle
+ras nungwi zanzibar,other / informational,3,0,92.7,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+reiseversicherung sansibar,other / informational,3,0,95.5,/de/pflichtversicherung-zanzibar/,/de/pflichtversicherung-zanzibar/,/de/pflichtversicherung-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+spicy sail,other / informational,3,0,6.7,/,/,/,match,P3,defend top-10 (refresh each quarter)
+stone town,other / informational,3,0,50.0,/areas/stone-town/,/areas/stone-town/,/areas/stone-town/,match,P3,low visibility — content depth + internal links; review next cycle
+the island pongwe,other / informational,3,0,31.0,/hotels/the-island-pongwe-lodge/,/hotels/the-island-pongwe-lodge/,/hotels/the-island-pongwe-lodge/,match,P3,low visibility — content depth + internal links; review next cycle
+the seyyida hotel and spa,hotels & stays,3,0,46.3,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+ubezpieczenie zanzibar,other / informational,3,0,61.7,/pl/obowiazkowe-ubezpieczenie-zanzibar/,/pl/obowiazkowe-ubezpieczenie-zanzibar/,/pl/obowiazkowe-ubezpieczenie-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar ajman hotel,hotels & stays,3,0,56.3,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar culture,other / informational,3,0,10.3,/zanzibar-cultural-experiences/,/zanzibar-cultural-experiences/,/zanzibar-cultural-experiences/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar horse riding nungwi,other / informational,3,0,32.0,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar inn,other / informational,3,0,53.3,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar insurance corporation,other / informational,3,0,39.5,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar itinerary 5 days,other / informational,3,0,81.3,/blog/zanzibar-itinerary-5-days/,/blog/zanzibar-itinerary-5-days/,/blog/zanzibar-itinerary-5-days/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar kite paradise,other / informational,3,0,14.7,/hotels/zanzibar-kite-paradise/,/hotels/zanzibar-kite-paradise/,/hotels/zanzibar-kite-paradise/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar motel,other / informational,3,0,44.7,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar star resort,hotels & stays,3,0,12.0,/hotels/zanzibar-star-resort/,/hotels/zanzibar-star-resort/,/hotels/zanzibar-star-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar to dar es salaam ferry,other / informational,3,0,34.3,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar travel insurance,zic & insurance,3,0,82.7,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+2 day safari from zanzibar,safaris & mainland tours,2,0,1.0,/tours/selous-nyerere-fly-in-safari/,/tours/selous-nyerere-fly-in-safari/,/tours/selous-nyerere-fly-in-safari/,match,P3,defend top-3 (refresh each quarter)
+afro divers,other / informational,2,0,14.5,/attractions/afro-divers-stone-town/,/attractions/afro-divers-stone-town/,/attractions/afro-divers-stone-town/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+assicurazione sanitaria zanzibar,other / informational,2,0,88.0,/it/salute-sicurezza/,/it/salute-sicurezza/,/it/salute-sicurezza/,match,P3,low visibility — content depth + internal links; review next cycle
+atii garden zanzibar,other / informational,2,0,7.0,/hotels/atii-garden-bungalows/,/hotels/atii-garden-bungalows/,/hotels/atii-garden-bungalows/,match,P3,defend top-10 (refresh each quarter)
+bara bara zanzibar,other / informational,2,0,51.0,/hotels/baraza-resort-and-spa/,/hotels/baraza-resort-and-spa/,/hotels/baraza-resort-and-spa/,match,P3,low visibility — content depth + internal links; review next cycle
+boutique hotel matlai,hotels & stays,2,0,21.5,/hotels/matlai-boutique-hotel/,/hotels/matlai-boutique-hotel/,/hotels/matlai-boutique-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+breezes beach club,other / informational,2,0,22.5,/hotels/breezes-beach-club-spa/,/hotels/breezes-beach-club-spa/,/hotels/breezes-beach-club-spa/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+breezes hotel zanzibar,hotels & stays,2,0,25.0,/hotels/breezes-beach-club-spa/,/hotels/breezes-beach-club-spa/,/hotels/breezes-beach-club-spa/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+chikachika beach b&b,other / informational,2,0,40.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+clove island villas & spa,hotels & stays,2,0,12.0,/hotels/clove-island-villas-apartments/,/hotels/clove-island-villas-apartments/,/hotels/clove-island-villas-apartments/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+dar es salaam ferry to zanzibar,other / informational,2,0,44.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+do i need a visa for zanzibar,visa & entry,2,0,30.5,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+doubletree by hilton stone town,other / informational,2,0,20.5,/hotels/doubletree-by-hilton-stone-town/,/hotels/doubletree-by-hilton-stone-town/,/hotels/doubletree-by-hilton-stone-town/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+doubletree stone town,other / informational,2,0,18.5,/hotels/doubletree-by-hilton-stone-town/,/hotels/doubletree-by-hilton-stone-town/,/hotels/doubletree-by-hilton-stone-town/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+emerson spice hotel stone town,hotels & stays,2,0,67.0,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,match,P3,low visibility — content depth + internal links; review next cycle
+ferry zanzibar dar es salaam,other / informational,2,0,55.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+flame tree cottages,other / informational,2,0,22.5,/hotels/flame-tree-cottages/,/hotels/flame-tree-cottages/,/hotels/flame-tree-cottages/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+flame tree nungwi,other / informational,2,0,41.0,/hotels/flame-tree-cottages/,/hotels/flame-tree-cottages/,/hotels/flame-tree-cottages/,match,P3,low visibility — content depth + internal links; review next cycle
+forodhani market zanzibar,other / informational,2,0,30.5,/attractions/forodhani-market-official/,/attractions/forodhani-market-official/,/attractions/forodhani-market-official/,match,P3,low visibility — content depth + internal links; review next cycle
+forodhani park hotel,hotels & stays,2,0,11.5,/hotels/forodhani-park-hotel/,/hotels/forodhani-park-hotel/,/hotels/forodhani-park-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+fruit and spice resort,hotels & stays,2,0,4.0,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,match,P3,defend top-10 (refresh each quarter)
+fruit and spice wellness resort,hotels & stays,2,0,24.5,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+fun beach hotel zanzibar,hotels & stays,2,0,11.5,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+fundu lagoon pemba island tanzania,other / informational,2,0,6.5,/hotels/fundu-lagoon/,/hotels/fundu-lagoon/,/hotels/fundu-lagoon/,match,P3,defend top-10 (refresh each quarter)
+gold zanzibar,other / informational,2,0,16.0,/hotels/gold-zanzibar-beach-house-spa/,/hotels/gold-zanzibar-beach-house-spa/,/hotels/gold-zanzibar-beach-house-spa/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+horse club zanzibar,other / informational,2,0,6.5,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,match,P3,defend top-10 (refresh each quarter)
+horse riding nungwi,other / informational,2,0,11.5,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+hotel matlai zanzibar,hotels & stays,2,0,26.5,/hotels/matlai-boutique-hotel/,/hotels/matlai-boutique-hotel/,/hotels/matlai-boutique-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+ifa beach resort zanzibar,hotels & stays,2,0,51.5,/hotels/ifa-beach-resort/,/hotels/ifa-beach-resort/,/hotels/ifa-beach-resort/,match,P3,low visibility — content depth + internal links; review next cycle
+jafferji house and spa,other / informational,2,0,66.5,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+karamba eco boutique hotel,hotels & stays,2,0,17.5,/hotels/karamba-eco-boutique-hotel/,/hotels/karamba-eco-boutique-hotel/,/hotels/karamba-eco-boutique-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+kibanda lodge nungwi,hotels & stays,2,0,23.0,/hotels/kibanda-lodge/,/hotels/kibanda-lodge/,/hotels/kibanda-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+kibanda lodge zanzibar,hotels & stays,2,0,30.5,/hotels/kibanda-lodge/,/hotels/kibanda-lodge/,/hotels/kibanda-lodge/,match,P3,low visibility — content depth + internal links; review next cycle
+kite zanzibar,other / informational,2,0,76.5,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+kitesurf zanzibar all inclusive,other / informational,2,0,60.0,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+kiwengwa all inclusive beach resorts,hotels & stays,2,0,22.0,/hotels/kiwengwa-beach-resort/,/hotels/kiwengwa-beach-resort/,/hotels/kiwengwa-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+kizikula zanzibar,other / informational,2,0,68.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+kizimkazi hotels,hotels & stays,2,0,49.5,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+kupaga villa,hotels & stays,2,0,10.0,/hotels/kupaga-villas/,/hotels/kupaga-villas/,/hotels/kupaga-villas/,match,P3,defend top-10 (refresh each quarter)
+langi langi beach bungalows,hotels & stays,2,0,19.0,/hotels/langi-langi-beach-bungalows/,/hotels/langi-langi-beach-bungalows/,/hotels/langi-langi-beach-bungalows/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+liyongo zanzibar,other / informational,2,0,52.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+mahali zanzibar,other / informational,2,0,49.5,/hotels/mahali-zanzibar/,/hotels/mahali-zanzibar/,/hotels/mahali-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+malaria in zanzibar,health & malaria (en),2,0,89.5,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P3,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+malaria risk zanzibar,health & malaria (en),2,0,48.0,/blog/zanzibar-malaria-health-guide-2026/,/blog/zanzibar-malaria-health-guide-2026/,/blog/zanzibar-malaria-health-guide-2026/,match,P3,low visibility — content depth + internal links; review next cycle
+mangrove lodge zanzibar,hotels & stays,2,0,20.0,/hotels/mangrove-lodge/,/hotels/mangrove-lodge/,/hotels/mangrove-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+marine park fees,other / informational,2,0,6.0,/blog/zanzibar-marine-fees-explained/,/blog/zanzibar-marine-fees-explained/,/blog/zanzibar-marine-fees-explained/,match,P3,defend top-10 (refresh each quarter)
+maru maru hotel stone town,hotels & stays,2,0,8.0,/hotels/maru-maru-hotel/,/hotels/maru-maru-hotel/,/hotels/maru-maru-hotel/,match,P3,defend top-10 (refresh each quarter)
+matemwe beach house,other / informational,2,0,20.0,/hotels/matemwe-beach-house/,/hotels/matemwe-beach-house/,/hotels/matemwe-beach-house/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+mizingani seafront hotel contacts,hotels & stays,2,0,41.5,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+mizingani seafront hotel stone town,hotels & stays,2,0,44.5,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+mizingani seafront hotel zanzibar,hotels & stays,2,0,51.5,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+mnemba snorkeling,other / informational,2,0,82.0,/fr/tour/mnemba-snorkeling/,/fr/tour/mnemba-snorkeling/,/fr/tour/mnemba-snorkeling/,match,P3,low visibility — content depth + internal links; review next cycle
+mrembo spa,other / informational,2,0,16.0,/attractions/mrembo-spa-traditional-services/,/attractions/mrembo-spa-traditional-services/,/attractions/mrembo-spa-traditional-services/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+ngalawa hotel zanzibar,hotels & stays,2,0,56.5,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+ngome kongwe,other / informational,2,0,44.0,/attractions/old-fort-cultural-desk/,/attractions/old-fort-cultural-desk/,/attractions/old-fort-cultural-desk/,match,P3,low visibility — content depth + internal links; review next cycle
+nomad paje,other / informational,2,0,58.0,/areas/paje/,/areas/paje/,/areas/paje/,match,P3,low visibility — content depth + internal links; review next cycle
+nungwi horse riding,other / informational,2,0,9.5,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,match,P3,defend top-10 (refresh each quarter)
+nungwi zanzibar tanzania,other / informational,2,0,86.0,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+nur beach zanzibar,other / informational,2,0,67.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+old fort zanzibar cultural tour,other / informational,2,0,52.0,/attractions/old-fort-cultural-desk/,/attractions/old-fort-cultural-desk/,/attractions/old-fort-cultural-desk/,match,P3,low visibility — content depth + internal links; review next cycle
+paje by night hotel,hotels & stays,2,0,12.0,/hotels/paje-by-night/,/hotels/paje-by-night/,/hotels/paje-by-night/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+pond marani,other / informational,2,0,10.5,/attractions/mnarani-marine-turtle-pond/,/attractions/mnarani-marine-turtle-pond/,/attractions/mnarani-marine-turtle-pond/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+rainy season in zanzibar,other / informational,2,0,75.5,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,match,P3,low visibility — content depth + internal links; review next cycle
+royal cliff zanzibar,other / informational,2,0,17.5,/hotels/royal-cliff-zanzibar/,/hotels/royal-cliff-zanzibar/,/hotels/royal-cliff-zanzibar/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+sagando bungalows zanzibar,hotels & stays,2,0,48.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+sahari zanzibar,other / informational,2,0,48.5,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+sandbank zanzibar,nakupenda sandbank,2,0,63.0,/attractions/nakupenda-sandbank/,/attractions/nakupenda-sandbank/,/attractions/nakupenda-sandbank/,match,P3,low visibility — content depth + internal links; review next cycle
+sevi boutique hotel zanzibar,hotels & stays,2,0,42.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+shaba boutique hotel in stone town,hotels & stays,2,0,43.5,/hotels/shaba-boutique-hotel/,/hotels/shaba-boutique-hotel/,/hotels/shaba-boutique-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+slave chamber,other / informational,2,0,49.0,/attractions/mangapwani-slave-chambers/,/attractions/mangapwani-slave-chambers/,/attractions/mangapwani-slave-chambers/,match,P3,low visibility — content depth + internal links; review next cycle
+snorkeling mnemba,other / informational,2,0,85.5,/fr/tour/mnemba-snorkeling/,/fr/tour/mnemba-snorkeling/,/fr/tour/mnemba-snorkeling/,match,P3,low visibility — content depth + internal links; review next cycle
+spice farm sansibar,spice tours (localized),2,0,56.5,/de/tour/spice-farm/,/de/tour/spice-farm/,/de/tour/spice-farm/,match,P3,low visibility — content depth + internal links; review next cycle
+spice island resort sansibar,hotels & stays,2,0,12.5,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,/hotels/spice-island-hotel-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+spice islands the tanzanian coast tours,other / informational,2,0,94.0,/,/,/,match,P3,low visibility — content depth + internal links; review next cycle
+stone town market,other / informational,2,0,48.5,/attractions/stone-town-food-market/,/attractions/stone-town-food-market/,/attractions/stone-town-food-market/,match,P3,low visibility — content depth + internal links; review next cycle
+stone town sea view,other / informational,2,0,75.5,/areas/stone-town/,/areas/stone-town/,/areas/stone-town/,match,P3,low visibility — content depth + internal links; review next cycle
+stone town tour zanzibar,stone town walking tour,2,0,63.0,/tours/stone-town-walking-tour/,/tours/stone-town-walking-tour/,/tours/stone-town-walking-tour/,match,P3,low visibility — content depth + internal links; review next cycle
+stone town walking tour,stone town walking tour,2,0,61.0,/tours/stone-town-walking-tour/,/tours/stone-town-walking-tour/,/tours/stone-town-walking-tour/,match,P3,low visibility — content depth + internal links; review next cycle
+sunshine marine zanzibar,other / informational,2,0,46.0,/hotels/sunshine-marine-lodge/,/hotels/sunshine-marine-lodge/,/hotels/sunshine-marine-lodge/,match,P3,low visibility — content depth + internal links; review next cycle
+swahili divers,other / informational,2,1,22.0,/attractions/swahili-divers/,/attractions/swahili-divers/,/attractions/swahili-divers/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+swimming with horses zanzibar,other / informational,2,0,19.0,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+tailor made vacations spice islands tanzanian coast,other / informational,2,0,16.5,/custom-itinerary/,/custom-itinerary/,/custom-itinerary/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+tanzanite beach resort,hotels & stays,2,0,13.5,/hotels/tanzanite-beach-resort/,/hotels/tanzanite-beach-resort/,/hotels/tanzanite-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+the swahili house,other / informational,2,0,19.0,/hotels/the-swahili-house/,/hotels/the-swahili-house/,/hotels/the-swahili-house/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+tour zanzibar,other / informational,2,0,51.5,/tours/,/tours/,/tours/,match,P3,low visibility — content depth + internal links; review next cycle
+villa kiva boutique hotel,hotels & stays,2,0,52.5,/hotels/villa-kiva-boutique-hotel/,/hotels/villa-kiva-boutique-hotel/,/hotels/villa-kiva-boutique-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+visum tanzania zanzibar,other / informational,2,0,58.0,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+warere beach,other / informational,2,0,19.5,/hotels/warere-beach/,/hotels/warere-beach/,/hotels/warere-beach/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+warere beach hotel,hotels & stays,2,0,11.0,/hotels/warere-beach/,/hotels/warere-beach/,/hotels/warere-beach/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+warere town house zanzibar,other / informational,2,0,19.5,/hotels/warere-town-house/,/hotels/warere-town-house/,/hotels/warere-town-house/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+white paradise zanzibar hotel,hotels & stays,2,0,41.5,/hotels/white-paradise-zanzibar-resort/,/hotels/white-paradise-zanzibar-resort/,/hotels/white-paradise-zanzibar-resort/,match,P3,low visibility — content depth + internal links; review next cycle
+wifi packages for hotels in zanzibar,hotels & stays,2,0,93.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zamani zanzibar kempinski,other / informational,2,0,53.5,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar accomodation,other / informational,2,0,69.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar airport taxi service,airport transfer,2,0,36.0,/blog/zanzibar-airport-transfer-guide/,/blog/zanzibar-airport-transfer-cost-2026/,/zanzibar-airport-transfer/,mismatch,P3,repoint: Google shows /blog/zanzibar-airport-transfer-guide/ -> target /zanzibar-airport-transfer/
+zanzibar baobab beach resort,hotels & stays,2,0,41.0,/hotels/sandies-baobab-beach-zanzibar/,/hotels/sandies-baobab-beach-zanzibar/,/hotels/sandies-baobab-beach-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar guest house,hotels & stays,2,0,64.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar hotel hastings,hotels & stays,2,0,58.5,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar hotel prices,hotels & stays,2,0,70.5,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar kite paradise kitesurfing official website,other / informational,2,0,6.0,/hotels/zanzibar-kite-paradise/,/hotels/zanzibar-kite-paradise/,/hotels/zanzibar-kite-paradise/,match,P3,defend top-10 (refresh each quarter)
+zanzibar magic boutique hotel,hotels & stays,2,0,61.5,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar nungwi,other / informational,2,0,79.0,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar reisverzekering,other / informational,2,0,72.5,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar spice island tour,other / informational,2,0,43.5,/tours/,/tours/,/tours/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar stay,other / informational,2,0,61.5,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar visum,other / informational,2,0,75.0,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+zanzibar wet season,other / informational,2,0,44.0,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,match,P3,low visibility — content depth + internal links; review next cycle
+zic insurance zanzibar,zic & insurance,2,0,48.0,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+страховка занзибар,other / informational,2,0,19.5,/ru/strakhovka-zanzibar/,/ru/strakhovka-zanzibar/,/ru/strakhovka-zanzibar/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+حجز فنادق زنجبار,hotels & stays,2,0,46.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+27 cafe zanzibar airport hotel,hotels & stays,1,0,54.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+3 days in zanzibar itinerary,other / informational,1,0,36.0,/blog/zanzibar-itinerary-3-days/,/blog/zanzibar-itinerary-3-days/,/blog/zanzibar-itinerary-3-days/,match,P3,low visibility — content depth + internal links; review next cycle
+7 days in zanzibar,other / informational,1,0,62.0,/blog/zanzibar-itinerary-7-days/,/blog/zanzibar-itinerary-7-days/,/blog/zanzibar-itinerary-7-days/,match,P3,low visibility — content depth + internal links; review next cycle
+activities in zanzibar,other / informational,1,0,52.0,/forty-activities/,/forty-activities/,/forty-activities/,match,P3,low visibility — content depth + internal links; review next cycle
+activities to do in zanzibar,other / informational,1,0,64.0,/forty-activities/,/forty-activities/,/forty-activities/,match,P3,low visibility — content depth + internal links; review next cycle
+africa house stone town,other / informational,1,0,21.0,/hotels/africa-house-hotel/,/hotels/africa-house-hotel/,/hotels/africa-house-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+airport hotel zanzibar,hotels & stays,1,0,60.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+al minar hotel,hotels & stays,1,0,27.0,/hotels/al-minar-hotel/,/hotels/al-minar-hotel/,/hotels/al-minar-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+al minar hotel zanzibar,hotels & stays,1,0,36.0,/hotels/al-minar-hotel/,/hotels/al-minar-hotel/,/hotels/al-minar-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+al-minar hotel,hotels & stays,1,0,11.0,/hotels/al-minar-hotel/,/hotels/al-minar-hotel/,/hotels/al-minar-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+aluna paje,other / informational,1,0,55.0,/hotels/aluna-paje/,/hotels/aluna-paje/,/hotels/aluna-paje/,match,P3,low visibility — content depth + internal links; review next cycle
+amaan beach bungalow zanzibar,hotels & stays,1,0,44.0,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,match,P3,low visibility — content depth + internal links; review next cycle
+amaan bungalows nungwi zanzibar,hotels & stays,1,0,44.0,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,match,P3,low visibility — content depth + internal links; review next cycle
+amaan bungalows zanzibar,hotels & stays,1,0,50.0,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,match,P3,low visibility — content depth + internal links; review next cycle
+amaan nungwi hotel,hotels & stays,1,0,17.0,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+amaan resort changa manga,hotels & stays,1,0,67.0,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,/hotels/amaan-beach-bungalows/,match,P3,low visibility — content depth + internal links; review next cycle
+anna of zanzibar,other / informational,1,0,54.0,/hotels/anna-of-zanzibar/,/hotels/anna-of-zanzibar/,/hotels/anna-of-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+arabian nights hotel zanzibar,hotels & stays,1,0,30.0,/hotels/arabian-nights-hotel/,/hotels/arabian-nights-hotel/,/hotels/arabian-nights-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+arabian nights zanzibar,other / informational,1,0,42.0,/hotels/arabian-nights-hotel/,/hotels/arabian-nights-hotel/,/hotels/arabian-nights-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+asmini palace hotel,hotels & stays,1,0,59.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+assurance obligatoire zanzibar zic,zic & insurance (localized),1,0,28.0,/fr/sante-securite/,/fr/sante-securite/,/fr/sante-securite/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+assurance voyage zanzibar,zic & insurance (localized),1,0,50.0,/fr/sante-securite/,/fr/sante-securite/,/fr/sante-securite/,match,P3,low visibility — content depth + internal links; review next cycle
+assurance zic zanzibar,zic & insurance (localized),1,0,32.0,/fr/sante-securite/,/fr/sante-securite/,/fr/sante-securite/,match,P3,low visibility — content depth + internal links; review next cycle
+atii garden bungalows,hotels & stays,1,0,19.0,/hotels/atii-garden-bungalows/,/hotels/atii-garden-bungalows/,/hotels/atii-garden-bungalows/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+atii garden bungalows zanzibar,hotels & stays,1,0,17.0,/hotels/atii-garden-bungalows/,/hotels/atii-garden-bungalows/,/hotels/atii-garden-bungalows/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+atoll de mnemba,other / informational,1,0,1.0,/fr/tour/mnemba-snorkeling/,/fr/tour/mnemba-snorkeling/,/fr/tour/mnemba-snorkeling/,match,P3,defend top-3 (refresh each quarter)
+azam ferry schedule zanzibar to dar,other / informational,1,0,9.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,defend top-10 (refresh each quarter)
+azam marine schedule dar to zanzibar price,other / informational,1,0,54.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+azanzi,other / informational,1,0,66.0,/hotels/azanzi-beach-hotel/,/hotels/azanzi-beach-hotel/,/hotels/azanzi-beach-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+b&b zanzibar,other / informational,1,0,69.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+b4 beach club hotel zanzibar,hotels & stays,1,0,29.0,/hotels/b4-beach-club/,/hotels/b4-beach-club/,/hotels/b4-beach-club/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+babalao bungalows,hotels & stays,1,0,24.0,/hotels/babalao-bungalows/,/hotels/babalao-bungalows/,/hotels/babalao-bungalows/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+babalao bungalows nungwi zanzibar,hotels & stays,1,0,9.0,/hotels/babalao-bungalows/,/hotels/babalao-bungalows/,/hotels/babalao-bungalows/,match,P3,defend top-10 (refresh each quarter)
+bahari hotel zanzibar,hotels & stays,1,0,51.0,/hotels/tui-blue-bahari-zanzibar/,/hotels/tui-blue-bahari-zanzibar/,/hotels/tui-blue-bahari-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+baraka aquarium,other / informational,1,0,8.0,/attractions/baraka-aquarium-main/,/attractions/baraka-aquarium-main/,/attractions/baraka-aquarium-main/,match,P3,defend top-10 (refresh each quarter)
+baraka beach bungalows,hotels & stays,1,0,80.0,/hotels/baraka-beach-bungalows/,/hotels/baraka-beach-bungalows/,/hotels/baraka-beach-bungalows/,match,P3,low visibility — content depth + internal links; review next cycle
+baraka beach bungalows 3,hotels & stays,1,0,29.0,/hotels/baraka-beach-bungalows/,/hotels/baraka-beach-bungalows/,/hotels/baraka-beach-bungalows/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+baraka beach bungalows nungwi zanzibar,hotels & stays,1,0,50.0,/hotels/baraka-beach-bungalows/,/hotels/baraka-beach-bungalows/,/hotels/baraka-beach-bungalows/,match,P3,low visibility — content depth + internal links; review next cycle
+baraste lodge zanzibar,hotels & stays,1,0,76.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+bawe tropical island lodge,hotels & stays,1,0,49.0,/hotels/bawe-tropical-island/,/hotels/bawe-tropical-island/,/hotels/bawe-tropical-island/,match,P3,low visibility — content depth + internal links; review next cycle
+beach club paje,other / informational,1,0,46.0,/hotels/b4-beach-club/,/hotels/b4-beach-club/,/hotels/b4-beach-club/,match,P3,low visibility — content depth + internal links; review next cycle
+beyt al salaam,other / informational,1,0,54.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+beyt al salaam zanzibar,other / informational,1,0,58.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+bianco azzurro hotel & restaurant,hotels & stays,1,0,46.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+boat dar to zanzibar,other / informational,1,0,65.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+book spice tour zanzibar,spice tours,1,0,87.0,/tours/,/tours/,/tours/spice-farm/,mismatch,P3,repoint: Google shows /tours/ -> target /tours/spice-farm/
+both indian and international,other / informational,1,0,5.0,/tours/spice-farm/,/tours/spice-farm/,/tours/spice-farm/,match,P3,defend top-10 (refresh each quarter)
+bravo sandies baobab,other / informational,1,0,45.0,/hotels/sandies-baobab-beach-zanzibar/,/hotels/sandies-baobab-beach-zanzibar/,/hotels/sandies-baobab-beach-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+breezes beach club and spa,other / informational,1,0,5.0,/hotels/breezes-beach-club-spa/,/hotels/breezes-beach-club-spa/,/hotels/breezes-beach-club-spa/,match,P3,defend top-10 (refresh each quarter)
+breezes beach club spa,other / informational,1,0,9.0,/hotels/breezes-beach-club-spa/,/hotels/breezes-beach-club-spa/,/hotels/breezes-beach-club-spa/,match,P3,defend top-10 (refresh each quarter)
+canary nungwi hotel & spa,hotels & stays,1,0,50.0,/hotels/canary-nungwi-hotel-spa/,/hotels/canary-nungwi-hotel-spa/,/hotels/canary-nungwi-hotel-spa/,match,P3,low visibility — content depth + internal links; review next cycle
+casa paradis zanzibar,other / informational,1,0,57.0,/hotels/le-paradis-boutique-hotel-zanzibar/,/hotels/le-paradis-boutique-hotel-zanzibar/,/hotels/le-paradis-boutique-hotel-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+changuu,prison island,1,0,9.0,/attractions/prison-island-changuu/,/attractions/prison-island-changuu/,/attractions/prison-island-changuu/,match,P3,defend top-10 (refresh each quarter)
+changuu island zanzibar,prison island,1,0,92.0,/attractions/prison-island-changuu/,/attractions/prison-island-changuu/,/attractions/prison-island-changuu/,match,P3,low visibility — content depth + internal links; review next cycle
+chapwani,other / informational,1,0,64.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+chapwani island hotel,hotels & stays,1,0,36.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+cheap lodges in zanzibar,hotels & stays,1,0,59.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+cheetahs rock zanzibar,other / informational,1,0,52.0,/attractions/cheetahs-rock/,/attractions/cheetahs-rock/,/attractions/cheetahs-rock/,match,P3,low visibility — content depth + internal links; review next cycle
+clove island makunduchi,other / informational,1,0,7.0,/hotels/clove-island-villas-apartments/,/hotels/clove-island-villas-apartments/,/hotels/clove-island-villas-apartments/,match,P3,defend top-10 (refresh each quarter)
+clove island of world,other / informational,1,0,60.0,/hotels/clove-island-villas-apartments/,/hotels/clove-island-villas-apartments/,/hotels/clove-island-villas-apartments/,match,P3,low visibility — content depth + internal links; review next cycle
+comnet zanzibar,other / informational,1,0,73.0,/areas/matemwe/,/areas/matemwe/,/areas/matemwe/,match,P3,low visibility — content depth + internal links; review next cycle
+compass hostel zanzibar,hotels & stays,1,0,45.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+constance hotel zanzibar,hotels & stays,1,0,83.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+dalma lodge zanzibar,hotels & stays,1,0,46.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+dar es salaam to zanzibar by ferry,other / informational,1,0,78.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+dar es salaam to zanzibar ferry price,other / informational,1,0,65.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+dar es salaam to zanzibar ferry schedule,other / informational,1,0,30.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+december in zanzibar,other / informational,1,0,71.0,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,match,P3,low visibility — content depth + internal links; review next cycle
+demani,other / informational,1,0,9.0,/hotels/demani-lodge/,/hotels/demani-lodge/,/hotels/demani-lodge/,match,P3,defend top-10 (refresh each quarter)
+demani lodge,hotels & stays,1,0,10.0,/hotels/demani-lodge/,/hotels/demani-lodge/,/hotels/demani-lodge/,match,P3,defend top-10 (refresh each quarter)
+demani lodge paje zanzibar,hotels & stays,1,0,23.0,/hotels/demani-lodge/,/hotels/demani-lodge/,/hotels/demani-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+dhow inn paje zanzibar,other / informational,1,0,51.0,/hotels/dhow-inn/,/hotels/dhow-inn/,/hotels/dhow-inn/,match,P3,low visibility — content depth + internal links; review next cycle
+dhow palace hotel,hotels & stays,1,0,59.0,/hotels/dhow-palace-hotel/,/hotels/dhow-palace-hotel/,/hotels/dhow-palace-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+dhow sunset cruise,sunset dhow cruise,1,0,43.0,/tours/sunset-dhow-cruise/,/tours/sunset-dhow-cruise/,/tours/sunset-dhow-cruise/,match,P3,low visibility — content depth + internal links; review next cycle
+diacarisma resort zanzibar,hotels & stays,1,0,68.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+diving nungwi,other / informational,1,0,68.0,/attractions/dive-time-zanzibar/,/attractions/dive-time-zanzibar/,/attractions/dive-time-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+diving zanzibar mnemba atoll,other / informational,1,0,67.0,/attractions/mnemba-atoll-divers/,/attractions/mnemba-atoll-divers/,/attractions/mnemba-atoll-divers/,match,P3,low visibility — content depth + internal links; review next cycle
+do i need malaria tablets for zanzibar,health & malaria (en),1,0,81.0,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P3,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+does zanzibar have zika,other / informational,1,0,73.0,/health-safety/,/health-safety/,/health-safety/,match,P3,low visibility — content depth + internal links; review next cycle
+dolphin tour zanzibar,other / informational,1,0,52.0,/tours/kizimkazi-dolphin-tour/,/tours/kizimkazi-dolphin-tour/,/tours/kizimkazi-dolphin-tour/,match,P3,low visibility — content depth + internal links; review next cycle
+dongwe ocean view zanzibar,other / informational,1,0,22.0,/hotels/dongwe-ocean-view/,/hotels/dongwe-ocean-view/,/hotels/dongwe-ocean-view/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+doubletree by hilton zanzibar nungwi,other / informational,1,0,24.0,/hotels/doubletree-by-hilton-nungwi/,/hotels/doubletree-by-hilton-nungwi/,/hotels/doubletree-by-hilton-nungwi/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+doubletree by hilton zanzibar stone town,other / informational,1,0,70.0,/hotels/doubletree-by-hilton-stone-town/,/hotels/doubletree-by-hilton-stone-town/,/hotels/doubletree-by-hilton-stone-town/,match,P3,low visibility — content depth + internal links; review next cycle
+drifters zanzibar,other / informational,1,0,30.0,/hotels/drifters-zanzibar/,/hotels/drifters-zanzibar/,/hotels/drifters-zanzibar/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+email ids,other / informational,1,0,5.0,/hotels/kiwengwa-beach-resort/,/hotels/kiwengwa-beach-resort/,/hotels/kiwengwa-beach-resort/,match,P3,defend top-10 (refresh each quarter)
+emerald hotel zanzibar,hotels & stays,1,0,34.0,/hotels/emerald-zanzibar-resort-spa/,/hotels/emerald-zanzibar-resort-spa/,/hotels/emerald-zanzibar-resort-spa/,match,P3,low visibility — content depth + internal links; review next cycle
+emerald resort zanzibar,hotels & stays,1,0,46.0,/hotels/emerald-zanzibar-resort-spa/,/hotels/emerald-zanzibar-resort-spa/,/hotels/emerald-zanzibar-resort-spa/,match,P3,low visibility — content depth + internal links; review next cycle
+emerson hotel zanzibar,hotels & stays,1,0,64.0,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,match,P3,low visibility — content depth + internal links; review next cycle
+emerson on hurumzi,other / informational,1,0,6.0,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,match,P3,defend top-10 (refresh each quarter)
+emerson on hurumzi stone town,other / informational,1,0,58.0,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,/hotels/emerson-on-hurumzi/,match,P3,low visibility — content depth + internal links; review next cycle
+emerson spice hotel hotel official website,hotels & stays,1,0,8.0,/hotels/emerson-spice/,/hotels/emerson-spice/,/hotels/emerson-spice/,match,P3,defend top-10 (refresh each quarter)
+ferme aux épices zanzibar,other / informational,1,0,58.0,/fr/tour/spice-farm/,/fr/tour/spice-farm/,/fr/tour/spice-farm/,match,P3,low visibility — content depth + internal links; review next cycle
+ferry dar es salaam zanzibar,other / informational,1,0,62.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+ferry from dar es salaam to zanzibar,other / informational,1,0,67.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+ferry tickets from dar to zanzibar,other / informational,1,0,28.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+ferry to dar es salaam from zanzibar,other / informational,1,0,74.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+filao beach resort by sansi,hotels & stays,1,0,5.0,/hotels/filao-beach-zanzibar/,/hotels/filao-beach-zanzibar/,/hotels/filao-beach-zanzibar/,match,P3,defend top-10 (refresh each quarter)
+filao beach zanzibar,other / informational,1,0,23.0,/hotels/filao-beach-zanzibar/,/hotels/filao-beach-zanzibar/,/hotels/filao-beach-zanzibar/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+forodhani hotel zanzibar,hotels & stays,1,0,29.0,/hotels/forodhani-park-hotel/,/hotels/forodhani-park-hotel/,/hotels/forodhani-park-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+from zanzibar,other / informational,1,0,3.0,/blog/swahili-phrasebook-zanzibar/,/blog/swahili-phrasebook-zanzibar/,/blog/swahili-phrasebook-zanzibar/,match,P3,defend top-3 (refresh each quarter)
+fruit and spice zanzibar,other / informational,1,0,9.0,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,match,P3,defend top-10 (refresh each quarter)
+fruit spice wellness resort zanzibar,hotels & stays,1,0,6.0,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,match,P3,defend top-10 (refresh each quarter)
+fukuchani cave,other / informational,1,0,54.0,/attractions/fukuchani-ruins/,/attractions/fukuchani-ruins/,/attractions/fukuchani-ruins/,match,P3,low visibility — content depth + internal links; review next cycle
+fun beach hotel sansibar,hotels & stays,1,0,38.0,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,match,P3,low visibility — content depth + internal links; review next cycle
+fun beach resort,hotels & stays,1,0,11.0,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+fun beach resort sansibar,hotels & stays,1,0,31.0,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,/hotels/fun-beach-resort/,match,P3,low visibility — content depth + internal links; review next cycle
+fuoni lodge zanzibar,hotels & stays,1,0,86.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+gesundheitsversorgung sansibar,health & malaria (de),1,0,58.0,/health-safety/,/health-safety/,/de/gesundheit-sicherheit/,mismatch,P3,repoint: Google shows /health-safety/ -> target /de/gesundheit-sicherheit/
+gym jambiani,other / informational,1,0,62.0,/areas/jambiani/,/areas/jambiani/,/areas/jambiani/,match,P3,low visibility — content depth + internal links; review next cycle
+gypsea sailing zanzibar,other / informational,1,0,48.0,/experiences/,/experiences/,/experiences/,match,P3,low visibility — content depth + internal links; review next cycle
+hakuna majiwe beach lodge,hotels & stays,1,0,13.0,/hotels/hakuna-majiwe-beach-lodge/,/hotels/hakuna-majiwe-beach-lodge/,/hotels/hakuna-majiwe-beach-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+haukeland house zanzibar,other / informational,1,0,75.0,/hotels/kholle-house/,/hotels/kholle-house/,/hotels/kholle-house/,match,P3,low visibility — content depth + internal links; review next cycle
+havana beach zifa,other / informational,1,0,9.0,/hotels/ifa-beach-resort/,/hotels/ifa-beach-resort/,/hotels/ifa-beach-resort/,match,P3,defend top-10 (refresh each quarter)
+hebe bungalows lodge,hotels & stays,1,0,47.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+horizon palace hotel zanzibar,hotels & stays,1,0,87.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+horse riding zanzibar nungwi,other / informational,1,0,11.0,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,/attractions/zanzibar-horse-riding-nungwi/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+hospedagem zanzibar,other / informational,1,0,31.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+hoteis em zanzibar,other / informational,1,0,34.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+hotel a zanzibar,hotels & stays,1,0,48.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+hotel alminar,hotels & stays,1,0,29.0,/hotels/al-minar-hotel/,/hotels/al-minar-hotel/,/hotels/al-minar-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+hotel fruit and spice zanzibar,hotels & stays,1,0,49.0,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,match,P3,low visibility — content depth + internal links; review next cycle
+hotel mantagua,hotels & stays,1,0,6.0,/hotels/the-manta-resort/,/hotels/the-manta-resort/,/hotels/the-manta-resort/,match,P3,defend top-10 (refresh each quarter)
+hotel sahari zanzibar,hotels & stays,1,0,59.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+hotel xandu,hotels & stays,1,0,52.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+hotels in bizana,hotels & stays,1,0,63.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+hotels near my location,hotels & stays,1,0,12.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+hotels near zanzibar airport,hotels & stays,1,0,53.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+house of wonders zanzibar,other / informational,1,0,84.0,/attractions/house-of-wonders/,/attractions/house-of-wonders/,/attractions/house-of-wonders/,match,P3,low visibility — content depth + internal links; review next cycle
+how much is ferry from dar es salaam to zanzibar,other / informational,1,0,29.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+hôtel fruit and spice wellness resort zanzibar 5*,hotels & stays,1,0,18.0,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,/hotels/fruit-spice-wellness-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+ifa beach,other / informational,1,0,19.0,/hotels/ifa-beach-resort/,/hotels/ifa-beach-resort/,/hotels/ifa-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+ifa beach resort,hotels & stays,1,0,23.0,/hotels/ifa-beach-resort/,/hotels/ifa-beach-resort/,/hotels/ifa-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+indigo beach zanzibar hotel,hotels & stays,1,0,11.0,/hotels/indigo-beach-zanzibar/,/hotels/indigo-beach-zanzibar/,/hotels/indigo-beach-zanzibar/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+infinity beach boutique hotel and spa,hotels & stays,1,0,71.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+is salaam cave ethical,other / informational,1,0,10.0,/blog/responsible-tourism-zanzibar/,/blog/responsible-tourism-zanzibar/,/blog/responsible-tourism-zanzibar/,match,P3,defend top-10 (refresh each quarter)
+is zanzibar a malaria risk area,health & malaria (en),1,0,38.0,/blog/zanzibar-malaria-health-guide-2026/,/blog/zanzibar-malaria-health-guide-2026/,/blog/zanzibar-malaria-health-guide-2026/,match,P3,low visibility — content depth + internal links; review next cycle
+isla bonita zanzibar beach resort,hotels & stays,1,0,68.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+jafferji house and spa zanzibar,other / informational,1,0,53.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+jafferji house stone town,other / informational,1,0,73.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+jambiani,other / informational,1,0,67.0,/areas/jambiani/,/areas/jambiani/,/areas/jambiani/,match,P3,low visibility — content depth + internal links; review next cycle
+kae funk,other / informational,1,0,11.0,/hotels/kae-funk-zanzibar/,/hotels/kae-funk-zanzibar/,/hotels/kae-funk-zanzibar/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+kae funk hotel zanzibar,hotels & stays,1,0,20.0,/hotels/kae-funk-zanzibar/,/hotels/kae-funk-zanzibar/,/hotels/kae-funk-zanzibar/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+kae funk restaurant official website,other / informational,1,0,9.0,/hotels/kae-funk-zanzibar/,/hotels/kae-funk-zanzibar/,/hotels/kae-funk-zanzibar/,match,P3,defend top-10 (refresh each quarter)
+kameleon blue zanzibar,other / informational,1,0,42.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+kasha boutique hotel zanzibar,hotels & stays,1,0,45.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+kasha hotel zanzibar,hotels & stays,1,0,44.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+kena beach hotel,hotels & stays,1,0,4.0,/hotels/kena-beach-hotel/,/hotels/kena-beach-hotel/,/hotels/kena-beach-hotel/,match,P3,defend top-10 (refresh each quarter)
+kendwa,other / informational,1,0,81.0,/areas/kendwa/,/areas/kendwa/,/areas/kendwa/,match,P3,low visibility — content depth + internal links; review next cycle
+kendwa island,other / informational,1,0,84.0,/areas/kendwa/,/areas/kendwa/,/areas/kendwa/,match,P3,low visibility — content depth + internal links; review next cycle
+kendwa rocks beach hotel,hotels & stays,1,0,47.0,/hotels/kendwa-rocks-beach-hotel/,/hotels/kendwa-rocks-beach-hotel/,/hotels/kendwa-rocks-beach-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+kendwa rocks hotel,hotels & stays,1,0,7.0,/hotels/kendwa-rocks-beach-hotel/,/hotels/kendwa-rocks-beach-hotel/,/hotels/kendwa-rocks-beach-hotel/,match,P3,defend top-10 (refresh each quarter)
+kholle house zanzibar,other / informational,1,0,41.0,/hotels/kholle-house/,/hotels/kholle-house/,/hotels/kholle-house/,match,P3,low visibility — content depth + internal links; review next cycle
+khulala ocean blue bungalows,hotels & stays,1,0,64.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+kibanda lodge & beach club,hotels & stays,1,0,35.0,/hotels/kibanda-lodge/,/hotels/kibanda-lodge/,/hotels/kibanda-lodge/,match,P3,low visibility — content depth + internal links; review next cycle
+kibanda lodge e beach club,hotels & stays,1,0,54.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+kimte beach lodge,hotels & stays,1,0,29.0,/hotels/kimte-beach-lodge/,/hotels/kimte-beach-lodge/,/hotels/kimte-beach-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+kingstone lodge zanzibar,hotels & stays,1,0,59.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+kiponda b&b,other / informational,1,0,76.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+kiponda hotel stone town,hotels & stays,1,0,51.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+kisiwa hotel zanzibar,hotels & stays,1,0,80.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+kisiwa house,other / informational,1,0,46.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+kisiwa house stone town zanzibar,other / informational,1,0,36.0,/hotels/kisiwa-house/,/hotels/kisiwa-house/,/hotels/kisiwa-house/,match,P3,low visibility — content depth + internal links; review next cycle
+kisiwa on the beach paje,other / informational,1,0,69.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+kisiwa on the beach resort,hotels & stays,1,0,51.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+kisiwa on the beach sansibar,other / informational,1,0,31.0,/hotels/kisiwa-on-the-beach/,/hotels/kisiwa-on-the-beach/,/hotels/kisiwa-on-the-beach/,match,P3,low visibility — content depth + internal links; review next cycle
+kitesurf zanzibar north,other / informational,1,0,64.0,/blog/zanzibar-water-sports-kitesurfing/,/blog/zanzibar-water-sports-kitesurfing/,/blog/zanzibar-water-sports-kitesurfing/,match,P3,low visibility — content depth + internal links; review next cycle
+kizikula,other / informational,1,0,50.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+kizimkazi dolphin tour,other / informational,1,0,16.0,/tours/kizimkazi-dolphin-tour/,/tours/kizimkazi-dolphin-tour/,/tours/kizimkazi-dolphin-tour/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+kizimkazi dolphin tour zanzibar,other / informational,1,0,19.0,/tours/kizimkazi-dolphin-tour/,/tours/kizimkazi-dolphin-tour/,/tours/kizimkazi-dolphin-tour/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+kono kono beach zanzibar,other / informational,1,0,12.0,/hotels/konokono-beach-resort/,/hotels/konokono-beach-resort/,/hotels/konokono-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+konokono beach zanzibar,other / informational,1,0,10.0,/hotels/konokono-beach-resort/,/hotels/konokono-beach-resort/,/hotels/konokono-beach-resort/,match,P3,defend top-10 (refresh each quarter)
+konokono in english,other / informational,1,0,84.0,/hotels/konokono-beach-resort/,/hotels/konokono-beach-resort/,/hotels/konokono-beach-resort/,match,P3,low visibility — content depth + internal links; review next cycle
+krankenversicherungsansprüche sansibar,health & malaria (de) (localized),1,0,62.0,/de/pflichtversicherung-zanzibar/,/de/pflichtversicherung-zanzibar/,/de/pflichtversicherung-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+kufurahia zanzibar,other / informational,1,0,43.0,/attractions/fukuchani-ruins/,/attractions/fukuchani-ruins/,/attractions/fukuchani-ruins/,match,P3,low visibility — content depth + internal links; review next cycle
+kupaga villas,hotels & stays,1,0,13.0,/hotels/kupaga-villas/,/hotels/kupaga-villas/,/hotels/kupaga-villas/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+kupaga villas zanzibar,hotels & stays,1,0,58.0,/hotels/kupaga-villas/,/hotels/kupaga-villas/,/hotels/kupaga-villas/,match,P3,low visibility — content depth + internal links; review next cycle
+kuza caves,kuza cave,1,0,72.0,/attractions/kuza-cave/,/attractions/kuza-cave/,/attractions/kuza-cave/,match,P3,low visibility — content depth + internal links; review next cycle
+kuza caves zanzibar,kuza cave,1,0,76.0,/attractions/kuza-cave/,/attractions/kuza-cave/,/attractions/kuza-cave/,match,P3,low visibility — content depth + internal links; review next cycle
+kwaherini meaning,other / informational,1,0,73.0,/blog/swahili-phrasebook-zanzibar/,/blog/swahili-phrasebook-zanzibar/,/blog/swahili-phrasebook-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+langi langi,other / informational,1,0,12.0,/hotels/langi-langi-beach-bungalows/,/hotels/langi-langi-beach-bungalows/,/hotels/langi-langi-beach-bungalows/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+last minute makunduchi,other / informational,1,0,82.0,/hotels/the-one-resort-zanzibar/,/hotels/the-one-resort-zanzibar/,/hotels/the-one-resort-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+lazuli stone town,other / informational,1,0,58.0,/areas/stone-town/,/areas/stone-town/,/areas/stone-town/,match,P3,low visibility — content depth + internal links; review next cycle
+lodge near me,hotels & stays,1,0,14.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+mahali paje,other / informational,1,0,10.0,/hotels/mahali-zanzibar/,/hotels/mahali-zanzibar/,/hotels/mahali-zanzibar/,match,P3,defend top-10 (refresh each quarter)
+mahali zanzibar hotel,hotels & stays,1,0,44.0,/hotels/mahali-zanzibar/,/hotels/mahali-zanzibar/,/hotels/mahali-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+maharaja boutique hotel,hotels & stays,1,0,62.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+maharaja boutique hotel zanzibar,hotels & stays,1,0,48.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+mail,other / informational,1,0,4.0,/hotels/unguja-lodge/,/hotels/unguja-lodge/,/hotels/unguja-lodge/,match,P3,defend top-10 (refresh each quarter)
+maisha nungwi,other / informational,1,0,39.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+maisha nungwi boutique hotel,hotels & stays,1,0,40.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+mala boutique hotel prices,hotels & stays,1,0,37.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+malaria a zanzibar,health & malaria (en),1,0,88.0,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P3,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+malaria risk in zanzibar,health & malaria (en),1,0,76.0,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P3,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+malaria tablets for zanzibar,health & malaria (en),1,0,55.0,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P3,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+malaria zanzibar risk,health & malaria (en),1,0,48.0,/blog/zanzibar-malaria-health-guide-2026/,/blog/zanzibar-malaria-health-guide-2026/,/blog/zanzibar-malaria-health-guide-2026/,match,P3,low visibility — content depth + internal links; review next cycle
+malindi guest house zanzibar,hotels & stays,1,0,39.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+mangrove lodge,hotels & stays,1,0,21.0,/hotels/mangrove-lodge/,/hotels/mangrove-lodge/,/hotels/mangrove-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+marafiki beach hotel & spa,hotels & stays,1,0,57.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+market stone town zanzibar,other / informational,1,0,59.0,/attractions/stone-town-food-market/,/attractions/stone-town-food-market/,/attractions/stone-town-food-market/,match,P3,low visibility — content depth + internal links; review next cycle
+maru maru hotel,hotels & stays,1,0,5.0,/hotels/maru-maru-hotel/,/hotels/maru-maru-hotel/,/hotels/maru-maru-hotel/,match,P3,defend top-10 (refresh each quarter)
+marumaruzanzibar,other / informational,1,0,57.0,/hotels/maru-maru-hotel/,/hotels/maru-maru-hotel/,/hotels/maru-maru-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+matemwe lodge hotel official website,hotels & stays,1,0,9.0,/hotels/matemwe-lodge/,/hotels/matemwe-lodge/,/hotels/matemwe-lodge/,match,P3,defend top-10 (refresh each quarter)
+matemwe lodge resort official website,hotels & stays,1,0,6.0,/hotels/matemwe-lodge/,/hotels/matemwe-lodge/,/hotels/matemwe-lodge/,match,P3,defend top-10 (refresh each quarter)
+matlai,other / informational,1,0,17.0,/hotels/matlai-boutique-hotel/,/hotels/matlai-boutique-hotel/,/hotels/matlai-boutique-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+matlai boutique hotel zanzibar,hotels & stays,1,0,50.0,/hotels/matlai-boutique-hotel/,/hotels/matlai-boutique-hotel/,/hotels/matlai-boutique-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+matlai boutique zanzibar,other / informational,1,0,46.0,/hotels/matlai-boutique-hotel/,/hotels/matlai-boutique-hotel/,/hotels/matlai-boutique-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+mayai ocean resort,hotels & stays,1,0,47.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+mbuzini zanzibar,other / informational,1,0,92.0,/,/,/,match,P3,low visibility — content depth + internal links; review next cycle
+medical insurance claims zanzibar,other / informational,1,0,45.0,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+melia hotel zanzibar,hotels & stays,1,0,49.0,/hotels/melia-zanzibar/,/hotels/melia-zanzibar/,/hotels/melia-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+menai conservation area,other / informational,1,0,1.0,/attractions/menai-bay-conservation/,/attractions/menai-bay-conservation/,/attractions/menai-bay-conservation/,match,P3,defend top-3 (refresh each quarter)
+mikumi safari from zanzibar,safaris & mainland tours,1,0,80.0,/safaris/mikumi-day-trip/,/safaris/mikumi-day-trip/,/safaris/mikumi-day-trip/,match,P3,low visibility — content depth + internal links; review next cycle
+milele villas zanzibar,hotels & stays,1,0,55.0,/hotels/milele-villas/,/hotels/milele-villas/,/hotels/milele-villas/,match,P3,low visibility — content depth + internal links; review next cycle
+miramont retreat zanzibar,hotels & stays,1,0,21.0,/hotels/miramont-retreat/,/hotels/miramont-retreat/,/hotels/miramont-retreat/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+miramont zanzibar,other / informational,1,0,19.0,/hotels/miramont-retreat/,/hotels/miramont-retreat/,/hotels/miramont-retreat/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+misali sunset beach resort,hotels & stays,1,0,13.0,/hotels/pemba-misali-sunset-beach/,/hotels/pemba-misali-sunset-beach/,/hotels/pemba-misali-sunset-beach/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+mizingani,other / informational,1,0,47.0,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+mizingani hotel zanzibar,hotels & stays,1,0,48.0,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+mizingani seafront hotel zanzibar town,hotels & stays,1,0,61.0,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+mizingani zanzibar,other / informational,1,0,50.0,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,/hotels/mizingani-seafront-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+mnana lodge zanzibar,hotels & stays,1,0,25.0,/hotels/mnana-beach-bungalows/,/hotels/mnana-beach-bungalows/,/hotels/mnana-beach-bungalows/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+mnemba atole,other / informational,1,0,46.0,/attractions/mnemba-atoll-divers/,/attractions/mnemba-atoll-divers/,/attractions/mnemba-atoll-divers/,match,P3,low visibility — content depth + internal links; review next cycle
+mnemba atoll snorkeling,other / informational,1,0,76.0,/tours/mnemba-snorkeling/,/tours/mnemba-snorkeling/,/tours/mnemba-snorkeling/,match,P3,low visibility — content depth + internal links; review next cycle
+mnemba island snorkeling,other / informational,1,0,85.0,/fr/tour/mnemba-snorkeling/,/fr/tour/mnemba-snorkeling/,/fr/tour/mnemba-snorkeling/,match,P3,low visibility — content depth + internal links; review next cycle
+moonshine boutique hotel zanzibar,hotels & stays,1,0,65.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+moonshine uroa boutique hotel,hotels & stays,1,0,63.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+moonshine uroa boutique hotel zanzibar,hotels & stays,1,0,81.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+mosquitoes in zanzibar,other / informational,1,0,57.0,/health-safety/,/health-safety/,/health-safety/,match,P3,low visibility — content depth + internal links; review next cycle
+motel lodge near me,hotels & stays,1,0,10.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+my blue hotel zanzibar,hotels & stays,1,0,24.0,/hotels/my-blue-hotel/,/hotels/my-blue-hotel/,/hotels/my-blue-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+nakupenda sandbank,nakupenda sandbank,1,0,63.0,/attractions/nakupenda-sandbank/,/attractions/nakupenda-sandbank/,/attractions/nakupenda-sandbank/,match,P3,low visibility — content depth + internal links; review next cycle
+nauli ya boti dar to zanzibar 2026,other / informational,1,0,9.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,defend top-10 (refresh each quarter)
+new teddy's on the beach,other / informational,1,0,27.0,/hotels/new-teddys-on-the-beach/,/hotels/new-teddys-on-the-beach/,/hotels/new-teddys-on-the-beach/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+ngalawa hotel,hotels & stays,1,0,58.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+ngalawa hotel & resort,hotels & stays,1,0,53.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+nungwi africa,other / informational,1,0,90.0,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+nungwi beach zanzibar,other / informational,1,0,69.0,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+nungwi getaway,other / informational,1,0,83.0,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+nungwi house,other / informational,1,0,16.0,/hotels/nungwi-house/,/hotels/nungwi-house/,/hotels/nungwi-house/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+nungwi sansibar,other / informational,1,0,83.0,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+nungwi seaclub royal zanzibar beach resort,hotels & stays,1,0,30.0,/hotels/royal-zanzibar-beach-resort/,/hotels/royal-zanzibar-beach-resort/,/hotels/royal-zanzibar-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+nyota beach bungalows zanzibar,hotels & stays,1,0,66.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+ocean diving zanzibar,other / informational,1,0,85.0,/attractions/one-ocean-dive-centre/,/attractions/one-ocean-dive-centre/,/attractions/one-ocean-dive-centre/,match,P3,low visibility — content depth + internal links; review next cycle
+offline wine garden jambiani,other / informational,1,0,65.0,/areas/jambiani/,/areas/jambiani/,/areas/jambiani/,match,P3,low visibility — content depth + internal links; review next cycle
+oxygen hotel zanzibar,hotels & stays,1,0,66.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+oxygen paje menu,other / informational,1,0,12.0,/hotels/oxygen-paje/,/hotels/oxygen-paje/,/hotels/oxygen-paje/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+oxygen zanzibar,other / informational,1,0,14.0,/hotels/oxygen-paje/,/hotels/oxygen-paje/,/hotels/oxygen-paje/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+očkování zanzibar,other / informational,1,0,83.0,/health-safety/,/health-safety/,/health-safety/,match,P3,low visibility — content depth + internal links; review next cycle
+paje,other / informational,1,0,72.0,/areas/paje/,/areas/paje/,/areas/paje/,match,P3,low visibility — content depth + internal links; review next cycle
+passion boutique hotel,hotels & stays,1,0,11.0,/hotels/passion-boutique-hotel/,/hotels/passion-boutique-hotel/,/hotels/passion-boutique-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+peace and color zanzibar,other / informational,1,0,69.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+pemba,other / informational,1,0,4.0,/attractions/dive-360-pemba-ltd/,/attractions/dive-360-pemba-ltd/,/attractions/dive-360-pemba-ltd/,match,P3,defend top-10 (refresh each quarter)
+pemba airport zanzibar,other / informational,1,0,15.0,/blog/,/blog/,/blog/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+pemba and zanzibar,other / informational,1,0,69.0,/blog/zanzibar-vs-pemba-vs-mafia/,/blog/zanzibar-vs-pemba-vs-mafia/,/blog/zanzibar-vs-pemba-vs-mafia/,match,P3,low visibility — content depth + internal links; review next cycle
+pemba island manta resort,hotels & stays,1,0,65.0,/hotels/the-manta-resort/,/hotels/the-manta-resort/,/hotels/the-manta-resort/,match,P3,low visibility — content depth + internal links; review next cycle
+pemba zanzibar hotels,hotels & stays,1,0,29.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+places to stay zanzibar,other / informational,1,0,80.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+poa poa bungalows,hotels & stays,1,0,44.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+pongwe beach hotel zanzibar,hotels & stays,1,0,6.0,/hotels/pongwe-beach-hotel/,/hotels/pongwe-beach-hotel/,/hotels/pongwe-beach-hotel/,match,P3,defend top-10 (refresh each quarter)
+posto bella resort,hotels & stays,1,0,46.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+primäre gesundheitsversorgung sansibar,health & malaria (de),1,0,57.0,/health-safety/,/health-safety/,/de/gesundheit-sicherheit/,mismatch,P3,repoint: Google shows /health-safety/ -> target /de/gesundheit-sicherheit/
+princess salme inn zanzibar,other / informational,1,0,48.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+promised land kizimkazi,other / informational,1,0,26.0,/hotels/promised-land-lodge/,/hotels/promised-land-lodge/,/hotels/promised-land-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+promised land lodge,hotels & stays,1,0,11.0,/hotels/promised-land-lodge/,/hotels/promised-land-lodge/,/hotels/promised-land-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+rafiki hotel nungwi beach,hotels & stays,1,0,52.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+rain season in zanzibar,other / informational,1,0,41.0,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,match,P3,low visibility — content depth + internal links; review next cycle
+rain zanzibar,other / informational,1,0,44.0,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,match,P3,low visibility — content depth + internal links; review next cycle
+red monkey beach lodge zanzibar,hotels & stays,1,0,43.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+rent a car pwani mchangani,self-drive & car rental,1,0,96.0,/self-drive/,/self-drive/,/self-drive/,match,P3,low visibility — content depth + internal links; review next cycle
+rimborso assicurazione medica zanzibar,other / informational,1,0,99.0,/it/assicurazione-obbligatoria-zanzibar/,/it/assicurazione-obbligatoria-zanzibar/,/it/assicurazione-obbligatoria-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+rio zanzibar,other / informational,1,0,18.0,/hotels/riu-palace-zanzibar/,/hotels/riu-palace-zanzibar/,/hotels/riu-palace-zanzibar/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+royal zanzibar,other / informational,1,0,49.0,/hotels/royal-zanzibar-beach-resort/,/hotels/royal-zanzibar-beach-resort/,/hotels/royal-zanzibar-beach-resort/,match,P3,low visibility — content depth + internal links; review next cycle
+royal zanzibar beach resort,hotels & stays,1,0,21.0,/hotels/royal-zanzibar-beach-resort/,/hotels/royal-zanzibar-beach-resort/,/hotels/royal-zanzibar-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+rumaisa hotel zanzibar,hotels & stays,1,0,7.0,/hotels/rumaisa-hotel/,/hotels/rumaisa-hotel/,/hotels/rumaisa-hotel/,match,P3,defend top-10 (refresh each quarter)
+sahari hotel zanzibar,hotels & stays,1,0,47.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+sailung hotel contact number,hotels & stays,1,0,70.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+samaki lodge,hotels & stays,1,0,58.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+samaki lodge zanzibar,hotels & stays,1,0,52.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+samawa living,other / informational,1,0,61.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+samawa living zanzibar,other / informational,1,0,45.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+sand and sunset hotel jgm,hotels & stays,1,0,46.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+sandies baobab beach zanzibar,other / informational,1,0,21.0,/hotels/sandies-baobab-beach-zanzibar/,/hotels/sandies-baobab-beach-zanzibar/,/hotels/sandies-baobab-beach-zanzibar/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+sandies baobab zanzibar,other / informational,1,0,8.0,/hotels/sandies-baobab-beach-zanzibar/,/hotels/sandies-baobab-beach-zanzibar/,/hotels/sandies-baobab-beach-zanzibar/,match,P3,defend top-10 (refresh each quarter)
+sansi kae beach resort,hotels & stays,1,0,72.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+sansibar malaria risiko,health & malaria (de),1,0,30.0,/health-safety/,/health-safety/,/de/gesundheit-sicherheit/,mismatch,P3,repoint: Google shows /health-safety/ -> target /de/gesundheit-sicherheit/
+sansibar und malaria,health & malaria (de) (localized),1,0,84.0,/de/gesundheit-sicherheit/,/de/gesundheit-sicherheit/,/de/gesundheit-sicherheit/,match,P3,low visibility — content depth + internal links; review next cycle
+sazani beach lodge,hotels & stays,1,0,68.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+sazani beach lodge and tidal lounge,hotels & stays,1,0,70.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+scuba diving zanzibar,other / informational,1,0,59.0,/attractions/scuba-do-zanzibar/,/attractions/scuba-do-zanzibar/,/attractions/scuba-do-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+scuba fish zanzibar,other / informational,1,0,9.0,/attractions/scubafish-zanzibar/,/attractions/scubafish-zanzibar/,/attractions/scubafish-zanzibar/,match,P3,defend top-10 (refresh each quarter)
+scuba zanzibar,other / informational,1,0,69.0,/attractions/scuba-do-zanzibar/,/attractions/scuba-do-zanzibar/,/attractions/scuba-do-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+scubafish,other / informational,1,0,62.0,/attractions/scubafish-zanzibar/,/attractions/scubafish-zanzibar/,/attractions/scubafish-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+sea cliff resort & spa,hotels & stays,1,0,6.0,/hotels/sea-cliff-resort-spa/,/hotels/sea-cliff-resort-spa/,/hotels/sea-cliff-resort-spa/,match,P3,defend top-10 (refresh each quarter)
+sea cliff resort spa mangapwani,hotels & stays,1,0,15.0,/hotels/sea-cliff-resort-spa/,/hotels/sea-cliff-resort-spa/,/hotels/sea-cliff-resort-spa/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+seaview lodge zanzibar,hotels & stays,1,0,31.0,/hotels/sea-view-lodge/,/hotels/sea-view-lodge/,/hotels/sea-view-lodge/,match,P3,low visibility — content depth + internal links; review next cycle
+seaweed center,other / informational,1,0,10.0,/attractions/seaweed-center-paje/,/attractions/seaweed-center-paje/,/attractions/seaweed-center-paje/,match,P3,defend top-10 (refresh each quarter)
+seguro viaje zanzibar,other / informational,1,0,100.0,/es/seguro-obligatorio-zanzibar/,/es/seguro-obligatorio-zanzibar/,/es/seguro-obligatorio-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+seles bungalows zanzibar,hotels & stays,1,0,47.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+sengiari teolo,other / informational,1,0,35.0,/hotels/the-zanzibari/,/hotels/the-zanzibari/,/hotels/the-zanzibari/,match,P3,low visibility — content depth + internal links; review next cycle
+seyyida hotel,hotels & stays,1,0,52.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+seyyida hotel and spa,hotels & stays,1,0,60.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+seyyida hotel stone town,hotels & stays,1,0,42.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+shaba boutique hotel stone town,hotels & stays,1,0,44.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+shamba lodge nungwi,hotels & stays,1,0,67.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+shangani hotel stone town,hotels & stays,1,0,63.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+shangani hotel zanzibar,hotels & stays,1,0,62.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+shooting star boutique hotel zanzibar,hotels & stays,1,0,9.0,/hotels/shooting-star-lodge/,/hotels/shooting-star-lodge/,/hotels/shooting-star-lodge/,match,P3,defend top-10 (refresh each quarter)
+shooting star lodge,hotels & stays,1,0,9.0,/hotels/shooting-star-lodge/,/hotels/shooting-star-lodge/,/hotels/shooting-star-lodge/,match,P3,defend top-10 (refresh each quarter)
+siri beach lodge,hotels & stays,1,0,20.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+smiles beach hotel nungwi zanzibar,hotels & stays,1,0,52.0,/hotels/smiles-beach-hotel/,/hotels/smiles-beach-hotel/,/hotels/smiles-beach-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+smiles beach hotel zanzibar,hotels & stays,1,0,63.0,/hotels/smiles-beach-hotel/,/hotels/smiles-beach-hotel/,/hotels/smiles-beach-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+sofia sea view zanzibar,other / informational,1,0,54.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+spanish dancer diving,other / informational,1,0,24.0,/attractions/spanish-dancer-kendwa/,/attractions/spanish-dancer-kendwa/,/attractions/spanish-dancer-kendwa/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+spice and,other / informational,1,0,6.0,/,/,/,match,P3,defend top-10 (refresh each quarter)
+spice farms,spice tours,1,0,8.0,/spice-farm-cultural/,/tours/spice-farm/,/tours/spice-farm/,redirect,P2,redirect normalized -> /tours/spice-farm/ (request indexing)
+spice sailing charters,other / informational,1,0,5.0,/,/,/,match,P3,defend top-10 (refresh each quarter)
+spicy sailing near me,other / informational,1,0,9.0,/,/,/,match,P3,defend top-10 (refresh each quarter)
+stone food market,other / informational,1,0,21.0,/attractions/stone-town-food-market/,/attractions/stone-town-food-market/,/attractions/stone-town-food-market/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+stone town africa,other / informational,1,0,72.0,/areas/stone-town/,/areas/stone-town/,/areas/stone-town/,match,P3,low visibility — content depth + internal links; review next cycle
+stone town hotel zanzibar,hotels & stays,1,0,72.0,/areas/stone-town/,/areas/stone-town/,/hotels/,mismatch,P3,repoint: Google shows /areas/stone-town/ -> target /hotels/
+stone town tour,stone town walking tour,1,0,75.0,/tours/stone-town-walking-tour/,/tours/stone-town-walking-tour/,/tours/stone-town-walking-tour/,match,P3,low visibility — content depth + internal links; review next cycle
+sultan sands,other / informational,1,0,12.0,/hotels/sultan-sands-island-resort/,/hotels/sultan-sands-island-resort/,/hotels/sultan-sands-island-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+sunshine marine lodge matemwe,hotels & stays,1,0,11.0,/hotels/sunshine-marine-lodge/,/hotels/sunshine-marine-lodge/,/hotels/sunshine-marine-lodge/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+swahili divers pemba,other / informational,1,0,40.0,/attractions/swahili-divers/,/attractions/swahili-divers/,/attractions/swahili-divers/,match,P3,low visibility — content depth + internal links; review next cycle
+swahili house,other / informational,1,0,16.0,/hotels/the-swahili-house/,/hotels/the-swahili-house/,/hotels/the-swahili-house/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+swiss belhotel zanzibar,hotels & stays,1,0,73.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+tailor made holidays spice islands tanzanian coast,other / informational,1,0,18.0,/custom-itinerary/,/custom-itinerary/,/custom-itinerary/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+tanzania mainland safaris from zanzibar,safaris & mainland tours,1,0,59.0,/blog/safari-from-zanzibar-guide/,/blog/safari-from-zanzibar-guide/,/blog/safari-from-zanzibar-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+taxi from zanzibar airport to stone town,airport route transfers,1,0,99.0,/transfers/airport-to-stone-town/,/transfers/airport-to-stone-town/,/transfers/airport-to-stone-town/,match,P3,low visibility — content depth + internal links; review next cycle
+ten to ten stone town,other / informational,1,0,25.0,/hotels/ten-to-ten-stone-town/,/hotels/ten-to-ten-stone-town/,/hotels/ten-to-ten-stone-town/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+the africa house hotel,hotels & stays,1,0,18.0,/hotels/africa-house-hotel/,/hotels/africa-house-hotel/,/hotels/africa-house-hotel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+the house of wonders was built as a what,other / informational,1,0,74.0,/attractions/house-of-wonders/,/attractions/house-of-wonders/,/attractions/house-of-wonders/,match,P3,low visibility — content depth + internal links; review next cycle
+the island pongwe lodge photos,hotels & stays,1,0,45.0,/hotels/the-island-pongwe-lodge/,/hotels/the-island-pongwe-lodge/,/hotels/the-island-pongwe-lodge/,match,P3,low visibility — content depth + internal links; review next cycle
+the island stone town hotel,hotels & stays,1,0,11.0,/hotels/the-island-stonetown/,/hotels/the-island-stonetown/,/hotels/the-island-stonetown/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+the island town hotel zanzibar,hotels & stays,1,0,28.0,/hotels/the-island-stonetown/,/hotels/the-island-stonetown/,/hotels/the-island-stonetown/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+the one zanzibar,other / informational,1,0,62.0,/hotels/the-one-resort-zanzibar/,/hotels/the-one-resort-zanzibar/,/hotels/the-one-resort-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+the rock pingwe,other / informational,1,0,18.0,/attractions/the-rock-restaurant/,/attractions/the-rock-restaurant/,/attractions/the-rock-restaurant/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+the seyyida,other / informational,1,0,50.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+the seyyida hotel & spa,hotels & stays,1,0,53.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+the seyyida hotel and spa zanzibar,hotels & stays,1,0,45.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+tribu zanzibar,other / informational,1,0,1.0,/tribes-culture/,/tribes-culture/,/tribes-culture/,match,P3,defend top-3 (refresh each quarter)
+tui blue zanzibar,other / informational,1,0,9.0,/hotels/tui-blue-bahari-zanzibar/,/hotels/tui-blue-bahari-zanzibar/,/hotels/tui-blue-bahari-zanzibar/,match,P3,defend top-10 (refresh each quarter)
+tui resort zanzibar,hotels & stays,1,0,40.0,/hotels/tui-blue-bahari-zanzibar/,/hotels/tui-blue-bahari-zanzibar/,/hotels/tui-blue-bahari-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+tulia zanzibar booking,other / informational,1,0,28.0,/hotels/tulia-zanzibar-unique-beach-resort/,/hotels/tulia-zanzibar-unique-beach-resort/,/hotels/tulia-zanzibar-unique-beach-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+ubezpieczenie turystyczne zanzibar,other / informational,1,0,48.0,/pl/obowiazkowe-ubezpieczenie-zanzibar/,/pl/obowiazkowe-ubezpieczenie-zanzibar/,/pl/obowiazkowe-ubezpieczenie-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+umziki lodge,hotels & stays,1,0,35.0,/hotels/unguja-lodge/,/hotels/unguja-lodge/,/hotels/unguja-lodge/,match,P3,low visibility — content depth + internal links; review next cycle
+unguja hotels,hotels & stays,1,0,26.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+unguja lodge tanzania,hotels & stays,1,0,10.0,/hotels/unguja-lodge/,/hotels/unguja-lodge/,/hotels/unguja-lodge/,match,P3,defend top-10 (refresh each quarter)
+upendo house - stone town,other / informational,1,0,14.0,/hotels/upendo-house-stone-town/,/hotels/upendo-house-stone-town/,/hotels/upendo-house-stone-town/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+upendo house stone town,other / informational,1,0,20.0,/hotels/upendo-house-stone-town/,/hotels/upendo-house-stone-town/,/hotels/upendo-house-stone-town/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+vaccinaties voor zanzibar,health & safety (localized),1,0,90.0,/nl/gezondheid-veiligheid/,/nl/gezondheid-veiligheid/,/nl/gezondheid-veiligheid/,match,P3,low visibility — content depth + internal links; review next cycle
+vanilla house zanzibar,other / informational,1,0,58.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+veiligheid zanzibar,other / informational,1,0,36.0,/nl/gezondheid-veiligheid/,/nl/gezondheid-veiligheid/,/nl/gezondheid-veiligheid/,match,P3,low visibility — content depth + internal links; review next cycle
+villa bluu zanzibar,hotels & stays,1,0,38.0,/hotels/villa-bluu/,/hotels/villa-bluu/,/hotels/villa-bluu/,match,P3,low visibility — content depth + internal links; review next cycle
+villa kiva boutique hotel zanzibar,hotels & stays,1,0,40.0,/hotels/villa-kiva-boutique-hotel/,/hotels/villa-kiva-boutique-hotel/,/hotels/villa-kiva-boutique-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+villa kiva zanzibar,hotels & stays,1,0,59.0,/hotels/villa-kiva-boutique-hotel/,/hotels/villa-kiva-boutique-hotel/,/hotels/villa-kiva-boutique-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+visa on arrival zanzibar,visa & entry,1,0,69.0,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+visas for zanzibar,visa & entry,1,0,100.0,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+visit zanzibar go tz insurance,other / informational,1,0,68.0,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+visit zanzibar zic,zic & insurance,1,0,88.0,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+warere town house,other / informational,1,0,21.0,/hotels/warere-town-house/,/hotels/warere-town-house/,/hotels/warere-town-house/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+what is there to do,other / informational,1,0,10.0,/tours/spice-farm/,/tours/spice-farm/,/tours/spice-farm/,match,P3,defend top-10 (refresh each quarter)
+what to do in zanzibar,other / informational,1,0,28.0,/family-travel/,/family-travel/,/family-travel/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+white sands zanzibar,other / informational,1,0,2.0,/hotels/zanzibar-white-sand-luxury-villas/,/hotels/zanzibar-white-sand-luxury-villas/,/hotels/zanzibar-white-sand-luxury-villas/,match,P3,defend top-3 (refresh each quarter)
+www.secondastellazanzibar.com,other / informational,1,0,41.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+yes,other / informational,1,0,23.0,/transfers/airport-to-nungwi/,/transfers/airport-to-nungwi/,/transfers/airport-to-nungwi/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanoceanique hotel,hotels & stays,1,0,59.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzi language,other / informational,1,0,64.0,/blog/swahili-phrasebook-zanzibar/,/blog/swahili-phrasebook-zanzibar/,/blog/swahili-phrasebook-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzi soul luxury boutique hotel,hotels & stays,1,0,49.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar,other / informational,1,0,10.0,/nl/zanzibar-reisgids/,/nl/zanzibar-reisgids/,/nl/zanzibar-reisgids/,match,P3,defend top-10 (refresh each quarter)
+zanzibar - nungwi,other / informational,1,0,86.0,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar a dicembre,other / informational,1,0,44.0,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar airport taxi,airport transfer,1,0,59.0,/zanzibar-airport-transfer/,/zanzibar-airport-transfer/,/zanzibar-airport-transfer/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar airport taxi price,airport transfer,1,0,7.0,/zanzibar-airport-transfer/,/zanzibar-airport-transfer/,/zanzibar-airport-transfer/,match,P3,defend top-10 (refresh each quarter)
+zanzibar and pemba islands,other / informational,1,0,85.0,/blog/zanzibar-vs-pemba-vs-mafia/,/blog/zanzibar-vs-pemba-vs-mafia/,/blog/zanzibar-vs-pemba-vs-mafia/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar andria,other / informational,1,0,86.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar assurance,zic & insurance (localized),1,0,83.0,/fr/assurance-obligatoire-zanzibar/,/fr/assurance-obligatoire-zanzibar/,/fr/assurance-obligatoire-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar bandas boutique hotel,hotels & stays,1,0,61.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar baobab,other / informational,1,0,67.0,/hotels/sandies-baobab-beach-zanzibar/,/hotels/sandies-baobab-beach-zanzibar/,/hotels/sandies-baobab-beach-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar canary hotel and spa,hotels & stays,1,0,50.0,/hotels/canary-nungwi-hotel-spa/,/hotels/canary-nungwi-hotel-spa/,/hotels/canary-nungwi-hotel-spa/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar caves,other / informational,1,0,56.0,/attractions/kuza-cave/,/attractions/kuza-cave/,/attractions/kuza-cave/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar coffee house hotel,hotels & stays,1,0,6.0,/hotels/zanzibar-coffee-house/,/hotels/zanzibar-coffee-house/,/hotels/zanzibar-coffee-house/,match,P3,defend top-10 (refresh each quarter)
+zanzibar december weather,other / informational,1,0,88.0,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar dolphin tour kizimkazi,other / informational,1,0,23.0,/tours/kizimkazi-dolphin-tour/,/tours/kizimkazi-dolphin-tour/,/tours/kizimkazi-dolphin-tour/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar e malaria,health & malaria (en),1,0,81.0,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P3,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+zanzibar e visa application,visa & entry,1,0,96.0,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+zanzibar east coast hotels,hotels & stays,1,0,68.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar en décembre,other / informational,1,0,46.0,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar en malaria,health & malaria (en),1,0,60.0,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P3,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+zanzibar ferry schedule,other / informational,1,0,16.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar ferry to dar es salaam,other / informational,1,0,30.0,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,/blog/dar-es-salaam-to-zanzibar-ferry-guide/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar fire hotels,hotels & stays,1,0,15.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar food market,other / informational,1,0,57.0,/attractions/stone-town-food-market/,/attractions/stone-town-food-market/,/attractions/stone-town-food-market/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar guide,other / informational,1,0,91.0,/travel-guide/,/travel-guide/,/travel-guide/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar health,health & safety,1,0,71.0,/health-safety/,/health-safety/,/health-safety/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar holidays december 2026,other / informational,1,0,83.0,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar honeymoon pakcages,other / informational,1,0,86.0,/honeymoon-packages/,/honeymoon-packages/,/honeymoon-packages/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar hotel cats,hotels & stays,1,0,88.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar hotel price,hotels & stays,1,0,42.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar hotel rates,hotels & stays,1,0,69.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar hotels prices,hotels & stays,1,0,68.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar in december,other / informational,1,0,68.0,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar inn flatanger,other / informational,1,0,74.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar kite,other / informational,1,0,69.0,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar kitesurf,other / informational,1,0,1.0,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,/attractions/kite-centre-zanzibar/,match,P3,defend top-3 (refresh each quarter)
+zanzibar language,other / informational,1,0,65.0,/blog/swahili-phrasebook-zanzibar/,/blog/swahili-phrasebook-zanzibar/,/blog/swahili-phrasebook-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar lodges prices,hotels & stays,1,0,62.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zanzibar malaria risk,health & malaria (en),1,0,71.0,/health-safety/,/health-safety/,/blog/zanzibar-malaria-health-guide-2026/,consolidate,P3,consolidate: hub /health-safety/ -> guide /blog/zanzibar-malaria-health-guide-2026/ (link + trim overlap)
+zanzibar malaria risk 2026,health & malaria (en),1,0,68.0,/blog/zanzibar-malaria-health-guide-2026/,/blog/zanzibar-malaria-health-guide-2026/,/blog/zanzibar-malaria-health-guide-2026/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar malaria risk map,health & malaria (en),1,0,38.0,/blog/zanzibar-malaria-health-guide-2026/,/blog/zanzibar-malaria-health-guide-2026/,/blog/zanzibar-malaria-health-guide-2026/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar mosquitoes,other / informational,1,0,62.0,/health-safety/,/health-safety/,/health-safety/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar my blue hotel,hotels & stays,1,0,51.0,/hotels/my-blue-hotel/,/hotels/my-blue-hotel/,/hotels/my-blue-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar rainy season 2026,other / informational,1,0,1.0,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,/blog/zanzibar-in-rainy-season/,match,P3,defend top-3 (refresh each quarter)
+zanzibar sandbank,nakupenda sandbank,1,0,90.0,/attractions/nakupenda-sandbank/,/attractions/nakupenda-sandbank/,/attractions/nakupenda-sandbank/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar sea life,other / informational,1,0,60.0,/attractions/,/attractions/,/attractions/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar sea walk price,other / informational,1,0,84.0,/tours/,/tours/,/tours/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar spice,other / informational,1,0,17.0,/fr/tour/spice-farm/,/fr/tour/spice-farm/,/fr/tour/spice-farm/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar spice nest house,other / informational,1,0,69.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar star,other / informational,1,0,28.0,/hotels/zanzibar-star-resort/,/hotels/zanzibar-star-resort/,/hotels/zanzibar-star-resort/,match,P3,optimize for page 2 -> 1 (title/FAQ/internal links)
+zanzibar star resort nungwi,hotels & stays,1,0,6.0,/hotels/zanzibar-star-resort/,/hotels/zanzibar-star-resort/,/hotels/zanzibar-star-resort/,match,P3,defend top-10 (refresh each quarter)
+zanzibar stone town tour,stone town walking tour,1,0,49.0,/tours/stone-town-walking-tour/,/tours/stone-town-walking-tour/,/tours/stone-town-walking-tour/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar transfers from airport,airport transfer,1,0,36.0,/blog/zanzibar-airport-transfer-guide/,/blog/zanzibar-airport-transfer-cost-2026/,/zanzibar-airport-transfer/,mismatch,P3,repoint: Google shows /blog/zanzibar-airport-transfer-guide/ -> target /zanzibar-airport-transfer/
+zanzibar travel insurance for us citizens,zic & insurance,1,0,79.0,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar villa kiva,hotels & stays,1,0,49.0,/hotels/villa-kiva-boutique-hotel/,/hotels/villa-kiva-boutique-hotel/,/hotels/villa-kiva-boutique-hotel/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar visa on arrival,visa & entry,1,0,74.0,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+zanzibar visas,visa & entry,1,0,74.0,/blog/zanzibar-visa-guide-2025/,/blog/zanzibar-visa-guide-2026/,/blog/zanzibar-visa-guide-2026/,redirect,P2,redirect normalized -> /blog/zanzibar-visa-guide-2026/ (request indexing)
+zanzibar weer december,other / informational,1,0,94.0,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,/blog/zanzibar-in-december/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar white sand luxury villas & spa villa rental official website,hotels & stays,1,0,7.0,/hotels/zanzibar-white-sand-luxury-villas/,/hotels/zanzibar-white-sand-luxury-villas/,/hotels/zanzibar-white-sand-luxury-villas/,match,P3,defend top-10 (refresh each quarter)
+zanzibar zika,other / informational,1,0,67.0,/health-safety/,/health-safety/,/health-safety/,match,P3,low visibility — content depth + internal links; review next cycle
+zanzibar zika virus,other / informational,1,0,77.0,/health-safety/,/health-safety/,/health-safety/,match,P3,low visibility — content depth + internal links; review next cycle
+zanziblue waves prices,other / informational,1,0,48.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+zar hotel spa,hotels & stays,1,0,78.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+zawadi hotel,hotels & stays,1,0,59.0,/hotels/zawadi-hotel-zanzibar/,/hotels/zawadi-hotel-zanzibar/,/hotels/zawadi-hotel-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+zic,zic & insurance,1,0,50.0,/pl/obowiazkowe-ubezpieczenie-zanzibar/,/pl/obowiazkowe-ubezpieczenie-zanzibar/,/pl/obowiazkowe-ubezpieczenie-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+zic tanzania,zic & insurance,1,0,66.0,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+zic versicherung sansibar,zic & insurance,1,0,70.0,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,/blog/zanzibar-mandatory-insurance/,match,P3,low visibility — content depth + internal links; review next cycle
+zic страховка занзибар,zic & insurance,1,0,40.0,/ru/strakhovka-zanzibar/,/ru/strakhovka-zanzibar/,/ru/strakhovka-zanzibar/,match,P3,low visibility — content depth + internal links; review next cycle
+zika virus zanzibar,other / informational,1,0,77.0,/health-safety/,/health-safety/,/health-safety/,match,P3,low visibility — content depth + internal links; review next cycle
+zlife stone town,other / informational,1,0,76.0,/hotels/,/hotels/,/hotels/,match,P3,low visibility — content depth + internal links; review next cycle
+נונגווי,other / informational,1,0,82.0,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+נונגווי זנזיבר,other / informational,1,0,84.0,/areas/nungwi/,/areas/nungwi/,/areas/nungwi/,match,P3,low visibility — content depth + internal links; review next cycle
+סטון טאון,other / informational,1,0,79.0,/areas/stone-town/,/areas/stone-town/,/areas/stone-town/,match,P3,low visibility — content depth + internal links; review next cycle
+ارت zanzibar,other / informational,1,0,10.0,/hotels/art-hotel-zanzibar/,/hotels/art-hotel-zanzibar/,/hotels/art-hotel-zanzibar/,match,P3,defend top-10 (refresh each quarter)
+فنادق تنزانيا,hotels & stays,1,0,50.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+فنادق في تنزانيا,hotels & stays,1,0,49.0,/hotels/,/hotels/,/hotels/,gap-no-property-page,P3,no dedicated property page (Tier-3 noindex policy) — hub is target; monitor
+桑給巴爾單程自駕租車,other / informational,1,0,88.0,/self-drive/,/self-drive/,/self-drive/,match,P3,low visibility — content depth + internal links; review next cycle
