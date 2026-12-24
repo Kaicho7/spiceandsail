@@ -34,6 +34,53 @@ alternate_nl: "https://spiceandsail.com/nl/"
         <a href="/tours/" class="btn btn-primary btn-lg">{{ "nav_all_tours" | t(lang) }}</a>
         <a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">{{ "btn_whatsapp_book" | t(lang) }}</a>
       </div>
+      <div class="hero-quote reveal delay-4">
+        <div class="quote-head">
+          <h2>Get a fast quote</h2>
+          <p>Tell us a little — we reply within 2 hours on WhatsApp with a confirmed, published rate.</p>
+        </div>
+        <form id="sns-quote-form" class="quote-form" novalidate>
+          <div class="quote-grid">
+            <label class="quote-field"><span>Name</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Alex">
+            </label>
+            <label class="quote-field"><span>WhatsApp number (required)</span>
+              <input type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+255 7xx xxx xxx">
+            </label>
+            <label class="quote-field"><span>Travel date</span>
+              <input type="date" name="travel_dates">
+            </label>
+            <label class="quote-field"><span>Guests</span>
+              <select name="group_size">
+                <option value="1-2">1–2 guests</option>
+                <option value="3-4">3–4 guests</option>
+                <option value="5-6">5–6 guests</option>
+                <option value="7+">7+ guests</option>
+              </select>
+            </label>
+            <label class="quote-field quote-wide"><span>I'm interested in</span>
+              <select name="interests">
+                <option value="">Any tour / transfer</option>
+                <option>Safari Blue dhow day</option>
+                <option>Mnemba snorkelling</option>
+                <option>Stone Town walking tour</option>
+                <option>Airport transfer</option>
+                <option>Multi-day package</option>
+                <option>Fly-in safari (Mikumi / Serengeti)</option>
+              </select>
+            </label>
+          </div>
+          <div class="quote-foot">
+            <label class="quote-consent"><input type="checkbox" name="consent_contact" value="on" checked>
+              <span>Yes, Spice &amp; Sail may contact me on WhatsApp about this quote.</span>
+            </label>
+            <div class="quote-actions">
+              <button type="submit" class="btn btn-primary">Send my quote request</button>
+              <p class="quote-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </form>
+      </div>
       <p class="reveal delay-4" style="margin:0 0 var(--space-4);"><a href="/travel-guide/">New to Zanzibar? Start with our travel <span class="sns-nowrap">guide →</span></a></p>
       <div class="hero-trust reveal delay-5">
         <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>Mbuzini, Zanzibar Based</div>
@@ -766,4 +813,5 @@ alternate_nl: "https://spiceandsail.com/nl/"
 </main>
 
 <script src="/js/sns-search.js?v={{ assetVersion }}" defer></script>
+<script src="/js/sns-quote.js?v={{ assetVersion }}" defer></script>
 {% include "footer.njk" %}

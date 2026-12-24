@@ -2153,3 +2153,77 @@ section[style*="color: #fff" i] h2,section[style*="color:#fff" i] h2,section[sty
 @media (prefers-reduced-motion: reduce) {
   .sns-search-box { transition: none; }
 }
+
+/* ============ Header trust strip ============ */
+.header-trust {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  padding: 0.45rem 1.5rem;
+  background: var(--dct-navy);
+  color: var(--dct-ivory);
+  font-size: 0.82rem;
+}
+.header-trust .trust-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--dct-gold);
+}
+.header-trust .trust-link {
+  color: var(--dct-ivory);
+  text-decoration: none;
+  font-weight: 600;
+}
+.header-trust .trust-link:hover { text-decoration: underline; }
+.header-trust .trust-sep { opacity: 0.55; }
+.header-trust .trust-count { opacity: 0.9; }
+@media (max-width: 640px) {
+  .header-trust { padding: 0.4rem 1rem; font-size: 0.76rem; }
+}
+
+/* ============ Homepage quote form ============ */
+.hero-quote {
+  margin: 1.5rem 0 0.25rem;
+  max-width: 620px;
+  background: var(--dct-white);
+  border: 1px solid var(--dct-border);
+  border-radius: 18px;
+  padding: 1.1rem 1.25rem 1.25rem;
+  box-shadow: 0 12px 32px rgba(12, 26, 36, 0.10);
+}
+.quote-head h2 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+.quote-head p { margin: 0 0 0.9rem; font-size: 0.88rem; color: var(--dct-text-muted); }
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.7rem;
+}
+.quote-field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; font-weight: 600; color: var(--dct-text); }
+.quote-field input, .quote-field select {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--dct-border);
+  border-radius: 10px;
+  background: var(--dct-white);
+  color: var(--dct-text);
+}
+.quote-field input:focus, .quote-field select:focus {
+  outline: none;
+  border-color: var(--dct-ocean);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dct-ocean) 18%, transparent);
+}
+.quote-wide { grid-column: 1 / -1; }
+.quote-foot {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.9rem;
+  justify-content: space-between;
+}
+.quote-consent { display: flex; gap: 0.45rem; align-items: flex-start; font-size: 0.8rem; color: var(--dct-text-muted); max-width: 320px; }
+.quote-consent input { margin-top: 0.15rem; }
+.quote-actions { display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-end; }
+.quote-status { margin: 0; font-size: 0.82rem; color: var(--dct-palm); }
+.quote-status.is-error { color: var(--dct-spice-dark); }
