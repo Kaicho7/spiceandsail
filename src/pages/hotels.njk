@@ -407,12 +407,12 @@ preload_image: "__resp/beach-front-hotel-palm-trees-people-768.webp"
           "addressRegion": "Zanzibar",
           "addressCountry": "TZ"
         },
-        "priceRange": "$${{ rates.fromRate }}–${{ rates.fromRate * 4 }}",
+        "priceRange": "${{ rates.fromRate }}–${{ rates.fromRate * 4 }}",
         "makesOffer": {
           "@type": "Offer",
           "price": {{ rates.fromRate }},
           "priceCurrency": "USD",
-          "url": "{{ site.url | default('https://spiceandsail.com') }}/hotels/{{ hotel.pageSlug }}/"
+          "url": "{{ site.url | default('https://spiceandsail.com') }}/hotels/{{ hotel.pageSlug or hotel.slug }}/"
         }
       }
       {%- endif -%}
