@@ -2227,3 +2227,21 @@ section[style*="color: #fff" i] h2,section[style*="color:#fff" i] h2,section[sty
 .quote-actions { display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-end; }
 .quote-status { margin: 0; font-size: 0.82rem; color: var(--dct-palm); }
 .quote-status.is-error { color: var(--dct-spice-dark); }
+
+/* ============ Header search (global) ============ */
+.header-search {
+  position: relative;
+  display: none;
+  max-width: 300px;
+  margin: 0 auto 0.55rem;
+  padding: 0 1rem;
+  z-index: 45;
+}
+.header-search .sns-search-box {
+  box-shadow: none;
+  border-radius: 999px;
+}
+.header-search .sns-search-input { padding-top: 0.55rem; padding-bottom: 0.55rem; font-size: 0.9rem; }
+@media (min-width: 1000px) {
+  .header-search { display: block; }
+}
