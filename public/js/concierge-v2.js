@@ -448,7 +448,7 @@
       time: 'Arrival',
       note: 'Zero-deposit private transfer, flight tracking, 60min free wait',
       category: 'TRF',
-      pricing: { min: 28, max: 45, display: '$28–$45 per vehicle' }
+      pricing: { min: 28, max: 45, display: '$25–$40 per vehicle' }
     });
     
     days.push({
@@ -459,7 +459,7 @@
       time: 'Departure',
       note: 'Hotel to ZNZ Airport, flight tracking included',
       category: 'TRF',
-      pricing: { min: 28, max: 45, display: '$28–$45 per vehicle' }
+      pricing: { min: 28, max: 45, display: '$25–$40 per vehicle' }
     });
     
     return days;
@@ -961,7 +961,7 @@
       } else if (lower.includes('safari') || lower.includes('wildlife')) {
         addBotMessage('Safari options: Mikumi/Nyerere Day Safari (fly-in), Serengeti 3-Day Fly-In, or Bush-to-Beach packages. How many days do you have?', ['Mikumi Day Trip', 'Serengeti 3-Day', 'Bush-to-Beach 5-Day', '🔙 Back']);
       } else if (lower.includes('transfer') || lower.includes('airport')) {
-        addBotMessage('Zero-deposit private airport transfers to all zones. Sedan (1–3 guests) or Van (4–6 guests). Where are you headed?', ['Stone Town $28', 'Nungwi/Kendwa $58', 'Paje/Jambiani $55', 'Matemwe $52', 'Kizimkazi $62', '🔙 Back']);
+        addBotMessage('Zero-deposit private airport transfers to all zones. Sedan (1–3 guests) or Van (4–6 guests). Where are you headed?', ['Stone Town $25', 'Nungwi/Kendwa $49', 'Paje/Jambiani $48', 'Matemwe $45', 'Kizimkazi $55', '🔙 Back']);
       } else if (lower.includes('hotel')) {
         selectHotel('the-one-resort'); goToStep('hotel');
       } else if (lower.includes('whatsapp') || lower.includes('chat') || lower.includes('team') || lower.includes('person') || lower.includes('human')) {

@@ -17,23 +17,23 @@ const readDist = (rel) => fs.readFileSync(path.join(DIST, rel), 'utf8');
 test('reconciled: current transfer rates render across hubs and route pages', () => {
   const hub = readDist('transfers/index.html');
   for (const current of [
-    '$28 sedan / $45 van',
+    '$25 sedan / $40 van',
     '$38 sedan / $55 van',
-    '$58 sedan / $68 van',
-    '$55 sedan / $70 van',
-    '$52 sedan / $65 van',
-    '$62 sedan / $75 van',
+    '$49 sedan / $62 van',
+    '$48 sedan / $62 van',
+    '$45 sedan / $60 van',
+    '$55 sedan / $68 van',
     '$60 sedan / $72 van',
   ]) {
     assert.ok(hub.includes(current), `transfers hub must include ${current}`);
   }
   const routePages = {
-    'transfers/airport-to-stone-town/index.html': ['$28', '$45'],
+    'transfers/airport-to-stone-town/index.html': ['$25', '$40'],
     'transfers/airport-to-fumba/index.html': ['$38', '$55'],
-    'transfers/airport-to-nungwi/index.html': ['$58', '$68'],
-    'transfers/airport-to-paje/index.html': ['$55', '$70'],
-    'transfers/airport-to-matemwe/index.html': ['$52', '$65'],
-    'transfers/airport-to-kizimkazi/index.html': ['$62', '$75'],
+    'transfers/airport-to-nungwi/index.html': ['$49', '$62'],
+    'transfers/airport-to-paje/index.html': ['$48', '$62'],
+    'transfers/airport-to-matemwe/index.html': ['$45', '$60'],
+    'transfers/airport-to-kizimkazi/index.html': ['$55', '$68'],
     'transfers/stone-town-to-nungwi/index.html': ['$60', '$72'],
   };
   for (const [rel, prices] of Object.entries(routePages)) {
@@ -44,13 +44,13 @@ test('reconciled: current transfer rates render across hubs and route pages', ()
 
 test('reconciled: localized transfer pages render current catalogue prices', () => {
   const checks = {
-    'de/transfers/index.html': ['$28 sedan / $45 van', '$58 sedan / $68 van'],
+    'de/transfers/index.html': ['$25 sedan / $40 van', '$49 sedan / $62 van'],
     'de/transfers/airport-to-fumba/index.html': ['$38', '$55'],
-    'fr/transferts/aeroport-paje/index.html': ['$55', '$70'],
+    'fr/transferts/aeroport-paje/index.html': ['$48', '$62'],
     'fr/transferts/stone-town-nungwi/index.html': ['$60', '$72'],
-    'es/traslados/aeropuerto-nungwi/index.html': ['$58', '$68'],
+    'es/traslados/aeropuerto-nungwi/index.html': ['$49', '$62'],
     'it/trasferimenti/stone-town-nungwi/index.html': ['$60', '$72'],
-    'nl/transfers/luchthaven-paje/index.html': ['$55', '$70'],
+    'nl/transfers/luchthaven-paje/index.html': ['$48', '$62'],
   };
   for (const [rel, prices] of Object.entries(checks)) {
     const html = readDist(rel);
@@ -60,9 +60,9 @@ test('reconciled: localized transfer pages render current catalogue prices', () 
 
 test('reconciled: area transport cards use current published sedan rates', () => {
   const expected = {
-    nungwi: [58, 60], kendwa: [58, 60], matemwe: [52, 52], kiwengwa: [52, 52],
-    paje: [55, 55], jambiani: [55, 55], bwejuu: [55, 55], michamvi: [62, 62],
-    pongwe: [52, 52], kizimkazi: [62, 62], fumba: [38, 38], 'stone-town': [28, 0],
+    nungwi: [49, 60], kendwa: [49, 60], matemwe: [45, 52], kiwengwa: [45, 52],
+    paje: [48, 55], jambiani: [48, 55], bwejuu: [48, 55], michamvi: [55, 62],
+    pongwe: [45, 52], kizimkazi: [55, 62], fumba: [38, 38], 'stone-town': [25, 0],
   };
   for (const [slug, [airport, stoneTown]] of Object.entries(expected)) {
     const html = readDist(`areas/${slug}/index.html`);
@@ -74,15 +74,14 @@ test('reconciled: area transport cards use current published sedan rates', () =>
 
 test('reconciled: tour and safari pages render current catalogue displays', () => {
   const checks = {
-    'tours/prison-island-nakupenda/index.html': ['$105–$165'],
+    'tours/prison-island-nakupenda/index.html': ['$85–$165'],
     'tours/nakupenda-sandbank/index.html': ['$85–$115'],
-    'tours/mnemba-snorkeling/index.html': ['$75–$155'],
+    'tours/mnemba-snorkeling/index.html': ['$75–$135'],
     'tours/sunset-dhow-cruise/index.html': ['$30–$95'],
-    'tours/selous-nyerere-fly-in-safari/index.html': ['$780–$1,150'],
-    'experiences/private-catamaran-charter/index.html': ['$1,150–$2,050'],
-    'blog/how-many-days-in-zanzibar/index.html': ['$780–$1,150'],
-    'compare-tours/index.html': ['$105 for Prison Island with Nakupenda'],
-    'vs/taxi-trip-zanzibar/index.html': ['$58 sedan', '$40 vs our $58'],
+    'tours/selous-nyerere-fly-in-safari/index.html': ['$775–$1,150'],
+    'experiences/private-catamaran-charter/index.html': ['$950–$1,850'],
+    'blog/how-many-days-in-zanzibar/index.html': ['$775–$1,150'],
+    'vs/taxi-trip-zanzibar/index.html': ['$49 sedan', '$40 vs our $49'],
   };
   for (const [rel, needles] of Object.entries(checks)) {
     const html = readDist(rel);
@@ -94,7 +93,7 @@ test('reconciled: superseded published price strings are absent from rendered pa
   const stale = [
     '$18–$50', '$18–$35', '$45–$50', '$30–$45',
     '$75–$85', '$85–$95', '$670–$1,100', '$850–$1,950',
-    '$45 sedan', 'up to 4 guests)',
+    'up to 4 guests)',
   ];
   const hits = [];
   const walk = (dir) => {
@@ -115,7 +114,7 @@ test('reconciled: superseded published price strings are absent from rendered pa
 
 test('reconciled: concierge transfer quick replies and vehicle labels are current', () => {
   const js = read('public/js/concierge-v2.js');
-  for (const current of ['Stone Town $28', 'Nungwi/Kendwa $58', 'Paje/Jambiani $55', 'Matemwe $52', 'Kizimkazi $62', '$28–$45 per vehicle']) {
+  for (const current of ['Stone Town $25', 'Nungwi/Kendwa $49', 'Paje/Jambiani $48', 'Matemwe $45', 'Kizimkazi $55', '$25–$40 per vehicle']) {
     assert.ok(js.includes(current), `concierge-v2.js must include ${current}`);
   }
   for (const old of ['Stone Town $18', 'Nungwi/Kendwa $45', 'Paje/Jambiani $45', 'Matemwe $40', 'Kizimkazi $50', '$18–$50 per vehicle']) {

@@ -118,12 +118,12 @@ test('audit: no-trailing-slash redirects cover legacy visa and fishing URLs', ()
 
 test('audit: pricing table labels non-person bases from the catalogue', () => {
   const html = read(built('pricing/index.html'));
-  assert.match(html, /\$1,150–\$2,050<\/strong> per boat/);
+  assert.match(html, /\$950–\$1,850<\/strong> per boat/);
   assert.match(html, /\$120–\$120<\/strong> per quad/);
   assert.match(html, /\$180–\$260<\/strong> per night/);
-  assert.ok(!html.includes('$1,150–$2,050</strong> per person'));
+  assert.ok(!html.includes('$950–$1,850</strong> per person'));
   const llms = read(built('llms.txt'));
-  assert.match(llms, /Private Luxury Catamaran Charter \(experience\): \$1,150–\$2,050 per boat/);
+  assert.match(llms, /Private Luxury Catamaran Charter \(experience\): \$950–\$1,850 per boat/);
 });
 
 test('audit: localized homepages have imagery and the trusted reviews component', () => {

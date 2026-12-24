@@ -10,9 +10,9 @@
       "min": 28,
       "max": 28,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$28 sedan / $45 van"
+      "display": "$25 sedan / $40 van"
     },
-    "price_display": "$28 sedan / $45 van",
+    "price_display": "$25 sedan / $40 van",
     "image": "toyota-alphard-vip-minivan-zanzibar.jpg",
     "includes": [
       "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
@@ -58,9 +58,9 @@
       "min": 58,
       "max": 58,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$58 sedan / $68 van"
+      "display": "$49 sedan / $62 van"
     },
-    "price_display": "$58 sedan / $68 van",
+    "price_display": "$49 sedan / $62 van",
     "image": "white-minivan-zanzibar-transfer-vehicle.jpg",
     "includes": [
       "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
@@ -82,9 +82,9 @@
       "min": 55,
       "max": 55,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$55 sedan / $70 van"
+      "display": "$48 sedan / $62 van"
     },
-    "price_display": "$55 sedan / $70 van",
+    "price_display": "$48 sedan / $62 van",
     "image": "white-minivan-parked-under-canopy.jpg",
     "includes": [
       "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
@@ -106,9 +106,9 @@
       "min": 52,
       "max": 52,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$52 sedan / $65 van"
+      "display": "$45 sedan / $60 van"
     },
-    "price_display": "$52 sedan / $65 van",
+    "price_display": "$45 sedan / $60 van",
     "image": "silver-private-hire-minivan-parked-outside.jpg",
     "includes": [
       "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
@@ -130,9 +130,9 @@
       "min": 62,
       "max": 62,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$62 sedan / $75 van"
+      "display": "$55 sedan / $68 van"
     },
-    "price_display": "$62 sedan / $75 van",
+    "price_display": "$55 sedan / $68 van",
     "image": "white-van-beach-zanzibar-sand-ocean.jpg",
     "includes": [
       "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",
@@ -178,9 +178,9 @@
       "min": 130,
       "max": 130,
       "basis": "per private vehicle: sedan 1\u20133 pax / van 4\u20136 pax",
-      "display": "$130 sedan / $180 van"
+      "display": "$115 sedan / $155 van"
     },
-    "price_display": "$130 sedan / $180 van",
+    "price_display": "$115 sedan / $155 van",
     "image": "toyota-alphard-vip-minivan-zanzibar.jpg",
     "includes": [
       "Meet & greet, flight tracking, 60 minutes airport waiting, water, luggage help",

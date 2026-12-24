@@ -237,10 +237,10 @@
     "location": "Matemwe / Nungwi / Kendwa → Mnemba Atoll",
     "price": {
       "min": 75,
-      "max": 155,
+      "max": 135,
       "basis": "per_person",
-      "display": "$75–$155",
-      "tieredDisplay": "Shared boat, 2–3 guests: $85 pp (Matemwe) / $95 pp (Nungwi) • Shared boat, 4–10 guests: $75 pp • Private boat, 2 guests: $90 pp (no transfer or lunch) / $110 pp (with lunch) / $155 pp (with transfers & lunch) • Private boat, 3–6 guests (with transfers & lunch): $115 pp"
+      "display": "$75–$135",
+      "tieredDisplay": "Shared boat, 2–3 guests: $75 pp (Matemwe) / $85 pp (Nungwi) • Shared boat, 4–8 guests: $75 pp • Private boat, 2 guests: $98 pp ($195 total, no transfer or lunch) / $135 pp ($270 total, with transfers & lunch) • Private boat, 3–6 guests (with transfers & lunch): $110 pp"
     },
     "includes": [
       "Boat, snorkel gear, fruit/water, guide",
@@ -250,7 +250,7 @@
     "source_quality": "35-operator competitive benchmark + Nov 2026 independent scan",
     "source_files": "Zanzibar Star Tours $40 shared incl fees / $90 private 2 pax; Mnemba Island Tours $60 private; Tulia Zanzibar $100 pp private incl $25 fee; Azur $105-115",
     "category": "MAR",
-    "meta_description": "Mnemba Atoll snorkeling shared from $75 pp (marine fee included) or private boat from $90 pp without transfer/lunch, $110 pp with lunch, $155 pp with transfers and lunch.",
+    "meta_description": "Mnemba Atoll snorkeling shared from $75 pp (marine fee included) or private boat from $98 pp without transfer/lunch, $135 pp with transfers and lunch.",
     "overview": "Snorkel the pristine waters of Mnemba Atoll, Zanzibar's premier marine conservation area. Spot green sea turtles, observe colorful fish over healthy coral reefs, and enjoy fruit and water on a traditional dhow.",
     "what_to_expect": [
       "3–6 hour boat trip to Mnemba Atoll marine reserve",
@@ -282,11 +282,11 @@
     "duration": "Half day to 6 hours",
     "location": "Stone Town → Changuu → Nakupenda",
     "price": {
-      "min": 105,
+      "min": 85,
       "max": 165,
       "basis": "per_person",
-      "display": "$105–$165",
-      "tieredDisplay": "Shared boat, 2–15 guests: $125 pp with lunch / $105 pp no lunch • Private boat, 2 guests: $165 pp (lunch & transfers included) • Private boat, 3–4 guests: $135 pp • Private boat, 5–6 guests: $115 pp"
+      "display": "$85–$165",
+      "tieredDisplay": "Shared boat, 2–8 guests: $85 pp no lunch / $105 pp with lunch • Private boat, 2 guests: $165 pp ($330 total, lunch & transfers incl.) • Private boat, 3–4 guests: $135 pp • Private boat, 5–6 guests: $115 pp"
     },
     "includes": [
       "Boat, guide, entry",
@@ -779,11 +779,11 @@
     "duration": "2 days / 1 night",
     "location": "Zanzibar → Selous / Nyerere National Park → Zanzibar",
     "price": {
-      "min": 780,
+      "min": 775,
       "max": 1150,
       "basis": "per_person",
-      "display": "$780–$1,150",
-      "tieredDisplay": "Shared 4x4 & safari lodge: $780 pp • Private 4x4 family jeep: $950 pp • Child (under 11): $700 • Luxury river lodge: $1,050–$1,150 pp"
+      "display": "$775–$1,150",
+      "tieredDisplay": "Shared 4x4 & safari lodge: $775 pp • Child (under 11): $590 • Private 4x4 family jeep upgrade: +$250 flat per group • Luxury river lodge: $1,050–$1,150 pp"
     },
     "includes": [
       "Return domestic flights, all 4x4 game drives, sunset Rufiji River boat safari, park conservation fees, full-board accommodation, lunch and water"
@@ -792,7 +792,7 @@
     "source_quality": "Authentic 2026 Selous fly-in package verified with licensed Tanzanian operators",
     "source_files": "Zanzibar_Master_Venture_Plan.md; TANAPA Nyerere National Park rates; Dec 2026 Selous Safari Lodge quote",
     "category": "SAF",
-    "meta_description": "Book 2-day Selous (Nyerere) fly-in safari from Zanzibar. Shared from $780 pp, private 4x4 family jeep from $950 pp, child under 11 $700. Flights, park fees and lodge included.",
+    "meta_description": "Book 2-day Selous (Nyerere) fly-in safari from Zanzibar. Shared from $775 pp, private 4x4 family jeep upgrade +$250 flat per group, child under 11 $590. Flights, park fees and lodge included.",
     "overview": "The Selous Game Reserve (now Nyerere National Park) is one of the largest protected wilderness areas on Earth and home to Africa’s greatest concentrations of elephants, lions, buffaloes, and rare African wild dogs. Reached in a 45-minute flight from Zanzibar, this 2-day expedition combines classic 4x4 wildlife drives with an extraordinary boat safari along the wide Rufiji River, where hippos and crocodiles crowd the channels under golden sunsets.",
     "what_to_expect": [
       "Scenic 45-minute light aircraft flight from Zanzibar (ZNZ) straight into the heart of Selous (Mtemere Airstrip)",

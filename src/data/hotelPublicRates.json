@@ -12,21 +12,21 @@
     {
       "slug": "airport-transfer-znz-to-stone-town",
       "route": "Abeid Amani Karume International Airport \u2192 Stone Town",
-      "oneWayDisplay": "$28 sedan / $45 van",
-      "roundTripDisplay": "from $56",
+      "oneWayDisplay": "$25 sedan / $40 van",
+      "roundTripDisplay": "from $50",
       "capacity": 6,
       "vehicles": [
         {
           "label": "Sedan (1\u20133 guests)",
           "maxPax": 3,
-          "min": 28,
-          "max": 28
+          "min": 25,
+          "max": 25
         },
         {
           "label": "Van (4\u20136 guests)",
           "maxPax": 6,
-          "min": 45,
-          "max": 45
+          "min": 40,
+          "max": 40
         }
       ]
     },
@@ -54,28 +54,70 @@
     {
       "slug": "airport-transfer-znz-to-nungwikendwa",
       "route": "ZNZ \u2192 Nungwi/Kendwa",
-      "oneWayDisplay": "$58 sedan / $68 van",
-      "roundTripDisplay": "from $116",
+      "oneWayDisplay": "$49 sedan / $62 van",
+      "roundTripDisplay": "from $98",
       "capacity": 6,
       "vehicles": [
         {
           "label": "Sedan (1\u20133 guests)",
           "maxPax": 3,
-          "min": 58,
-          "max": 58
+          "min": 49,
+          "max": 49
         },
         {
           "label": "Van (4\u20136 guests)",
           "maxPax": 6,
-          "min": 68,
-          "max": 68
+          "min": 62,
+          "max": 62
         }
       ]
     },
     {
       "slug": "airport-transfer-znz-to-pajejambiani",
       "route": "ZNZ \u2192 Paje/Jambiani/Bwejuu",
-      "oneWayDisplay": "$55 sedan / $70 van",
+      "oneWayDisplay": "$48 sedan / $62 van",
+      "roundTripDisplay": "from $96",
+      "capacity": 6,
+      "vehicles": [
+        {
+          "label": "Sedan (1\u20133 guests)",
+          "maxPax": 3,
+          "min": 48,
+          "max": 48
+        },
+        {
+          "label": "Van (4\u20136 guests)",
+          "maxPax": 6,
+          "min": 62,
+          "max": 62
+        }
+      ]
+    },
+    {
+      "slug": "airport-transfer-znz-to-matemwe",
+      "route": "ZNZ \u2192 Matemwe / Uroa / Kiwengwa / Pongwe",
+      "oneWayDisplay": "$45 sedan / $60 van",
+      "roundTripDisplay": "from $90",
+      "capacity": 6,
+      "vehicles": [
+        {
+          "label": "Sedan (1\u20133 guests)",
+          "maxPax": 3,
+          "min": 45,
+          "max": 45
+        },
+        {
+          "label": "Van (4\u20136 guests)",
+          "maxPax": 6,
+          "min": 60,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "slug": "airport-transfer-znz-to-kizimkazi",
+      "route": "ZNZ \u2192 Kizimkazi / Makunduchi / Michamvi",
+      "oneWayDisplay": "$55 sedan / $68 van",
       "roundTripDisplay": "from $110",
       "capacity": 6,
       "vehicles": [
@@ -88,50 +130,8 @@
         {
           "label": "Van (4\u20136 guests)",
           "maxPax": 6,
-          "min": 70,
-          "max": 70
-        }
-      ]
-    },
-    {
-      "slug": "airport-transfer-znz-to-matemwe",
-      "route": "ZNZ \u2192 Matemwe / Uroa / Kiwengwa / Pongwe",
-      "oneWayDisplay": "$52 sedan / $65 van",
-      "roundTripDisplay": "from $104",
-      "capacity": 6,
-      "vehicles": [
-        {
-          "label": "Sedan (1\u20133 guests)",
-          "maxPax": 3,
-          "min": 52,
-          "max": 52
-        },
-        {
-          "label": "Van (4\u20136 guests)",
-          "maxPax": 6,
-          "min": 65,
-          "max": 65
-        }
-      ]
-    },
-    {
-      "slug": "airport-transfer-znz-to-kizimkazi",
-      "route": "ZNZ \u2192 Kizimkazi / Makunduchi / Michamvi",
-      "oneWayDisplay": "$62 sedan / $75 van",
-      "roundTripDisplay": "from $124",
-      "capacity": 6,
-      "vehicles": [
-        {
-          "label": "Sedan (1\u20133 guests)",
-          "maxPax": 3,
-          "min": 62,
-          "max": 62
-        },
-        {
-          "label": "Van (4\u20136 guests)",
-          "maxPax": 6,
-          "min": 75,
-          "max": 75
+          "min": 68,
+          "max": 68
         }
       ]
     },
@@ -159,21 +159,21 @@
     {
       "slug": "full-day-island-hire",
       "route": "Zanzibar island-wide, 8 hours incl. 150 km",
-      "oneWayDisplay": "$130 sedan / $180 van",
-      "roundTripDisplay": "from $260",
+      "oneWayDisplay": "$115 sedan / $155 van",
+      "roundTripDisplay": "from $230",
       "capacity": 6,
       "vehicles": [
         {
           "label": "Sedan (1\u20133 guests)",
           "maxPax": 3,
-          "min": 130,
-          "max": 130
+          "min": 115,
+          "max": 115
         },
         {
           "label": "Van (4\u20136 guests)",
           "maxPax": 6,
-          "min": 180,
-          "max": 180
+          "min": 155,
+          "max": 155
         }
       ]
     }

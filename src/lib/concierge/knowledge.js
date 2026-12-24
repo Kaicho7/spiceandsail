@@ -79,7 +79,7 @@ function areaGuideReply(text) {
 function ferryFlightsLogisticsReply() {
   const tr = (travelguide.transportation && travelguide.transportation.getting_there) || {};
   const ferry = getService('airport-transfer-znz-to-stone-town');
-  const ferryRate = ferry && ferry.pricing ? ferry.pricing.display : '$28 sedan / $45 van';
+  const ferryRate = ferry && ferry.pricing ? ferry.pricing.display : '$25 sedan / $40 van';
   return {
     message: '**Getting Between Dar es Salaam, Tanzania Mainland & Zanzibar:**\n\n' +
       '• **Azam Marine / Fast Ferry (Dar es Salaam ↔ Stone Town):** ~90–120 minutes crossing (~$35–$65 pp). **Tip:** Buy tickets only at official Azam Marine booths or portals, not street touts.\n' +
