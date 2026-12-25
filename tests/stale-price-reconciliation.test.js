@@ -80,6 +80,9 @@ test('reconciled: tour and safari pages render current catalogue displays', () =
     'tours/sunset-dhow-cruise/index.html': ['$30–$95'],
     'tours/selous-nyerere-fly-in-safari/index.html': ['$775–$1,150'],
     'experiences/private-catamaran-charter/index.html': ['$950–$1,850'],
+    'it/esperienze/private-catamaran-charter/index.html': ['$950–$1,850', '$1.850', '$950'],
+    'de/erlebnisse/private-catamaran-charter/index.html': ['$950–$1,850', '$1.850', '$950'],
+    'fr/experiences/private-catamaran-charter/index.html': ['950 $ à 1 850 $', '1 850 $', '950 $'],
     'blog/how-many-days-in-zanzibar/index.html': ['$775–$1,150'],
     'vs/taxi-trip-zanzibar/index.html': ['$49 sedan', '$40 vs our $49'],
   };
@@ -94,6 +97,7 @@ test('reconciled: superseded published price strings are absent from rendered pa
     '$18–$50', '$18–$35', '$45–$50', '$30–$45',
     '$75–$85', '$85–$95', '$670–$1,100', '$850–$1,950',
     'up to 4 guests)',
+    '$1.750', '$2.050', '1 750 $', '2 050 $',
   ];
   const hits = [];
   const walk = (dir) => {
