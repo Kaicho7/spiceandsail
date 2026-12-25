@@ -1,0 +1,48 @@
+---
+title: "Search Zanzibar Tours, Transfers, Hotels & Guides"
+description: "Search Spice & Sail for Zanzibar tours, airport transfers, hotels, safaris and local guides. Type a place, tour or hotel name to see grouped results."
+permalink: "/search/"
+metaRobots: "noindex,follow"
+---
+{% include "seo.njk" %}
+{% include "header.njk" %}
+
+<main id="main-content">
+  <header class="page-header">
+    <h1>Search Spice &amp; Sail</h1>
+    <p class="page-meta">Find Zanzibar tours, airport transfers, hotels, safaris and local guides. Try “Safari Blue”, “Nungwi”, “airport transfer” or “snorkelling”.</p>
+  </header>
+
+  <section class="section sns-search-results-section">
+    <div class="container">
+      <form class="sns-search-form sns-search-page-form" action="/search/" method="get" role="search">
+        <div class="sns-search-box">
+          <button type="submit" class="sns-search-icon sns-search-submit" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <input type="search" name="q" id="sns-search-page-input" class="sns-search-input" placeholder="Search tours, transfers, hotels…" autocomplete="off" spellcheck="false" aria-label="Search Spice & Sail">
+        </div>
+      </form>
+
+      <div class="sns-search-results" id="sns-search-results" aria-live="polite"></div>
+
+      <noscript>
+        <div class="sns-search-noscript">
+          <p>Search needs JavaScript. Browse our most popular pages instead:</p>
+          <ul>
+            <li><a href="/tours/">All tours &amp; day trips</a></li>
+            <li><a href="/tours/safari-blue/">Safari Blue / Menai Bay dhow day</a></li>
+            <li><a href="/tours/mnemba-snorkeling/">Mnemba Atoll snorkelling</a></li>
+            <li><a href="/transfers/">Airport transfers</a></li>
+            <li><a href="/hotels/">Zanzibar hotels by area</a></li>
+            <li><a href="/pricing/">Full price list</a></li>
+          </ul>
+        </div>
+      </noscript>
+    </div>
+  </section>
+</main>
+
+<script src="/js/sns-search.js?v={{ assetVersion }}" defer></script>
+<script src="/js/sns-search-page.js?v={{ assetVersion }}" defer></script>
+{% include "footer.njk" %}

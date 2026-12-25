@@ -79,10 +79,12 @@
     </div>
 
     <div class="header-search sns-search" id="sns-search-header">
-      <div class="sns-search-box">
-        <span class="sns-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-        <input type="search" class="sns-search-input" placeholder="Search tours, transfers, hotels…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sns-search-header-dropdown" aria-label="Search tours, transfers, hotels and destinations">
-      </div>
+      <form class="sns-search-form" action="/search/" method="get" role="search">
+        <div class="sns-search-box">
+          <button type="submit" class="sns-search-icon sns-search-submit" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+          <input type="search" name="q" class="sns-search-input" placeholder="Search tours, transfers, hotels…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sns-search-header-dropdown" aria-label="Search tours, transfers, hotels and destinations">
+        </div>
+      </form>
       <div class="sns-search-dropdown" id="sns-search-header-dropdown" hidden></div>
     </div>
 
@@ -96,11 +98,14 @@
 
 <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <div class="nav-menu" id="navMenu">
+        <div class="nav-menu-inner">
         <div class="nav-search sns-search" id="sns-search-nav">
-          <div class="sns-search-box">
-            <span class="sns-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-            <input type="search" class="sns-search-input" placeholder="Search tours, transfers, hotels…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sns-search-nav-dropdown" aria-label="Search tours, transfers, hotels and destinations">
-          </div>
+          <form class="sns-search-form" action="/search/" method="get" role="search">
+            <div class="sns-search-box">
+              <button type="submit" class="sns-search-icon sns-search-submit" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+              <input type="search" name="q" class="sns-search-input" placeholder="Search tours, transfers, hotels…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sns-search-nav-dropdown" aria-label="Search tours, transfers, hotels and destinations">
+            </div>
+          </form>
           <div class="sns-search-dropdown" id="sns-search-nav-dropdown" hidden></div>
         </div>
         <ul class="nav-list">
@@ -163,6 +168,7 @@
           <li class="nav-item"><a href="{{ 'contact' | navUrl(lang) }}" class="nav-link">{{ "nav_contact" | t(lang) }}</a></li>
         </ul>
         <a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener noreferrer" class="nav-cta" data-sns-event="whatsapp_header_click" data-sns-funnel="general" data-sns-label="Header WhatsApp">{{ "btn_whatsapp_book" | t(lang) }} <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </nav>
   </div>

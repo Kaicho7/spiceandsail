@@ -25,7 +25,10 @@
     fare_calculator_open: true,
     map_load: true,
     scroll_depth_90: true,
-    file_download: true
+    file_download: true,
+    search: true,
+    view_search_results: true,
+    search_empty: true
   };
   var pendingEvents = [];
   var MAX_PENDING = 50;

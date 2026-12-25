@@ -82,6 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
       navToggle.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
     }
+    document.body.classList.remove('nav-open');
   }
 
   function openNav() {
@@ -91,6 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
       navToggle.classList.add('open');
       navToggle.setAttribute('aria-expanded', 'true');
     }
+    document.body.classList.add('nav-open');
   }
 
   if (navToggle && navMenu) {
