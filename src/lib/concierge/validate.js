@@ -14,6 +14,9 @@ const ALLOWED_FIELDS = new Set([
   'services', 'nights', 'rooms', 'consent_contact', 'consent_marketing',
   'privacy_notice_version', 'session_id', 'honeypot', 'form_loaded_at',
   'referral_code', 'utm_source', 'utm_medium', 'utm_campaign',
+  // Phase 2 CRM custom fields (also derived from the legacy fields above)
+  'arrival_date', 'flight_number', 'pickup_zone', 'dropoff_zone',
+  'pax_count', 'language', 'currency', 'service_interest',
 ]);
 
 /** Validate E.164 phone number format */

@@ -491,6 +491,23 @@
     return null;
   }
 
+  function analyticsLanguage() {
+    if (window.SpiceInternational && typeof window.SpiceInternational.getLanguage === 'function') {
+      return window.SpiceInternational.getLanguage();
+    }
+    if (typeof document !== 'undefined' && document.documentElement && typeof document.documentElement.getAttribute === 'function') {
+      return document.documentElement.getAttribute('lang') || 'en';
+    }
+    return 'en';
+  }
+
+  function analyticsCurrency() {
+    if (window.SpiceInternational && typeof window.SpiceInternational.getCurrency === 'function') {
+      return window.SpiceInternational.getCurrency();
+    }
+    return 'USD';
+  }
+
   function buildLeadPayload() {
     var nameEl = el('sns-guest-name');
     var whatsEl = el('sns-guest-whatsapp');
@@ -515,6 +532,12 @@
       travellers: getTravelersCount(),
       notes: notesParts.length ? notesParts.join('. ').slice(0, 1900) : null,
       services: state.selectedSlugs.length ? state.selectedSlugs.slice() : null,
+      // Phase 2 CRM custom fields (also derived server-side)
+      arrival_date: getDateValue() || null,
+      pax_count: getTravelersCount() || null,
+      service_interest: state.selectedSlugs.length ? state.selectedSlugs.join(', ') : null,
+      language: analyticsLanguage(),
+      currency: String(analyticsCurrency()).toUpperCase(),
       nights: getNumberValue('sns-nights', 2),
       rooms: getNumberValue('sns-rooms', 1),
       consent_contact: Boolean(consentEl && consentEl.checked),

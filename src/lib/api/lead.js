@@ -17,6 +17,7 @@ const { generateReference } = require('../concierge/reference');
 const { getGlobalStore, createStore, setGlobalStore } = require('../concierge/store');
 const { CONFIG } = require('../concierge/catalogue');
 const { sha256Hex } = require('../concierge/webcrypto');
+const crmPipeline = require('./crm-pipeline');
 
 // Ensure store is initialized
 function ensureStore() {
@@ -115,16 +116,28 @@ function normalizeLeadBody(raw) {
     }
   }
 
+  // Phase 2 CRM canonical fields: derive from the legacy field names
+  if (out.arrival_date === undefined && out.date !== undefined) out.arrival_date = out.date;
+  if (out.pax_count === undefined && out.travellers !== undefined) out.pax_count = out.travellers;
+  if (out.service_interest === undefined && out.services !== undefined) out.service_interest = out.services;
+
   return out;
 }
 
 /** Build reply link server-side: always targets Spice & Sail business channels */
-function buildReplyLink(ref, whatsapp, email) {
+function buildReplyLink(ref, whatsapp, email, lead) {
   const businessNumber = (CONFIG && CONFIG.whatsappNumber) ? CONFIG.whatsappNumber : '255707939265';
   const businessEmail = (CONFIG && CONFIG.businessEmail) ? CONFIG.businessEmail : 'philip.jumbe@spiceandsail.com';
   if (whatsapp) {
-    const msg = encodeURIComponent('Hi Spice & Sail! My reference is ' + ref + '. I would like to follow up on my enquiry.');
-    return 'https://wa.me/' + businessNumber + '?text=' + msg;
+    let msg = 'Hi Spice & Sail! My reference is ' + ref + '. I would like to follow up on my enquiry.';
+    if (lead) {
+      const extra = [];
+      if (lead.date) extra.push('Preferred date: ' + lead.date);
+      if (lead.travellers) extra.push('Travellers: ' + lead.travellers);
+      if (lead.services) extra.push('Services: ' + (Array.isArray(lead.services) ? lead.services.join(', ') : lead.services));
+      if (extra.length) msg += '\n' + extra.join('\n');
+    }
+    return 'https://wa.me/' + businessNumber + '?text=' + encodeURIComponent(msg);
   }
   if (email) {
     return 'mailto:' + businessEmail + '?subject=' + encodeURIComponent('Spice & Sail Enquiry ' + ref);
@@ -450,11 +463,21 @@ exports.handler = async function (event) {
     utm_source: body.utm_source || null,
     utm_medium: body.utm_medium || null,
     utm_campaign: body.utm_campaign || null,
+    // Phase 2 CRM custom fields (also derivable from the legacy fields above)
+    arrival_date: body.arrival_date || body.date || null,
+    flight_number: body.flight_number || null,
+    pickup_zone: body.pickup_zone || null,
+    dropoff_zone: body.dropoff_zone || null,
+    pax_count: body.pax_count || body.travellers || null,
+    language: body.language || 'en',
+    currency: body.currency || 'USD',
+    service_interest: body.service_interest || body.services || null,
     consent_contact: true,
     consent_marketing: body.consent_marketing === true || body.consent_marketing === 'true',
     privacy_notice_version: body.privacy_notice_version || CONFIG.privacyNoticeVersion || '1.0',
     status: 'request_received',
     alert_status: 'pending',
+    crm_status: 'unconfigured',
     created_at: new Date().toISOString(),
     ip_hash: (await sha256Hex(ip)).slice(0, 8),
     session_id: sessionId,
@@ -469,12 +492,25 @@ exports.handler = async function (event) {
   }
 
   // Build reply link
-  const replyLink = buildReplyLink(reference, lead.whatsapp, lead.email);
+  const replyLink = buildReplyLink(reference, lead.whatsapp, lead.email, lead);
 
   // Store idempotency record
   try {
     await store.setJSON(idempotencyKey, { reference: reference, reply_link: replyLink });
   } catch (e) { /* non-critical */ }
+
+  // CRM + WhatsApp pipeline (best effort, never blocks the lead save)
+  let crmStatus = 'unconfigured';
+  try {
+    const summary = await crmPipeline.sendCrmPipeline(lead);
+    if (summary.crm === 'hubspot' || summary.crm === 'brevo') {
+      crmStatus = 'sent';
+    } else if (summary.crm === 'failed') {
+      crmStatus = 'failed';
+    }
+  } catch (e) {
+    crmStatus = 'error';
+  }
 
   // ALERTS SECOND — best effort, never blocks
   let alertStatus = 'unconfigured';
@@ -487,6 +523,7 @@ exports.handler = async function (event) {
   // Update lead with alert status
   try {
     lead.alert_status = alertStatus;
+    lead.crm_status = crmStatus;
     await store.setJSON('lead:' + reference, lead);
   } catch (e) { /* non-critical */ }
 
@@ -497,6 +534,7 @@ exports.handler = async function (event) {
       reference: reference,
       reply_link: replyLink,
       status: 'request_received',
+      crm_status: crmStatus,
     }),
   };
 };

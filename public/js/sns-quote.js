@@ -9,6 +9,23 @@
   var submitBtn = form.querySelector('button[type="submit"]');
   var WHATSAPP = '255707939265';
 
+  function currentLanguage() {
+    if (window.SpiceInternational && typeof window.SpiceInternational.getLanguage === 'function') {
+      return window.SpiceInternational.getLanguage();
+    }
+    if (typeof document !== 'undefined' && document.documentElement && typeof document.documentElement.getAttribute === 'function') {
+      return document.documentElement.getAttribute('lang') || 'en';
+    }
+    return 'en';
+  }
+
+  function currentCurrency() {
+    if (window.SpiceInternational && typeof window.SpiceInternational.getCurrency === 'function') {
+      return window.SpiceInternational.getCurrency();
+    }
+    return 'USD';
+  }
+
   function setStatus(msg, isError) {
     if (!status) return;
     status.textContent = msg;
@@ -32,6 +49,12 @@
       services: form.interests.value,
       consent_contact: form.consent_contact.checked,
       notes: 'Quote requested from homepage form.',
+      // Phase 2 CRM custom fields (also derived server-side)
+      arrival_date: form.travel_dates.value || null,
+      pax_count: parseInt((form.group_size.value || '').split('-')[0], 10) || null,
+      service_interest: form.interests.value || null,
+      language: currentLanguage(),
+      currency: String(currentCurrency()).toUpperCase()
     };
 
     submitBtn.disabled = true;
@@ -63,7 +86,9 @@
             lead_source: 'homepage_quote_form',
             reference: ref,
             page_location: window.location.pathname,
-            transport_type: 'beacon'
+            transport_type: 'beacon',
+            language: currentLanguage(),
+            currency: String(currentCurrency()).toUpperCase()
           };
           window.snsTrack('fast_quote_submit', leadParams);
           window.snsTrack('lead_submitted', leadParams);

@@ -454,6 +454,12 @@ document.addEventListener('DOMContentLoaded', function () {
           date: arrDate || undefined,
           travellers: paxCount,
           services: routeSlug,
+          // Phase 2 CRM custom fields (also derived server-side)
+          arrival_date: arrDate || null,
+          pax_count: paxCount || null,
+          service_interest: routeSlug || null,
+          language: currentLanguage(),
+          currency: String(currentCurrency()).toUpperCase(),
           notes: msgParts.slice(1).join(' | ').slice(0, 1900),
           consent_contact: true,
           session_id: 'airport-form-' + Date.now(),
@@ -582,11 +588,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function trackEvent(eventName, eventParams) {
     if (!eventName || typeof window.gtag !== 'function') return;
-    // Every GA4 event carries the active locale and display currency unless the
-    // caller supplies them explicitly (e.g. server-side context events).
+    // Every GA4 event carries the active locale, display currency and an
+    // item_name unless the caller supplies them explicitly.
     var params = Object.assign({
       language: currentLanguage(),
-      currency: currentCurrency()
+      currency: currentCurrency(),
+      item_name: (eventParams && eventParams.item_name) || (eventParams && eventParams.event_label) || eventName
     }, eventParams || {});
     window.gtag('event', eventName, params);
   }
