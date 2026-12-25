@@ -34,6 +34,51 @@ alternate_nl: "https://spiceandsail.com/nl/"
       </div>
     </div>
       <img src="{{ 'sunset-dhow-cruise-zanzibar-stone-town.jpg' | cdnFile }}" alt="{{ 'sunset-dhow-cruise-zanzibar-stone-town.jpg' | canonicalAlt }}" loading="eager" fetchpriority="high" style="display:block;width:100%;max-width:760px;height:auto;margin:2rem auto 0;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.28);">
+    </div>
+    <!-- Fast Quote Form (RTL) -->
+    <div style="direction: rtl; text-align: right; max-width: 600px; margin: 0 auto 2rem;">
+      <form id="sns-quote-form" class="quote-form" novalidate style="background: #FBF9F5; border: 1.5px solid #e2e8ed; border-radius: 16px; padding: 2rem;">
+        <h2 style="text-align: center; color: #0C1A24; margin-bottom: 1.5rem;">احصل على عرض سعر سريع</h2>
+        <p style="text-align: center; color: #5c727f; margin-bottom: 1.5rem;">أخبرنا قليلاً — سنرد خلال 2 ساعة على واتساب مع سعر مؤكد.</p>
+        <div class="quote-grid" style="direction: ltr; margin: 1rem 0;">
+          <label class="quote-field" style="display: block; margin-bottom: 0.75rem;"><span>اسمك</span>
+            <input type="text" name="name" autocomplete="name" placeholder="أحمد" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d9e1; border-radius: 8px; font-size: 1rem;">
+          </label>
+          <label class="quote-field" style="display: block; margin-bottom: 0.75rem;"><span>رقم واتساب (مطلوب)</span>
+            <input type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+255 7xx xxx xxx" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d9e1; border-radius: 8px; font-size: 1rem;">
+          </label>
+          <label class="quote-field" style="display: block; margin-bottom: 0.75rem;"><span>تاريخ السفر</span>
+            <input type="date" name="travel_dates" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d9e1; border-radius: 8px; font-size: 1rem;">
+          </label>
+          <label class="quote-field" style="display: block; margin-bottom: 0.75rem;"><span>عدد الضيوف</span>
+            <select name="group_size" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d9e1; border-radius: 8px; font-size: 1rem;">
+              <option value="1-2">1–2 ضيوف</option>
+              <option value="3-4">3–4 ضيوف</option>
+              <option value="5-6">5–6 ضيوف</option>
+              <option value="7+">7+ ضيوف</option>
+            </select>
+          </label>
+          <label class="quote-field quote-wide" style="display: block; margin-bottom: 0.75rem;"><span>أنا مهتم بـ</span>
+            <select name="interests" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d9e1; border-radius: 8px; font-size: 1rem;">
+              <option value="">أي جولة / انتقال</option>
+              <option>سفاري زرقاء بالقارب</option>
+              <option>تنقيب مليمبا</option>
+              <option>جولة ستون تاون</option>
+              <option>وصول مطار</option>
+              <option>حزمة متعددة الأيام</option>
+              <option>سفاري طيران (ميكومي / سيرينجتي)</option>
+            </select>
+          </label>
+        </div>
+        <div style="direction: rtl; margin: 1.5rem 0;">
+          <label class="quote-consent" style="display: block; margin-bottom: 0.5rem;"><input type="checkbox" name="consent_contact" value="on" checked style="margin-right: 0.5rem; transform: scale(1.2);"><span>نعم، قد يتواصل معي سبايس آند سيل على واتساب بخصوص هذا الاقتباس.</span></label>
+          <div style="text-align: right; margin-top: 1rem;">
+            <button type="submit" class="btn btn-primary" style="background: #005f8a; border-color: #005f8a; color: #fff; padding: 0.75rem 1.5rem; border-radius: 8px; font-size: 1rem; width: 100%;">إرسال طلب الاقتباس</button>
+          </div>
+        </div>
+        <p class="quote-status" style="text-align: right; margin: 1rem 0; color: #64748b; font-size: 0.875rem;" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </header>
 
   <!-- Trust Bar -->
