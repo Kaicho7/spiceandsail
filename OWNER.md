@@ -91,7 +91,7 @@ branch `master`. **Push to `master` = automatic production deploy.**
 
 ## 6. Current health (verified 2026-12-25)
 
-- Build: `npm run build` → 381 sitemap URLs, exit 0. Tests: 259/259 pass
+- Build: `npm run build` → 381 sitemap URLs, exit 0. Tests: 269/269 pass
   (2026-12-25).
 - Live checks 2026-12-25: catamaran tiers ($950 sunset / $1,150 half day /
   $1,850 full day per boat, 2.5–6 h by option) match repo; `/experiences/

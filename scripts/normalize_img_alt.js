@@ -40,7 +40,7 @@ function walk(dir) {
       const srcm = tag.match(/src="([^"]+)"/);
       if (!srcm) return tag;
       const decoded = decodeURIComponent(srcm[1]);
-      const m = decoded.match(/([A-Za-z0-9_\-]+\.(?:jpg|jpeg|png|JPG|PNG))/i);
+      const m = decoded.match(/([A-Za-z0-9_\-]+\.(?:jpg|jpeg|png|webp))/i);
       if (!m) return tag;
       const alt = canon[m[1]];
       if (!alt) return tag;

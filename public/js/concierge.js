@@ -554,17 +554,25 @@
       if (ref) {
         state.lastReference = ref;
         if (typeof window.gtag === 'function') {
+          var conciergeLang = (window.SpiceInternational && typeof window.SpiceInternational.getLanguage === 'function' && window.SpiceInternational.getLanguage()) || String(document.documentElement.getAttribute('lang') || 'en').toLowerCase().slice(0, 2);
+          var conciergeCur = (window.SpiceInternational && typeof window.SpiceInternational.getCurrency === 'function' && window.SpiceInternational.getCurrency()) || 'USD';
           window.gtag('event', 'lead_submitted', {
             event_category: 'Lead',
             event_label: serviceName(),
+            item_name: serviceName(),
             lead_source: 'concierge',
-            booking_reference: ref
+            booking_reference: ref,
+            language: conciergeLang,
+            currency: String(conciergeCur).toUpperCase()
           });
           window.gtag('event', 'quote_requested', {
             event_category: 'Lead',
             event_label: serviceName(),
+            item_name: serviceName(),
             lead_source: 'concierge',
-            booking_reference: ref
+            booking_reference: ref,
+            language: conciergeLang,
+            currency: String(conciergeCur).toUpperCase()
           });
         }
         var reply = res.json.reply_link || null;
