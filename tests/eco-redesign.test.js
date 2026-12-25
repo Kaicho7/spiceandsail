@@ -20,15 +20,15 @@ test('redesign: shared header loads self-hosted fonts and mobile contact actions
   for (const key of ['mobile_whatsapp', 'mobile_call', 'mobile_enquire']) assert.ok(header.includes(key));
 });
 
-test('redesign: language menu and runtime expose all five supported languages', () => {
+test('redesign: language menu and runtime expose all nine supported languages', () => {
   const header = read('src/_includes/header.njk');
   const i18n = read('public/js/i18n-currency.js');
   const langs = (i18n.match(/var\s+LANGS\s*=\s*\{([\s\S]*?)\n  \};/) || [])[1] || '';
-  for (const lang of ['en', 'it', 'de', 'fr', 'pl', 'ar', 'ru']) {
+  for (const lang of ['en', 'it', 'de', 'fr', 'pl', 'ar', 'ru', 'es', 'nl']) {
     assert.ok(header.includes('value="' + lang + '"'), 'header must offer ' + lang);
     assert.ok(new RegExp('\\b' + lang + ':').test(langs), 'LANGS must include ' + lang);
   }
-  assert.ok(i18n.includes("includedLanguages: 'en,it,de,fr,pl,ar,ru'"), 'Google Translate must include all seven languages');
+  assert.ok(i18n.includes("includedLanguages: 'en,it,de,fr,pl,ar,ru,es,nl'"), 'Google Translate must include all nine languages');
   assert.ok(i18n.includes('fr: "Bonjour Spice and Sail'), 'French WhatsApp greeting must be restored');
   assert.ok(i18n.includes('pl: "Dzień dobry Spice and Sail'), 'Polish WhatsApp greeting must be restored');
   assert.ok(i18n.includes('ar: "مرحباً Spice and Sail'), 'Arabic WhatsApp greeting must be restored');

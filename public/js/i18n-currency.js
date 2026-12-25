@@ -1,6 +1,6 @@
 /**
  * Spice & Sail Zanzibar — Multilingual & Multi-Currency Engine
- * Primary languages: English (en), Italian (it), German (de), French (fr), Polish (pl)
+ * Primary languages: English (en), Italian (it), German (de), French (fr), Polish (pl), Arabic (ar), Russian (ru), Spanish (es), Dutch (nl)
  * Supported Currencies: USD ($), EUR (€), GBP (£), PLN (zł), TZS (TSh)
  */
 (function() {
@@ -21,7 +21,9 @@
     fr: { code: 'fr', name: 'Français', flag: '🇫🇷' },
     pl: { code: 'pl', name: 'Polski', flag: '🇵🇱' },
     ar: { code: 'ar', name: 'العربية', flag: '🇦🇪', dir: 'rtl' },
-    ru: { code: 'ru', name: 'Русский', flag: '🇷🇺' }
+    ru: { code: 'ru', name: 'Русский', flag: '🇷🇺' },
+    es: { code: 'es', name: 'Español', flag: '🇪🇸' },
+    nl: { code: 'nl', name: 'Nederlands', flag: '🇳🇱' }
   };
 
   var DICT = {
@@ -94,7 +96,9 @@
     fr: "Bonjour Spice and Sail, je souhaite demander des informations et un devis pour",
     pl: "Dzień dobry Spice and Sail, chciałbym zapytać o wycenę i rezerwację dla",
     ar: "مرحباً Spice and Sail، أود الاستفسار عن",
-    ru: "Здравствуйте Spice and Sail, меня интересует"
+    ru: "Здравствуйте Spice and Sail, меня интересует",
+    es: "Hola Spice and Sail, me gustaría consultar sobre",
+    nl: "Hallo Spice and Sail, ik wil graag informatie aanvragen over"
   };
 
   // State
@@ -369,7 +373,7 @@
     window.googleTranslateElementInit = function() {
       new window.google.translate.TranslateElement({
         pageLanguage: pageLang,
-        includedLanguages: 'en,it,de,fr,pl,ar,ru',
+        includedLanguages: 'en,it,de,fr,pl,ar,ru,es,nl',
         autoDisplay: false
       }, 'google_translate_element');
 

@@ -661,7 +661,7 @@ def hotel_schema(name, slug, photo, research, h, from_rate, faq_items):
     elif h.get("website"):
         same_as.append(h["website"])
     address = (research or {}).get("address") or f"{h.get('zone', 'Zanzibar')}, Zanzibar, Tanzania"
-    price_range = "$"
+    price_range = None
     if from_rate is not None:
         if from_rate >= 200:
             price_range = "$$$$"
@@ -669,6 +669,8 @@ def hotel_schema(name, slug, photo, research, h, from_rate, faq_items):
             price_range = "$$$"
         elif from_rate >= 50:
             price_range = "$$"
+        else:
+            price_range = "$"
     hotel = {
         "@type": "Hotel",
         "@id": f"{SITE_URL}/hotels/{slug}/#hotel",
@@ -683,8 +685,9 @@ def hotel_schema(name, slug, photo, research, h, from_rate, faq_items):
             "addressRegion": "Zanzibar",
             "addressCountry": "TZ",
         },
-        "priceRange": price_range,
     }
+    if price_range:
+        hotel["priceRange"] = price_range
     if star:
         hotel["starRating"] = {"@type": "Rating", "ratingValue": star}
     if amenities:
