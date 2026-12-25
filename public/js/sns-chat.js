@@ -362,13 +362,28 @@
     lead: 'lead_submitted',
     whatsapp: 'whatsapp_click'
   };
+  var FIRED_KEY_EVENTS = {};
+  function firstKeyEvent(name) {
+    try {
+      var key = 'sns3_ke_' + name;
+      if (window.sessionStorage.getItem(key)) return false;
+      window.sessionStorage.setItem(key, '1');
+      return true;
+    } catch (e) {
+      if (FIRED_KEY_EVENTS[name]) return false;
+      FIRED_KEY_EVENTS[name] = true;
+      return true;
+    }
+  }
   function track(name, params) {
     try {
       if (typeof window.gtag !== 'function') return;
       var payload = params || {};
       window.gtag('event', 'sns_chat_' + name, payload);
       var keyEvent = GA4_KEY_EVENT_MAP[name];
-      if (keyEvent) {
+      // Opening the concierge is a session-level micro-conversion: record
+      // every open as sns_chat_open, but only count concierge_start once per session.
+      if (keyEvent && (name !== 'open' || firstKeyEvent(keyEvent))) {
         var keyPayload = Object.assign({ lead_source: 'concierge', page_location: window.location.pathname }, payload);
         if (name === 'lead' && payload.ref && !keyPayload.reference) keyPayload.reference = payload.ref;
         window.gtag('event', keyEvent, keyPayload);

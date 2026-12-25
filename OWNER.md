@@ -59,6 +59,27 @@ branch `master`. **Push to `master` = automatic production deploy.**
    CSP `style-src 'unsafe-inline'` removal, full hardcoded-price centralisation,
    `exports.handler` migration (deadline Jul 2027), PL/NL/BR/JP locale
    expansion, video/GBP SERP layer, backlinks.
+5. **Safari Blue supplier identity** (decided 2026-12-25, still open): the page
+   says "We book you onto the licensed original Safari Blue excursion" while
+   the catalogue/heading reads "Safari Blue / Menai Bay dhow day" and the
+   price basis ($85 pp for 3–6 guests) is not tied to a named supplier. Pick
+   one: (a) sell Original Safari Blue tickets (name the operator, state ticket
+   vs transfer inclusion) or (b) rename to "Menai Bay Dhow Safari" and drop the
+   "licensed original" claim. No coder copy change made without that choice.
+6. **Selous lodge operating status** (decided 2026-12-25, still open): a Dec
+   2026 supplier chat said Selous Safari Lodge was under renovation. The page
+   now sells a generic "riverside safari lodge" and confirms the exact named
+   lodge in writing before deposit. To re-publish a named property, verify its
+   operating status in writing first.
+7. **GA4 Admin key-event toggles** (owner-only): code-side duplicate triggers
+   for `whatsapp_click`, `concierge_start` and `fare_calculator_open` are fixed
+   (2026-12-25), but GA4 Admin (property 565365055) still has historical
+   key-event markings and channel definitions that code cannot change. Review
+   Admin → Events/Key events before reporting key events as leads.
+8. **Google Drive folder restrictions** (owner-only): two shared Drive folders
+   (guest PII + supplier net rates/contracts) still need Anyone-with-link
+   changed to Restricted; `hotel-contracts.json`/net-rate exports should move
+   out of shared folders.
 
 ## 5. Standing approvals
 
@@ -68,11 +89,15 @@ branch `master`. **Push to `master` = automatic production deploy.**
   pre-approved. Anything outside the repo, or rewriting git history, requires
   your OK.
 
-## 6. Current health (verified 2026-12-14/15)
+## 6. Current health (verified 2026-12-25)
 
-- Build: `npm run build` → 459 pages, exit 0. Tests: 219/219 pass.
-- Live: security headers, redirects, robots (AI bots allowed), sitemap 276,
-  hreflang symmetric, schema rich, OG valid, internal links 100% 200.
+- Build: `npm run build` → 381 sitemap URLs, exit 0. Tests: 259/259 pass
+  (2026-12-25).
+- Live checks 2026-12-25: catamaran tiers ($950 sunset / $1,150 half day /
+  $1,850 full day per boat, 2.5–6 h by option) match repo; `/experiences/
+  deep-sea-fishing/` 301 → fishing guide; homepage weather card already carries
+  the private-charter carve-out; Selous page shows $775 pp / $590 child;
+  Prison Island shared is max 8 guests ($85 no lunch / $105 with lunch).
 - GSC (90 d to 2026-12-12): 54 clicks / 5,240 impressions (~3.3× growth).
 - One transient 500 (`/zanzibar-cultural-experiences/`) observed 2026-12-14
   ~18:53 UTC, then 200 ×12 — watch; check CF Pages logs if repeated.

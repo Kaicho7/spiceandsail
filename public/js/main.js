@@ -566,17 +566,33 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   window.snsTrack = trackEvent;
 
+  // Micro-interaction events (fare calculator) count once per session, so a
+  // guest who clicks the homepage CTA and then uses the calculator is not
+  // recorded as two separate opens in GA4.
+  function firstEventThisSession(eventName) {
+    try {
+      var key = 'sns_evt_' + eventName;
+      if (window.sessionStorage.getItem(key)) return false;
+      window.sessionStorage.setItem(key, '1');
+      return true;
+    } catch (e) {
+      return true;
+    }
+  }
+
   // Track all explicit [data-sns-event] UI actions + WhatsApp outbound links via gtag()
   document.addEventListener('click', function(e) {
     if (!e.target || !e.target.closest) return;
     var tracked = e.target.closest('[data-sns-event]');
     if (tracked) {
       var evName = tracked.getAttribute('data-sns-event');
-      trackEvent(evName, {
-        funnel_stage: tracked.getAttribute('data-sns-funnel') || inferFunnelStage(tracked.getAttribute('href') || window.location.pathname),
-        event_label: tracked.getAttribute('data-sns-label') || tracked.getAttribute('data-sns-hotel') || tracked.getAttribute('data-sns-tour') || (tracked.innerText || '').trim().slice(0, 80),
-        page_location: window.location.pathname
-      });
+      if (evName !== 'fare_calculator_open' || firstEventThisSession(evName)) {
+        trackEvent(evName, {
+          funnel_stage: tracked.getAttribute('data-sns-funnel') || inferFunnelStage(tracked.getAttribute('href') || window.location.pathname),
+          event_label: tracked.getAttribute('data-sns-label') || tracked.getAttribute('data-sns-hotel') || tracked.getAttribute('data-sns-tour') || (tracked.innerText || '').trim().slice(0, 80),
+          page_location: window.location.pathname
+        });
+      }
     }
 
     var bookingBtn = e.target.closest('[data-sns-booking-open]');
@@ -596,7 +612,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var link = e.target.closest('a');
     if (!link) return;
     var href = link.getAttribute('href') || '';
-    if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
+    // The concierge widget tracks its own WhatsApp buttons (sns_chat_whatsapp +
+    // whatsapp_click). Skip the global handler there so one click counts once.
+    var insideConcierge = !!(link.closest && link.closest('.sns3'));
+    if ((href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) && !insideConcierge) {
       if (window.snsAppendRefToWaUrl) {
         var updatedHref = window.snsAppendRefToWaUrl(link.href || href);
         if (updatedHref && updatedHref !== (link.href || href)) {
@@ -655,12 +674,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }, { passive: true });
 
-  // Track interactive fare calculator usage once per page
+  // Track interactive fare calculator usage once per session
   var calcEl = document.getElementById('transfer-calculator');
   if (calcEl) {
     var calcTracked = false;
     calcEl.addEventListener('change', function() {
-      if (calcTracked) return;
+      if (calcTracked || !firstEventThisSession('fare_calculator_open')) return;
       calcTracked = true;
       trackEvent('fare_calculator_open', {
         funnel_stage: 'transfers',
