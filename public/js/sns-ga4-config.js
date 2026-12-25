@@ -18,6 +18,7 @@
     concierge_start: true,
     concierge_booking_opened: true,
     lead_submitted: true,
+    fast_quote_submit: true,
     quote_requested: true,
     enquiry_submit: true,
     booking_click: true,

@@ -378,13 +378,16 @@
   function track(name, params) {
     try {
       if (typeof window.gtag !== 'function') return;
-      var payload = params || {};
+      var lang = (window.SpiceInternational && typeof window.SpiceInternational.getLanguage === 'function' && window.SpiceInternational.getLanguage()) || String(document.documentElement.getAttribute('lang') || 'en').toLowerCase().slice(0, 2);
+      var cur = (window.SpiceInternational && typeof window.SpiceInternational.getCurrency === 'function' && window.SpiceInternational.getCurrency()) || 'USD';
+      var payload = Object.assign({ language: lang, currency: String(cur).toUpperCase() }, params || {});
       window.gtag('event', 'sns_chat_' + name, payload);
       var keyEvent = GA4_KEY_EVENT_MAP[name];
       // Opening the concierge is a session-level micro-conversion: record
       // every open as sns_chat_open, but only count concierge_start once per session.
       if (keyEvent && (name !== 'open' || firstKeyEvent(keyEvent))) {
         var keyPayload = Object.assign({ lead_source: 'concierge', page_location: window.location.pathname }, payload);
+        if (!keyPayload.item_name) keyPayload.item_name = payload.service || payload.intent || ('concierge_' + name);
         if (name === 'lead' && payload.ref && !keyPayload.reference) keyPayload.reference = payload.ref;
         window.gtag('event', keyEvent, keyPayload);
         if (name === 'lead' && keyPayload.reference) {

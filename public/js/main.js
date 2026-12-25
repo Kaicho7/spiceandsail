@@ -560,9 +560,35 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  function currentLanguage() {
+    try {
+      if (window.SpiceInternational && typeof window.SpiceInternational.getLanguage === 'function') {
+        var lang = window.SpiceInternational.getLanguage();
+        if (lang) return String(lang).toLowerCase();
+      }
+    } catch (e) {}
+    return String(document.documentElement.getAttribute('lang') || 'en').toLowerCase().slice(0, 2) || 'en';
+  }
+
+  function currentCurrency() {
+    try {
+      if (window.SpiceInternational && typeof window.SpiceInternational.getCurrency === 'function') {
+        var cur = window.SpiceInternational.getCurrency();
+        if (cur) return String(cur).toUpperCase();
+      }
+    } catch (e) {}
+    return 'USD';
+  }
+
   function trackEvent(eventName, eventParams) {
     if (!eventName || typeof window.gtag !== 'function') return;
-    window.gtag('event', eventName, eventParams || {});
+    // Every GA4 event carries the active locale and display currency unless the
+    // caller supplies them explicitly (e.g. server-side context events).
+    var params = Object.assign({
+      language: currentLanguage(),
+      currency: currentCurrency()
+    }, eventParams || {});
+    window.gtag('event', eventName, params);
   }
   window.snsTrack = trackEvent;
 
@@ -586,10 +612,12 @@ document.addEventListener('DOMContentLoaded', function () {
     var tracked = e.target.closest('[data-sns-event]');
     if (tracked) {
       var evName = tracked.getAttribute('data-sns-event');
+      var trackedLabel = tracked.getAttribute('data-sns-label') || tracked.getAttribute('data-sns-hotel') || tracked.getAttribute('data-sns-tour') || (tracked.innerText || '').trim().slice(0, 80);
       if (evName !== 'fare_calculator_open' || firstEventThisSession(evName)) {
         trackEvent(evName, {
           funnel_stage: tracked.getAttribute('data-sns-funnel') || inferFunnelStage(tracked.getAttribute('href') || window.location.pathname),
-          event_label: tracked.getAttribute('data-sns-label') || tracked.getAttribute('data-sns-hotel') || tracked.getAttribute('data-sns-tour') || (tracked.innerText || '').trim().slice(0, 80),
+          event_label: trackedLabel,
+          item_name: tracked.getAttribute('data-sns-item') || tracked.getAttribute('data-sns-hotel') || tracked.getAttribute('data-sns-tour') || trackedLabel,
           page_location: window.location.pathname
         });
       }
@@ -629,6 +657,7 @@ document.addEventListener('DOMContentLoaded', function () {
         event_category: 'Engagement',
         funnel_stage: waFunnel,
         event_label: ctaContext.slice(0, 100),
+        item_name: link.getAttribute('data-sns-item') || link.getAttribute('data-sns-hotel') || link.getAttribute('data-sns-tour') || ctaContext.slice(0, 100),
         page_location: window.location.pathname,
         link_url: href,
         transport_type: 'beacon',
@@ -648,10 +677,13 @@ document.addEventListener('DOMContentLoaded', function () {
         page_location: window.location.pathname,
         transport_type: 'beacon'
       });
-    } else if (link.hasAttribute('download') || /\.(pdf|docx?|xlsx?|zip)(\?|#|$)/i.test(href)) {
+    } else if (!link.hasAttribute('data-sns-event') && (link.hasAttribute('download') || /\.(pdf|docx?|xlsx?|zip)(\?|#|$)/i.test(href))) {
+      // Links with data-sns-event (e.g. the free map PDF) are already tracked
+      // by the explicit handler above — do not fire file_download twice.
       trackEvent('file_download', {
         funnel_stage: inferFunnelStage(window.location.pathname),
         event_label: href.slice(0, 120),
+        item_name: (link.getAttribute('data-sns-label') || link.innerText || href).trim().slice(0, 100),
         page_location: window.location.pathname,
         transport_type: 'beacon'
       });

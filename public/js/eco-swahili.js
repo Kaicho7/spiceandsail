@@ -107,7 +107,9 @@
   function track(eventName, params) {
     var id = window.SNS_ANALYTICS_ID;
     if (!id || !/^G-[A-Z0-9]+$/.test(id) || typeof window.gtag !== 'function') return;
-    window.gtag('event', eventName, params || {});
+    var lang = (window.SpiceInternational && typeof window.SpiceInternational.getLanguage === 'function' && window.SpiceInternational.getLanguage()) || String(document.documentElement.getAttribute('lang') || 'en').toLowerCase().slice(0, 2);
+    var cur = (window.SpiceInternational && typeof window.SpiceInternational.getCurrency === 'function' && window.SpiceInternational.getCurrency()) || 'USD';
+    window.gtag('event', eventName, Object.assign({ language: lang, currency: String(cur).toUpperCase() }, params || {}));
   }
 
   function initClickToLoadMaps() {

@@ -49,7 +49,26 @@
         });
       })
       .then(function (res) {
+        if (!res.ok) {
+          var detail = (res.data && res.data.details) ? res.data.details.join(', ') : ((res.data && res.data.error) || 'Submission failed');
+          throw new Error(detail);
+        }
         var ref = (res.data && res.data.reference) || '';
+        if (typeof window.snsTrack === 'function') {
+          var interestLabel = payload.services || 'general_inquiry';
+          var leadParams = {
+            event_category: 'Lead',
+            event_label: interestLabel,
+            item_name: interestLabel,
+            lead_source: 'homepage_quote_form',
+            reference: ref,
+            page_location: window.location.pathname,
+            transport_type: 'beacon'
+          };
+          window.snsTrack('fast_quote_submit', leadParams);
+          window.snsTrack('lead_submitted', leadParams);
+          if (ref) window.snsTrack('quote_requested', leadParams);
+        }
         var interest = payload.services || 'a tour/transfer';
         var msg = 'Jambo Spice & Sail! I\'d like a quote for ' + interest;
         if (payload.date) msg += ' on ' + payload.date;
@@ -59,8 +78,8 @@
         setStatus(ref ? 'Request sent — we have opened WhatsApp with your reference ' + ref + '.' : 'Request sent — we have opened WhatsApp for you.');
         form.reset();
       })
-      .catch(function () {
-        setStatus('Could not send just now — please message us directly on WhatsApp.', true);
+      .catch(function (err) {
+        setStatus('Could not send your request' + (err && err.message ? ': ' + err.message : '') + '. Please message us directly on WhatsApp.', true);
       })
       .finally(function () {
         submitBtn.disabled = false;

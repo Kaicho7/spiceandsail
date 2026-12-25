@@ -179,6 +179,7 @@ eleventyExcludeFromCollections: true
         if (typeof window.snsTrack === 'function') {
           window.snsTrack('transfer_quote_calculated', {
             service_slug: route.slug,
+            item_name: route.slug,
             funnel_stage: 'transfers',
             guests: route.passengers,
             quote_status: quote.status,
@@ -229,7 +230,7 @@ eleventyExcludeFromCollections: true
         waBtn.textContent = 'Opening Island Concierge…';
         waBtn.setAttribute('aria-busy', 'true');
         if (typeof window.snsTrack === 'function') {
-          window.snsTrack('concierge_booking_opened', { service_slug: route.slug, funnel_stage: 'transfers', cta_source: 'transfer_calculator' });
+          window.snsTrack('concierge_booking_opened', { service_slug: route.slug, item_name: route.slug, funnel_stage: 'transfers', cta_source: 'transfer_calculator' });
         }
         Promise.resolve(window.snsConcierge.openBooking(options)).then(function (opened) {
           if (!opened) {
