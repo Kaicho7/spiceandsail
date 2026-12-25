@@ -159,12 +159,32 @@
     }
   }
 
+  // Price token patterns shared by the DOM scanner.
+  // Prefix: $50–$60, $1,150, $1.150 (IT/DE thousands dot), $5.00, $50–$60 USD.
+  // Suffix: 950 $, 1 850 $, 950 $ à 1 850 $ (FR pages).
+  var PRICE_NUM = '(?:[0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]{1,4})(?:\\.[0-9]{2})?';
+  var PRICE_NUM_FR = '(?:[0-9]{1,3}(?:[  .,][0-9]{3})+|[0-9]{1,4})(?:\\.[0-9]{2})?';
+  var PRICE_TOKEN_RE = new RegExp(
+    '\\$(' + PRICE_NUM + ')(?:\\s*[–-]\\s*\\$?(' + PRICE_NUM + '))?(?:\\s*USD)?' +
+    '|(' + PRICE_NUM_FR + ')\\s*\\$(?:\\s*(?:à|–|-)\\s*(' + PRICE_NUM_FR + ')\\s*\\$)?',
+    'g'
+  );
+
+  function parseUsdToken(token) {
+    if (token === undefined || token === null) return NaN;
+    var cleaned = String(token).replace(/[,\s]/g, '');
+    // Dots used as thousands separators (e.g. $1.150 on IT/DE pages)
+    if (/^[0-9]{1,3}(?:\.[0-9]{3})+$/.test(cleaned)) {
+      cleaned = cleaned.replace(/\./g, '');
+    }
+    return parseFloat(cleaned);
+  }
+
   function scanAndTagUsdPrices() {
     // Scan common price container elements to attach base USD values for all prices
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     var node;
-    // Matches: $50–$60, $50-$60, $50–60, $44, $5.00, $50–$60 USD, etc.
-    var priceTokenRe = /\$([0-9]{1,4}(?:\.[0-9]{2})?)(?:\s*[–-]\s*\$?([0-9]{1,4}(?:\.[0-9]{2})?))?(?:\s*USD)?/g;
+    var priceTokenRe = PRICE_TOKEN_RE;
     var nodesToProcess = [];
 
     while ((node = walker.nextNode())) {
@@ -194,9 +214,11 @@
         if (matchIndex > lastIndex) {
           frag.appendChild(document.createTextNode(text.substring(lastIndex, matchIndex)));
         }
-        var min = parseFloat(match[1]);
-        var isRange = match[2] !== undefined && match[2] !== '';
-        var max = isRange ? parseFloat(match[2]) : null;
+        var minToken = match[1] !== undefined ? match[1] : match[3];
+        var maxToken = match[1] !== undefined ? match[2] : match[4];
+        var min = parseUsdToken(minToken);
+        var isRange = maxToken !== undefined && maxToken !== '';
+        var max = isRange ? parseUsdToken(maxToken) : null;
 
         var span = document.createElement('span');
         span.className = 'sns-price-tag';

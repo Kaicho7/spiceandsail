@@ -72,6 +72,39 @@ test('hotel JSON-LD only emits priceRange when a verified from-rate exists', () 
   assert.ok(withRange >= 1 && withRange < 10, `expected only rate-backed hotels to carry priceRange, got ${withRange}`);
 });
 
+test('i18n-currency price tokenizer handles thousands separators and FR suffix prices', () => {
+  const src = read('public/js/i18n-currency.js');
+  const start = src.indexOf('var PRICE_NUM =');
+  const end = src.indexOf('function scanAndTagUsdPrices()');
+  assert.ok(start >= 0 && end > start, 'price tokenizer block must exist');
+  const { PRICE_TOKEN_RE, parseUsdToken } = new Function(
+    src.slice(start, end) + '; return { PRICE_TOKEN_RE, parseUsdToken };'
+  )();
+
+  const parse = (text) => {
+    PRICE_TOKEN_RE.lastIndex = 0;
+    const out = [];
+    let m;
+    while ((m = PRICE_TOKEN_RE.exec(text)) !== null) {
+      const minTok = m[1] !== undefined ? m[1] : m[3];
+      const maxTok = m[1] !== undefined ? m[2] : m[4];
+      out.push({ min: parseUsdToken(minTok), max: maxTok ? parseUsdToken(maxTok) : null });
+    }
+    return out;
+  };
+
+  assert.deepEqual(parse('$1,150'), [{ min: 1150, max: null }]);
+  assert.deepEqual(parse('$950–$1,850'), [{ min: 950, max: 1850 }]);
+  assert.deepEqual(parse('$95–$1,950'), [{ min: 95, max: 1950 }]);
+  assert.deepEqual(parse('$1.150'), [{ min: 1150, max: null }]);
+  assert.deepEqual(parse('$1.150–$1.850'), [{ min: 1150, max: 1850 }]);
+  assert.deepEqual(parse('$5.00'), [{ min: 5, max: null }]);
+  assert.deepEqual(parse('1 850 $'), [{ min: 1850, max: null }]);
+  assert.deepEqual(parse('950 $ à 1 850 $'), [{ min: 950, max: 1850 }]);
+  assert.deepEqual(parse('1 150 $, journée 1 850 $'), [{ min: 1150, max: null }, { min: 1850, max: null }]);
+  assert.deepEqual(parse('$50–$60 USD'), [{ min: 50, max: 60 }]);
+});
+
 test('free-zanzibar-map links to the built best-time-to-visit blog URL', () => {
   const src = read('src/pages/guides/free-zanzibar-map.njk');
   assert.ok(src.includes('href="/blog/best-time-to-visit-zanzibar/"'), 'guide must link to the built blog URL');

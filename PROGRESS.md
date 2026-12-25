@@ -830,3 +830,13 @@ work plus the next planned item (ferry guide from historical keyword research).
 - Fixed in `src/pages/it/esperienze/private-catamaran-charter.njk`, `src/pages/de/erlebnisse/private-catamaran-charter.njk`, `src/pages/fr/experiences/private-catamaran-charter.njk`: frontmatter description, tour-meta duration, overview price line, option list, FAQ answer and FAQPage JSON-LD text now match the catalogue. Also updated the unused catalogue `whatToExpect` line "4–6 hour private catamaran sailing cruise" → "2.5–6 hour private catamaran sailing cruise (by option)".
 - Extended `tests/stale-price-reconciliation.test.js`: locale catamaran pages must render the current $950–$1,850 range; stale strings `$1.750`, `$2.050`, `1 750 $`, `2 050 $` added to the site-wide absent-from-dist check.
 - Verification: `npm run build` exit 0 (sitemap 381 URLs); `npm test` exit 0, 262/262 pass; dist: 0 occurrences of the stale price strings; IT/DE/FR pages show 2,5–6 (per option), $1.850 full day, $950 sunset, 2,5–3 hrs.
+
+## 2026-12-25 — Currency tokenizer: thousands separators + FR suffix prices
+
+- Found while auditing locale price rendering: `public/js/i18n-currency.js` `scanAndTagUsdPrices()` used `\$([0-9]{1,4}(?:\.[0-9]{2})?)...`, so thousands-separated USD prices were mis-tagged:
+  - `$1,150` / `$1,850` / `$2,500` parsed as `$1` / `$1` / `$2` (comma not in token).
+  - IT/DE dot-thousands `$1.150` parsed as `1150` only by parseFloat luck; `$1.150–$1.850` failed to include the dot group in ranges.
+  - FR suffix format `950 $`, `1 850 $`, `950 $ à 1 850 $` was not matched at all (no currency conversion on 22 FR pages).
+- Fixed: shared `PRICE_NUM` (comma/dot thousands groups) and `PRICE_NUM_FR` (space / NBSP / dot thousands) building `PRICE_TOKEN_RE` (prefix `$…` and suffix `… $`, optional `à|–|-` range, optional `USD`), plus `parseUsdToken()` that strips comma/space separators and treats dot-thousands as separators.
+- Added regression test in `tests/locale-selector-and-schema.test.js` covering `$1,150`, `$950–$1,850`, `$95–$1,950`, `$1.150`, `$1.150–$1.850`, `$5.00`, `1 850 $`, `950 $ à 1 850 $`, `1 150 $, journée 1 850 $`, `$50–$60 USD`.
+- Verification: `npm run build` exit 0 (sitemap 381 URLs); `npm test` exit 0, 263/263 pass; dist minified JS syntax OK and minified regex evaluated in Node produces identical parses for all test strings (e.g. `$950–$1,850` → 950/1850, `950 $ à 1 850 $` → 950/1850).
