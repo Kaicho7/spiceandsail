@@ -100,7 +100,8 @@ Set these in **Cloudflare Pages → Settings → Functions / Environment Variabl
 | Variable | Required | Purpose / default |
 |---|---|---|
 | `SNS_KV` | yes (binding) | KV namespace binding used to store leads; without it `/api/lead` returns 503 |
-| `HUBSPOT_API_KEY` | one CRM key | HubSpot private-app token, sent as `Authorization: Bearer ...` |
+| `HUBSPOT_API_KEY` | one CRM key | HubSpot private-app/service-key token, sent as `Authorization: Bearer ...` |
+| `CRM_PROVIDER` / `CRM_API_KEY` | optional legacy fallback | When `CRM_PROVIDER=hubspot`, `CRM_API_KEY` is used as the HubSpot token if `HUBSPOT_API_KEY` is empty |
 | `BREVO_API_KEY` | fallback CRM | Brevo API key, used only if HubSpot is not configured or fails |
 | `WHATSAPP_ACCESS_TOKEN` | for live WhatsApp | Meta Cloud API token; leave unset for wa.me-only mode |
 | `WHATSAPP_PHONE_NUMBER_ID` | for live WhatsApp | Meta phone number ID used in `/{id}/messages` |
@@ -126,7 +127,7 @@ Plain-text vars (`WHATSAPP_TEMPLATE_LEAD`, `WHATSAPP_TEMPLATE_WELCOME`, `WHATSAP
 
 1. Create a HubSpot account. Create a private app under **Settings → Integrations → Private Apps** with scopes to read/write contacts and contact properties (`crm.objects.contacts.read`, `crm.objects.contacts.write`, `crm.schemas.contacts.read`, `crm.schemas.contacts.write`).
 2. Copy the token into `HUBSPOT_API_KEY` (Cloudflare secret).
-3. Create the 8 canonical single-line-text contact properties. The pipeline attempts auto-creation via the properties API, but manual creation is the reliable path. Internal names must be exactly:
+3. Create the 8 canonical single-line-text contact properties. The pipeline attempts auto-creation via the HubSpot CRM v3 properties API (`POST /crm/v3/properties/contacts`, which needs the `crm.schemas.contacts.write` scope), but manual creation is the reliable path. Internal names must be exactly:
    - `arrival_date`
    - `flight_number`
    - `pickup_zone`

@@ -229,10 +229,18 @@ async function ensureHubspotCustomProperties() {
     const existing = new Set((list || []).map(function (p) { return p && p.name; }));
     for (const field of CRM_CUSTOM_FIELDS) {
       if (existing.has(field)) continue;
-      await hubspotFetch('/properties/v2/contacts/properties', {
+      const label = field.split('_').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+      await hubspotFetch('/crm/v3/properties/contacts', {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + hubspotApiKey(), 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: field, label: field, type: 'STRING' }),
+        body: JSON.stringify({
+          name: field,
+          label: label,
+          description: 'Spice & Sail Phase 2 lead field',
+          type: 'string',
+          fieldType: 'text',
+          groupName: 'contactinformation',
+        }),
       });
     }
   } catch (e) {
