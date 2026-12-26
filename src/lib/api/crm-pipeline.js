@@ -48,8 +48,13 @@ function env(name) {
   return (typeof process !== 'undefined' && process.env) ? process.env[name] : undefined;
 }
 
+function hubspotApiKey() {
+  return env('HUBSPOT_API_KEY') ||
+    (env('CRM_PROVIDER') === 'hubspot' ? env('CRM_API_KEY') : '');
+}
+
 function hasHubspot() {
-  return Boolean(env('HUBSPOT_API_KEY'));
+  return Boolean(hubspotApiKey());
 }
 
 function hasBrevo() {
@@ -220,13 +225,13 @@ async function ensureHubspotCustomProperties() {
   if (hubspotPropertiesChecked) return;
   hubspotPropertiesChecked = true;
   try {
-    const list = await hubspotFetch('/properties/v2/contacts/properties?archived=false', { headers: { Authorization: 'Bearer ' + env('HUBSPOT_API_KEY') } });
+    const list = await hubspotFetch('/properties/v2/contacts/properties?archived=false', { headers: { Authorization: 'Bearer ' + hubspotApiKey() } });
     const existing = new Set((list || []).map(function (p) { return p && p.name; }));
     for (const field of CRM_CUSTOM_FIELDS) {
       if (existing.has(field)) continue;
       await hubspotFetch('/properties/v2/contacts/properties', {
         method: 'POST',
-        headers: { Authorization: 'Bearer ' + env('HUBSPOT_API_KEY'), 'Content-Type': 'application/json' },
+        headers: { Authorization: 'Bearer ' + hubspotApiKey(), 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: field, label: field, type: 'STRING' }),
       });
     }
@@ -248,7 +253,7 @@ async function pushToHubSpot(lead) {
   const body = { associations: [], properties: properties };
   const resp = await hubspotFetch('/crm/v3/objects/contacts', {
     method: 'POST',
-    headers: { Authorization: 'Bearer ' + env('HUBSPOT_API_KEY'), 'Content-Type': 'application/json' },
+    headers: { Authorization: 'Bearer ' + hubspotApiKey(), 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
   return resp;
