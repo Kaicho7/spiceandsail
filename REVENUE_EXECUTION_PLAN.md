@@ -19,6 +19,80 @@
 
 ---
 
+## 🎯 Month 1 Extension: $3,000 Target (Phase 1 Scale)
+
+### Scaled Unit Economics
+| Product | Current Monthly | Scaled to $3,000 |
+|---------|----------------|------------------|
+| Airport Transfer (avg) | 25 bookings, $875 | 35 bookings, $1,225 |
+| Safari Blue | 4 bookings, $380 | 7 bookings, $665 |
+| Mnemba Snorkeling | 4 bookings, $260 | 7 bookings, $511 |
+| Stone Town Tour | 6 bookings, $330 | 10 bookings, $550 |
+| Spice Farm | 4 bookings, $220 | 7 bookings, $314 |
+| **Total** | **43 bookings, $2,065** | **~63 bookings, $3,265** |
+
+**Required: 1.9 bookings/day average** (up from 1.5/day).
+
+### Velocity Scaling (Weeks 1–4 adjustments)
+
+| Week | Current Target | $3,000 Target | Change |
+|------|---------------|---------------|--------|
+| **Week 1** | 5 bookings ($175) | **8 bookings ($300)** | +60% |
+| **Week 2** | 13 cumulative ($550) | **19 cumulative ($715)** | +38% |
+| **Week 3** | 23 cumulative ($1,050) | **33 cumulative ($1,575)** | +50% |
+| **Week 4** | 43 cumulative ($2,065) | **62 cumulative ($2,975)** | +44% |
+
+**Expanded Channel Mix (Week 2)**
+| Channel | Effort | Current | $3,000 Target |
+|---------|--------|---------|---------------|
+| Hotel Concierge (10 partners) | High | 3 bookings | **5 bookings** |
+| WhatsApp Broadcast (100 contacts) | Medium | 2 bookings | **3 bookings** |
+| Facebook Groups (5 groups) | Medium | 2 bookings | **3 bookings** |
+| Instagram DM (30/day) | Medium | 1 booking | **2 bookings** |
+| Organic Search (calculator) | Low | 0 bookings | **1 booking** |
+| **Total** | | **8 bookings/week** | **14 bookings/week** |
+
+### Conversion Targets for $3,000
+- Calculator → Quote conversion: 60% → **75%** (add trust badges, faster response <5 min)
+- Quote → WhatsApp: 25% → **40%** (pre-fill quote details in message)
+- WhatsApp → Booking: 60% → **70%** (scripted follow-up, limited availability)
+- **Overall**: 9% → **17%** conversion improvement (2× lift).
+
+### Final Push Tactics
+- [ ] **Limited-time offer**: "Book this week, get sunset dhow cruise at 50% off"
+- [ ] **Referral program**: "Refer a friend, get $10 credit"
+- [ ] **Upsell script**: Every transfer booking → "Have you booked Safari Blue?"
+- [ ] **Package push**: "3-day Essentials saves $40 vs booking separately"
+
+### Review Engine
+- [ ] **30 Google reviews** (target: 4.9★, up from 20)
+- [ ] **15 TripAdvisor reviews**
+- [ ] **Automated T+1 requests** running (review request WhatsApp template at T+1 day)
+
+### Cash Flow (Month 1 at $3,000)
+| Week | Inflow (Deposits) | Outflow (Supplier) | Net |
+|------|-------------------|---------------------|-----|
+| 1 | $128 | $0 | +$128 |
+| 2 | $525 | $330 | +$195 |
+| 3 | $750 | $465 | +$285 |
+| 4 | $975 | $600 | +$375 |
+| **Total** | **$2,378** | **$1,395** | **+$983** |
+
+**Note**: 20% deposits on sea tours, 30% on safaris, 0% on transfers. Supplier paid post-travel.
+
+### Reserve Requirements
+- **Minimum cash reserve**: $800 (covers Week 1–2 supplier payments)
+- **Emergency buffer**: $500 (refunds, disputes)
+- **Total needed**: $1,300 available
+
+---
+
+## 💰 Cash Flow Management (Critical)
+
+*(existing cash flow section from line 128 onward continues unchanged)*
+
+---
+
 ## 📅 WEEK 1: Foundation (Days 1-7) — "Live & Verified"
 
 ### Day 1-2: Go Live Checklist
