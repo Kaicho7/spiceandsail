@@ -1,0 +1,13 @@
+# Google Disavow list — spiceandsail.com
+# Built 2026-12-26 from Semrush backlinks_competitors (MCP): 5 spam link-seller
+# networks linking to spiceandsail.com (Authority Score 2/100 each).
+# Domain-level directives cover all links from these domains.
+# NOTE: file must be submitted manually in Google Search Console
+# (search.google.com/search-console → Disavow Links → spiceandsail.com).
+# Evidence: seo-research/data/disavow-2026-12-26.csv
+
+domain:authority-links.website
+domain:backlink-deals.shop
+domain:high-da-backlinks.shop
+domain:seo-packages.shop
+domain:editorlinks.xyz
