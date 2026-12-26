@@ -36,8 +36,6 @@ permalink: "/tours/index.html"
   {% set serviceSlug = "" %}
   {% include "reviews-list.njk" %}
 
-  <section class="cards tour-grid">
-
   <section class="section section-alt" id="quick-answer">
     <div class="container">
       <h2>Zanzibar tours: the short answer</h2>
@@ -61,6 +59,8 @@ permalink: "/tours/index.html"
       <p style="margin-top:0.75rem;"><a class="btn btn-primary" href="https://wa.me/255707939265?text=I%27d%20like%20to%20book%20a%20Zanzibar%20tour" target="_blank" rel="noopener">Ask about Zanzibar tours on WhatsApp</a></p>
     </div>
   </section>
+
+  <section class="cards tour-grid">
     <h2 class="visually-hidden">All Tours &amp; Excursions</h2>
     {% for tour in tours %}
       {% set svc = (conciergeCat.services | selectattr('slug', 'equalto', tour.slug) | first) %}

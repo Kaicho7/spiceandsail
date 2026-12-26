@@ -157,6 +157,87 @@ test('reviews: moderate requires STAFF_PASSCODE (503/401/200) and GET aggregates
   }
 });
 
+test('lead: Phase 2 CRM/WhatsApp env vars flow from context.env; unset env falls back to wa.me', async () => {
+  const envKeys = [
+    'HUBSPOT_API_KEY', 'BREVO_API_KEY', 'WHATSAPP_ACCESS_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID',
+    'WHATSAPP_GRAPH_VERSION', 'WHATSAPP_TEMPLATE_LEAD', 'WHATSAPP_TEMPLATE_WELCOME', 'BUSINESS_WHATSAPP',
+    'WHATSAPP_OPS_WEBHOOK_URL', 'OPS_WEBHOOK_URL', 'DISCORD_WEBHOOK_URL', 'SLACK_WEBHOOK_URL',
+    'TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'RESEND_API_KEY', 'ALERT_EMAIL',
+  ];
+  const savedEnv = {};
+  envKeys.forEach(function (k) { savedEnv[k] = process.env[k]; delete process.env[k]; });
+  const savedFetch = global.fetch;
+  try {
+    let calls = [];
+    global.fetch = async function (url, init) {
+      const u = String(url);
+      calls.push({ url: u, init: init || {} });
+      if (u.includes('/properties/v2/contacts/properties')) {
+        return new Response(init && init.method === 'POST' ? '{}' : '[]', { status: init && init.method === 'POST' ? 201 : 200 });
+      }
+      if (u.includes('/crm/v3/objects/contacts')) return new Response('{"id":"contact-1"}', { status: 201 });
+      if (u.includes('/messages')) return new Response('{"messages":[{"id":"wamid.1"}]}', { status: 200 });
+      return new Response('{}', { status: 200 });
+    };
+
+    // 1) No CRM/WhatsApp keys: no outbound API calls, response returns wa.me reply link.
+    const fallbackRes = await call('lead', 'POST', lead({ name: 'Fallback Guest' }), new FakeKV());
+    assert.strictEqual(fallbackRes.status, 201, await fallbackRes.clone().text());
+    const fallback = await fallbackRes.json();
+    assert.strictEqual(fallback.crm_status, 'unconfigured');
+    assert.match(fallback.reply_link, /^https:\/\/wa\.me\/255707939265\?text=/);
+    assert.strictEqual(calls.length, 0, 'unset CRM/WhatsApp keys must not trigger outbound API calls');
+
+    // 2) Keys supplied via Cloudflare context.env (not process.env at import time).
+    calls = [];
+    const extraEnv = {
+      HUBSPOT_API_KEY: 'hs-env-token',
+      WHATSAPP_ACCESS_TOKEN: 'wa-env-token',
+      WHATSAPP_PHONE_NUMBER_ID: '777001',
+      WHATSAPP_GRAPH_VERSION: 'v88.1',
+      WHATSAPP_TEMPLATE_LEAD: 'env-lead-tpl',
+      WHATSAPP_TEMPLATE_WELCOME: 'env-welcome-tpl',
+    };
+    const liveRes = await call('lead', 'POST', lead({ name: 'Configured Guest', whatsapp: '+255700000002' }), new FakeKV(), null, extraEnv);
+    assert.strictEqual(liveRes.status, 201, await liveRes.clone().text());
+    const live = await liveRes.json();
+    assert.strictEqual(live.crm_status, 'sent');
+
+    const contacts = calls.filter(function (c) { return c.url === 'https://api.hubapi.com/crm/v3/objects/contacts'; });
+    assert.strictEqual(contacts.length, 1, 'HubSpot contact must be created');
+    assert.strictEqual(contacts[0].init.headers.Authorization, 'Bearer hs-env-token');
+    const hsProps = JSON.parse(contacts[0].init.body).properties;
+    assert.strictEqual(hsProps.arrival_date, '2026-12-20');
+    assert.strictEqual(hsProps.pax_count, '3');
+    assert.strictEqual(hsProps.service_interest, 'safari-blue');
+    assert.strictEqual(hsProps.language, 'en');
+    assert.strictEqual(hsProps.currency, 'USD');
+
+    const waCalls = calls.filter(function (c) { return c.url === 'https://graph.facebook.com/v88.1/777001/messages'; });
+    assert.strictEqual(waCalls.length, 2, 'desk alert + guest welcome must use the env Graph version and phone number ID');
+    const waBodies = waCalls.map(function (c) { return JSON.parse(c.init.body); });
+    const desk = waBodies.find(function (b) { return b.to === '255707939265'; });
+    const guest = waBodies.find(function (b) { return b.to === '255700000002'; });
+    assert.ok(desk && guest, 'one desk and one guest WhatsApp template message');
+    [desk, guest].forEach(function (b) {
+      assert.strictEqual(b.messaging_product, 'whatsapp');
+      assert.strictEqual(b.type, 'template');
+      assert.strictEqual(b.template.language.code, 'en_US');
+      assert.strictEqual(b.template.components[0].type, 'body');
+      assert.strictEqual(b.template.components[0].parameters[0].type, 'text');
+    });
+    assert.strictEqual(desk.template.name, 'env-lead-tpl');
+    assert.strictEqual(guest.template.name, 'env-welcome-tpl');
+    assert.strictEqual(waCalls[0].init.headers.Authorization, 'Bearer wa-env-token');
+  } finally {
+    global.fetch = savedFetch;
+    envKeys.forEach(function (k) {
+      if (savedEnv[k] === undefined) delete process.env[k];
+      else process.env[k] = savedEnv[k];
+    });
+  }
+});
+
 test('reviews: reject oversized payloads, invalid ratings, and unrecognized services', async () => {
   const kv = new FakeKV();
   const base = {

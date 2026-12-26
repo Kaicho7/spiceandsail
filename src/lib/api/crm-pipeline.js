@@ -40,7 +40,6 @@ const CRM_CUSTOM_FIELDS = [
 
 const HUBSPOT_API_BASE = 'https://api.hubapi.com';
 const BREVO_API_BASE = 'https://api.brevo.com';
-const WHATSAPP_API_VERSION = process.env.WHATSAPP_GRAPH_VERSION || 'v21.0';
 const DEFAULT_DESK_PHONE = '255707939265';
 const DEFAULT_TEMPLATE_LEAD = 'spice-sail-lead-alert';
 const DEFAULT_TEMPLATE_WELCOME = 'spice-sail-welcome';
@@ -118,11 +117,19 @@ const GREETINGS = {
   pl: 'Cześć Spice & Sail!',
   ar: 'مرحبا بـ Spice & Sail!',
   ru: 'Здравствуйте, Spice & Sail!',
+  es: '¡Hola Spice & Sail!',
+  nl: 'Hallo Spice & Sail!',
 };
 
 const LANGUAGE_NAMES = {
   en: 'English', fr: 'Français', it: 'Italiano', de: 'Deutsch',
-  pl: 'Polski', ar: 'العربية', ru: 'Русский',
+  pl: 'Polski', ar: 'العربية', ru: 'Русский', es: 'Español', nl: 'Nederlands',
+};
+
+// Meta Cloud API template language codes. English templates are registered as
+// en_US; the other supported locales use their two-letter codes.
+const META_LANGUAGE_CODES = {
+  en: 'en_US', fr: 'fr', it: 'it', de: 'de', pl: 'pl', ar: 'ar', ru: 'ru', es: 'es', nl: 'nl',
 };
 
 function languageCodeFor(lang) {
@@ -280,9 +287,13 @@ async function pushToBrevo(lead) {
 // WhatsApp Business Cloud API (template messages)
 // ---------------------------------------------------------------------------
 
+function graphVersion() {
+  return String(env('WHATSAPP_GRAPH_VERSION') || 'v21.0').trim() || 'v21.0';
+}
+
 async function graphFetch(path, init) {
   const token = env('WHATSAPP_ACCESS_TOKEN');
-  return fetch('https://graph.facebook.com/' + WHATSAPP_API_VERSION + path, Object.assign({
+  return fetch('https://graph.facebook.com/' + graphVersion() + path, Object.assign({
     headers: {
       Authorization: 'Bearer ' + token,
       'Content-Type': 'application/json',
@@ -291,19 +302,21 @@ async function graphFetch(path, init) {
 }
 
 function templateComponents(messageText) {
-  return [{ type: 'TEXT', text: messageText }];
+  return [{ type: 'body', parameters: [{ type: 'text', text: String(messageText || '') }] }];
 }
 
 async function sendWhatsAppTemplate(toPhone, templateName, languageCode, messageText) {
-  if (!toPhone) return null;
-  const recipient = e164(toPhone) || ('+' + digitsOnly(toPhone));
+  const toDigits = digitsOnly(toPhone);
+  if (!toDigits) return null;
   const url = '/' + digitsOnly(env('WHATSAPP_PHONE_NUMBER_ID')) + '/messages';
   const body = {
-    messaging_type: 'TEMPLATE',
-    recipient: { type: 'PHONE', address: recipient },
+    messaging_product: 'whatsapp',
+    recipient_type: 'individual',
+    to: toDigits,
+    type: 'template',
     template: {
       name: templateName,
-      language: { code: languageCode, name: LANGUAGE_NAMES[languageCode] || 'English' },
+      language: { code: META_LANGUAGE_CODES[languageCode] || 'en_US' },
       components: templateComponents(messageText),
     },
   };
